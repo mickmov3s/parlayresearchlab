@@ -1,11 +1,39 @@
 {
-  "generated_at_utc": "2026-12-08T16:41:49.923757+00:00",
+  "generated_at_utc": "2026-12-08T17:51:26.256070+00:00",
   "live_available": true,
   "kalshi": {
     "live_available": true,
-    "last_tried_utc": "2026-12-08T16:41:53.476875+00:00",
-    "open_markets_returned": 200,
-    "note": "Kalshi responded. Prices are NOT embedded in this feed yet; only the count is recorded until the private scan logic is ported."
+    "last_tried_utc": "2026-12-08T17:51:26.256070+00:00",
+    "open_markets_returned": 490,
+    "series_fetched": [
+      "KXNBAPTS",
+      "KXNHLPTS",
+      "KXNFLPASSCOMP"
+    ],
+    "series_stats": {
+      "KXNBAPTS": {
+        "markets_fetched": 111,
+        "for_todays_games": 59,
+        "priced_in_formula_range": 41,
+        "distinct_players": 16,
+        "error": null
+      },
+      "KXNHLPTS": {
+        "markets_fetched": 373,
+        "for_todays_games": 338,
+        "priced_in_formula_range": 137,
+        "distinct_players": 137,
+        "error": null
+      },
+      "KXNFLPASSCOMP": {
+        "markets_fetched": 6,
+        "for_todays_games": 0,
+        "priced_in_formula_range": 0,
+        "distinct_players": 0,
+        "error": null
+      }
+    },
+    "note": "Kalshi responded. Prices are real yes-ask (or last-price fallback) values from the public markets endpoint, filtered to the formula series."
   },
   "games": [
     {
@@ -93,7 +121,68 @@
       "status": "STATUS_SCHEDULED"
     }
   ],
-  "top_legs": [],
-  "top_legs_note": "Empty until the private scan logic is ported. No legs or prices are invented here.",
+  "top_legs": [
+    {
+      "player": "Jalen Johnson",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "Boston Celtics @ Atlanta Hawks",
+      "ticker": "KXNBAPTS-26DEC08BOSATL-ATLJJOHNSON1-10",
+      "kalshi_yes_ask_cents": 95,
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "player": "Connor McDavid",
+      "league": "NHL",
+      "stat": "points",
+      "line": 1,
+      "line_label": "1+ points",
+      "game": "Edmonton Oilers @ Minnesota Wild",
+      "ticker": "KXNHLPTS-26DEC08EDMMIN-EDMCMCDAVID97-1",
+      "kalshi_yes_ask_cents": 75,
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "player": "Nickeil Alexander-Walker",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "Boston Celtics @ Atlanta Hawks",
+      "ticker": "KXNBAPTS-26DEC08BOSATL-ATLNALEXANDERWALKER7-10",
+      "kalshi_yes_ask_cents": 92,
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "player": "Kirill Kaprizov",
+      "league": "NHL",
+      "stat": "points",
+      "line": 1,
+      "line_label": "1+ points",
+      "game": "Edmonton Oilers @ Minnesota Wild",
+      "ticker": "KXNHLPTS-26DEC08EDMMIN-MINKKAPRIZOV97-1",
+      "kalshi_yes_ask_cents": 74,
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "player": "Paul George",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "Boston Celtics @ Atlanta Hawks",
+      "ticker": "KXNBAPTS-26DEC08BOSATL-BOSPGEORGE13-10",
+      "kalshi_yes_ask_cents": 90,
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    }
+  ],
+  "top_legs_note": "Top 5 priced formula legs for today's games. Ranked lowest line first within each sport, then highest Kalshi yes-ask; sports interleaved round-robin (NBA, NHL, NFL). NBA points 10-20 only, NHL 1+ point only, NFL passing completions 12-24 only, no assists/rebounds. Prices are Kalshi yes-ask in cents.",
   "note": "Public scan feed for Parlay Research Lab. Games come from ESPN scoreboards. Kalshi prices are only included when the public endpoint actually returns them; otherwise live_available is false and no price is shown."
 }
