@@ -1,10 +1,10 @@
 {
-  "generated_at_utc": "2026-12-10T20:17:51.746421+00:00",
+  "generated_at_utc": "2026-12-10T21:45:16.547799+00:00",
   "live_available": true,
   "kalshi": {
     "live_available": true,
-    "last_tried_utc": "2026-12-10T20:17:51.746421+00:00",
-    "open_markets_returned": 1688,
+    "last_tried_utc": "2026-12-10T21:45:16.547799+00:00",
+    "open_markets_returned": 1724,
     "series_fetched": [
       "KXNBAPTS",
       "KXNHLPTS",
@@ -30,21 +30,21 @@
     ],
     "series_stats": {
       "KXNBAPTS": {
-        "markets_fetched": 626,
-        "for_todays_games": 371,
-        "priced_in_formula_range": 267,
-        "distinct_players": 103,
+        "markets_fetched": 638,
+        "for_todays_games": 379,
+        "priced_in_formula_range": 273,
+        "distinct_players": 105,
         "error": null
       },
       "KXNHLPTS": {
-        "markets_fetched": 471,
-        "for_todays_games": 437,
-        "priced_in_formula_range": 182,
-        "distinct_players": 182,
+        "markets_fetched": 489,
+        "for_todays_games": 455,
+        "priced_in_formula_range": 191,
+        "distinct_players": 191,
         "error": null
       },
       "KXNFLPASSCOMP": {
-        "markets_fetched": 51,
+        "markets_fetched": 57,
         "for_todays_games": 0,
         "priced_in_formula_range": 0,
         "distinct_players": 0,
@@ -180,7 +180,7 @@
     "note": "Kalshi responded. Prices are real yes-ask (or last-price fallback) values from the public markets endpoint, filtered to the formula series."
   },
   "player_team_check": {
-    "verified": 445,
+    "verified": 460,
     "unverified_kept": 4,
     "dropped_wrong_game": 0
   },
@@ -386,7 +386,7 @@
       "team": "Edmonton Oilers",
       "team_verified": true,
       "ticker": "KXNHLPTS-26DEC10EDMBUF-EDMCMCDAVID97-1",
-      "kalshi_yes_ask_cents": 81,
+      "kalshi_yes_ask_cents": 83,
       "price_source": "yes_ask",
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     },
@@ -414,7 +414,7 @@
       "team": "Edmonton Oilers",
       "team_verified": true,
       "ticker": "KXNHLPTS-26DEC10EDMBUF-EDMLDRAISAITL29-1",
-      "kalshi_yes_ask_cents": 77,
+      "kalshi_yes_ask_cents": 78,
       "price_source": "yes_ask",
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     },
@@ -475,7 +475,7 @@
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     },
     {
-      "player": "Jaden McDaniels",
+      "player": "Ayo Dosunmu",
       "league": "NBA",
       "stat": "points",
       "line": 10,
@@ -483,8 +483,8 @@
       "game": "Minnesota Timberwolves @ Sacramento Kings",
       "team": "Minnesota Timberwolves",
       "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC10MINSAC-MINJMCDANIELS3-10",
-      "kalshi_yes_ask_cents": 91,
+      "ticker": "KXNBAPTS-26DEC10MINSAC-MINADOSUNMU13-10",
+      "kalshi_yes_ask_cents": 90,
       "price_source": "yes_ask",
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     },
@@ -503,15 +503,15 @@
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     },
     {
-      "player": "James Harden",
+      "player": "Jaden McDaniels",
       "league": "NBA",
       "stat": "points",
       "line": 10,
       "line_label": "10+ points",
-      "game": "Cleveland Cavaliers @ Miami Heat",
-      "team": "Cleveland Cavaliers",
+      "game": "Minnesota Timberwolves @ Sacramento Kings",
+      "team": "Minnesota Timberwolves",
       "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC10CLEMIA-CLEJHARDEN1-10",
+      "ticker": "KXNBAPTS-26DEC10MINSAC-MINJMCDANIELS3-10",
       "kalshi_yes_ask_cents": 90,
       "price_source": "yes_ask",
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
@@ -526,6 +526,34 @@
       "team": "Minnesota Wild",
       "team_verified": true,
       "ticker": "KXNHLPTS-26DEC10MINCBJ-MINKKAPRIZOV97-1",
+      "kalshi_yes_ask_cents": 71,
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "player": "James Harden",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "Cleveland Cavaliers @ Miami Heat",
+      "team": "Cleveland Cavaliers",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-26DEC10CLEMIA-CLEJHARDEN1-10",
+      "kalshi_yes_ask_cents": 90,
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "player": "Matthew Tkachuk",
+      "league": "NHL",
+      "stat": "points",
+      "line": 1,
+      "line_label": "1+ points",
+      "game": "Pittsburgh Penguins @ Florida Panthers",
+      "team": "Florida Panthers",
+      "team_verified": true,
+      "ticker": "KXNHLPTS-26DEC10PITFLA-FLAMTKACHUK19-1",
       "kalshi_yes_ask_cents": 70,
       "price_source": "yes_ask",
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
@@ -545,16 +573,16 @@
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     },
     {
-      "player": "Matthew Tkachuk",
+      "player": "Nick Suzuki",
       "league": "NHL",
       "stat": "points",
       "line": 1,
       "line_label": "1+ points",
-      "game": "Pittsburgh Penguins @ Florida Panthers",
-      "team": "Florida Panthers",
+      "game": "Anaheim Ducks @ Montreal Canadiens",
+      "team": "Montreal Canadiens",
       "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC10PITFLA-FLAMTKACHUK19-1",
-      "kalshi_yes_ask_cents": 70,
+      "ticker": "KXNHLPTS-26DEC10ANAMTL-MTLNSUZUKI14-1",
+      "kalshi_yes_ask_cents": 69,
       "price_source": "yes_ask",
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     },
@@ -587,34 +615,6 @@
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     },
     {
-      "player": "Ayo Dosunmu",
-      "league": "NBA",
-      "stat": "points",
-      "line": 10,
-      "line_label": "10+ points",
-      "game": "Minnesota Timberwolves @ Sacramento Kings",
-      "team": "Minnesota Timberwolves",
-      "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC10MINSAC-MINADOSUNMU13-10",
-      "kalshi_yes_ask_cents": 89,
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "player": "Cole Caufield",
-      "league": "NHL",
-      "stat": "points",
-      "line": 1,
-      "line_label": "1+ points",
-      "game": "Anaheim Ducks @ Montreal Canadiens",
-      "team": "Montreal Canadiens",
-      "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC10ANAMTL-MTLCCAUFIELD13-1",
-      "kalshi_yes_ask_cents": 68,
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
       "player": "Darius Garland",
       "league": "NBA",
       "stat": "points",
@@ -629,15 +629,15 @@
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     },
     {
-      "player": "Quinn Hughes",
+      "player": "Evan Bouchard",
       "league": "NHL",
       "stat": "points",
       "line": 1,
       "line_label": "1+ points",
-      "game": "Minnesota Wild @ Columbus Blue Jackets",
-      "team": "Minnesota Wild",
+      "game": "Edmonton Oilers @ Buffalo Sabres",
+      "team": "Edmonton Oilers",
       "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC10MINCBJ-MINQHUGHES43-1",
+      "ticker": "KXNHLPTS-26DEC10EDMBUF-EDMEBOUCHARD2-1",
       "kalshi_yes_ask_cents": 68,
       "price_source": "yes_ask",
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
