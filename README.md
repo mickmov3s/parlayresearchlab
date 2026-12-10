@@ -253,10 +253,46 @@ cannot run.
    **Commit changes**. (For `.github`, you may need to create the
    folders first with **Add file > Create new file** and the path
    `.github/workflows/totals.yml` — GitHub makes the folders.)
-3. Wait a minute or two, then open the site link above. Check the
-   feed timestamps on the page — if they say "over 60 minutes old",
-   the Actions have not run yet; go to the **Actions** tab and run
-   each workflow once by hand (Run workflow).
+3. Wait a minute or two, then open the site link above. The feed
+   timestamps are shown on the page — the site is built on the
+   GitHub files already uploaded and never hides a section just
+   because a feed is over 60 minutes old. If a timestamp is old,
+   you can still go to the **Actions** tab and run each workflow
+   once by hand (Run workflow) to refresh it.
+
+## Sports covered
+
+Research > Over/Unders covers NBA, NHL, NFL, College Basketball,
+College Football, soccer (Champions League, Premier League,
+La Liga, Serie A, Bundesliga, Ligue 1), Tennis, and Golf, with
+filter chips for each. Table Tennis is listed too, but ESPN has
+no scoreboard endpoint for it (verified 404) — the site says so
+plainly and shows no invented table tennis data.
+
+- Team sports (NBA/NHL/NFL/college): posted total + live score /
+  pace + last-10 research shown on the card by default (the 10
+  game totals per team, Over record at that line, combined
+  average, projection, lean only at 3+, safer at 5+).
+- Tennis: matches with set score and actual total games played
+  (a real result, not a posted line). No posted total from ESPN,
+  no last-10, no lean.
+- Golf: tournament + top-5 leaderboard (score to par). No total,
+  no lean.
+- College Football: same scoreboard shape as the NFL, so it gets
+  posted totals and last-10 research when ESPN lists games
+  (0 games on Dec 9–10, 2026 — the section honestly shows empty
+  for those dates).
+
+NaN fix (Dec 9, 2026): ESPN team schedules return scores as
+`{"value": 103}` objects, and the old site parsed them with
+`parseFloat(score)`, which gave NaN averages / projections and a
+misleading "0 of 10 went Over". That parsing is fixed, and both
+the feed script and the site now refuse to display a number that
+is not finite — if history does not load, the card says
+"History not loaded — no lean" with no projection and no
+over/under count. Verified totals for Dec 10, 2026: Chicago
+Bulls @ Orlando Magic 221.5 and New York Knicks @ Charlotte
+Hornets 208.5, both DraftKings via ESPN.
 
 ### From your phone (GitHub app)
 
