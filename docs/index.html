@@ -107,7 +107,7 @@ hr{border:0;border-top:1px solid var(--line);margin:12px 0}
 <header class="topbar">
   <h1>Parlay Research Lab</h1>
   <div class="sub">Research-first. Plain dollars. $10 bet = 1 unit. No demo data — if a feed fails, this page says so.</div>
-  <div class="small muted">Site build 2026-12-10 v2 — if this line is missing, your browser is showing an old cached copy: in Brave, use the menu → Reload, or clear this site's data.</div>
+  <div class="small muted">Site build 2026-12-10 v3 — any-book Combo Builder, top-20 Safe Props. If this line is missing, your browser is showing an old cached copy: in Brave, use the menu → Reload, or clear this site's data.</div>
   <div class="datebar" role="group" aria-label="Date">
     <button class="chip on" id="dToday" type="button">Today</button>
     <button class="chip" id="dTomorrow" type="button">Tomorrow</button>
@@ -128,8 +128,8 @@ hr{border:0;border-top:1px solid var(--line);margin:12px 0}
     <div class="feedbar" id="feedStatus">Loading feeds…</div>
 
     <!-- Safe Player Props — FIRST in Research, above Over/Unders -->
-    <h2>Safe Player Props <span class="tag">— safest first, verified hit rate + verified price only</span></h2>
-    <p class="muted">Only player props that are safe by the numbers go here: a verified Kalshi price, the player found in ESPN roster / boxscores for his team, and a hit rate of 70% or more in BOTH the last 10 and the last 20 games (at least 5 games in the last 10, at least 10 in the last 20), sorted safest first. History loads from ESPN boxscores, so safe props appear here as each leg is verified — a leg is never shown here before its history loads. Everything else stays in the Scanner below. No prop here is guaranteed to hit — "safe" means the recent numbers are strong, not that it cannot lose.</p>
+    <h2>Safe Player Props <span class="tag">— top 20 safest first, verified hit rate + verified any-book price only</span></h2>
+    <p class="muted">Only player props that are safe by the numbers go here: the top 20 safest — a verified price from any book (Kalshi, or DraftKings where ESPN lists one), the player found in ESPN roster / boxscores for his team, and a hit rate of 70% or more in BOTH the last 10 and the last 20 games (at least 5 games in the last 10, at least 10 in the last 20), sorted safest first. The pool is 20, not 10 — but the bar is not lowered to fill it: if fewer than 20 qualify, only those are shown and the page says so plainly. History loads from ESPN boxscores, so safe props appear here as each leg is verified — a leg is never shown here before its history loads. Everything else stays in the Scanner below. No prop here is guaranteed to hit — "safe" means the recent numbers are strong, not that it cannot lose.</p>
     <div id="safeLegs"><p class="muted">Checking last-10 / last-20 history for each leg — safe props appear here once verified…</p></div>
     <details id="notSafeBox"><summary id="notSafeSummary">Not safe yet (0)</summary><div id="notSafeList" class="muted">Checking history…</div></details>
 
@@ -157,7 +157,7 @@ hr{border:0;border-top:1px solid var(--line);margin:12px 0}
 
     <!-- Scanner — inside Research -->
     <h2>Scanner — All Player Props <span class="tag">— live feed, inside Research; safe props are at the top of this page</span></h2>
-    <p class="muted">Every priced leg from the GitHub scan feed (Kalshi prices), including the ones that did not qualify as safe. Safe props are shown first at the top of this page; the rest live here. Model % is shown only where the feed actually carries it — this feed does not, so no model % is shown here rather than an invented one.</p>
+    <p class="muted">Every priced leg from the GitHub scan feed (Kalshi prices, plus DraftKings game-total prices where ESPN lists them), including the ones that did not qualify as safe. Safe props are shown first at the top of this page; the rest live here. Model % is shown only where the feed actually carries it — this feed does not, so no model % is shown here rather than an invented one.</p>
     <div class="feedbar" id="scanStatus">Loading scan feed…</div>
     <div id="scanLegs"></div>
     <h3 id="slateHeading">Today's slate</h3>
@@ -171,8 +171,8 @@ hr{border:0;border-top:1px solid var(--line);margin:12px 0}
   <!-- ============ BUILD ============ -->
   <section class="view" id="view-build">
     <h2>Combo Builder</h2>
-    <p class="muted">Kalshi-listed, buildable legs only. Unpriced legs are collapsed below and are never counted, copied, or saved. Formula: NFL + NBA + NHL when available, easy low lines only, no blowouts. NBA lowest points only, NFL passing completions, NHL a frequent scorer to 1+ point. No assists/rebounds legs in a combo.</p>
-    <p><b>Kalshi Combos pay $1 if every leg hits and $0 if any leg misses. A filled Combo cannot be cancelled.</b> Check the actual price in Kalshi before you place it. No combo is safe — keep it small.</p>
+    <p class="muted">Research first, any book. Legs are picked by the lab's own research — last-10/20 hit rate, projection, gap, lean — not by which book lists them. A leg is buildable if ANY book has a verified price for it: Kalshi for player props, DraftKings (via ESPN) for game totals. If no book has a price yet, the leg stays visible as research only — price not loaded yet, check again closer to game time — it is never hidden just because Kalshi has no price. Formula: NFL + NBA + NHL when available, easy low lines only, no blowouts. NBA lowest points only, NFL passing completions, NHL a frequent scorer to 1+ point. No assists/rebounds legs in a combo.</p>
+    <p><b>Kalshi Combos pay $1 if every leg hits and $0 if any leg misses. A filled Combo cannot be cancelled.</b> DraftKings parlays pay out by their American odds instead. Legs on different books cannot be placed as one ticket — a mixed combo is shown as one ticket per book below. Check the actual price on the book you are placing it with before you place it. No combo is safe — keep it small.</p>
     <div class="switchrow"><span>Stake</span><span><button class="chip on" id="stake5" type="button">$5</button> <button class="chip" id="stake10" type="button">$10</button></span></div>
     <div class="switchrow"><span>Simple Mode</span><button class="chip on" id="simpleToggle" type="button">On</button></div>
     <div class="card"><b>Bankroll &amp; stake sizing</b><br>
@@ -185,7 +185,7 @@ hr{border:0;border-top:1px solid var(--line);margin:12px 0}
     <button class="btn big" id="buildBtn" type="button">Build my combo for tonight</button>
     <div id="comboOut"></div>
     <h3>Odds Compare</h3>
-    <p class="muted">Kalshi price vs other books. Other books are shown as “not listed / price not loaded” unless a real price was loaded — never invented.</p>
+    <p class="muted">Real prices per book, side by side. Kalshi for player props, DraftKings (via ESPN) for game totals. A book is shown as “no price in this site's feeds” unless a real price was loaded — never invented. DraftKings does not list player props in the ESPN feed, so a player prop will honestly show no DraftKings price.</p>
     <div id="oddsCompare"></div>
   </section>
 
@@ -405,14 +405,36 @@ function scoreVal(raw){
   if(typeof raw==="object") raw = raw.value!=null? raw.value : raw.displayValue;
   const v = parseFloat(raw); return isNaN(v)? null : v;
 }
+function espnOddsBook(o){
+  // One ESPN odds entry = one book's total + Over/Under American odds.
+  // Mirrors scripts/totals.py: total.over/under.close/open each carry
+  // {line, odds}. Returns null when there is no usable total.
+  if(!o || typeof o!=="object") return null;
+  const prov = (o.provider && o.provider.name) ? o.provider.name : "ESPN odds";
+  const raw = o.overUnder; if(raw==null) return null;
+  const total = parseFloat(raw); if(!isFinite(total)) return null;
+  const side = (nm)=>{
+    const sd = (o.total||{})[nm] || {};
+    const one = (w)=>{ const x = sd[w]||{}; const ln = x.line!=null ? parseFloat(String(x.line).replace(/^[ou]/i,"")) : null;
+      return {line: isFinite(ln)? ln : null, odds: x.odds!=null ? parseInt(x.odds,10) : null}; };
+    return {close: one("close"), open: one("open")};
+  };
+  const over = side("over"), under = side("under");
+  return {provider: prov, details: o.details||null, total, over, under,
+    open_total: over.open.line, close_total: over.close.line,
+    total_move: (over.close.line!=null && over.open.line!=null) ? Math.round((over.close.line-over.open.line)*10)/10 : null,
+    steam: (over.close.line!=null && over.open.line!=null && Math.abs(over.close.line-over.open.line)>=1)};
+}
 function parseEspnEvent(ev, league, sportPath){
   try{
     const comp = ev.competitions[0];
     const home = comp.competitors.find(c=>c.homeAway==="home");
     const away = comp.competitors.find(c=>c.homeAway==="away");
     const st = ev.status && ev.status.type || {};
-    let total=null, oddsDetails=null, oddsProvider=null;
-    for(const o of comp.odds||[]){ const raw=o.overUnder; if(raw==null) continue; const v=parseFloat(raw); if(!isNaN(v)){ total=v; oddsDetails=o.details; oddsProvider=o.provider&&o.provider.name; break; } }
+    let total=null, oddsDetails=null, oddsProvider=null, bookPrices=[];
+    for(const o of comp.odds||[]){ const b=espnOddsBook(o); if(!b) continue; bookPrices.push(b); if(total==null){ total=b.total; oddsDetails=b.details; oddsProvider=b.provider; } }
+    const dkBook = bookPrices.find(b=>/draftkings/i.test(b.provider)) || bookPrices[0] || null;
+    const dk = dkBook ? {provider: dkBook.provider, over: dkBook.over, under: dkBook.under, open_total: dkBook.open_total, close_total: dkBook.close_total, total_move: dkBook.total_move, steam: dkBook.steam} : {};
     const hs = scoreVal(home.score), as = scoreVal(away.score);
     const _ven = comp.venue || {}; const _va = _ven.address || {};
     return { id: ev.id, date: ev.date, league, home: home.team.displayName, away: away.team.displayName,
@@ -425,6 +447,7 @@ function parseEspnEvent(ev, league, sportPath){
       period: ev.status&&ev.status.period, last10: null, last10_note: null,
       home_score: isNaN(hs)?null:hs, away_score: isNaN(as)?null:as,
       total, odds_details: oddsDetails, odds_provider: oddsProvider,
+      dk, book_prices: bookPrices,
       buildable: st.name==="STATUS_SCHEDULED" };
   }catch(e){ return null; }
 }
@@ -534,7 +557,10 @@ function totalsForDate(){
       if(f.venue) g.venue = f.venue;
       if(f.weather) g.weather = f.weather;
       if(f.rest) g.rest = f.rest;
-      if(f.dk) g.dk = f.dk;
+      if(!g.dk || !g.dk.over) { if(f.dk) g.dk = f.dk; }
+      if(!g.book_prices || !g.book_prices.length){
+        if(f.dk && f.dk.over) g.book_prices = [{provider: f.odds_provider||"DraftKings", details: f.odds_details||null, total: f.total, over: f.dk.over, under: f.dk.under, open_total: f.dk.open_total, close_total: f.dk.close_total, total_move: f.dk.total_move, steam: f.dk.steam}];
+      }
       if(f.travel) g.travel = f.travel;
       else if(f.travel_note) g.travel_note = f.travel_note;
       if(f.altitude) g.altitude = f.altitude;
@@ -1382,13 +1408,55 @@ async function loadPlayerHistory(legs, games){
     leg._hitCount10 = h10; leg._hitN10 = v10.length;
     leg._historyError = null;
     leg._history = {h10, n10:v10.length, h20, n20:v20.length, avg, values:h.values.map(x=>x.value), statLabel:h.statLabel, disappoints};
-    renderSafeLegs();
+    renderSafeLegs(); try{ renderBuilder(); }catch(e){}
   }
 }
 
+/* ---------- Any-book prices ----------
+   A leg is buildable if ANY book has a verified price — never Kalshi
+   alone. Honest split, from what the feeds actually carry:
+   - Kalshi (scan.json) is the only player-prop price source here.
+   - DraftKings (ESPN odds, in totals.json and live in the browser)
+     lists GAME TOTALS only — it does not list player props at all,
+     so a player prop can never honestly show a DraftKings price.
+   - A game-total leg can therefore have both a Kalshi price and a
+     DraftKings price; a player prop can only have a Kalshi one.
+   No price is ever invented, and a leg with no price from any book
+   is research only, never hidden and never priced. */
+function matchGameForLeg(l){
+  const games = totalsForDate().games||[];
+  const norm = s=>String(s||"").toLowerCase().trim();
+  const gl = norm(l && l.game);
+  return games.find(g=> g.home && g.away && gl.includes(norm(g.home)) && gl.includes(norm(g.away))) || null;
+}
+function bookPricesForLeg(l){
+  const out = [];
+  if(l && l.kalshi_yes_ask_cents!=null && isFinite(l.kalshi_yes_ask_cents))
+    out.push({book:"Kalshi", label:l.kalshi_yes_ask_cents+"¢", decimal:100/l.kalshi_yes_ask_cents});
+  const isTotal = /match total|total goals/i.test((l&&l.line_label)||"") || /match total/i.test((l&&l.player)||"");
+  if(isTotal){
+    const g = matchGameForLeg(l);
+    if(g && g.dk){
+      const side = /^over/i.test(l.line_label||"") ? "over" : /^under/i.test(l.line_label||"") ? "under" : null;
+      if(side){
+        const odds = ((g.dk[side]||{}).close||{}).odds;
+        if(odds!=null) out.push({book: g.odds_provider||g.dk.provider||"DraftKings", label: String(odds), decimal: americanToDecimal(odds)});
+      }
+    }
+  }
+  return out;
+}
+function anyBookPrice(l){ const ps = bookPricesForLeg(l); return ps.length? ps[0] : null; }
+function priceText(l){ const p = anyBookPrice(l); return p? p.book+" "+p.label : "No price"; }
+function priceReason(l){
+  const isTotal = /match total|total goals/i.test((l&&l.line_label)||"") || /match total/i.test((l&&l.player)||"");
+  if(isTotal) return "No price from any book yet — Kalshi did not list this game total, and DraftKings in the ESPN feed has no price for it yet. Check again closer to game time.";
+  return "No price from any book yet — Kalshi is the only player-prop price source in this site's feeds and it has no price for this leg; DraftKings in the ESPN feed does not list player props at all. Research is still shown on the leg card.";
+}
+
 /* ---------- Safe Player Props — top of Research ----------
-   Safe = a real player prop (not a game total), a verified Kalshi
-   price, the player found in ESPN roster/boxscores, and a hit rate
+   Safe = a real player prop (not a game total), a verified price
+   from ANY book, the player found in ESPN roster/boxscores, and a hit rate
    of 70%+ in BOTH the last 10 (at least 5 games) and the last 20
    (at least 10 games). Sorted safest first (lowest of the two hit
    rates, then last-20 rate). A leg is never shown here before its
@@ -1400,7 +1468,7 @@ async function loadPlayerHistory(legs, games){
 function isSafeLeg(l){
   if(!l || !l.player) return {safe:false, reason:"No player on this leg."};
   if(/match total|total goals/i.test(l.line_label||"") || /match total/i.test(l.player||"")) return {safe:false, reason:"Not a player prop — this is a game total."};
-  if(l.kalshi_yes_ask_cents==null || !isFinite(l.kalshi_yes_ask_cents)) return {safe:false, reason:"No verified Kalshi price."};
+  if(!anyBookPrice(l)) return {safe:false, reason: priceReason(l)};
   if(l._historyError) return {safe:false, reason:l._historyError};
   if(!l._history) return {safe:false, reason:"History still loading — not verified yet.", pending:true};
   const h = l._history;
@@ -1416,13 +1484,15 @@ function renderSafeLegs(){
   if(!state.scan){ box.innerHTML = "<p class='muted'>Scan feed could not be loaded — no safe props shown, no legs invented.</p>"; return; }
   if(!legs.length){ box.innerHTML = "<p class='muted'>No priced legs in the scan feed, so no safe player props.</p>"; return; }
   const judged = legs.map(l=>({leg:l, ...isSafeLeg(l)}));
-  const safe = judged.filter(j=>j.safe);
+  const safeAll = judged.filter(j=>j.safe);
   const pending = judged.filter(j=>!j.safe && j.pending).length;
-  safe.sort((a,b)=>{
+  safeAll.sort((a,b)=>{
     const sa = Math.min(a.leg._hitRate10, a.leg._hitRate20), sb = Math.min(b.leg._hitRate10, b.leg._hitRate20);
     if(sb!==sa) return sb-sa;
     return b.leg._hitRate20 - a.leg._hitRate20;
   });
+  // Top 20 pool: show the 20 safest, never pad with unsafe legs.
+  const safe = safeAll.slice(0, 20);
   const notSafe = judged.filter(j=>!j.safe);
   const ns = $("#notSafeSummary");
   if(ns) ns.textContent = "Not safe yet ("+notSafe.length+")";
@@ -1436,13 +1506,18 @@ function renderSafeLegs(){
       : "<p class='muted'>No safe player props for this date — every leg is below 70% in the last 10 / last 20, or its history did not load. See the full Scanner below.</p>";
     return;
   }
-  box.innerHTML = safe.map(({leg:l})=>{
+  const poolNote = safeAll.length>20
+    ? "Showing the 20 safest of "+safeAll.length+" safe props — safest first."
+    : safeAll.length<20
+    ? "Showing "+safeAll.length+" safe props — only "+safeAll.length+" of a 20-leg pool qualify; the bar was not lowered to fill it."
+    : "Showing all 20 safe props — the full pool qualifies.";
+  box.innerHTML = "<p class='muted'>"+esc(poolNote)+"</p>" + safe.map(({leg:l})=>{
     const h = l._history;
     const worst = Math.min(l._hitRate10, l._hitRate20);
     return `<div class="card"><div class="row"><div><b>✓ Safe — ${esc(l.player)}</b> — ${esc(l.line_label||"")}<br>
     <span class="muted small">${esc(l.game||"")} · ${esc(l.league||"")}</span></div>
-    <div style="text-align:right"><span class="price">${l.kalshi_yes_ask_cents!=null? l.kalshi_yes_ask_cents+"¢":"No price"}</span><br>
-    <span class="muted small">Kalshi ${esc(l.price_source||"")}</span></div></div>
+    <div style="text-align:right"><span class="price">${esc(priceText(l))}</span><br>
+    <span class="muted small">${esc((anyBookPrice(l)||{}).book||"")} ${esc(l.price_source||"")}</span></div></div>
     <div class="small muted">Model %: not in the scan feed — not shown, not invented.</div>
     <div class="statgrid">
       <div class="statcard"><div class="lab">Hit ${esc(h.statLabel)} — last 10</div><div class="val">${h.h10} of ${h.n10}</div><div class="sub2">${h.n10-h.h10} went Under in the last 10</div>
@@ -1465,8 +1540,8 @@ function renderScan(){
     $("#scanLegs").innerHTML = legs.map(l=>`
       <div class="card"><div class="row"><div><b>${esc(l.player)}</b> — ${esc(l.line_label||"")}<br>
       <span class="muted small">${esc(l.game||"")} · ${esc(l.league||"")}</span></div>
-      <div style="text-align:right"><span class="price">${l.kalshi_yes_ask_cents!=null? l.kalshi_yes_ask_cents+"¢":"No price"}</span><br>
-      <span class="muted small">Kalshi ${esc(l.price_source||"")}</span></div></div>
+      <div style="text-align:right"><span class="price">${esc(priceText(l))}</span><br>
+      <span class="muted small">${esc(bookPricesForLeg(l).map(p=>p.book+" "+p.label).join(" · ")||"No price — research only")}</span></div></div>
       <div class="small muted">Model %: not in the scan feed — not shown, not invented.</div>
       <div class="small muted" data-player="${esc(l.ticker||l.player)}">Loading last-10 / last-20 history from ESPN boxscores…</div>
       ${(()=>{ const gm = (state.totals&&state.totals.games||[]).find(t=> t.home && t.away && (l.game||"").toLowerCase().includes(t.home.toLowerCase().split(" ").pop()) && (l.game||"").toLowerCase().includes(t.away.toLowerCase().split(" ").pop()));
@@ -1504,29 +1579,92 @@ function todayLost(){
     .reduce((s,t)=>s+(+t.stake||0),0);
 }
 function pickedLegs(){
-  // Scan (Kalshi) legs + Over/Under total legs, in one list, each
-  // with a real price, a hit rate where known, and a game key for
-  // the correlation check. Unpriced legs are never in this list.
+  // Research legs + Over/Under total legs, in one list. Each leg
+  // carries the book that actually priced it — Kalshi for player
+  // props, DraftKings for game totals — plus a hit rate where known.
+  // A leg with no price from any book is never in this list; it is
+  // research only and is explained in whyOnlyExplainer(), not hidden.
   const legs = (state.scan && state.scan.top_legs)||[];
-  const out = legs.filter(l=>state.selected.has(l.ticker)).map(l=>({
-    kind:"kalshi", player:l.player, line_label:l.line_label, game:l.game||"",
-    league:l.league||"", price_cents:l.kalshi_yes_ask_cents,
-    decimal: 100/(l.kalshi_yes_ask_cents||100),
+  const out = legs.filter(l=>state.selected.has(l.ticker)).map(l=>{
+    const p = anyBookPrice(l);
+    if(!p) return null;
+    return {kind: p.book==="Kalshi"?"kalshi":"dk", book: p.book, player:l.player, line_label:l.line_label, game:l.game||"",
+    league:l.league||"", price_cents: p.book==="Kalshi"? l.kalshi_yes_ask_cents : null,
+    price_american: p.book==="Kalshi"? null : parseInt(p.label,10),
+    price_label: p.book+" "+p.label, decimal: p.decimal,
     hitRate: (typeof l._hitRate10==="number")? l._hitRate10 : null,
-    gameKey: (l.game||"").toLowerCase(), side:"over"}));
+    gameKey: (l.game||"").toLowerCase(), side:"over"};
+  }).filter(Boolean);
   const totals = state.totalLegs||{};
   for(const k of Object.keys(totals)){
     if(!(state.selectedTotals||new Set()).has(k)) continue;
     const t = totals[k];
     const g = ((state.totals&&state.totals.games)||[]).find(x=>String(x.id)===String(t.gameId));
     const L = g && g.last10;
-    const rate = L? (t.side==="over"? L.combined_over/20 : (L.combined_under!=null? L.combined_under/20 : null)) : null;
-    out.push({kind:"total", player:t.game, line_label:(t.side==="over"?"Over ":"Under ")+t.total,
+    const n10 = (L && L.combined_n10) || 20;
+    const rate = L? (t.side==="over"? L.combined_over/n10 : (L.combined_under!=null? L.combined_under/n10 : null)) : null;
+    out.push({kind:"total", book:"DraftKings", player:t.game, line_label:(t.side==="over"?"Over ":"Under ")+t.total,
       game:t.game, league:t.league||"", price_american:t.price,
+      price_label:"DraftKings "+t.price,
       decimal: americanToDecimal(t.price), hitRate: rate,
       gameKey:"total:"+t.gameId, side:t.side, gameId:t.gameId, total:t.total});
   }
   return out;
+}
+function autoPickLegs(){
+  // Build-my-combo picks by RESEARCH first: highest last-10 hit
+  // rate, then last-20, among legs that have a verified price from
+  // any book. No price = not picked, and it is explained, not hidden.
+  const cand = [];
+  for(const l of (state.scan && state.scan.top_legs)||[]){
+    const p = anyBookPrice(l);
+    if(!p) continue;
+    cand.push({kind: p.book==="Kalshi"?"kalshi":"dk", book: p.book, player:l.player, line_label:l.line_label, game:l.game||"",
+      league:l.league||"", price_cents: p.book==="Kalshi"? l.kalshi_yes_ask_cents : null,
+      price_american: p.book==="Kalshi"? null : parseInt(p.label,10),
+      price_label: p.book+" "+p.label, decimal: p.decimal,
+      hitRate: (typeof l._hitRate10==="number")? l._hitRate10 : null,
+      hitRate20: (typeof l._hitRate20==="number")? l._hitRate20 : null,
+      gameKey:(l.game||"").toLowerCase(), side:"over"});
+  }
+  // DraftKings totals with a real lean are research legs too.
+  for(const g of totalsForDate().games||[]){
+    if(!g.last10 || g.total==null || !g.dk) continue;
+    const L = g.last10; if(L.lean==="Pass") continue;
+    const side = L.lean==="Under" ? "under" : "over";
+    const odds = ((g.dk[side]||{}).close||{}).odds;
+    if(odds==null) continue;
+    const n10 = L.combined_n10 || 20;
+    cand.push({kind:"total", book:"DraftKings", player:g.away+" @ "+g.home, line_label:(side==="over"?"Over ":"Under ")+g.total,
+      game:g.away+" @ "+g.home, league:g.league||"", price_american: odds, price_label:"DraftKings "+odds,
+      decimal: americanToDecimal(odds),
+      hitRate: side==="over" ? L.combined_over/n10 : (L.combined_under!=null? L.combined_under/n10 : null),
+      hitRate20: null, gameKey:"total:"+g.id, side, gameId:g.id, total:g.total});
+  }
+  cand.sort((a,b)=> (b.hitRate??-1)-(a.hitRate??-1) || (b.hitRate20??-1)-(a.hitRate20??-1));
+  return cand.slice(0,3);
+}
+function whyOnlyExplainer(picked){
+  // "Why only X of Y legs?" — in any-book terms, never Kalshi-only.
+  const all = (state.scan && state.scan.top_legs)||[];
+  const built = new Set(picked.map(l=>l.player+"|"+l.line_label));
+  const lines = all.filter(l=>!built.has(l.player+"|"+l.line_label)).map(l=>{
+    const p = anyBookPrice(l);
+    if(p) return l.player+" "+l.line_label+" — has a price ("+p.book+" "+p.label+") but was not picked for this combo; the research ranked the picked legs above it.";
+    return l.player+" "+l.line_label+" — "+priceReason(l);
+  });
+  const scanNote = !state.scan ? "The scan feed could not be loaded, so no Kalshi prices are in this list."
+    : (state.scan.live_available===false ? "Kalshi did not answer when the scan feed was made ("+(state.scan.generated_at_utc||"time unknown")+"), so its prices are missing from this list." : "");
+  return {built: picked.length, total: all.length, lines, scanNote};
+}
+function payoutByBook(picked){
+  const groups = {};
+  for(const l of picked) (groups[l.book] = groups[l.book] || []).push(l);
+  return Object.keys(groups).map(book=>{
+    const gs = groups[book];
+    const cost = gs.reduce((p,l)=>p*(1/l.decimal), 1);
+    return {book, legs: gs, costPerDollar: cost, payout: state.stake / cost};
+  });
 }
 function correlationWarning(picked){
   // Legs from the same game that fight each other: an Over and an
@@ -1562,17 +1700,22 @@ function renderBuilder(){
   if(!legs.length){ box.innerHTML="<p class='muted'>No priced legs in the scan feed right now, so nothing is buildable here.</p>"; $("#unpricedSummary").textContent="Not buildable — no verified price (0)"; return; }
   box.innerHTML = legs.map((l,i)=>{
     const sel = state.selected.has(l.ticker||i);
-    return `<div class="card"><div class="row"><div><b>${esc(l.player)}</b> — ${esc(l.line_label||"")}<br><span class="muted small">${esc(l.game||"")} · ${esc(l.league||"")}</span></div>
-    <div style="text-align:right"><span class="price">${l.kalshi_yes_ask_cents}¢</span><br>
-    <button type="button" class="chip ${sel?"on":""}" data-leg="${i}">${sel?"Added ✓":"Add to combo"}</button></div></div></div>`;
+    const p = anyBookPrice(l);
+    const hr = (typeof l._hitRate10==="number")? " · hit "+Math.round(l._hitRate10*100)+"% last 10" : "";
+    return `<div class="card"><div class="row"><div><b>${esc(l.player)}</b> — ${esc(l.line_label||"")}<br><span class="muted small">${esc(l.game||"")} · ${esc(l.league||"")}${hr}</span></div>
+    <div style="text-align:right"><span class="price">${esc(priceText(l))}</span><br>
+    ${p? `<button type="button" class="chip ${sel?"on":""}" data-leg="${i}">${sel?"Added ✓":"Add to combo"}</button>` : `<span class="muted small">Research only — price not loaded yet, check again closer to game time</span>`}</div></div></div>`;
   }).join("");
   box.querySelectorAll("[data-leg]").forEach(b=>b.addEventListener("click", ()=>{
     const l = legs[+b.dataset.leg]; const key = l.ticker||+b.dataset.leg;
     if(state.selected.has(key)) state.selected.delete(key); else { if(state.selected.size>=3){ alert("3 legs max."); return; } state.selected.add(key); }
     renderBuilder();
   }));
-  $("#unpricedSummary").textContent = "Not buildable — no verified price (0 in this feed; unpriced markets are skipped, never given a price)";
-  $("#unpricedList").textContent = "Any market without a real Kalshi price is left out of the builder entirely.";
+  const unpriced = legs.filter(l=>!anyBookPrice(l));
+  $("#unpricedSummary").textContent = "Research only — no price from any book yet ("+unpriced.length+")";
+  $("#unpricedList").innerHTML = unpriced.length
+    ? unpriced.map(l=>`<div class="kv"><span>${esc(l.player)} — ${esc(l.line_label||"")}</span><b>${esc(priceReason(l))}</b></div>`).join("")
+    : "Every leg in this feed has a verified price from at least one book.";
   // Over/Under total legs added from Research sit in the builder too.
   const totals = state.totalLegs||{};
   const selT = state.selectedTotals||new Set();
@@ -1596,53 +1739,71 @@ function renderBuilder(){
   }
   $("#lossLimitNote").textContent = "Today's losses: $"+lost.toFixed(2)+" of a $"+lim+" daily limit.";
   const br = $("#bankroll"); if(br) br.value = localStorage.getItem("prl_bankroll")||"100";
-  $("#oddsCompare").innerHTML = legs.map(l=>`<div class="kv"><span>${esc(l.player)} — ${esc(l.line_label||"")}</span><b>Kalshi ${l.kalshi_yes_ask_cents}¢ · DraftKings / FanDuel / others: not listed / price not loaded</b></div>`).join("");
+  $("#oddsCompare").innerHTML = legs.map(l=>{
+    const ps = bookPricesForLeg(l);
+    const kal = ps.find(p=>p.book==="Kalshi"), other = ps.find(p=>p.book!=="Kalshi");
+    return `<div class="kv"><span>${esc(l.player)} — ${esc(l.line_label||"")}</span><b>${kal? "Kalshi "+kal.label : "Kalshi: no price"} · ${other? other.book+" "+other.label : "DraftKings: no price in the ESPN feed for this leg (player props are not listed there)"}</b></div>`;
+  }).join("");
 }
 function comboMath(){
   const picked = pickedLegs();
   if(picked.length<2) return null;
-  const costPerDollar = picked.reduce((p,l)=>p*(1/l.decimal), 1);
-  const payout = state.stake / costPerDollar;
-  return {picked, costPerDollar, payout};
+  const byBook = payoutByBook(picked);
+  return {picked, byBook, payout: byBook.length===1 ? byBook[0].payout : null, mixed: byBook.length>1};
 }
 function buildCombo(outEl){
   if(todayLost() >= lossLimit()){ outEl.innerHTML = "<div class='card'><b>Build locked — daily loss limit hit.</b><br><span class='muted small'>You lost $"+todayLost().toFixed(2)+" today against a $"+lossLimit()+" limit. Cool down until tomorrow — do not chase.</span></div>"; return; }
-  const m = comboMath();
-  if(!m){ outEl.innerHTML="<p class='muted'>Pick at least 2 priced legs first (3 max).</p>"; return; }
-  // Weakest leg first: sort by hit rate (lowest first), so the
-  // riskiest leg is the first thing he sees.
+  let m = comboMath();
+  let auto = false;
+  if(!m){
+    const ap = autoPickLegs();
+    if(ap.length>=2){ m = {picked: ap, byBook: payoutByBook(ap), payout: payoutByBook(ap).length===1 ? payoutByBook(ap)[0].payout : null, mixed: payoutByBook(ap).length>1}; auto = true; }
+  }
+  if(!m){ outEl.innerHTML="<p class='muted'>No combo can be built yet — fewer than 2 legs have a verified price from any book. The research is still on the leg cards above; check again closer to game time.</p>"; return; }
   const sorted = [...m.picked].sort((a,b)=>(a.hitRate??1)-(b.hitRate??1));
   const weakest = sorted[0];
   const warns = correlationWarning(m.picked);
-  const kelly = kellySuggestion(m.picked, m.payout);
+  const kelly = m.mixed
+    ? {text:"Quarter Kelly is per ticket when legs are on different books — use a flat $5 stake per ticket (one Kalshi ticket, one DraftKings ticket) until each ticket's legs are graded.", stake:null}
+    : kellySuggestion(m.picked, m.payout || m.byBook[0].payout);
+  const why = whyOnlyExplainer(m.picked);
   const whyLine = l => {
     const hr = l.hitRate!=null? ` — hit rate ${Math.round(l.hitRate*100)}% (last 10)` : " — hit rate not loaded";
-    const pr = l.kind==="kalshi"? `Kalshi ${l.price_cents}¢` : `DraftKings ${l.price_american}`;
-    return esc(l.player)+" "+esc(l.line_label)+" — "+pr+hr;
+    return esc(l.player)+" "+esc(l.line_label)+" — "+esc(l.price_label)+hr;
   };
-  outEl.innerHTML = `<div class="card"><b>${m.picked.length}-leg combo — ${money(state.stake)} to pay ${money(m.payout)} total (${money(m.payout-state.stake)} profit if it hits)</b>
+  const payoutHtml = m.byBook.map(g=>`<div class="kv"><span>${esc(g.book)} ${g.legs.length}-leg ticket — ${money(state.stake)} stake</span><b>pays ${money(g.payout)} total (${money(g.payout-state.stake)} profit if it hits)</b></div>`).join("");
+  const mixedNote = m.mixed ? `<div class="take">⚠ These legs are on different books, so they cannot be placed as one ticket. Place each book's legs as its own ticket — one on Kalshi, one on DraftKings — or pick legs from one book only.</div>` : "";
+  outEl.innerHTML = `<div class="card"><b>${m.picked.length}-leg combo — picked by research, not by favorites${auto? " (auto-picked: highest last-10 hit rates first)":""}</b>
+  ${payoutHtml}
+  ${mixedNote}
   ${warns.length? `<div class="take">${warns.map(esc).join("<br>")}</div>` : `<div class="small muted">No correlation conflict: no legs in this combo fight each other.</div>`}
   <p class="small"><b>Weakest leg first:</b> ${esc(weakest.player)} ${esc(weakest.line_label)}${weakest.hitRate!=null? " — lowest hit rate, "+Math.round(weakest.hitRate*100)+"% in the last 10":" — hit rate not loaded, treat it as the riskiest leg"}</p>
   <p>${sorted.map(whyLine).join("<br>")}</p>
+  <details><summary>Why only ${why.built} of ${why.total} legs?</summary><div class="small muted">${why.scanNote? esc(why.scanNote)+"<br>":""}${why.lines.length? why.lines.map(esc).join("<br>") : "Every research leg in this feed was built."}</div></details>
   <p class="small muted">${esc(kelly.text)}</p>
-  <p class="small muted">Estimated from real prices in the feeds. Check the actual price in Kalshi / DraftKings before you place it — a filled Combo cannot be cancelled, and it pays $1 if every leg hits / $0 if any leg misses.</p>
+  <p class="small muted">Estimated from real prices in the feeds — Kalshi for player props, DraftKings (via ESPN) for game totals. Check the actual price on the book you place it with before you place it. A Kalshi Combo pays $1 if every leg hits / $0 if any leg misses and a filled Combo cannot be cancelled; a DraftKings parlay pays by its American odds.</p>
   <button type="button" class="chip" id="copyCombo">Copy combo as text (with research)</button>
-  <button type="button" class="chip" id="saveComboTicket">Save as ticket</button></div>`;
+  <button type="button" class="chip" id="saveComboTicket">Save as ticket${m.mixed? "s (one per book)":""}</button></div>`;
   $("#kellyOut").textContent = kelly.text;
   $("#copyCombo").addEventListener("click", ()=>{
-    const text = `${m.picked.length}-leg combo — $${state.stake} to pay $${m.payout.toFixed(2)} total ($${(m.payout-state.stake).toFixed(2)} profit if it hits)\n`
+    const text = `${m.picked.length}-leg combo — picked by research\n`
+      + m.byBook.map(g=>`${g.book}: $${state.stake} to pay $${g.payout.toFixed(2)} total ($${(g.payout-state.stake).toFixed(2)} profit if it hits)`).join("\n")+"\n"
       + `Weakest leg first: ${weakest.player} ${weakest.line_label}${weakest.hitRate!=null? " — "+Math.round(weakest.hitRate*100)+"% last 10":""}\n`
-      + sorted.map(l=>`- ${l.player} ${l.line_label} (${l.kind==="kalshi"? "Kalshi "+l.price_cents+"¢" : "DraftKings "+l.price_american})${l.hitRate!=null? " — hit "+Math.round(l.hitRate*100)+"% last 10":" — hit rate not loaded"}`).join("\n")
+      + sorted.map(l=>`- ${l.player} ${l.line_label} (${l.price_label})${l.hitRate!=null? " — hit "+Math.round(l.hitRate*100)+"% last 10":" — hit rate not loaded"}`).join("\n")
+      + `\nWhy only ${why.built} of ${why.total} legs?\n` + why.lines.join("\n")
       + (warns.length? "\n"+warns.join("\n") : "") + "\n" + kelly.text;
     (navigator.clipboard? navigator.clipboard.writeText(text) : Promise.reject()).then(()=>alert("Combo copied — paste it anywhere.")).catch(()=>{ prompt("Copy this combo:", text); });
   });
   $("#saveComboTicket").addEventListener("click", ()=>{
-    state.tickets.unshift({desc: sorted.map(l=>l.player+" "+l.line_label).join(" + "), stake: state.stake, payout: +m.payout.toFixed(2),
+    for(const g of m.byBook){
+      const gs = [...g.legs].sort((a,b)=>(a.hitRate??1)-(b.hitRate??1));
+      state.tickets.unshift({desc: g.book+" "+gs.length+"-leg — "+gs.map(l=>l.player+" "+l.line_label).join(" + "), stake: state.stake, payout: +g.payout.toFixed(2),
       result:"open", when:new Date().toISOString(),
-      legs: sorted.map(l=>({kind:l.kind, player:l.player, line_label:l.line_label, side:l.side, game:l.game,
-        priceAtAdd: l.kind==="kalshi"? l.price_cents : l.price_american,
+      legs: gs.map(l=>({kind:l.kind, book:l.book, player:l.player, line_label:l.line_label, side:l.side, game:l.game,
+        priceAtAdd: l.price_label,
         hitRate: l.hitRate, gameId: l.gameId||null, total: l.total||null}))});
-    saveTickets(); alert("Saved to Ticket Log. It will self-grade when the games finish — check Tickets after the games.");
+    }
+    saveTickets(); alert(m.mixed? "Saved as one ticket per book to the Ticket Log — they cannot be one ticket across books." : "Saved to Ticket Log. It will self-grade when the games finish — check Tickets after the games.");
   });
 }
 $("#buildBtn").addEventListener("click", ()=>buildCombo($("#comboOut")));
@@ -1659,7 +1820,7 @@ function renderExpected(){
   const legs = (state.scan && state.scan.top_legs)||[];
   const conf = legs.filter(l=>state.confirmed.has(l.ticker));
   const unconf = legs.filter(l=>!state.confirmed.has(l.ticker));
-  $("#expectedList").innerHTML = conf.length? conf.slice(0,3).map(l=>`<div class="card"><b>${esc(l.player)}</b> — ${esc(l.line_label||"")}<br><span class="muted small">${esc(l.game||"")} · Confirmed in lineup ✓ · Kalshi ${l.kalshi_yes_ask_cents}¢</span></div>`).join("") : "<p class='muted'>No confirmed players yet. Confirm a player only after you have seen them in the posted lineup.</p>";
+  $("#expectedList").innerHTML = conf.length? conf.slice(0,3).map(l=>`<div class="card"><b>${esc(l.player)}</b> — ${esc(l.line_label||"")}<br><span class="muted small">${esc(l.game||"")} · Confirmed in lineup ✓ · ${esc(priceText(l))}</span></div>`).join("") : "<p class='muted'>No confirmed players yet. Confirm a player only after you have seen them in the posted lineup.</p>";
   $("#unconfSummary").textContent = "Not confirmed yet ("+unconf.length+")";
   $("#unconfList").innerHTML = unconf.map(l=>`<div class="card"><b>${esc(l.player)}</b> — ${esc(l.line_label||"")}<br><span class="muted small">${esc(l.game||"")}</span><br><button type="button" class="chip" data-confirm="${esc(l.ticker||"")}">Confirm in lineup</button></div>`).join("");
   document.querySelectorAll("[data-confirm]").forEach(b=>b.addEventListener("click", ()=>{
@@ -1673,8 +1834,13 @@ $("#expectedBuildBtn").addEventListener("click", ()=>{
   const conf = legs.filter(l=>state.confirmed.has(l.ticker)).slice(0,3);
   const out = $("#expectedOut");
   if(conf.length<2){ out.innerHTML="<p class='muted'>Need at least 2 confirmed players to build. Unconfirmed players are never built.</p>"; return; }
-  const cost = conf.reduce((p,l)=>p*(l.kalshi_yes_ask_cents/100),1);
-  out.innerHTML = `<div class="card"><b>${conf.length}-leg Expected Combo — ${money(state.stake)} to pay ${money(state.stake/cost)} total</b><p class="small muted">Estimated from Kalshi prices. Check the actual price in Kalshi before placing. Filled Combo cannot be cancelled.</p><p>${conf.map(l=>esc(l.player)+" "+esc(l.line_label)).join("<br>")}</p></div>`;
+  const picked = conf.map(l=>{
+    const p = anyBookPrice(l);
+    return p? {kind: p.book==="Kalshi"?"kalshi":"dk", book: p.book, player:l.player, line_label:l.line_label, game:l.game||"", price_label: p.book+" "+p.label, decimal: p.decimal, hitRate: (typeof l._hitRate10==="number")? l._hitRate10 : null} : null;
+  }).filter(Boolean);
+  if(picked.length<2){ out.innerHTML="<p class='muted'>The confirmed players have no verified price from any book yet — research only for now. Check again closer to game time; no payout is invented.</p>"; return; }
+  const byBook = payoutByBook(picked);
+  out.innerHTML = `<div class="card"><b>${picked.length}-leg Expected Combo</b>${byBook.map(g=>`<div class="kv"><span>${esc(g.book)} — ${money(state.stake)} stake</span><b>pays ${money(g.payout)} total</b></div>`).join("")}${byBook.length>1? `<div class="take">⚠ Legs on different books cannot be placed as one ticket — place one ticket per book.</div>`:""}<p class="small muted">Estimated from real prices — Kalshi for player props, DraftKings for game totals. Check the actual price on the book you place it with. A filled Kalshi Combo cannot be cancelled.</p><p>${picked.map(l=>esc(l.player)+" "+esc(l.line_label)+" — "+esc(l.price_label)).join("<br>")}</p></div>`;
 });
 
 /* ---------- Tickets ---------- */
@@ -1741,7 +1907,7 @@ async function gradeTickets(){
         const finalTotal = g.home_score + g.away_score;
         leg._graded = (leg.side==="over" ? finalTotal>leg.total : finalTotal<leg.total) ? "won" : "lost";
         leg._final = finalTotal;
-      } else if(leg.kind==="kalshi" && leg.game){
+      } else if((leg.kind==="kalshi" || leg.book==="Kalshi" || leg.kind==="dk") && leg.game){
         const g = games.find(x=> x.home && x.away && (leg.game.toLowerCase().includes(x.home.toLowerCase().split(" ").pop()) || leg.game.toLowerCase().includes(x.away.toLowerCase().split(" ").pop())));
         if(!g || !g.id || g.status!=="final"){ allGraded = false; continue; }
         const s = await fetchSummary(g.id, g.sport_path);
@@ -1803,7 +1969,7 @@ async function loadAll(){
   await loadLiveTotals();
   gradeTickets();
 }
-if("serviceWorker" in navigator){ window.addEventListener("load", ()=>{ navigator.serviceWorker.register("sw.js?v=2").then(r=>{ try{ r.update(); }catch(e){} }).catch(()=>{}); }); }
+if("serviceWorker" in navigator){ window.addEventListener("load", ()=>{ navigator.serviceWorker.register("sw.js?v=3").then(r=>{ try{ r.update(); }catch(e){} }).catch(()=>{}); }); }
 setDate(denverDate(0), "Today");
 setInterval(()=>{ if(document.getElementById("view-research").classList.contains("on")) loadLiveTotals(); }, 90000);
 </script>
