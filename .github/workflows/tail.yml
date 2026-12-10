@@ -1,0 +1,28 @@
+name: Parlay Lab daily tail feed
+
+on:
+  schedule:
+    # Daily at 14:00 UTC = 7:00 AM MST.
+    - cron: "0 14 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  tail:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run tail feed
+        run: python3 scripts/tail.py
+      - name: Commit tail.json if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add docs/tail.json
+          git diff --cached --quiet || git commit -m "Update daily tail feed"
+          git push
