@@ -25,6 +25,23 @@ market for one of today's ESPN games AND has a real Kalshi price
 never given an invented price. If no candidate has a price, top_legs
 stays [] with a note saying so.
 
+Player/team/game verification (Dec 10): Kalshi's event_ticker is
+NOT trusted on its own. Live checks found Kalshi attaching players
+to the wrong game in the feed's eyes — but the deeper check showed
+Kalshi was right and the reporter's team knowledge was stale: in
+ESPN's 2026-27 data Darius Garland is a Clipper, James Harden is a
+Cavalier, Ayo Dosunmu is a Timberwolf and LeBron James is a 76er, so
+Garland under "Houston @ LA Clippers" and Harden under "Cleveland @
+Miami" are correct pairings. The script now proves every leg
+instead of assuming it: each leg's player is looked up in the ESPN
+rosters of the teams playing today, and the leg's game is taken
+from that player's verified team. A leg whose verified team is not
+playing today is dropped (Kalshi misattached it); a player ESPN's
+rosters do not list at all keeps his Kalshi game and is marked
+unverified, because rosters lag trades. Every leg carries "team"
+and "team_verified" so the site (and anyone reading the feed) can
+check the pairing without trusting either source blindly.
+
 Kalshi quirks, found by testing:
   * The unfiltered markets endpoint returns ~1000 multivariate
     cross-category combo markets first, with no player props at all,
@@ -56,6 +73,7 @@ Output: docs/scan.json (timestamps in UTC).
 import json
 import re
 import time
+import unicodedata
 import urllib.error
 import urllib.request
 from datetime import datetime, timezone
@@ -160,7 +178,8 @@ def fetch_json_retry(url, attempts=3, timeout=20):
 
 
 def fetch_games():
-    """Return (games, game_map, soccer_game_map).
+    """Return (games, game_map, soccer_game_map, team_game_map,
+    abbr_display, league_teams).
 
     games: the list written to scan.json (unchanged schema).
     game_map: {(away_abbr, home_abbr): "Away Name @ Home Name"} for
@@ -171,11 +190,25 @@ def fetch_games():
     because Kalshi soccer event codes are HOME then AWAY, ESPN order
     differs, and the two sources use different abbreviations for
     some teams.
+    team_game_map: {(league, team abbr): "Away Name @ Home Name"}
+    for today's NBA/NFL/NHL games — the roster-verified game for
+    a player on that team (see verify_leg_game). Keyed by
+    (league, abbr), never by bare abbr: MIN is both the NBA
+    Timberwolves and the NHL Wild, PHI both the 76ers and the
+    Flyers, UTA both the Jazz and the Mammoth — a bare-abbr key
+    would hand an NBA player an NHL game (Dec 10: Dosunmu and
+    McDaniels briefly landed on Minnesota Wild @ Columbus).
+    abbr_display: {(league, team abbr): team display name}.
+    league_teams: {league: {team_id: abbr}} for today's NBA/NFL/NHL
+    teams, used to fetch their ESPN rosters.
     """
     today = datetime.now(timezone.utc).strftime("%Y%m%d")
     games = []
     game_map = {}
     soccer_game_map = {}
+    team_game_map = {}
+    abbr_display = {}
+    league_teams = {}
     for league, base in ESPN.items():
         try:
             data = fetch_json(f"{base}?dates={today}")
@@ -199,10 +232,19 @@ def fetch_games():
                 home_abbr = home["team"].get("abbreviation", "")
                 away_abbr = away["team"].get("abbreviation", "")
                 if home_abbr and away_abbr:
-                    game_map[(away_abbr, home_abbr)] = (
+                    game_str = (
                         f"{away['team']['displayName']} @ "
                         f"{home['team']['displayName']}"
                     )
+                    game_map[(away_abbr, home_abbr)] = game_str
+                    team_game_map[(league, away_abbr)] = game_str
+                    team_game_map[(league, home_abbr)] = game_str
+                    abbr_display[(league, away_abbr)] = away["team"]["displayName"]
+                    abbr_display[(league, home_abbr)] = home["team"]["displayName"]
+                    league_teams.setdefault(league, {})[
+                        str(home["team"]["id"])] = home_abbr
+                    league_teams.setdefault(league, {})[
+                        str(away["team"]["id"])] = away_abbr
             except (KeyError, IndexError, StopIteration) as exc:
                 print(f"Skipping malformed {league} event: {exc}")
     for slug, competition in ESPN_SOCCER.items():
@@ -241,7 +283,100 @@ def fetch_games():
                     )
             except (KeyError, IndexError, StopIteration) as exc:
                 print(f"Skipping malformed soccer {slug} event: {exc}")
-    return games, game_map, soccer_game_map
+    return (games, game_map, soccer_game_map, team_game_map,
+            abbr_display, league_teams)
+
+
+def norm_name(name):
+    """Normalize a player name for roster matching (same rules as
+    the site's normName in docs/index.html): lowercase, accents
+    stripped, Jr/Sr/II/III/IV dropped, punctuation to spaces."""
+    text = unicodedata.normalize("NFD", str(name or "").lower())
+    text = "".join(c for c in text if unicodedata.category(c) != "Mn")
+    text = re.sub(r"\b(jr|sr|ii|iii|iv)\b", "", text)
+    text = re.sub(r"[^a-z ]", " ", text)
+    return re.sub(r"\s+", " ", text).strip()
+
+
+SPORT_PATHS = {
+    "NBA": "basketball/nba",
+    "NFL": "football/nfl",
+    "NHL": "hockey/nhl",
+}
+
+
+def fetch_player_teams(league_teams):
+    """Player name -> set of (league, team abbr), from ESPN rosters.
+
+    Only for the teams playing today (NBA/NFL/NHL). Keyed by
+    (league, abbr): MIN is both the NBA Timberwolves and the NHL
+    Wild, so a bare abbr would mix leagues. A roster fetch that
+    fails is skipped, never fatal: players from that team are
+    simply unverified and keep their Kalshi game (see
+    verify_leg_game). Soccer rosters use per-league endpoints that
+    were not verified, so soccer legs are not roster-checked.
+    """
+    player_teams = {}
+    for league, teams in league_teams.items():
+        path = SPORT_PATHS.get(league)
+        if not path:
+            continue
+        for team_id, abbr in teams.items():
+            try:
+                data = fetch_json_retry(
+                    "https://site.api.espn.com/apis/site/v2/sports/"
+                    f"{path}/teams/{team_id}/roster")
+            except Exception as exc:
+                print(f"Roster {league} {abbr} failed: {exc}")
+                continue
+            for entry in data.get("athletes", []):
+                if isinstance(entry, dict) and isinstance(
+                        entry.get("items"), list):
+                    items = entry["items"]
+                else:
+                    items = [entry]
+                for athlete in items:
+                    name = norm_name(athlete.get("fullName")
+                                     or athlete.get("displayName"))
+                    if name:
+                        player_teams.setdefault(name, set()).add(
+                            (league, abbr))
+    print(f"Rosters: {len(player_teams)} players mapped")
+    return player_teams
+
+
+def verify_leg_game(player, league, kalshi_game, player_teams,
+                    team_game_map, abbr_display):
+    """Check a Kalshi leg's player against ESPN rosters.
+
+    Returns (game, team_display, verified):
+      * Verified player on a team playing today -> (that team's
+        game today, team display name, True). This game is used
+        even when it differs from Kalshi's event game. Only teams
+        in the leg's own league count: an NBA player's MIN is the
+        Timberwolves, never the NHL Wild.
+      * Player not found in any roster we fetched -> (kalshi_game,
+        None, False). Kept as-is: ESPN rosters lag trades, so an
+        unverified leg is not dropped on suspicion alone.
+      * Verified player whose team is not playing today ->
+        (None, team display name, True). The caller drops the leg:
+        Kalshi attached it to the wrong game.
+    """
+    teams = player_teams.get(norm_name(player))
+    if not teams:
+        return kalshi_game, None, False
+    for team_league, abbr in sorted(teams):
+        if team_league != league:
+            continue
+        if (team_league, abbr) in team_game_map:
+            return (team_game_map[(team_league, abbr)],
+                    abbr_display.get((team_league, abbr)), True)
+    same_league = [(tl, ab) for tl, ab in sorted(teams)
+                   if tl == league]
+    if not same_league:
+        return kalshi_game, None, False
+    team_league, abbr = same_league[0]
+    return None, abbr_display.get((team_league, abbr)), True
 
 
 def fetch_series_markets(series_ticker):
@@ -327,7 +462,8 @@ def price_cents(market):
     return None, None
 
 
-def make_leg(player, league, stat, line, line_label, game, market, cents, source):
+def make_leg(player, league, stat, line, line_label, game, market, cents,
+             source, team=None, team_verified=False):
     return {
         "player": player,
         "league": league,
@@ -335,6 +471,8 @@ def make_leg(player, league, stat, line, line_label, game, market, cents, source
         "line": line,
         "line_label": line_label,
         "game": game,
+        "team": team,
+        "team_verified": team_verified,
         "ticker": market.get("ticker"),
         "kalshi_yes_ask_cents": cents,
         "price_source": source,
@@ -471,14 +609,22 @@ def pick_soccer_legs(soccer_game_map):
     return ranked, stats
 
 
-def pick_top_legs(game_map, soccer_game_map):
+def pick_top_legs(game_map, soccer_game_map, player_teams=None,
+                  team_game_map=None, abbr_display=None):
     """Pick up to MAX_LEGS priced legs for today's games.
 
-    Returns (legs, stats) where stats records counts per series for
-    the honest note in the feed.
+    Returns (legs, stats, team_check) where stats records counts
+    per series for the honest note in the feed, and team_check
+    records how many legs were roster-verified, kept unverified,
+    or dropped because the verified team is not playing today.
     """
     per_sport = {}   # league -> [candidate, ...] sorted best-first
     stats = {}
+    team_check = {"verified": 0, "unverified_kept": 0,
+                  "dropped_wrong_game": 0}
+    player_teams = player_teams or {}
+    team_game_map = team_game_map or {}
+    abbr_display = abbr_display or {}
     for series_ticker, league, stat, lo, hi in FORMULA_SERIES:
         markets, fetched, error = fetch_series_markets(series_ticker)
         # One lowest line per player: a player has several lines
@@ -508,10 +654,29 @@ def pick_top_legs(game_map, soccer_game_map):
             priced += 1
             title = market.get("title") or ""
             player = title.split(":")[0].strip() or "Unknown player"
+            # Roster check (Dec 10): the game comes from the
+            # player's verified ESPN team, not from Kalshi's event
+            # code alone. A verified player whose team is not
+            # playing today means Kalshi misattached the market —
+            # drop the leg rather than publish a wrong pairing.
+            game, team, verified = verify_leg_game(
+                player, league, game_map[codes], player_teams,
+                team_game_map, abbr_display)
+            if game is None:
+                team_check["dropped_wrong_game"] += 1
+                print(f"Dropping {player}: verified team {team} "
+                      f"is not playing today (Kalshi game was "
+                      f"{game_map[codes]})")
+                continue
             leg = make_leg(
                 player, league, stat, line, f"{line}+ {stat}",
-                game_map[codes], market, cents, source,
+                game, market, cents, source,
+                team=team, team_verified=verified,
             )
+            if verified:
+                team_check["verified"] += 1
+            else:
+                team_check["unverified_kept"] += 1
             prev = best_by_player.get(player)
             if prev is None or line < prev["line"] or (
                 line == prev["line"]
@@ -576,13 +741,20 @@ def pick_top_legs(game_map, soccer_game_map):
                 soccer_count += 1
         if not added:
             break
-    return legs, stats
+    print(f"Player/team check: {team_check['verified']} verified, "
+          f"{team_check['unverified_kept']} unverified kept, "
+          f"{team_check['dropped_wrong_game']} dropped (wrong game)")
+    return legs, stats, team_check
 
 
 def main():
     now = datetime.now(timezone.utc).isoformat()
-    games, game_map, soccer_game_map = fetch_games()
-    legs, series_stats = pick_top_legs(game_map, soccer_game_map)
+    games, game_map, soccer_game_map, team_game_map, abbr_display, \
+        league_teams = fetch_games()
+    player_teams = fetch_player_teams(league_teams)
+    legs, series_stats, team_check = pick_top_legs(
+        game_map, soccer_game_map, player_teams, team_game_map,
+        abbr_display)
 
     total_fetched = sum(
         s["markets_fetched"] for s in series_stats.values()
@@ -647,6 +819,7 @@ def main():
         "generated_at_utc": now,
         "live_available": live,
         "kalshi": kalshi,
+        "player_team_check": team_check,
         "games": games,
         "top_legs": legs,
         "top_legs_note": top_legs_note,
@@ -654,7 +827,11 @@ def main():
             "Public scan feed for Parlay Research Lab. "
             "Games come from ESPN scoreboards. Kalshi prices are only "
             "included when the public endpoint actually returns them; "
-            "otherwise live_available is false and no price is shown."
+            "otherwise live_available is false and no price is shown. "
+            "Each leg's game is checked against the player's team on "
+            "ESPN rosters (team_verified=true); a leg whose verified "
+            "team is not playing today is dropped, never published "
+            "under the wrong game."
         ),
     }
 
