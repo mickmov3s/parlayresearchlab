@@ -1,10 +1,10 @@
 {
-  "generated_at_utc": "2026-12-10T21:45:16.547799+00:00",
+  "generated_at_utc": "2026-12-10T23:02:26.508464+00:00",
   "live_available": true,
   "kalshi": {
     "live_available": true,
-    "last_tried_utc": "2026-12-10T21:45:16.547799+00:00",
-    "open_markets_returned": 1724,
+    "last_tried_utc": "2026-12-10T23:02:26.508464+00:00",
+    "open_markets_returned": 1763,
     "series_fetched": [
       "KXNBAPTS",
       "KXNHLPTS",
@@ -30,21 +30,21 @@
     ],
     "series_stats": {
       "KXNBAPTS": {
-        "markets_fetched": 638,
-        "for_todays_games": 379,
-        "priced_in_formula_range": 273,
+        "markets_fetched": 647,
+        "for_todays_games": 380,
+        "priced_in_formula_range": 274,
         "distinct_players": 105,
         "error": null
       },
       "KXNHLPTS": {
-        "markets_fetched": 489,
-        "for_todays_games": 455,
-        "priced_in_formula_range": 191,
-        "distinct_players": 191,
+        "markets_fetched": 501,
+        "for_todays_games": 467,
+        "priced_in_formula_range": 197,
+        "distinct_players": 197,
         "error": null
       },
       "KXNFLPASSCOMP": {
-        "markets_fetched": 57,
+        "markets_fetched": 75,
         "for_todays_games": 0,
         "priced_in_formula_range": 0,
         "distinct_players": 0,
@@ -180,7 +180,7 @@
     "note": "Kalshi responded. Prices are real yes-ask (or last-price fallback) values from the public markets endpoint, filtered to the formula series."
   },
   "player_team_check": {
-    "verified": 460,
+    "verified": 467,
     "unverified_kept": 4,
     "dropped_wrong_game": 0
   },
@@ -363,16 +363,16 @@
   ],
   "top_legs": [
     {
-      "player": "Kevin Durant",
+      "player": "Brandon Ingram",
       "league": "NBA",
       "stat": "points",
       "line": 10,
       "line_label": "10+ points",
       "game": "Houston Rockets @ LA Clippers",
-      "team": "Houston Rockets",
+      "team": "LA Clippers",
       "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC10HOULAC-HOUKDURANT7-10",
-      "kalshi_yes_ask_cents": 95,
+      "ticker": "KXNBAPTS-26DEC10HOULAC-LACBINGRAMSF-10",
+      "kalshi_yes_ask_cents": 94,
       "price_source": "yes_ask",
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     },
@@ -386,21 +386,21 @@
       "team": "Edmonton Oilers",
       "team_verified": true,
       "ticker": "KXNHLPTS-26DEC10EDMBUF-EDMCMCDAVID97-1",
-      "kalshi_yes_ask_cents": 83,
+      "kalshi_yes_ask_cents": 82,
       "price_source": "yes_ask",
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     },
     {
-      "player": "Brandon Ingram",
+      "player": "Kevin Durant",
       "league": "NBA",
       "stat": "points",
       "line": 10,
       "line_label": "10+ points",
       "game": "Houston Rockets @ LA Clippers",
-      "team": "LA Clippers",
+      "team": "Houston Rockets",
       "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC10HOULAC-LACBINGRAMSF-10",
-      "kalshi_yes_ask_cents": 93,
+      "ticker": "KXNBAPTS-26DEC10HOULAC-HOUKDURANT7-10",
+      "kalshi_yes_ask_cents": 94,
       "price_source": "yes_ask",
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     },
@@ -414,7 +414,35 @@
       "team": "Edmonton Oilers",
       "team_verified": true,
       "ticker": "KXNHLPTS-26DEC10EDMBUF-EDMLDRAISAITL29-1",
-      "kalshi_yes_ask_cents": 78,
+      "kalshi_yes_ask_cents": 77,
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "player": "Bam Adebayo",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "Cleveland Cavaliers @ Miami Heat",
+      "team": "Miami Heat",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-26DEC10CLEMIA-MIABADEBAYO13-10",
+      "kalshi_yes_ask_cents": 93,
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "player": "Kyle Connor",
+      "league": "NHL",
+      "stat": "points",
+      "line": 1,
+      "line_label": "1+ points",
+      "game": "Chicago Blackhawks @ Winnipeg Jets",
+      "team": "Winnipeg Jets",
+      "team_verified": true,
+      "ticker": "KXNHLPTS-26DEC10CHIWPG-WPGKCONNOR81-1",
+      "kalshi_yes_ask_cents": 73,
       "price_source": "yes_ask",
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     },
@@ -433,7 +461,7 @@
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     },
     {
-      "player": "Kyle Connor",
+      "player": "Mark Scheifele",
       "league": "NHL",
       "stat": "points",
       "line": 1,
@@ -441,8 +469,8 @@
       "game": "Chicago Blackhawks @ Winnipeg Jets",
       "team": "Winnipeg Jets",
       "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC10CHIWPG-WPGKCONNOR81-1",
-      "kalshi_yes_ask_cents": 74,
+      "ticker": "KXNHLPTS-26DEC10CHIWPG-WPGMSCHEIFELE55-1",
+      "kalshi_yes_ask_cents": 73,
       "price_source": "yes_ask",
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     },
@@ -461,34 +489,6 @@
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     },
     {
-      "player": "Mark Scheifele",
-      "league": "NHL",
-      "stat": "points",
-      "line": 1,
-      "line_label": "1+ points",
-      "game": "Chicago Blackhawks @ Winnipeg Jets",
-      "team": "Winnipeg Jets",
-      "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC10CHIWPG-WPGMSCHEIFELE55-1",
-      "kalshi_yes_ask_cents": 74,
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "player": "Ayo Dosunmu",
-      "league": "NBA",
-      "stat": "points",
-      "line": 10,
-      "line_label": "10+ points",
-      "game": "Minnesota Timberwolves @ Sacramento Kings",
-      "team": "Minnesota Timberwolves",
-      "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC10MINSAC-MINADOSUNMU13-10",
-      "kalshi_yes_ask_cents": 90,
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
       "player": "Filip Forsberg",
       "league": "NHL",
       "stat": "points",
@@ -503,7 +503,7 @@
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     },
     {
-      "player": "Jaden McDaniels",
+      "player": "Ayo Dosunmu",
       "league": "NBA",
       "stat": "points",
       "line": 10,
@@ -511,7 +511,7 @@
       "game": "Minnesota Timberwolves @ Sacramento Kings",
       "team": "Minnesota Timberwolves",
       "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC10MINSAC-MINJMCDANIELS3-10",
+      "ticker": "KXNBAPTS-26DEC10MINSAC-MINADOSUNMU13-10",
       "kalshi_yes_ask_cents": 90,
       "price_source": "yes_ask",
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
@@ -545,16 +545,16 @@
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     },
     {
-      "player": "Matthew Tkachuk",
+      "player": "Steven Stamkos",
       "league": "NHL",
       "stat": "points",
       "line": 1,
       "line_label": "1+ points",
-      "game": "Pittsburgh Penguins @ Florida Panthers",
-      "team": "Florida Panthers",
+      "game": "Nashville Predators @ Vancouver Canucks",
+      "team": "Nashville Predators",
       "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC10PITFLA-FLAMTKACHUK19-1",
-      "kalshi_yes_ask_cents": 70,
+      "ticker": "KXNHLPTS-26DEC10NSHVAN-NSHSSTAMKOS91-1",
+      "kalshi_yes_ask_cents": 71,
       "price_source": "yes_ask",
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     },
@@ -573,16 +573,16 @@
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     },
     {
-      "player": "Nick Suzuki",
+      "player": "Matthew Tkachuk",
       "league": "NHL",
       "stat": "points",
       "line": 1,
       "line_label": "1+ points",
-      "game": "Anaheim Ducks @ Montreal Canadiens",
-      "team": "Montreal Canadiens",
+      "game": "Pittsburgh Penguins @ Florida Panthers",
+      "team": "Florida Panthers",
       "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC10ANAMTL-MTLNSUZUKI14-1",
-      "kalshi_yes_ask_cents": 69,
+      "ticker": "KXNHLPTS-26DEC10PITFLA-FLAMTKACHUK19-1",
+      "kalshi_yes_ask_cents": 70,
       "price_source": "yes_ask",
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     },
@@ -601,15 +601,15 @@
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     },
     {
-      "player": "Steven Stamkos",
+      "player": "Nick Suzuki",
       "league": "NHL",
       "stat": "points",
       "line": 1,
       "line_label": "1+ points",
-      "game": "Nashville Predators @ Vancouver Canucks",
-      "team": "Nashville Predators",
+      "game": "Anaheim Ducks @ Montreal Canadiens",
+      "team": "Montreal Canadiens",
       "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC10NSHVAN-NSHSSTAMKOS91-1",
+      "ticker": "KXNHLPTS-26DEC10ANAMTL-MTLNSUZUKI14-1",
       "kalshi_yes_ask_cents": 69,
       "price_source": "yes_ask",
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
@@ -629,15 +629,15 @@
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     },
     {
-      "player": "Evan Bouchard",
+      "player": "Cole Caufield",
       "league": "NHL",
       "stat": "points",
       "line": 1,
       "line_label": "1+ points",
-      "game": "Edmonton Oilers @ Buffalo Sabres",
-      "team": "Edmonton Oilers",
+      "game": "Anaheim Ducks @ Montreal Canadiens",
+      "team": "Montreal Canadiens",
       "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC10EDMBUF-EDMEBOUCHARD2-1",
+      "ticker": "KXNHLPTS-26DEC10ANAMTL-MTLCCAUFIELD13-1",
       "kalshi_yes_ask_cents": 68,
       "price_source": "yes_ask",
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
