@@ -107,7 +107,7 @@ hr{border:0;border-top:1px solid var(--line);margin:12px 0}
 <header class="topbar">
   <h1>Parlay Research Lab</h1>
   <div class="sub">Research-first. Plain dollars. $10 bet = 1 unit. No demo data — if a feed fails, this page says so.</div>
-  <div class="small muted">Site build 2026-12-10 v4 — roster-verified scan legs, NHL points from goals+assists, no duplicate Last-20 line. If this line is missing, your browser is showing an old cached copy: in Brave, use the menu → Reload, or clear this site's data.</div>
+  <div class="small muted">Site build 2026-12-10 v5 — injury lists roster-verified (sport|id keying, no mismatched Injury/Out lists), any-book combo builder, top-20 Safe Props. If this line is missing, your browser is showing an old cached copy: in Brave, use the menu → Reload, or clear this site's data.</div>
   <div class="datebar" role="group" aria-label="Date">
     <button class="chip on" id="dToday" type="button">Today</button>
     <button class="chip" id="dTomorrow" type="button">Tomorrow</button>
@@ -534,10 +534,16 @@ function totalsForDate(){
   // Source of truth is the GitHub files already uploaded (totals.json
   // carries last-10 research), layered with a fresh live ESPN fetch
   // for scores/clocks. A feed being over 60 min old never hides data.
+  // Dec 10 fix: the feed map used to be keyed by BARE event id, so
+  // a live game whose id collides with a different sport's feed
+  // game would inherit that game's summary (injuries), last-10 and
+  // head-to-head. Keyed by sport|id now, same class of fix as the
+  // Dec 9 coach bug. The team+date fallback below stays as a
+  // second chance for ids that drift between feed and live.
   const fedMap = {};
-  for(const g of (state.totals && state.totals.games)||[]) fedMap[String(g.id)] = g;
+  for(const g of (state.totals && state.totals.games)||[]) fedMap[(g.sport_path||"")+"|"+String(g.id)] = g;
   const attach = g => {
-    let f = fedMap[String(g.id)];
+    let f = fedMap[(g.sport_path||"")+"|"+String(g.id)];
     if(!f){
       // Fallback (Dec 10): ESPN event ids can drift between the feed
       // run and the live scoreboard. Match by league + both teams +
@@ -816,13 +822,15 @@ function sourcesBlock(g){
   let inner = "";
   if(s){
     const inj = s.injuries||[];
-    inner += inj.length
+    inner += s.injuries_note
+      ? `<div class="small muted">${esc(s.injuries_note)}</div>`
+      : inj.length
       ? inj.map(i=>`<div class="kv"><span>${esc(i.player||"Player")} — ${esc(i.team||"")}</span><b>${esc(i.status||"")}${i.date? " · "+new Date(i.date).toLocaleDateString("en-US",{timeZone:TZ}):""}${i.detail? " · "+esc(i.detail):""}</b></div>`).join("")
       : `<div class="small muted">No injuries listed for this game in the ESPN injury report.</div>`;
     if(s.season_series) inner += `<div class="small muted">Season series (ESPN): ${esc(s.season_series)}.</div>`;
     inner += `<div class="small muted">Source: ${esc(s.source||"ESPN game summary / injury report")} — reliable sources rank first: official injury report &gt; ESPN / beat writer &gt; reputable news &gt; verified team/player post. Anonymous rumours and betting touts are never used.</div>`;
   } else {
-    inner = `<div class="small muted" data-sources="${esc(g.id)}">Loading reliable sources from ESPN…</div>`;
+    inner = `<div class="small muted" data-sources="${esc(sumKey(g.sport_path, g.id))}">Loading reliable sources from ESPN…</div>`;
   }
   const q = encodeURIComponent(g.away+" "+g.home+" injury news");
   const q2 = encodeURIComponent(g.away+" vs "+g.home+" beat writer");
@@ -942,14 +950,32 @@ function renderOverUnders(){
     for(const g of list){ if(!g.h2h && !g.h2h_note && !g._h2hFailed){ g._h2hFailed = true; changed = true; } }
     if(changed){ try{ bestGuessCards(); }catch(e){} }
   }, 10000);
+  // Same 10-second safety net for injury reports (Dec 10): any
+  // card whose ESPN summary still has not resolved stops saying
+  // "loading…" and says the injury report did not load, instead
+  // of showing another game's list or spinning forever.
+  setTimeout(()=>{
+    document.querySelectorAll('[data-sources]').forEach(el=>{
+      if(el.textContent.includes("Loading reliable sources")){
+        el.textContent = "Injury report not loaded — ESPN did not return an injury report for this game.";
+      }
+    });
+  }, 10000);
   try{ bestGuessCards(); renderRecommended(); }catch(e){}
 }
 /* Game summaries (injuries + season series) from ESPN, cached per
-   event id and shared with player-history grading. */
+   event id and shared with player-history grading.
+   Dec 10 fix: the cache used to be keyed by BARE event id, so two
+   games in different sports that share an ESPN event id would get
+   each other's injury list (same class of bug as the Dec 9 coach
+   bug, where bare team ids mixed sports). The key is now
+   sport|event-id, and the card slots use the same key. */
+function sumKey(sportPath, eventId){ return (sportPath||"")+"|"+String(eventId||""); }
 async function fetchSummary(eventId, sportPath){
   if(state.summaryCache===undefined) state.summaryCache = {};
-  if(state.summaryCache[eventId]!==undefined) return state.summaryCache[eventId];
   const path = {"NBA":"basketball/nba","NHL":"hockey/nhl","NFL":"football/nfl","College Basketball":"basketball/mens-college-basketball","College Football":"football/college-football"}[sportPath] || sportPath;
+  const key = sumKey(path, eventId);
+  if(state.summaryCache[key]!==undefined) return state.summaryCache[key];
   let out = null;
   try{
     const r = await fetchWithTimeout(`https://site.api.espn.com/apis/site/v2/sports/${path}/summary?event=${eventId}`, 12000);
@@ -966,22 +992,89 @@ async function fetchSummary(eventId, sportPath){
     const series = (d.seasonseries||[{}])[0].summary || null;
     out = {injuries, season_series: series, source:"ESPN game summary / injury report", raw:d};
   }catch(e){ out = null; }
-  state.summaryCache[eventId] = out; return out;
+  state.summaryCache[key] = out; return out;
+}
+/* One team's ESPN roster as a set of normalized player names, or
+   null when the roster cannot load. Cached per sport|team so the
+   coach loader and the injury check share one fetch per team.
+   Roster endpoints return a flat athlete list for NBA/NFL and
+   position-grouped {position, items:[...]} for NHL — both shapes
+   are handled by rosterAthletes. */
+async function teamRosterCached(sportPath, teamId){
+  if(state.rosterCache===undefined) state.rosterCache = {};
+  const key = (sportPath||"")+"|"+String(teamId||"");
+  if(state.rosterCache[key]!==undefined) return state.rosterCache[key];
+  let out = null;
+  try{
+    const r = await fetchWithTimeout(`https://site.api.espn.com/apis/site/v2/sports/${sportPath}/teams/${teamId}/roster`, 10000);
+    const d = await r.json();
+    out = new Set(rosterAthletes(d).map(a=>normName(a.fullName||a.displayName||"")).filter(Boolean));
+  }catch(e){ out = null; }
+  state.rosterCache[key] = out; return out;
+}
+/* Roster-verify one game's injury list in place, same rules as
+   scripts/totals.py: keep a player on either team's roster
+   (correcting the team label if ESPN grouped him under the other
+   team in the same game); keep Injured Reserve entries regardless
+   — ESPN's roster endpoint lists the ACTIVE roster only and omits
+   IR players (verified Dec 10: Bratt/Devils, Krug/Blues,
+   Sergachev/Mammoth, Chytil/Canucks are all on IR and none is on
+   his team's roster endpoint); drop a non-IR player on neither
+   roster, but only when BOTH rosters loaded — if a roster cannot
+   load, the game's list is kept as-is and marked unverified
+   rather than dropping a real injury blind. Returns true when the
+   list was verified (or had nothing to check). */
+async function verifyGameInjuries(g){
+  const s = g.summary; if(!s || !s.injuries || !s.injuries.length) return true;
+  if(s.verified) return true;
+  const [homeR, awayR] = await Promise.all([
+    teamRosterCached(g.sport_path, g.home_id),
+    teamRosterCached(g.sport_path, g.away_id)]);
+  if(homeR===null || awayR===null){ s.verified = false; return false; }
+  const kept = [], dropped = [];
+  for(const inj of s.injuries){
+    const name = normName(inj.player||"");
+    if(homeR.has(name)){ if(inj.team!==g.home) inj.team = g.home; kept.push(inj); }
+    else if(awayR.has(name)){ if(inj.team!==g.away) inj.team = g.away; kept.push(inj); }
+    else if((inj.status||"")==="Injured Reserve"){ kept.push(inj); }
+    else dropped.push(inj.player||"Player");
+  }
+  s.injuries = kept; s.verified = true;
+  if(dropped.length) s.dropped = dropped;
+  if(!kept.length){
+    s.injuries_note = "Injury report not loaded — ESPN listed injuries for this game but none of them could be verified against the two teams' current rosters.";
+  }
+  return true;
 }
 async function loadMissingSources(list){
-  const queue = (list||[]).filter(g=>!g.summary && g.id && g.sport_path && !g.sport_path.startsWith("soccer/") && g.kind!=="tennis" && g.kind!=="golf");
+  // Games with no summary get one fetched live; games whose summary
+  // came from an older feed (no verified flag) get roster-verified
+  // here instead of trusting the feed blind — the roster cache is
+  // shared per team, so this costs one fetch per team at most.
+  const queue = (list||[]).filter(g=>g.id && g.sport_path && !g.sport_path.startsWith("soccer/") && g.kind!=="tennis" && g.kind!=="golf" && (!g.summary || !g.summary.verified));
   let i = 0;
   async function worker(){
     while(i < queue.length){
       const g = queue[i++];
-      const s = await fetchSummary(g.id, g.sport_path);
-      if(!s) continue;
-      g.summary = s;
-      const slot = document.querySelector(`[data-sources="${CSS.escape(String(g.id))}"]`);
+      if(!g.summary){
+        const s = await fetchSummary(g.id, g.sport_path);
+        if(!s){ paintSourcesNotLoaded(g); continue; }
+        g.summary = s;
+      }
+      await verifyGameInjuries(g);
+      const slot = document.querySelector(`[data-sources="${CSS.escape(sumKey(g.sport_path, g.id))}"]`);
       if(slot){ const card = slot.closest(".card"); if(card){ const tmp = document.createElement("div"); tmp.innerHTML = sourcesBlock(g); const nb = tmp.firstElementChild; const old = slot.closest(".h2h"); if(old && nb) old.replaceWith(nb); } }
     }
   }
   await Promise.all([worker(),worker(),worker(),worker(),worker(),worker()]);
+}
+/* A game whose ESPN summary never loaded (fetch failed) must not
+   sit on "Loading…" forever, and must never show another game's
+   list: paint the plain not-loaded text into its own slot. */
+function paintSourcesNotLoaded(g){
+  g._sourcesFailed = true;
+  const slot = document.querySelector(`[data-sources="${CSS.escape(sumKey(g.sport_path, g.id))}"]`);
+  if(slot) slot.textContent = "Injury report not loaded — ESPN did not return an injury report for this game.";
 }
 async function loadMissingCoaches(list){
   // Dec 9 defect #1/#2: coaches were fetched SEQUENTIALLY with no
@@ -2016,7 +2109,7 @@ async function loadAll(){
   await loadLiveTotals();
   gradeTickets();
 }
-if("serviceWorker" in navigator){ window.addEventListener("load", ()=>{ navigator.serviceWorker.register("sw.js?v=4").then(r=>{ try{ r.update(); }catch(e){} }).catch(()=>{}); }); }
+if("serviceWorker" in navigator){ window.addEventListener("load", ()=>{ navigator.serviceWorker.register("sw.js?v=5").then(r=>{ try{ r.update(); }catch(e){} }).catch(()=>{}); }); }
 setDate(denverDate(0), "Today");
 setInterval(()=>{ if(document.getElementById("view-research").classList.contains("on")) loadLiveTotals(); }, 90000);
 </script>
