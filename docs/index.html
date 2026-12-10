@@ -107,7 +107,7 @@ hr{border:0;border-top:1px solid var(--line);margin:12px 0}
 <header class="topbar">
   <h1>Parlay Research Lab</h1>
   <div class="sub">Research-first. Plain dollars. $10 bet = 1 unit. No demo data — if a feed fails, this page says so.</div>
-  <div class="small muted">Site build 2026-12-10 v3 — any-book Combo Builder, top-20 Safe Props. If this line is missing, your browser is showing an old cached copy: in Brave, use the menu → Reload, or clear this site's data.</div>
+  <div class="small muted">Site build 2026-12-10 v4 — roster-verified scan legs, NHL points from goals+assists, no duplicate Last-20 line. If this line is missing, your browser is showing an old cached copy: in Brave, use the menu → Reload, or clear this site's data.</div>
   <div class="datebar" role="group" aria-label="Date">
     <button class="chip on" id="dToday" type="button">Today</button>
     <button class="chip" id="dTomorrow" type="button">Tomorrow</button>
@@ -642,6 +642,18 @@ function last10Block(g){
   const num = v => isRealNum(v) ? v : "—";
   const leanCls = L.lean==="Over"?"over":L.lean==="Under"?"under":"pass";
   const _n10 = L.combined_n10 || ((h.games||h.last10_totals.length)+(a.games||a.last10_totals.length)) || 20;
+  // Dec 10: when the last-20 window holds the same games as the
+  // last-10 window (short histories — combined_n20 == combined_n10),
+  // the "Last 20" half repeats the "Last 10" half word for word
+  // ("Last 19: 8 of 19 · Last 19: 8 of 19"). Show each distinct
+  // sample once: the Last-20 part is only rendered when it is a
+  // different, real sample size.
+  const _n20 = L.combined_n20;
+  const _show20 = isRealNum(_n20) && _n20 !== _n10;
+  const _under10 = L.combined_under!=null ? L.combined_under+" of "+_n10 : "not loaded";
+  const _under20 = _show20 ? " · Last "+_n20+": "+(L.combined_under20!=null ? L.combined_under20+" of "+_n20 : "not loaded") : "";
+  const _over10 = L.combined_over+" of "+_n10;
+  const _over20 = _show20 ? " · Last "+_n20+": "+(L.combined_over20!=null ? L.combined_over20+" of "+_n20 : "not loaded") : "";
   const overPct = _n10>0 ? Math.round((L.combined_over/_n10)*100) : 0;
   const barCls = L.lean==="Over"?"":L.lean==="Under"?"under":"pass";
   // Gap bar: -10..+10 clamped, filled out from the centre line.
@@ -662,8 +674,8 @@ function last10Block(g){
     </div>
     <div class="kv"><span>${esc(g.away)} — last ${a.games||a.last10_totals.length} totals</span><b>${a.last10_totals.join(", ")}</b></div>
     <div class="kv"><span>${esc(g.home)} — last ${h.games||h.last10_totals.length} totals</span><b>${h.last10_totals.join(", ")}</b></div>
-    <div class="kv"><span>Unders — how many went Under this line</span><b>Last ${L.combined_n10||((h.games||h.last10_totals.length)+(a.games||a.last10_totals.length))}: ${L.combined_under!=null? L.combined_under+" of "+(L.combined_n10||((h.games||h.last10_totals.length)+(a.games||a.last10_totals.length))):"not loaded"} · Last ${L.combined_n20||40}: ${L.combined_under20!=null && L.combined_n20? L.combined_under20+" of "+L.combined_n20:"not loaded"}</b></div>
-    <div class="kv"><span>Overs — how many went Over this line</span><b>Last ${L.combined_n10||((h.games||h.last10_totals.length)+(a.games||a.last10_totals.length))}: ${L.combined_over} of ${L.combined_n10||((h.games||h.last10_totals.length)+(a.games||a.last10_totals.length))} · Last ${L.combined_n20||40}: ${L.combined_over20!=null && L.combined_n20? L.combined_over20+" of "+L.combined_n20:"not loaded"}</b></div>
+    <div class="kv"><span>Unders — how many went Under this line</span><b>Last ${_n10}: ${_under10}${_under20}</b></div>
+    <div class="kv"><span>Overs — how many went Over this line</span><b>Last ${_n10}: ${_over10}${_over20}</b></div>
     ${g.dk && g.dk.under && g.dk.under.close && g.dk.under.close.odds!=null? `<div class="kv"><span>Under leg — DraftKings price</span><b>Under ${g.total} at ${g.dk.under.close.odds} (American odds)</b></div>` : `<div class="small muted">Under price: DraftKings Under odds not loaded for this game.</div>`}
     <div class="lean ${leanCls}">${esc(L.lean_label)} — gap ${isRealNum(L.gap)? (L.gap>=0?"+":"")+L.gap : "—"} points. Lean only at 3+, safer at 5+.</div>
   </div>`;
@@ -1179,6 +1191,13 @@ function renderRecommended(){
   if(!top.length){ $("#recList").innerHTML = "<p class='muted'>No DraftKings totals with a real projection gap for this date. If DraftKings odds did not load, that is stated on each game card — no recommendation is invented.</p>"; return; }
   $("#recList").innerHTML = top.map((g,i)=>{
     const L=g.last10, dk=g.dk||{};
+    // Dec 10: same duplicate-sample guard as last10Block — when
+    // combined_n20 == combined_n10 the Last-20 half repeats the
+    // Last-10 half word for word, so it is only shown when it is a
+    // different, real sample size.
+    const _n10r = L.combined_n10||20, _n20r = L.combined_n20;
+    const _show20r = isRealNum(_n20r) && _n20r !== _n10r;
+    const _rec20 = _show20r ? ` — Last ${_n20r}: ${L.combined_over20!=null? L.combined_over20+" of "+_n20r+" Over · "+L.combined_under20+" of "+_n20r+" Under":"not loaded"}` : "";
     const oC=(dk.over||{}).close||{}, uC=(dk.under||{}).close||{};
     const dkLine = (oC.odds!=null || uC.odds!=null)
       ? `DraftKings Over ${oC.odds!=null?oC.odds:"—"} · Under ${uC.odds!=null?uC.odds:"—"}`
@@ -1186,7 +1205,7 @@ function renderRecommended(){
     return `<div class="card"><b>#${i+1} ${esc(g.away)} @ ${esc(g.home)}</b> · ${esc(g.league)} · ${fmtTime(g.date)} Denver<br>
     <span class="lean ${L.lean==="Over"?"over":L.lean==="Under"?"under":"pass"}">${esc(L.lean_label)}</span> — total ${g.total} · projection ${L.projection} · gap ${L.gap>=0?"+":""}${L.gap}${dk.steam? ' · <span class="lean over">STEAM</span>':""}<br>
     <span class="small muted">${esc(dkLine)}</span><br>
-    <span class="small muted">Last ${L.combined_n10||20}: ${L.combined_over} of ${L.combined_n10||20} Over · ${L.combined_under!=null? L.combined_under+" of "+(L.combined_n10||20)+" Under":"Under count not loaded"} — Last ${L.combined_n20||40}: ${L.combined_over20!=null? L.combined_over20+" of "+L.combined_n20+" Over · "+L.combined_under20+" of "+L.combined_n20+" Under":"not loaded"}</span><br>
+    <span class="small muted">Last ${L.combined_n10||20}: ${L.combined_over} of ${L.combined_n10||20} Over · ${L.combined_under!=null? L.combined_under+" of "+(L.combined_n10||20)+" Under":"Under count not loaded"}${_rec20}</span><br>
     <button type="button" class="chip" data-add-total="${esc(g.id)}" data-side="over">Add Over ${g.total}</button>
     <button type="button" class="chip" data-add-total="${esc(g.id)}" data-side="under">Add Under ${g.total}</button></div>`;
   }).join("");
@@ -1224,13 +1243,22 @@ function renderBestGuesses(){ try{ bestGuessCards(); }catch(e){} }
    stat on the leg). Every number comes from those boxscores; if a
    boxscore cannot be read, the leg says "not loaded" instead of a
    made-up hit rate. */
-function statKeyFor(lineLabel){
+function statKeyFor(lineLabel, sportPath){
   const s = (lineLabel||"").toLowerCase();
   if(s.includes("passing completion")) return {key:"passingCompletions", match:/passing.*complet/i, label:"passing completions"};
   if(s.includes("passing yard")) return {key:"passingYards", match:/passing.*yard/i, label:"passing yards"};
   if(s.includes("rebound")) return {key:"rebounds", match:/rebound/i, label:"rebounds"};
   if(s.includes("assist")) return {key:"assists", match:/assist/i, label:"assists"};
   if(s.includes("shot")) return {key:"shots", match:/shot/i, label:"shots"};
+  if(s.includes("goal")) return {key:"goals", match:/^goals$/i, label:"goals"};
+  // Dec 10: NHL boxscores have no "points" column at all — a
+  // skater's points are goals + assists, in separate columns.
+  // The old /^points$/i lookup therefore matched nothing and
+  // every NHL prop reported "No game-by-game points found in ESPN
+  // boxscores". A points leg on a hockey game is a derived stat
+  // (goals + assists, same boxscore block, same athlete).
+  const sp = String(sportPath||"").toLowerCase();
+  if(sp.includes("hockey") || sp.includes("nhl")) return {key:"points", derived:["goals","assists"], label:"points"};
   return {key:"points", match:/^points$/i, label:"points"};
 }
 function lineNumber(lineLabel){
@@ -1301,13 +1329,32 @@ async function resolvePlayerIdFromBoxscores(name, sportPath, teamId){
   }
   return null;
 }
-function extractPlayerStat(summary, athleteId, statMatch){
+function extractPlayerStat(summary, athleteId, statMatch, derived){
   // boxscore.players: [{team, statistics:[{names, keys, athletes:[{athlete:{id}, stats:[...]}]}]}]
   try{
     const groups = (summary.boxscore||{}).players||[];
     for(const grp of groups){
       for(const block of grp.statistics||[]){
         const keys = block.keys||[];
+        if(derived){
+          // Dec 10: derived stat (NHL points = goals + assists).
+          // Both columns must be in the SAME block for the same
+          // athlete, or the sum is meaningless.
+          const idxs = derived.map(k=>keys.findIndex(x=>x===k));
+          if(idxs.some(i=>i<0)) continue;
+          for(const a of block.athletes||[]){
+            if(String((a.athlete||{}).id)!==String(athleteId)) continue;
+            let sum = 0, ok = true;
+            for(const i of idxs){
+              const v = (a.stats||[])[i];
+              const n = typeof v==="string"? parseFloat(v) : v;
+              if(typeof n!=="number" || !isFinite(n)){ ok = false; break; }
+              sum += n;
+            }
+            return ok ? sum : null;
+          }
+          continue;
+        }
         const idx = keys.findIndex(k=>statMatch.test(k));
         if(idx<0) continue;
         for(const a of block.athletes||[]){
@@ -1345,7 +1392,7 @@ async function playerHistory(leg, game){
     out.athleteId = who.id; out.position = who.position;
     const sched = await teamScheduleCached(game.sport_path, who.teamId);
     const ids = sched.slice(0,20).map(e=>e.id).filter(Boolean);
-    const sk = statKeyFor(leg.line_label);
+    const sk = statKeyFor(leg.line_label, game.sport_path);
     out.statLabel = sk.label;
     const vals = [];
     // Summaries in parallel, in schedule order (newest first).
@@ -1353,7 +1400,7 @@ async function playerHistory(leg, game){
     for(let i=0;i<ids.length;i++){
       const s = sums[i];
       if(!s || !s.raw) continue;
-      const v = extractPlayerStat(s.raw, who.id, sk.match);
+      const v = extractPlayerStat(s.raw, who.id, sk.match, sk.derived);
       if(v!=null) vals.push({date: sched[i].date, value:v});
       if(vals.length>=20) break;
     }
@@ -1911,9 +1958,9 @@ async function gradeTickets(){
         const g = games.find(x=> x.home && x.away && (leg.game.toLowerCase().includes(x.home.toLowerCase().split(" ").pop()) || leg.game.toLowerCase().includes(x.away.toLowerCase().split(" ").pop())));
         if(!g || !g.id || g.status!=="final"){ allGraded = false; continue; }
         const s = await fetchSummary(g.id, g.sport_path);
-        const sk = statKeyFor(leg.line_label);
+        const sk = statKeyFor(leg.line_label, g.sport_path);
         const who = await resolvePlayerId(leg.player, g.sport_path, g.home_id, g.away_id);
-        const v = (s && s.raw && who) ? extractPlayerStat(s.raw, who.id, sk.match) : null;
+        const v = (s && s.raw && who) ? extractPlayerStat(s.raw, who.id, sk.match, sk.derived) : null;
         const line = lineNumber(leg.line_label);
         if(v==null || line==null){ allGraded = false; continue; }
         leg._graded = v>=line? "won" : "lost";
@@ -1969,7 +2016,7 @@ async function loadAll(){
   await loadLiveTotals();
   gradeTickets();
 }
-if("serviceWorker" in navigator){ window.addEventListener("load", ()=>{ navigator.serviceWorker.register("sw.js?v=3").then(r=>{ try{ r.update(); }catch(e){} }).catch(()=>{}); }); }
+if("serviceWorker" in navigator){ window.addEventListener("load", ()=>{ navigator.serviceWorker.register("sw.js?v=4").then(r=>{ try{ r.update(); }catch(e){} }).catch(()=>{}); }); }
 setDate(denverDate(0), "Today");
 setInterval(()=>{ if(document.getElementById("view-research").classList.contains("on")) loadLiveTotals(); }, 90000);
 </script>
