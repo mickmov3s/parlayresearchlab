@@ -201,6 +201,39 @@ so the same code works on GitHub Pages and on your computer:
 No extra workflow file is needed for Pages — it is configured in the
 repo settings, as above.
 
+## Free security for this site
+
+Everything here is free, and nothing is collected — see
+[`SECURITY.md`](SECURITY.md) for the full policy and how to
+report a problem.
+
+- **HTTPS enforced** by GitHub Pages (Enforce HTTPS is on).
+  The site never links to `http://` resources.
+- **Content-Security-Policy** as a `<meta>` tag in
+  `docs/index.html` (Pages cannot set response headers, so this
+  is the free option that works): only this site's own code, and
+  network calls only to ESPN scoreboards, Open-Meteo
+  weather/geocoding, and this GitHub Pages site for its own feed
+  JSON. No trackers, no `eval`, no other scripts.
+- **No secrets, API keys, passwords, or personal data** anywhere
+  in this repo — every feed uses free, public, keyless endpoints.
+  The repo ships a `.gitignore` that blocks `.env`, keys, and
+  credential files from ever being committed. An audit on
+  Dec 9, 2026 found no secrets in any file.
+- **Service worker** (`docs/sw.js`) caches only the app shell;
+  feed JSON is always fetched fresh, never served stale, and its
+  scope is limited to this site.
+- **No data collection:** no analytics, no trackers, no cookies
+  from this site, no forms sending data anywhere. Tickets and
+  confirmed players live only in your browser's local storage.
+- **Free GitHub protections to turn on** (Settings, all free for
+  a public repo): Secret Scanning + Push Protection, Dependabot
+  alerts, Code Scanning (CodeQL default setup), branch protection
+  on `main` blocking force-pushes and deletion only (do not
+  require pull-request reviews for a solo repo), and workflow
+  permissions kept minimal (`contents: write` only for the feed
+  workflows that commit JSON back).
+
 ## How to install the site as an app on your phone
 
 1. Open `https://mickmov3s.github.io/parlayresearchlab/` in your
@@ -236,6 +269,8 @@ Every file in this repo, by path:
 12. `.github/workflows/scan.yml`
 13. `.github/workflows/tail.yml` — **still not uploaded as of Dec 9, 2026**
 14. `.github/workflows/totals.yml` — **new, totals workflow**
+15. `SECURITY.md` — **new, free security policy + how to report a problem**
+16. `.gitignore` — **new, blocks secrets / keys / `.env` from ever being committed**
 
 The 4 tail files that were still not uploaded as of Dec 8–9, 2026
 are #7, #10, #13, and #1 (`README.md` — the version on GitHub is
@@ -273,6 +308,45 @@ plainly and shows no invented table tennis data.
   pace + last-10 research shown on the card by default (the 10
   game totals per team, Over record at that line, combined
   average, projection, lean only at 3+, safer at 5+).
+- **Head-to-head / rivalry (new Dec 9, 2026):** every team game
+  card shows, by default, the last 5 meetings between these two
+  teams (from their real ESPN schedules, current season + previous
+  season), with final scores, who won, each meeting's total graded
+  against **today's** posted line (labelled as such — the historic
+  line is not known), the head-to-head record, each team's average
+  points in those meetings vs its last-10 scoring average (flagged
+  plainly if a team underperforms in the rivalry), a long-history
+  label only at 10+ meetings in the last two seasons, and a
+  plain-words "Rivalry take". Leans are ranked by research only —
+  never by who the favorite is. ESPN has no working head-to-head
+  or injuries endpoint (both return `{}`), so head-to-head is
+  derived from schedules and injuries are never listed — the site
+  reminds you to check injuries and lineups first.
+- **Venue / weather / altitude:** venue name, city, and indoor /
+  outdoor come from ESPN. Weather at kickoff (temperature, wind,
+  precipitation chance) and venue elevation come from Open-Meteo
+  (free, no key) for outdoor sports only — indoor venues say so
+  plainly. If weather cannot load, the card says "Weather not
+  loaded". Rest days / back-to-back for each team come from its
+  last completed game.
+- **Stat presentation:** scoring/allowed averages, Over record,
+  and projection vs total are shown as clean stat cards with a
+  filled Over-record bar and a +/- gap bar (green = lean/Over,
+  amber = Under, grey = pass/no lean). Every bar comes from the
+  real numbers on the card; a missing stat shows "not loaded",
+  never a bar. Nothing overflows at phone width.
+- **All sports, one combined list:** Research > Over/Unders is a
+  single list for every sport, sorted by **chronological start
+  time** (earliest first), ties broken by popularity — NBA, NFL,
+  NHL, College Football, College Basketball, Soccer (Champions
+  League, Premier League, La Liga, Serie A, Bundesliga,
+  Ligue 1), Tennis, Golf, Table Tennis. The default filter is
+  **Combine All Sports**; every sport keeps its chip with its
+  game count for the day, and a sport with 0 games says "No games
+  today" when picked — it is never silently hidden. The totals
+  feed covers UTC yesterday + today + tomorrow, so a Denver
+  morning game (which sits on the previous UTC date) is never
+  dropped.
 - Tennis: matches with set score and actual total games played
   (a real result, not a posted line). No posted total from ESPN,
   no last-10, no lean.
@@ -306,3 +380,117 @@ After uploading, the three Actions (scan, totals every 30 minutes
 in sports hours; tail daily 7:00 AM MST) run on their own and keep
 `scan.json`, `totals.json`, and `tail.json` fresh — the site picks
 them up with no republish step.
+
+## Research depth: what every game card shows
+
+Every game card in Research > Over/Unders shows, by default, no tap
+needed:
+
+- **Last-10 and last-20** — scoring/allowed averages, home/away
+  splits, last-10 and last-20 totals, and how many games went Over
+  and Under the posted line in the last 10 (per team, 20 games) and
+  the last 20. Projection vs the posted total, with the gap as a
+  bar. Lean only at a 3+ point gap (5+ = safer lean), otherwise an
+  honest pass.
+- **DraftKings prices + line movement** — the real DraftKings Over
+  and Under prices from ESPN, plus the open vs close total. A total
+  that moved 1.0+ points since open is flagged as STEAM. If
+  DraftKings odds are not loaded, the card says so — no invented
+  odds or recommendation.
+- **Most Recommended Over/Unders** — the games ranked by the gap
+  between projection and the DraftKings total, with DraftKings
+  Over/Under prices and last-10/last-20 Over and Under counts.
+- **Best Guesses Tonight** — the top 3 leans on the board, ranked
+  by projection gap and hit rate, with the reason on the card.
+  Ranked by research only, never by who the favorite is.
+- **Head-to-head / rivalry** — the last matchup (date + final
+  score), the last 5 matchups with scores and who won, each total
+  graded against *today's* posted line (labelled as such — the
+  historic line is not known), the head-to-head record, each team's
+  points in those matchups vs its season average, and a plain-words
+  "Rivalry take". A team that scores well below its average vs this
+  opponent is flagged as underperforming in the rivalry. Long-time
+  rivals are flagged only when the two teams have met 10+ times in
+  the last two seasons — no invented rivalry label.
+- **Travel & fatigue** — from real ESPN schedule data: games in the
+  last 4 nights, road-trip streak, miles over the last 3 venue
+  moves, time-zone changes, rest days. Back-to-back, 3-in-4, a 3+
+  road streak, or 2,000+ miles is flagged as possibly fatigued; 3+
+  days off at home is flagged as rested. Both are a consideration
+  for the lean, never a guaranteed edge.
+- **Altitude** — venue elevation (Denver is 5,280 ft), whether the
+  visiting team is coming from low altitude (3,000+ ft lower than
+  the venue), and whether they played at altitude in their last 3
+  games. A possible disadvantage for the visitors, not a
+  guaranteed edge.
+- **Reliable sources** — injuries from the ESPN injury report
+  (player, status, date), the season series line, and links to
+  search injury news and beat-writer notes yourself. Sources rank
+  official injury report > ESPN / beat writer > reputable news >
+  verified team/player post. Anonymous rumours and betting touts
+  are never used; if there is no sourced note, the card says so.
+- **"Always disappoints?"** — each team's wins in its last 10
+  (a 3-or-fewer run is flagged as disappointing), and on player leg
+  cards, how often the player went Under his line in his last 10
+  (7+ Unders in 10 = flagged). Record vs the spread is not in
+  ESPN's public feed for past games, so no ATS claim is made, and
+  no reputation label is given without numbers. If there is no
+  reliable data, the card says "No disappointment data for this
+  coach/player".
+
+Player leg cards in Scanner show **last-10 AND last-20 hit counts**
+for the line (e.g. "14 of last 20 hit 10+") with the actual
+game-by-game points list, built from ESPN boxscores — ESPN has no
+working public player game-log endpoint, so the site resolves the
+player from the team roster and reads his numbers out of each
+game's summary boxscore. Unders are shown next to Overs with the
+same hit counts. A link to check recent form on Google is labelled
+as an external search, never as a verified stat. Model % is not in
+the scan feed, so it is never shown.
+
+## The 10 advantage tools (all on the site)
+
+1. **Correlation warnings** — legs from the same game that fight
+   each other (Over + Under on the same total, or a player Over with
+   a game Under) are flagged on the combo card before building.
+2. **Line movement / steam alerts** — see the DraftKings section
+   above; 1.0+ point total moves are flagged as steam.
+3. **Closing line value (CLV)** — for logged tickets, the Ticket Log
+   compares the price at add vs the DraftKings closing price and
+   shows how often the total legs beat the close. Kalshi closing
+   prices are not in the feed, so those legs are not counted.
+4. **Injury / lineup-lock alerts** — injuries from the ESPN injury
+   report on every game card, plus a warning when games tip within
+   the hour. If lineup/injury data is not loaded, the card says so.
+5. **Bankroll + stake sizing** — a bankroll box (device-local,
+   plain dollars). Every combo shows a Quarter Kelly stake capped
+   at 2% of bankroll, computed from the legs' real hit rates. If a
+   hit rate is not loaded, Kelly is not faked — it says so.
+6. **Self-grading Ticket Log** — save a combo as a ticket and the
+   site checks the final scores and boxscores itself, grades it,
+   and tells you why it lost and which leg was weakest. A ticket is
+   graded only when every leg can be checked; otherwise it stays
+   open and says why.
+7. **Loss limit / cool-down** — a daily loss limit (device-local).
+   When today's lost stakes hit it, the Build button locks with a
+   plain message until tomorrow.
+8. **Push / refresh alerts — the honest version:** GitHub Pages
+   cannot push a notification to a phone, so there is no push
+   notification on this site. Instead the site shows a clear
+   "Check at 6pm for lineup locks" reminder on Research and Build,
+   and a Refresh button that re-checks lineups and prices.
+9. **Export / share a combo** — copy a combo as text with the
+   research attached (legs, prices, hit rates, projection, why each
+   leg), weakest leg first, ready to paste.
+10. **Results calendar** — P&L by day for the last 14 days, from
+    the device-local Ticket Log, including how many Over leans and
+    Under leans won each day, so you can see whether the leans are
+    working over 2 weeks, not just today.
+
+The data behind each parlay is the hero of every card: last-10 /
+last-20 hit rate, last-10 totals, head-to-head, projection vs line,
+gap, DraftKings + Kalshi prices side by side, CLV where available,
+and a plain-words "Why this leg" line. The weakest leg is listed
+first on every combo. Nothing is ranked by favorites, and nothing
+is invented — if a data point is not loaded, the site says so
+plainly.
