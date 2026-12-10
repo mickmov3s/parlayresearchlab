@@ -1,0 +1,28 @@
+name: Parlay Lab totals feed
+
+on:
+  schedule:
+    # Every 30 minutes during US sports hours (16:00-05:59 UTC).
+    - cron: "*/30 16-23,0-5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  totals:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run totals feed
+        run: python3 scripts/totals.py
+      - name: Commit totals.json if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add docs/totals.json
+          git diff --cached --quiet || git commit -m "Update totals feed"
+          git push
