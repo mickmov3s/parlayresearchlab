@@ -299,6 +299,19 @@ async function fetchJSON(rel){
   if(!r.ok) throw new Error(rel+" returned "+r.status);
   return r.json();
 }
+/* fetch with a hard timeout — ESPN roster/schedule fetches used to
+   hang forever with no timeout, which left "Coach: loading…" and
+   "head-to-head loading…" stuck on screen for 30+ seconds. */
+async function fetchWithTimeout(url, ms){
+  const ctrl = new AbortController();
+  const t = setTimeout(()=>ctrl.abort(), ms || 10000);
+  try{
+    const r = await fetch(url, {signal: ctrl.signal});
+    if(!r.ok) throw new Error("HTTP "+r.status);
+    return r;
+  } finally { clearTimeout(t); }
+}
+function coachKey(sportPath, teamId){ return (sportPath||"")+"|"+String(teamId||""); }
 function feedLine(label, iso){
   // Michael's rule (Dec 9): base the site on the GitHub files we already
   // have — show the timestamp plainly, but NEVER hide the data or block
@@ -326,8 +339,15 @@ document.querySelectorAll(".bottomnav button").forEach(b=>{
 /* ---------- date picker ---------- */
 function setDate(yyyymmdd, label){
   state.date = yyyymmdd;
+  state.loadSeq = (state.loadSeq||0) + 1; // stale fetches must not render
   $("#dateLabel").textContent = label || fmtDateLabel(yyyymmdd);
   $("#dCustom").value = yyyymmdd.slice(0,4)+"-"+yyyymmdd.slice(4,6)+"-"+yyyymmdd.slice(6,8);
+  // Dec 9 defect #5: the previous date's games (e.g. Dec 9 finals,
+  // "15 games") stayed on screen while the new date loaded. Show a
+  // loading state for the SELECTED date instead of stale games.
+  const ou = $("#ouList"); if(ou) ou.innerHTML = "<p class='muted'>Loading games for "+esc(fmtDateLabel(yyyymmdd))+"…</p>";
+  const os = $("#ouStatus"); if(os) os.textContent = "Loading totals for "+fmtDateLabel(yyyymmdd)+"…";
+  const bl = $("#bestList"); if(bl) bl.innerHTML = "<p class='muted'>Loading best guesses…</p>";
   loadAll();
 }
 $("#dToday").addEventListener("click", e=>{ $("#dToday").classList.add("on"); $("#dTomorrow").classList.remove("on"); setDate(denverDate(0),"Today"); });
@@ -383,6 +403,7 @@ function parseEspnEvent(ev, league, sportPath){
   }catch(e){ return null; }
 }
 async function loadLiveTotals(){
+  const seq = state.loadSeq;
   const games=[]; const errs=[];
   for(const league of LEAGUES){
     if(!ESPN_URLS[league]) continue; // Tennis / Golf / Table Tennis are handled in loadExtraSports
@@ -395,6 +416,7 @@ async function loadLiveTotals(){
   }
   state.live = games; state.liveError = errs.length? errs.join("; ") : null;
   await loadExtraSports();
+  if(seq !== state.loadSeq) return; // a newer date was picked mid-fetch
   renderOverUnders();
 }
 /* Tennis / Golf / Table Tennis — different ESPN shapes, no posted totals.
@@ -538,7 +560,8 @@ function last10Block(g){
   }
   const h=L.home, a=L.away;
   const leanCls = L.lean==="Over"?"over":L.lean==="Under"?"under":"pass";
-  const overPct = Math.round((L.combined_over/20)*100);
+  const _n10 = L.combined_n10 || ((h.games||h.last10_totals.length)+(a.games||a.last10_totals.length)) || 20;
+  const overPct = Math.round((L.combined_over/_n10)*100);
   const barCls = L.lean==="Over"?"":L.lean==="Under"?"under":"pass";
   // Gap bar: -10..+10 clamped, filled out from the centre line.
   const gc = Math.max(-10, Math.min(10, L.gap));
@@ -549,17 +572,17 @@ function last10Block(g){
     <div class="statgrid">
       <div class="statcard"><div class="lab">${esc(g.away)} scoring / allowed (last 10)</div><div class="val">${a.ppg} / ${a.opp}</div><div class="sub2">avg total ${a.last10_avg}</div></div>
       <div class="statcard"><div class="lab">${esc(g.home)} scoring / allowed (last 10)</div><div class="val">${h.ppg} / ${h.opp}</div><div class="sub2">avg total ${h.last10_avg}</div></div>
-      <div class="statcard"><div class="lab">Combined last-10 avg total</div><div class="val">${L.combined_last10_avg}</div><div class="sub2">${L.combined_over} of 20 went Over ${g.total}</div>
+      <div class="statcard"><div class="lab">Combined last-10 avg total</div><div class="val">${L.combined_last10_avg}</div><div class="sub2">${L.combined_over} of ${L.combined_n10||((h.games||h.last10_totals.length)+(a.games||a.last10_totals.length))} went Over ${g.total}</div>
         <div class="bar"><div class="barfill ${barCls}" style="width:${overPct}%"></div></div>
         <div class="sub2">${overPct}% Over at this line</div></div>
       <div class="statcard"><div class="lab">Projection vs total ${g.total}</div><div class="val">${L.projection}</div><div class="sub2">gap ${L.gap>=0?"+":""}${L.gap} pts</div>
         <div class="gapbar"><div class="mid"></div><div class="fill${L.gap<0?" neg":""}" style="${gapStyle}"></div></div>
         <div class="sub2">−10 &nbsp;·&nbsp; 0 &nbsp;·&nbsp; +10</div></div>
     </div>
-    <div class="kv"><span>${esc(g.away)} — last 10 totals</span><b>${a.last10_totals.join(", ")}</b></div>
-    <div class="kv"><span>${esc(g.home)} — last 10 totals</span><b>${h.last10_totals.join(", ")}</b></div>
-    <div class="kv"><span>Unders — how many went Under this line</span><b>Last 10: ${L.combined_under!=null? L.combined_under+" of 20":"not loaded"} · Last 20: ${L.combined_under20!=null && L.combined_n20? L.combined_under20+" of "+L.combined_n20:"not loaded"}</b></div>
-    <div class="kv"><span>Overs — how many went Over this line</span><b>Last 10: ${L.combined_over} of 20 · Last 20: ${L.combined_over20!=null && L.combined_n20? L.combined_over20+" of "+L.combined_n20:"not loaded"}</b></div>
+    <div class="kv"><span>${esc(g.away)} — last ${a.games||a.last10_totals.length} totals</span><b>${a.last10_totals.join(", ")}</b></div>
+    <div class="kv"><span>${esc(g.home)} — last ${h.games||h.last10_totals.length} totals</span><b>${h.last10_totals.join(", ")}</b></div>
+    <div class="kv"><span>Unders — how many went Under this line</span><b>Last ${L.combined_n10||((h.games||h.last10_totals.length)+(a.games||a.last10_totals.length))}: ${L.combined_under!=null? L.combined_under+" of "+(L.combined_n10||((h.games||h.last10_totals.length)+(a.games||a.last10_totals.length))):"not loaded"} · Last 20: ${L.combined_under20!=null && L.combined_n20? L.combined_under20+" of "+L.combined_n20:"not loaded"}</b></div>
+    <div class="kv"><span>Overs — how many went Over this line</span><b>Last ${L.combined_n10||((h.games||h.last10_totals.length)+(a.games||a.last10_totals.length))}: ${L.combined_over} of ${L.combined_n10||((h.games||h.last10_totals.length)+(a.games||a.last10_totals.length))} · Last 20: ${L.combined_over20!=null && L.combined_n20? L.combined_over20+" of "+L.combined_n20:"not loaded"}</b></div>
     ${g.dk && g.dk.under && g.dk.under.close && g.dk.under.close.odds!=null? `<div class="kv"><span>Under leg — DraftKings price</span><b>Under ${g.total} at ${g.dk.under.close.odds} (American odds)</b></div>` : `<div class="small muted">Under price: DraftKings Under odds not loaded for this game.</div>`}
     <div class="lean ${leanCls}">${esc(L.lean_label)} — gap ${L.gap>=0?"+":""}${L.gap} points. Lean only at 3+, safer at 5+.</div>
   </div>`;
@@ -605,8 +628,8 @@ function h2hBlock(g){
   } else if(w.forecast_note){ wxLine = esc(w.forecast_note); }
   else { wxLine = "Weather not loaded."; }
   const restBits = [];
-  if(r.home_rest_days!=null) restBits.push(`${esc(g.home)}: ${r.home_rest_days===0?"played today":r.home_rest_days===1?"played yesterday (back-to-back)":r.home_rest_days+" days rest"}`);
-  if(r.away_rest_days!=null) restBits.push(`${esc(g.away)}: ${r.away_rest_days===0?"played today":r.away_rest_days===1?"played yesterday (back-to-back)":r.away_rest_days+" days rest"}`);
+  if(r.home_rest_days!=null) restBits.push(`${esc(g.home)}: ${r.home_rest_days>60?"no recent game":r.home_rest_days===0?"played today":r.home_rest_days===1?"played yesterday (back-to-back)":r.home_rest_days+" days rest"}`);
+  if(r.away_rest_days!=null) restBits.push(`${esc(g.away)}: ${r.away_rest_days>60?"no recent game":r.away_rest_days===0?"played today":r.away_rest_days===1?"played yesterday (back-to-back)":r.away_rest_days+" days rest"}`);
   env = `<div class="kv"><span>Venue</span><b>${venueLine}</b></div>
     <div class="kv"><span>Altitude</span><b>${esc(altLine)}</b></div>
     <div class="small muted">${wxLine}</div>
@@ -664,7 +687,8 @@ function travelBlock(g){
     const bits = [];
     bits.push(`${x.games_last_4_days} game${x.games_last_4_days===1?"":"s"} in the last 4 nights`);
     bits.push(x.road_streak>=1? `on a ${x.road_streak}-game road streak` : "at home");
-    if(x.miles_last_3_moves!=null) bits.push(`~${x.miles_last_3_moves.toLocaleString()} miles over the last 3 venue moves`);
+    if(x.miles_last_3_moves!=null && x.miles_last_3_moves<=6000) bits.push(`~${x.miles_last_3_moves.toLocaleString()} miles over the last 3 venue moves`);
+    else if(x.miles_last_3_moves!=null) bits.push(`travel miles not loaded`);
     if(x.tz_changes) bits.push(`${x.tz_changes} time-zone change${x.tz_changes===1?"":"s"}`);
     if(x.rest_days!=null) bits.push(x.rest_days<=1? "played yesterday — back-to-back" : x.rest_days+" days rest");
     const flag = x.fatigued? ' · <span class="lean under">Possibly fatigued — a consideration, not a guaranteed edge.</span>'
@@ -720,8 +744,8 @@ function disappointsBlock(g){
   }
   if(!lines) lines = `<div class="small muted">No disappointment data for these teams from the last 10 — wins are not loaded for this game.</div>`;
   return `<div class="h2h"><h4>Always disappoints?</h4>
-  <div class="small muted" data-coach="${esc(g.home_id||"")}">Coach: loading…</div>
-  <div class="small muted" data-coach="${esc(g.away_id||"")}">Coach: loading…</div>
+  <div class="small muted" data-coach="${esc(coachKey(g.sport_path, g.home_id))}">Coach: loading…</div>
+  <div class="small muted" data-coach="${esc(coachKey(g.sport_path, g.away_id))}">Coach: loading…</div>
   ${lines}
   <div class="small muted">Record vs the spread is not in ESPN's public feed for past games, so no ATS claim is made here — a team is only flagged when its real last-10 wins (or a player's real under-the-line count on a leg card) show it. Primetime splits are not in the feed either. Player and QB vs-the-line counts live on the leg cards in Scanner, where the player's game-by-game numbers are shown.</div></div>`;
 }
@@ -810,6 +834,16 @@ function renderOverUnders(){
   loadMissingH2H(list);
   loadMissingSources(list);
   loadMissingCoaches(list);
+  // 10-second H2H timeout (defect #3): any Best-Guess card whose
+  // head-to-head has still not resolved 10s after render stops
+  // saying "loading…" and shows "Head-to-head not loaded" instead.
+  // (If the fetch does land later, loadMissingH2H still sets g.h2h
+  // and re-renders Best Guesses with the real numbers.)
+  setTimeout(()=>{
+    let changed = false;
+    for(const g of list){ if(!g.h2h && !g.h2h_note && !g._h2hFailed){ g._h2hFailed = true; changed = true; } }
+    if(changed){ try{ bestGuessCards(); }catch(e){} }
+  }, 10000);
   try{ bestGuessCards(); renderRecommended(); }catch(e){}
 }
 /* Game summaries (injuries + season series) from ESPN, cached per
@@ -820,8 +854,7 @@ async function fetchSummary(eventId, sportPath){
   const path = {"NBA":"basketball/nba","NHL":"hockey/nhl","NFL":"football/nfl","College Basketball":"basketball/mens-college-basketball","College Football":"football/college-football"}[sportPath] || sportPath;
   let out = null;
   try{
-    const r = await fetch(`https://site.api.espn.com/apis/site/v2/sports/${path}/summary?event=${eventId}`);
-    if(!r.ok) throw new Error("HTTP "+r.status);
+    const r = await fetchWithTimeout(`https://site.api.espn.com/apis/site/v2/sports/${path}/summary?event=${eventId}`, 12000);
     const d = await r.json();
     const injuries = [];
     for(const ti of d.injuries||[]){
@@ -853,25 +886,42 @@ async function loadMissingSources(list){
   await Promise.all([worker(),worker(),worker(),worker(),worker(),worker()]);
 }
 async function loadMissingCoaches(list){
+  // Dec 9 defect #1/#2: coaches were fetched SEQUENTIALLY with no
+  // timeout, so one slow roster fetch stalled every coach after it
+  // (Pacers, 76ers, Suns, Warriors stuck on "loading…" for 30+s),
+  // and the cache/slots were keyed by bare team id, so teams that
+  // share an id across sports got each other's coach. Fixed: fetch
+  // in parallel, 10s timeout each, cache + slots keyed by
+  // sport|team-id, and any coach still unresolved after 10s shows
+  // "Coach not loaded" instead of loading forever.
   if(state.coachCache===undefined) state.coachCache = {};
-  const teams = [];
+  const teams = new Map();
   for(const g of list||[]){
-    for(const [tid, name] of [[g.home_id, g.home],[g.away_id, g.away]]){
-      if(tid && state.coachCache[tid]===undefined) teams.push([tid, name, g.sport_path]);
+    for(const tid of [g.home_id, g.away_id]){
+      if(!tid || !g.sport_path) continue;
+      const k = coachKey(g.sport_path, tid);
+      if(state.coachCache[k]===undefined && !teams.has(k)) teams.set(k, [g.sport_path, tid]);
     }
   }
-  for(const [tid, name, sp] of teams){
-    try{
-      const r = await fetch(`https://site.api.espn.com/apis/site/v2/sports/${sp}/teams/${tid}/roster`);
-      if(!r.ok) throw new Error("HTTP "+r.status);
-      const d = await r.json();
-      const c = (d.coach||[])[0];
-      state.coachCache[tid] = c? (c.firstName+" "+c.lastName) : null;
-    }catch(e){ state.coachCache[tid] = null; }
-    document.querySelectorAll(`[data-coach="${CSS.escape(String(tid))}"]`).forEach(el=>{
-      el.textContent = "Coach: " + (state.coachCache[tid] || "No coach data in the ESPN feed for this team.");
+  const paint = (k)=>{
+    document.querySelectorAll(`[data-coach="${CSS.escape(k)}"]`).forEach(el=>{
+      el.textContent = "Coach: " + (state.coachCache[k] || "Coach not loaded");
     });
-  }
+  };
+  await Promise.all([...teams.entries()].map(async ([k, [sp, tid]])=>{
+    try{
+      const r = await fetchWithTimeout(`https://site.api.espn.com/apis/site/v2/sports/${sp}/teams/${tid}/roster`, 10000);
+      const d = await r.json();
+      const c = Array.isArray(d.coach) ? d.coach[0] : (d.coach || null);
+      state.coachCache[k] = (c && c.firstName && c.lastName) ? (c.firstName+" "+c.lastName) : null;
+    }catch(e){ state.coachCache[k] = null; }
+    paint(k);
+  }));
+  // Safety net: anything still saying "loading…" after this point
+  // (e.g. a slot rendered after this run) gets a plain fallback.
+  document.querySelectorAll('[data-coach]').forEach(el=>{
+    if(el.textContent.includes("loading")) el.textContent = "Coach not loaded";
+  });
 }
 /* Last-10, loaded automatically on render for any game that does not
    already carry it from totals.json. No tap needed. Cached per team. */
@@ -887,9 +937,11 @@ async function loadMissingLast10(list){
       const gap = Math.round((proj - g.total)*10)/10;
       const lean = gap>=5? ["Over — safer lean","Over"] : gap>=3? ["Over lean","Over"] : gap<=-5? ["Under — safer lean","Under"] : gap<=-3? ["Under lean","Under"] : ["Pass — no lean","Pass"];
       const homeOver = h.last10.filter(t=>t>g.total).length, awayOver = a.last10.filter(t=>t>g.total).length;
-      g.last10 = {home:{...h, last10_totals:h.last10, last10_avg: Math.round(h.last10.reduce((s,v)=>s+v,0)/h.last10.length*10)/10},
-                  away:{...a, last10_totals:a.last10, last10_avg: Math.round(a.last10.reduce((s,v)=>s+v,0)/a.last10.length*10)/10},
+      g.last10 = {home:{...h, games:h.last10.length, last10_totals:h.last10, last10_avg: Math.round(h.last10.reduce((s,v)=>s+v,0)/h.last10.length*10)/10},
+                  away:{...a, games:a.last10.length, last10_totals:a.last10, last10_avg: Math.round(a.last10.reduce((s,v)=>s+v,0)/a.last10.length*10)/10},
                   home_over: homeOver, away_over: awayOver, combined_over: homeOver+awayOver,
+                  combined_n10: h.last10.length + a.last10.length,
+                  combined_under: (h.last10.length + a.last10.length) - (homeOver+awayOver),
                   combined_last10_avg: Math.round(((h.last10.reduce((s,v)=>s+v,0)/h.last10.length + a.last10.reduce((s,v)=>s+v,0)/a.last10.length)/2)*10)/10,
                   projection: proj, gap, lean: lean[1], lean_label: lean[0]};
       // Re-render just this card's research block by re-rendering the list
@@ -909,8 +961,7 @@ async function teamScheduleCached(sportPath, teamId){
   if(state.schedCache[key]!==undefined) return state.schedCache[key];
   const out = [];
   try{
-    const r = await fetch(`https://site.api.espn.com/apis/site/v2/sports/${sportPath}/teams/${teamId}/schedule`);
-    if(!r.ok) throw new Error("HTTP "+r.status);
+    const r = await fetchWithTimeout(`https://site.api.espn.com/apis/site/v2/sports/${sportPath}/teams/${teamId}/schedule`, 12000);
     const data = await r.json();
     for(const ev of data.events||[]){
       try{
@@ -918,7 +969,7 @@ async function teamScheduleCached(sportPath, teamId){
         const me=comp.competitors.find(c=>String(c.team.id)===String(teamId));
         const opp=comp.competitors.find(c=>String(c.team.id)!==String(teamId));
         const scored=scoreVal(me&&me.score), allowed=scoreVal(opp&&opp.score);
-        if(!me||!opp||scored==null||allowed==null) continue;
+        if(!me||!opp||scored==null||allowed==null||scored<=0||allowed<=0) continue; // a 0 is not a real game total
         const _v = (comp.venue||{}); const _va = (_v.address||{});
         out.push({id:ev.id, date:ev.date, scored, allowed, total:scored+allowed,
           opponent_id:String(opp.team.id), at_home: me.homeAway==="home", winner: me.winner,
@@ -930,40 +981,59 @@ async function teamScheduleCached(sportPath, teamId){
   state.schedCache[key] = out; return out;
 }
 async function loadMissingH2H(list){
-  for(const g of list||[]){
-    if(g.h2h || g.h2h_note || !g.sport_path || !g.home_id || !g.away_id) continue;
-    if(g.sport_path.startsWith("soccer/") && false) continue;
-    const slot = document.querySelector(`[data-h2h="${CSS.escape(String(g.id))}"]`);
-    if(!slot) continue;
-    try{
-      const homeSched = await teamScheduleCached(g.sport_path, g.home_id);
-      const meetings = homeSched.filter(e=>e.opponent_id===String(g.away_id)).slice(0,5);
-      if(!meetings.length){ slot.textContent = "No recent meeting found in the last two seasons — no rivalry read, no edge from head-to-head."; continue; }
-      const last5 = meetings.map(e=>{
-        const hs = e.at_home? e.scored : e.allowed, as_ = e.at_home? e.allowed : e.scored;
-        const tot = hs+as_;
-        return {date:e.date, home_score:hs, away_score:as_, total:tot,
-          winner: hs>as_? g.home : as_>hs? g.away : "Tie",
-          vs_today_total: g.total!=null? (tot>g.total?"Over":tot<g.total?"Under":"Push") : null};
-      });
-      const homeWins = last5.filter(m=>m.winner===g.home).length;
-      const awayWins = last5.filter(m=>m.winner===g.away).length;
-      const avgTotal = Math.round(last5.reduce((s,m)=>s+m.total,0)/last5.length*10)/10;
-      const overCt = g.total!=null? last5.filter(m=>m.vs_today_total==="Over").length : null;
-      const take = `${g.away} won ${awayWins} of the last ${last5.length}, ${g.home} won ${homeWins}.` +
-        (overCt!=null? ` Totals went Over today's line in ${overCt} of ${last5.length} (avg total ${avgTotal} vs today's line ${g.total}).` : "") +
-        ` No clear rivalry edge unless a team scores well below its usual average in these meetings — check the averages on the card.`;
-      g.h2h = {meetings: meetings.length, rivalry: meetings.length>=5? "Frequent opponents — "+meetings.length+" meetings found in this season's schedules." : "Have met "+meetings.length+" time(s) in this season's schedules.",
-        last5, home_wins: homeWins, away_wins: awayWins,
-        home_h2h_avg: Math.round(last5.reduce((s,m)=>s+m.home_score,0)/last5.length*10)/10,
-        away_h2h_avg: Math.round(last5.reduce((s,m)=>s+m.away_score,0)/last5.length*10)/10,
-        avg_total: avgTotal, over_vs_today: overCt,
-        home_under: {diff:null, underperforms:false, overperforms:false},
-        away_under: {diff:null, underperforms:false, overperforms:false}, take};
-      slot.outerHTML = h2hBlock(g);
-    }catch(e){ slot.textContent = "Head-to-head not loaded."; }
+  // Dec 9 defect #3: this ran SEQUENTIALLY, one slow schedule fetch
+  // after another, and Best Guesses rendered "head-to-head loading…"
+  // once and never refreshed — so #1/#2 stayed stuck. Fixed: 4
+  // concurrent workers, 10s timeouts inside teamScheduleCached, a
+  // _h2hFailed flag on every game that cannot resolve, and a
+  // Best-Guesses re-render after each resolution.
+  const queue = (list||[]).filter(g=>!g.h2h && !g.h2h_note && g.sport_path && g.home_id && g.away_id);
+  let i = 0;
+  async function worker(){
+    while(i < queue.length){
+      const g = queue[i++];
+      const slot = document.querySelector(`[data-h2h="${CSS.escape(String(g.id))}"]`);
+      const fail = (msg)=>{
+        g._h2hFailed = true;
+        if(slot) slot.textContent = msg || "Head-to-head not loaded.";
+        try{ bestGuessCards(); }catch(e){}
+      };
+      try{
+        const homeSched = await teamScheduleCached(g.sport_path, g.home_id);
+        const meetings = homeSched.filter(e=>e.opponent_id===String(g.away_id)).slice(0,5);
+        if(!meetings.length){ g.h2h_note = "No recent meeting found in the last two seasons — no rivalry read, no edge from head-to-head."; if(slot) slot.textContent = g.h2h_note; try{ bestGuessCards(); }catch(e){} continue; }
+        const last5 = meetings.map(e=>{
+          const hs = e.at_home? e.scored : e.allowed, as_ = e.at_home? e.allowed : e.scored;
+          const tot = hs+as_;
+          return {date:e.date, home_score:hs, away_score:as_, total:tot,
+            winner: hs>as_? g.home : as_>hs? g.away : "Tie",
+            vs_today_total: g.total!=null? (tot>g.total?"Over":tot<g.total?"Under":"Push") : null};
+        });
+        const homeWins = last5.filter(m=>m.winner===g.home).length;
+        const awayWins = last5.filter(m=>m.winner===g.away).length;
+        const avgTotal = Math.round(last5.reduce((s,m)=>s+m.total,0)/last5.length*10)/10;
+        const overCt = g.total!=null? last5.filter(m=>m.vs_today_total==="Over").length : null;
+        const take = `${g.away} won ${awayWins} of the last ${last5.length}, ${g.home} won ${homeWins}.` +
+          (overCt!=null? ` Totals went Over today's line in ${overCt} of ${last5.length} (avg total ${avgTotal} vs today's line ${g.total}).` : "") +
+          ` No clear rivalry edge unless a team scores well below its usual average in these meetings — check the averages on the card.`;
+        g.h2h = {meetings: meetings.length, rivalry: meetings.length>=5? "Frequent opponents — "+meetings.length+" meetings found in this season's schedules." : "Have met "+meetings.length+" time(s) in this season's schedules.",
+          last5, home_wins: homeWins, away_wins: awayWins,
+          home_h2h_avg: Math.round(last5.reduce((s,m)=>s+m.home_score,0)/last5.length*10)/10,
+          away_h2h_avg: Math.round(last5.reduce((s,m)=>s+m.away_score,0)/last5.length*10)/10,
+          avg_total: avgTotal, over_vs_today: overCt,
+          home_under: {diff:null, underperforms:false, overperforms:false},
+          away_under: {diff:null, underperforms:false, overperforms:false}, take};
+        if(slot) slot.outerHTML = h2hBlock(g);
+        try{ bestGuessCards(); }catch(e){}
+      }catch(e){ fail("Head-to-head not loaded."); }
+    }
   }
+  await Promise.all([worker(),worker(),worker(),worker()]);
+  // Safety net: any Best-Guess card still showing the loading text
+  // after this run gets the plain fallback on the next render.
+  try{ bestGuessCards(); }catch(e){}
 }
+
 async function teamHistoryCached(sportPath, teamId){
   const key = sportPath+"/"+teamId;
   if(state.last10Cache[key]!==undefined) return state.last10Cache[key];
@@ -971,8 +1041,7 @@ async function teamHistoryCached(sportPath, teamId){
   state.last10Cache[key] = h; return h;
 }
 async function teamHistory(sportPath, teamId){
-  const r = await fetch(`https://site.api.espn.com/apis/site/v2/sports/${sportPath}/teams/${teamId}/schedule`);
-  if(!r.ok) throw new Error("HTTP "+r.status);
+  const r = await fetchWithTimeout(`https://site.api.espn.com/apis/site/v2/sports/${sportPath}/teams/${teamId}/schedule`, 12000);
   const data = await r.json();
   const completed=[];
   for(const ev of data.events||[]){
@@ -981,7 +1050,7 @@ async function teamHistory(sportPath, teamId){
       const me=comp.competitors.find(c=>String(c.team.id)===String(teamId));
       const opp=comp.competitors.find(c=>String(c.team.id)!==String(teamId));
       const scored=scoreVal(me&&me.score), allowed=scoreVal(opp&&opp.score);
-      if(!me||!opp||scored==null||allowed==null) continue;
+      if(!me||!opp||scored==null||allowed==null||scored<=0||allowed<=0) continue; // a 0 is not a real game total
       completed.push({date:ev.date, scored, allowed, total:scored+allowed});
     }catch(e){}
   }
@@ -1005,7 +1074,7 @@ function bestGuessCards(){
     const L=g.last10;
     return `<div class="card"><b>#${i+1} Best guess — ${esc(g.away)} @ ${esc(g.home)}</b> · ${esc(g.league)} · ${fmtTime(g.date)} Denver<br>
     <span class="lean ${L.lean==="Over"?"over":L.lean==="Under"?"under":"pass"}">${esc(L.lean_label)}</span> — total ${g.total}, projection ${L.projection}, gap ${L.gap>=0?"+":""}${L.gap} pts.<br>
-    <span class="small muted">Why: ${L.combined_over} of 20 went Over in the last 10 per team; ${L.combined_under!=null? L.combined_under+" of 20 went Under":""}; ${g.h2h? esc(g.h2h.take) : "head-to-head loading…"}</span><br>
+    <span class="small muted">Why: ${L.combined_over} of ${L.combined_n10||20} went Over in the last 10 per team; ${L.combined_under!=null? L.combined_under+" of "+(L.combined_n10||20)+" went Under":""}; ${g.h2h? esc(g.h2h.take) : g.h2h_note? esc(g.h2h_note) : g._h2hFailed? "Head-to-head not loaded" : "head-to-head loading…"}</span><br>
     <button type="button" class="chip" data-add-total="${esc(g.id)}" data-side="${L.lean==="Under"?"under":"over"}">Add ${L.lean==="Under"?"Under":"Over"} ${g.total} to combo</button></div>`;
   }).join("");
   document.querySelectorAll("[data-add-total]").forEach(b=>b.addEventListener("click", ()=>addTotalLeg(b.dataset.addTotal, b.dataset.side)));
@@ -1025,7 +1094,7 @@ function renderRecommended(){
     return `<div class="card"><b>#${i+1} ${esc(g.away)} @ ${esc(g.home)}</b> · ${esc(g.league)} · ${fmtTime(g.date)} Denver<br>
     <span class="lean ${L.lean==="Over"?"over":L.lean==="Under"?"under":"pass"}">${esc(L.lean_label)}</span> — total ${g.total} · projection ${L.projection} · gap ${L.gap>=0?"+":""}${L.gap}${dk.steam? ' · <span class="lean over">STEAM</span>':""}<br>
     <span class="small muted">${esc(dkLine)}</span><br>
-    <span class="small muted">Last 10: ${L.combined_over} of 20 Over · ${L.combined_under!=null? L.combined_under+" of 20 Under":"Under count not loaded"} — Last 20: ${L.combined_over20!=null? L.combined_over20+" of "+L.combined_n20+" Over · "+L.combined_under20+" of "+L.combined_n20+" Under":"not loaded"}</span><br>
+    <span class="small muted">Last ${L.combined_n10||20}: ${L.combined_over} of ${L.combined_n10||20} Over · ${L.combined_under!=null? L.combined_under+" of "+(L.combined_n10||20)+" Under":"Under count not loaded"} — Last 20: ${L.combined_over20!=null? L.combined_over20+" of "+L.combined_n20+" Over · "+L.combined_under20+" of "+L.combined_n20+" Under":"not loaded"}</span><br>
     <button type="button" class="chip" data-add-total="${esc(g.id)}" data-side="over">Add Over ${g.total}</button>
     <button type="button" class="chip" data-add-total="${esc(g.id)}" data-side="under">Add Under ${g.total}</button></div>`;
   }).join("");
@@ -1076,28 +1145,69 @@ function lineNumber(lineLabel){
   const m = String(lineLabel||"").match(/([0-9]+(?:\.[0-9]+)?)\s*\+/);
   return m? parseFloat(m[1]) : null;
 }
+function normName(x){
+  return String(x||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")
+    .replace(/\b(jr|sr|ii|iii|iv)\b/g,"").replace(/[^a-z ]/g," ").replace(/\s+/g," ").trim();
+}
+function rosterAthletes(d){
+  // ESPN roster athletes are usually a flat list, but some
+  // endpoints group them by position ({position, items:[...]}).
+  const out = [];
+  for(const a of d.athletes||[]){
+    if(Array.isArray(a.items)) out.push(...a.items);
+    else out.push(a);
+  }
+  return out;
+}
 async function resolvePlayerId(name, sportPath, homeId, awayId){
   if(state.playerIdCache===undefined) state.playerIdCache = {};
   const key = name+"|"+sportPath;
   if(state.playerIdCache[key]!==undefined) return state.playerIdCache[key];
   let found = null;
-  const last = name.trim().split(/\s+/).pop().toLowerCase();
+  const want = normName(name);
+  const wantLast = want.split(" ").pop();
+  const wantFirst = want.split(" ")[0]||"";
   for(const tid of [homeId, awayId]){
     if(!tid || found) break;
     try{
-      const r = await fetch(`https://site.api.espn.com/apis/site/v2/sports/${sportPath}/teams/${tid}/roster`);
-      if(!r.ok) continue;
+      const r = await fetchWithTimeout(`https://site.api.espn.com/apis/site/v2/sports/${sportPath}/teams/${tid}/roster`, 10000);
       const d = await r.json();
-      for(const a of d.athletes||[]){
-        const full = (a.fullName||a.displayName||"").toLowerCase();
-        if(full===name.toLowerCase() || full.endsWith(" "+last) && full.split(" ")[0][0]===name.trim()[0].toLowerCase()){
-          found = {id:String(a.id), teamId:String(tid), position:(a.position||{}).abbreviation||""};
+      for(const a of rosterAthletes(d)){
+        const full = normName(a.fullName||a.displayName||"");
+        if(full===want || (full.endsWith(" "+wantLast) && full.split(" ")[0].startsWith(wantFirst[0]||""))){
+          found = {id:String(a.id), teamId:String(tid), position:(a.position&&a.position.abbreviation)||""};
           break;
         }
       }
     }catch(e){}
   }
   state.playerIdCache[key] = found; return found;
+}
+/* Fallback when the roster lookup fails: find the player by NAME in
+   the boxscores of the team's last few completed games. This is how
+   a player who is no longer on the current roster (traded, waived,
+   or out — e.g. Ayo Dosunmu / Ja Morant in the live ESPN feed)
+   can still have his recent game-by-game numbers resolved. */
+async function resolvePlayerIdFromBoxscores(name, sportPath, teamId){
+  const want = normName(name);
+  const sched = await teamScheduleCached(sportPath, teamId);
+  for(const ev of sched.slice(0,5)){
+    const s = await fetchSummary(ev.id, sportPath);
+    if(!s || !s.raw) continue;
+    try{
+      for(const grp of (s.raw.boxscore||{}).players||[]){
+        for(const block of grp.statistics||[]){
+          for(const a of block.athletes||[]){
+            const ath = a.athlete||{};
+            if(normName(ath.displayName||ath.fullName||"")===want){
+              return {id:String(ath.id), teamId:String(teamId), position:""};
+            }
+          }
+        }
+      }
+    }catch(e){}
+  }
+  return null;
 }
 function extractPlayerStat(summary, athleteId, statMatch){
   // boxscore.players: [{team, statistics:[{names, keys, athletes:[{athlete:{id}, stats:[...]}]}]}]
@@ -1128,8 +1238,18 @@ async function playerHistory(leg, game){
   state.playerCache[key] = out;
   try{
     if(!game || !game.sport_path){ out.error = "No game found for this leg — player history not loaded."; return out; }
-    const who = await resolvePlayerId(leg.player, game.sport_path, game.home_id, game.away_id);
-    if(!who){ out.error = "Player not found on either team's ESPN roster — history not loaded."; return out; }
+    let who = await resolvePlayerId(leg.player, game.sport_path, game.home_id, game.away_id);
+    if(!who){
+      // Roster miss is not the end: the player may have been traded
+      // / waived / be out, yet still have recent boxscores. Try to
+      // find him by name in each team's recent boxscores.
+      for(const tid of [game.home_id, game.away_id]){
+        if(!tid) continue;
+        who = await resolvePlayerIdFromBoxscores(leg.player, game.sport_path, tid);
+        if(who) break;
+      }
+    }
+    if(!who){ out.error = leg.player+" is not on either team's current ESPN roster, and no recent boxscore lists him — history not loaded."; return out; }
     out.athleteId = who.id; out.position = who.position;
     const sched = await teamScheduleCached(game.sport_path, who.teamId);
     const ids = sched.slice(0,20).map(e=>e.id).filter(Boolean);
@@ -1155,7 +1275,18 @@ async function loadPlayerHistory(legs, games){
     const slot = document.querySelector(`[data-player="${CSS.escape(String(leg.ticker||leg.player))}"]`);
     if(!slot) continue;
     const line = lineNumber(leg.line_label);
-    const game = (games||[]).find(g=> (leg.game||"") && g.home && g.away && (leg.game.toLowerCase().includes(g.home.toLowerCase().split(" ").pop()) || leg.game.toLowerCase().includes(g.away.toLowerCase().split(" ").pop())));
+    let game = (games||[]).find(g=> (leg.game||"") && g.home && g.away && (leg.game.toLowerCase().includes(g.home.toLowerCase()) || leg.game.toLowerCase().includes(g.away.toLowerCase())));
+    if(!game) game = (games||[]).find(g=> (leg.game||"") && g.home && g.away && (leg.game.toLowerCase().includes(g.home.toLowerCase().split(" ").pop()) || leg.game.toLowerCase().includes(g.away.toLowerCase().split(" ").pop())));
+    if(!game){
+      // Last resort: the leg's league alone is enough to run the
+      // roster/boxscore lookup — the player is resolved by name,
+      // not by the game, so history can still load.
+      const sp = {"NBA":"basketball/nba","NHL":"hockey/nhl","NFL":"football/nfl","College Basketball":"basketball/mens-college-basketball","College Football":"football/college-football"}[leg.league];
+      if(sp){
+        const any = (games||[]).find(g=>g.sport_path===sp && g.home_id && g.away_id);
+        if(any) game = any;
+      }
+    }
     const h = await playerHistory(leg, game);
     const q = encodeURIComponent(leg.player+" last 10 games "+(statKeyFor(leg.line_label).label)+" stats");
     if(h.error || !h.values.length){
