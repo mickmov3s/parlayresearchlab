@@ -1,10 +1,10 @@
 {
-  "generated_at_utc": "2026-12-10T07:12:04.471445+00:00",
+  "generated_at_utc": "2026-12-10T17:20:05.254573+00:00",
   "live_available": true,
   "kalshi": {
     "live_available": true,
-    "last_tried_utc": "2026-12-10T07:12:04.471445+00:00",
-    "open_markets_returned": 1147,
+    "last_tried_utc": "2026-12-10T17:20:05.254573+00:00",
+    "open_markets_returned": 1595,
     "series_fetched": [
       "KXNBAPTS",
       "KXNHLPTS",
@@ -30,17 +30,17 @@
     ],
     "series_stats": {
       "KXNBAPTS": {
-        "markets_fetched": 601,
-        "for_todays_games": 357,
-        "priced_in_formula_range": 261,
-        "distinct_players": 101,
+        "markets_fetched": 618,
+        "for_todays_games": 366,
+        "priced_in_formula_range": 265,
+        "distinct_players": 102,
         "error": null
       },
       "KXNHLPTS": {
-        "markets_fetched": 0,
-        "for_todays_games": 0,
-        "priced_in_formula_range": 0,
-        "distinct_players": 0,
+        "markets_fetched": 431,
+        "for_todays_games": 414,
+        "priced_in_formula_range": 170,
+        "distinct_players": 170,
         "error": null
       },
       "KXNFLPASSCOMP": {
@@ -358,14 +358,26 @@
   ],
   "top_legs": [
     {
-      "player": "Ja Morant",
+      "player": "Kevin Durant",
       "league": "NBA",
       "stat": "points",
       "line": 10,
       "line_label": "10+ points",
-      "game": "Portland Trail Blazers @ Dallas Mavericks",
-      "ticker": "KXNBAPTS-26DEC10PORDAL-PORJMORANT1-10",
-      "kalshi_yes_ask_cents": 93,
+      "game": "Houston Rockets @ LA Clippers",
+      "ticker": "KXNBAPTS-26DEC10HOULAC-HOUKDURANT7-10",
+      "kalshi_yes_ask_cents": 94,
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "player": "Connor McDavid",
+      "league": "NHL",
+      "stat": "points",
+      "line": 1,
+      "line_label": "1+ points",
+      "game": "Edmonton Oilers @ Buffalo Sabres",
+      "ticker": "KXNHLPTS-26DEC10EDMBUF-EDMCMCDAVID97-1",
+      "kalshi_yes_ask_cents": 80,
       "price_source": "yes_ask",
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     },
@@ -377,7 +389,19 @@
       "line_label": "10+ points",
       "game": "Houston Rockets @ LA Clippers",
       "ticker": "KXNBAPTS-26DEC10HOULAC-LACBINGRAMSF-10",
-      "kalshi_yes_ask_cents": 92,
+      "kalshi_yes_ask_cents": 93,
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "player": "Leon Draisaitl",
+      "league": "NHL",
+      "stat": "points",
+      "line": 1,
+      "line_label": "1+ points",
+      "game": "Edmonton Oilers @ Buffalo Sabres",
+      "ticker": "KXNHLPTS-26DEC10EDMBUF-EDMLDRAISAITL29-1",
+      "kalshi_yes_ask_cents": 75,
       "price_source": "yes_ask",
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     },
@@ -389,31 +413,7 @@
       "line_label": "10+ points",
       "game": "Chicago Bulls @ Orlando Magic",
       "ticker": "KXNBAPTS-26DEC10CHIORL-ORLDBANE3-10",
-      "kalshi_yes_ask_cents": 92,
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "player": "Jaden McDaniels",
-      "league": "NBA",
-      "stat": "points",
-      "line": 10,
-      "line_label": "10+ points",
-      "game": "Minnesota Timberwolves @ Sacramento Kings",
-      "ticker": "KXNBAPTS-26DEC10MINSAC-MINJMCDANIELS3-10",
-      "kalshi_yes_ask_cents": 92,
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "player": "Ayo Dosunmu",
-      "league": "NBA",
-      "stat": "points",
-      "line": 10,
-      "line_label": "10+ points",
-      "game": "Minnesota Timberwolves @ Sacramento Kings",
-      "ticker": "KXNBAPTS-26DEC10MINSAC-MINADOSUNMU13-10",
-      "kalshi_yes_ask_cents": 91,
+      "kalshi_yes_ask_cents": 93,
       "price_source": "yes_ask",
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     }
