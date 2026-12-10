@@ -46,12 +46,35 @@ Honesty rules, same as scan.py:
     guessed. The site shows this research by default; it also
     recomputes it in the browser if the feed is stale.
 
+Head-to-head / rivalry research (added Dec 9, 2026): every team
+game also carries game["h2h"] — the last 5 meetings between these
+two teams, taken from their real ESPN schedules (current season
+plus the previous season, deduped by event id), with final scores,
+who won, each meeting's total vs TODAY's posted line (labelled as
+such — the historic line is not known, so it is graded against
+today's line, never a guessed old line), the head-to-head record,
+each team's average points in those meetings vs its last-10
+scoring average (flagged plainly when a team underperforms in the
+rivalry), and a plain-words "Rivalry take". A "long history" label
+is used only when the two teams have met 10+ times across the two
+seasons in the schedules ESPN returns — never an invented
+all-time rivalry. Rest days / back-to-back come from each team's
+last completed game before this one. Venue (name, city, state,
+indoor/outdoor) comes from the ESPN event; weather (Open-Meteo,
+free, no key) and altitude (venue elevation from Open-Meteo
+geocoding) are included only for outdoor sports — indoor venues
+say so plainly, and if weather cannot load the game says
+"Weather not loaded". ESPN has no working head-to-head or injuries
+endpoint (both return {}), so injuries are never listed here —
+the site reminds you to check injuries and lineups first.
+
 Output: docs/totals.json (timestamps in UTC).
 """
 
 import json
 import math
 import urllib.error
+import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -114,7 +137,12 @@ def parse_event(event, league, sport_path=None):
     total = None
     odds_details = None
     odds_provider = None
+    dk = {}
     for odds in comp.get("odds") or []:
+        # ESPN sometimes returns a null entry in the odds list
+        # (seen on soccer scoreboards) — skip it, never crash the feed.
+        if not isinstance(odds, dict):
+            continue
         raw = odds.get("overUnder")
         if raw is None:
             continue
@@ -123,8 +151,51 @@ def parse_event(event, league, sport_path=None):
         except (TypeError, ValueError):
             continue
         odds_details = odds.get("details")
-        odds_provider = odds.get("provider", {}).get("name")
+        _prov = odds.get("provider") or {}
+        odds_provider = _prov.get("name") if isinstance(_prov, dict) else None
+        # DraftKings over/under prices + line movement. ESPN odds
+        # carry open and close for the total and for each side, e.g.
+        # total: {over: {close: {line: "o208.5", odds: "-106"},
+        #               open:  {line: "o206.5", odds: "-110"}}, ...}.
+        # A total that moved 1.0+ points since open is flagged as
+        # steam on the site. If open/close are missing, the fields
+        # stay null and the site says movement is not loaded.
+        _tot = odds.get("total") or {}
+        def _side(side):
+            s = _tot.get(side) or {}
+            def _one(which):
+                o = s.get(which) or {}
+                ln = o.get("line")
+                try:
+                    lv = float(str(ln).lstrip("ouOU")) if ln is not None else None
+                except (TypeError, ValueError):
+                    lv = None
+                try:
+                    od = int(o.get("odds")) if o.get("odds") is not None else None
+                except (TypeError, ValueError):
+                    od = None
+                return {"line": lv, "odds": od}
+            return {"close": _one("close"), "open": _one("open")}
+        dk = {"over": _side("over"), "under": _side("under")}
+        _oc = dk["over"]["close"]["line"]; _oo = dk["over"]["open"]["line"]
+        dk["open_total"] = _oo; dk["close_total"] = _oc
+        dk["total_move"] = (round(_oc - _oo, 1)
+                            if _oc is not None and _oo is not None else None)
+        dk["steam"] = bool(dk["total_move"] is not None
+                           and abs(dk["total_move"]) >= 1.0)
         break
+    # Venue: name / city / state / indoor flag, straight from ESPN.
+    # No latitude/longitude is published by ESPN, so weather looks
+    # the city up with Open-Meteo geocoding (see venue_weather).
+    _venue = comp.get("venue") or {}
+    _vaddr = _venue.get("address") or {}
+    venue = {
+        "name": _venue.get("fullName"),
+        "city": _vaddr.get("city"),
+        "state": _vaddr.get("state"),
+        "country": _vaddr.get("country"),
+        "indoor": _venue.get("indoor"),
+    }
     # Score may be a number, a string, or {"value": 103.0} (schedule
     # endpoints return the dict form). Scheduled games score 0.
     home_score = _score_value(home.get("score"))
@@ -145,11 +216,13 @@ def parse_event(event, league, sport_path=None):
         "status": status.get("name"),
         "status_detail": status.get("detail"),
         "clock": event.get("status", {}).get("displayClock"),
+        "venue": venue,
         "home_score": home_score,
         "away_score": away_score,
         "total": total,
         "odds_details": odds_details,
         "odds_provider": odds_provider,
+        "dk": dk,
         "buildable": status.get("name") == "STATUS_SCHEDULED",
     }
 
@@ -294,22 +367,35 @@ def _score_value(raw):
         return None
 
 
-def team_last10(sport_path, team_id, cache):
-    """Last 10 completed games for one team from its ESPN schedule.
+_SCHED_CACHE = {}
 
-    Returns {ppg, opp, last10_totals, last10_avg, games} or None if
-    no completed game could be read. Cached by (sport_path, team_id)
-    so a team appearing in several games is fetched once.
+
+def get_schedule_events(sport_path, team_id, cache=None, season=None):
+    """Completed games for one team from its ESPN schedule.
+
+    Returns a list (newest first) of {date, scored, allowed, total,
+    opponent_id, opponent_name, at_home, winner} for completed
+    games only — future games have no score and are skipped.
+    Cached by (sport_path, team_id, season). season is the ESPN
+    season year (e.g. 2026 for 2025-26); None means the current
+    season. ESPN's head-to-head / injuries endpoints return {},
+    so head-to-head is derived from these schedules instead.
     """
-    key = (sport_path, team_id)
-    if key in cache:
-        return cache[key]
-    result = None
+    # One shared cache for the whole run: last-10, head-to-head and
+    # travel all need the same schedules. The old run fetched each
+    # team's schedule twice (once for last-10, once for H2H) — that
+    # is why a run took 20+ minutes. Now every schedule is fetched
+    # at most once per (sport, team, season).
+    key = (sport_path, str(team_id), season)
+    if key in _SCHED_CACHE:
+        return _SCHED_CACHE[key]
+    completed = []
     try:
-        data = fetch_json(
-            f"https://site.api.espn.com/apis/site/v2/sports/"
-            f"{sport_path}/teams/{team_id}/schedule", timeout=20)
-        completed = []
+        url = (f"https://site.api.espn.com/apis/site/v2/sports/"
+               f"{sport_path}/teams/{team_id}/schedule")
+        if season:
+            url += f"?season={season}"
+        data = fetch_json(url, timeout=12)
         for event in data.get("events") or []:
             try:
                 comp = event["competitions"][0]
@@ -321,40 +407,372 @@ def team_last10(sport_path, team_id, cache):
                 allowed = _score_value(opp.get("score"))
                 if scored is None or allowed is None:
                     continue
+                _ev = comp.get("venue") or {}
+                _ea = _ev.get("address") or {}
                 completed.append({
+                    "id": event.get("id"),
                     "date": event.get("date"),
                     "scored": scored,
                     "allowed": allowed,
                     "total": scored + allowed,
+                    "opponent_id": str(opp["team"]["id"]),
+                    "opponent_name": opp["team"].get("displayName"),
+                    "at_home": me.get("homeAway") == "home",
+                    "winner": me.get("winner"),
+                    "venue_city": _ea.get("city"),
+                    "venue_state": _ea.get("state"),
                 })
             except (KeyError, IndexError, StopIteration, TypeError, ValueError):
                 continue
-        completed.sort(key=lambda c: c.get("date") or "", reverse=True)
-        last10 = completed[:10]
-        if last10:
-            avg = lambda xs: sum(xs) / len(xs)
-            result = {
-                "ppg": round(avg([c["scored"] for c in last10]), 1),
-                "opp": round(avg([c["allowed"] for c in last10]), 1),
-                "last10_totals": [c["total"] for c in last10],
-                "last10_avg": round(avg([c["total"] for c in last10]), 1),
-                "games": len(last10),
-            }
-            # NaN guard (Dec 9 bug): ESPN schedule scores come back as
-            # {"value": 103} dicts — parsing them as plain numbers used
-            # to give NaN averages/projections. If ANY number here is
-            # not finite, treat the whole history as not loaded.
-            nums = [result["ppg"], result["opp"], result["last10_avg"],
-                    *result["last10_totals"]]
-            if not all(isinstance(v, (int, float)) and math.isfinite(v)
-                       for v in nums):
-                print(f"Team history {sport_path}/{team_id}: non-finite "
-                      f"value in last-10, discarding")
-                result = None
-    except Exception as exc:  # history failure -> null, never invented
-        print(f"ESPN team history {sport_path}/{team_id} failed: {exc}")
-    cache[key] = result
+    except Exception as exc:  # history failure -> empty, never invented
+        print(f"ESPN team schedule {sport_path}/{team_id} "
+              f"season={season} failed: {exc}")
+    completed.sort(key=lambda c: c.get("date") or "", reverse=True)
+    _SCHED_CACHE[key] = completed
+    return completed
+
+
+def team_last10(sport_path, team_id, cache):
+    """Last 10 completed games for one team from its ESPN schedule.
+
+    Returns {ppg, opp, last10_totals, last10_avg, games} or None if
+    no completed game could be read. Cached by (sport_path, team_id)
+    so a team appearing in several games is fetched once.
+    """
+    completed = get_schedule_events(sport_path, team_id, cache)
+    last10 = completed[:10]
+    if not last10:
+        return None
+    avg = lambda xs: sum(xs) / len(xs)
+    last20 = completed[:20]
+    home_g = [c for c in last10 if c.get("at_home")]
+    away_g = [c for c in last10 if not c.get("at_home")]
+    result = {
+        "ppg": round(avg([c["scored"] for c in last10]), 1),
+        "opp": round(avg([c["allowed"] for c in last10]), 1),
+        "last10_totals": [c["total"] for c in last10],
+        "last10_avg": round(avg([c["total"] for c in last10]), 1),
+        "games": len(last10),
+        # Last 20, for the "how many went Under in 20" view.
+        "last20_totals": [c["total"] for c in last20],
+        "last20_avg": round(avg([c["total"] for c in last20]), 1) if last20 else None,
+        "last20_games": len(last20),
+        # Home / away splits in the last 10, and wins — the raw
+        # material for the "always disappoints?" check.
+        "wins": sum(1 for c in last10 if c.get("winner")),
+        "home_ppg": round(avg([c["scored"] for c in home_g]), 1) if home_g else None,
+        "home_opp": round(avg([c["allowed"] for c in home_g]), 1) if home_g else None,
+        "home_games": len(home_g),
+        "away_ppg": round(avg([c["scored"] for c in away_g]), 1) if away_g else None,
+        "away_opp": round(avg([c["allowed"] for c in away_g]), 1) if away_g else None,
+        "away_games": len(away_g),
+    }
+    # NaN guard (Dec 9 bug): ESPN schedule scores come back as
+    # {"value": 103} dicts — parsing them as plain numbers used
+    # to give NaN averages/projections. If ANY number here is
+    # not finite, treat the whole history as not loaded.
+    nums = [result["ppg"], result["opp"], result["last10_avg"],
+            *result["last10_totals"],
+            *(v for v in (result["last20_avg"], result["home_ppg"],
+                          result["home_opp"], result["away_ppg"],
+                          result["away_opp"]) if v is not None)]
+    if not all(isinstance(v, (int, float)) and math.isfinite(v)
+               for v in nums):
+        print(f"Team history {sport_path}/{team_id}: non-finite "
+              f"value in last-10, discarding")
+        return None
     return result
+
+
+WEATHER_CODES = {
+    0: "Clear sky", 1: "Mainly clear", 2: "Partly cloudy",
+    3: "Overcast", 45: "Fog", 48: "Icy fog", 51: "Light drizzle",
+    53: "Drizzle", 55: "Heavy drizzle", 56: "Freezing drizzle",
+    57: "Freezing drizzle", 61: "Light rain", 63: "Rain",
+    65: "Heavy rain", 66: "Freezing rain", 67: "Freezing rain",
+    71: "Light snow", 73: "Snow", 75: "Heavy snow", 77: "Snow grains",
+    80: "Light rain showers", 81: "Rain showers", 82: "Heavy rain showers",
+    85: "Snow showers", 86: "Heavy snow showers", 95: "Thunderstorm",
+    96: "Thunderstorm with hail", 99: "Thunderstorm with hail",
+}
+OUTDOOR_LEAGUES = {"NFL", "College Football", "Golf", "Tennis",
+                   "UEFA Champions League", "Premier League", "La Liga",
+                   "Serie A", "Bundesliga", "Ligue 1"}
+_GEO_CACHE = {}
+
+
+def venue_weather(game, geo_cache=None):
+    """Weather + altitude for a game's venue (Open-Meteo, free, no key).
+
+    Returns a dict or None. Indoor venues get indoor=True and no
+    forecast (weather does not affect play indoors) but still get
+    the venue elevation — Denver's altitude matters even indoors.
+    Outdoor venues get the forecast hour closest to kickoff:
+    temperature (F), wind (mph), precipitation chance, and a plain
+    weather description. If the city cannot be geocoded or the
+    forecast fails, returns None and the site says "Weather not
+    loaded" — never a guessed temperature or wind number.
+    """
+    venue = game.get("venue") or {}
+    city = venue.get("city")
+    if not city:
+        return None
+    geo_cache = geo_cache if geo_cache is not None else _GEO_CACHE
+    if city not in geo_cache:
+        try:
+            data = fetch_json(
+                "https://geocoding-api.open-meteo.com/v1/search"
+                f"?name={urllib.parse.quote(city)}&count=1&language=en"
+                "&format=json", timeout=15)
+            res = (data.get("results") or [None])[0]
+            geo_cache[city] = res
+        except Exception as exc:
+            print(f"Geocode {city} failed: {exc}")
+            geo_cache[city] = None
+    geo = geo_cache.get(city)
+    if not geo:
+        return None
+    lat, lon = geo.get("latitude"), geo.get("longitude")
+    elev_m = geo.get("elevation")
+    elev_ft = round(elev_m * 3.28084) if isinstance(elev_m, (int, float)) else None
+    out = {"city": city, "indoor": bool(venue.get("indoor")),
+           "elevation_ft": elev_ft,
+           "altitude": ("High altitude" if elev_ft and elev_ft >= 5000
+                        else "Moderate altitude" if elev_ft and elev_ft >= 3000
+                        else "Low altitude" if elev_ft is not None else None),
+           "forecast": None, "forecast_note": None}
+    if out["indoor"] or game.get("league") not in OUTDOOR_LEAGUES:
+        out["forecast_note"] = ("Indoor venue — weather does not affect play.")
+        return out
+    if lat is None or lon is None or not game.get("date"):
+        out["forecast_note"] = "Weather not loaded."
+        return out
+    # Cache the forecast per city+day — several games share a venue city.
+    _fkey = ("forecast", round(lat, 2), round(lon, 2), str(game["date"])[:10])
+    if _fkey in geo_cache:
+        fc = geo_cache[_fkey]
+    else:
+        fc = None
+    try:
+        if fc is None:
+            fc = fetch_json(
+                "https://api.open-meteo.com/v1/forecast"
+                f"?latitude={lat}&longitude={lon}"
+                "&hourly=temperature_2m,precipitation_probability,"
+                "wind_speed_10m,weather_code&temperature_unit=fahrenheit"
+                # timezone=UTC on purpose: Open-Meteo hourly times
+                # come back naive, so they must be compared against
+                # a naive UTC target (see below). timezone=auto
+                # used to crash here: naive vs aware datetimes.
+                "&wind_speed_unit=mph&timezone=UTC&forecast_days=3",
+                timeout=15)
+            geo_cache[_fkey] = fc
+        hours = (fc.get("hourly") or {}).get("time") or []
+        game_dt = game["date"].replace("Z", "+00:00")
+        from datetime import datetime as _dt
+        # Naive UTC target: the forecast hours are naive UTC too
+        # (timezone=UTC above), so strip tzinfo before comparing.
+        target = _dt.fromisoformat(game_dt).replace(tzinfo=None)
+        best_i, best_diff = None, None
+        for i, t in enumerate(hours):
+            try:
+                ht = _dt.fromisoformat(t)
+            except ValueError:
+                continue
+            diff = abs((ht - target).total_seconds())
+            if best_diff is None or diff < best_diff:
+                best_i, best_diff = i, diff
+        if best_i is None:
+            out["forecast_note"] = "Weather not loaded."
+            return out
+        h = fc["hourly"]
+        def _at(k):
+            vals = h.get(k) or []
+            return vals[best_i] if best_i < len(vals) else None
+        code = _at("weather_code")
+        out["forecast"] = {
+            "time": hours[best_i],
+            "temp_f": _at("temperature_2m"),
+            "wind_mph": _at("wind_speed_10m"),
+            "precip_chance_pct": _at("precipitation_probability"),
+            "description": WEATHER_CODES.get(code, "Weather code " + str(code))
+            if code is not None else None,
+        }
+        if not all(isinstance(out["forecast"][k], (int, float))
+                   for k in ("temp_f", "wind_mph")
+                   if out["forecast"][k] is not None):
+            pass  # partial numbers are shown as-is; missing ones stay null
+    except Exception as exc:
+        print(f"Forecast for {city} failed: {exc}")
+        out["forecast_note"] = "Weather not loaded."
+    return out
+
+
+def enrich_h2h(games):
+    """Head-to-head / rivalry research for every team game.
+
+    Last 5 meetings from both teams' ESPN schedules (current season
+    + previous season, deduped by event id). Each meeting carries
+    its date, final score, winner, total, and whether that total
+    went Over/Under TODAY's posted line (labelled as such — the
+    historic line is not known). Also: head-to-head record, each
+    team's average points in the meetings vs its last-10 scoring
+    average (underperform flag at -5 points for points sports,
+    -0.5 goals for soccer), meetings count across the two seasons
+    (10+ = "Long history"), rest days / back-to-back for each team,
+    and a plain-words "Rivalry take". Favorites are never used —
+    the take comes only from these numbers.
+    """
+    sched_cache = {}
+    geo_cache = {}
+    enriched = 0
+    for game in games:
+        game["h2h"] = None
+        game["h2h_note"] = None
+        game["rest"] = None
+        game["weather"] = None
+        if game.get("kind") in ("tennis", "golf"):
+            game["h2h_note"] = (
+                "No head-to-head in this feed for tennis/golf — "
+                "no rivalry read, no lean from it.")
+            continue
+        sport_path = game.get("sport_path") or ""
+        home_id, away_id = game.get("home_id"), game.get("away_id")
+        if not home_id or not away_id or not sport_path:
+            game["h2h_note"] = "Head-to-head not loaded."
+            continue
+        try:
+            year = int(str(game.get("date") or "")[:4] or 0) or None
+            prev = year - 1 if year else None
+            home_sched = (get_schedule_events(sport_path, home_id, sched_cache)
+                          + get_schedule_events(sport_path, home_id, sched_cache, prev))
+            away_sched = (get_schedule_events(sport_path, away_id, sched_cache)
+                          + get_schedule_events(sport_path, away_id, sched_cache, prev))
+            seen, home_dedup = set(), []
+            for e in home_sched:
+                if e["id"] not in seen:
+                    seen.add(e["id"]); home_dedup.append(e)
+            meetings = [e for e in home_dedup
+                        if str(e["opponent_id"]) == str(away_id)]
+            meetings.sort(key=lambda c: c.get("date") or "", reverse=True)
+            # Rest: days since each team's last completed game before this one.
+            game_dt = game.get("date") or ""
+            def _rest(sched):
+                past = [e for e in sched if (e.get("date") or "") < game_dt]
+                if not past:
+                    return None
+                last = max(past, key=lambda c: c.get("date") or "")
+                try:
+                    from datetime import datetime as _dt
+                    d1 = _dt.fromisoformat(game_dt.replace("Z", "+00:00"))
+                    d0 = _dt.fromisoformat(last["date"].replace("Z", "+00:00"))
+                    return (d1.date() - d0.date()).days
+                except Exception:
+                    return None
+            home_rest = _rest(home_dedup)
+            away_rest = _rest(away_sched)
+            game["rest"] = {"home_rest_days": home_rest,
+                            "away_rest_days": away_rest,
+                            "home_back_to_back": home_rest is not None and home_rest <= 1,
+                            "away_back_to_back": away_rest is not None and away_rest <= 1}
+            game["weather"] = venue_weather(game, geo_cache)
+            total = game.get("total")
+            last5 = meetings[:5]
+            if not last5:
+                game["h2h_note"] = (
+                    "No recent meeting found in the last two seasons — "
+                    "no rivalry read, no edge from head-to-head.")
+                enriched += 1
+                continue
+            h2h_games = []
+            for e in last5:
+                # e.scored is the schedule team's points; figure out
+                # this game's home/away scores from at_home + winner.
+                # The schedule belongs to the home team of THIS game,
+                # so e.scored = this game's home team points when
+                # at_home, else the away team's points.
+                if e["at_home"]:
+                    hs, as_ = e["scored"], e["allowed"]
+                else:
+                    hs, as_ = e["allowed"], e["scored"]
+                tot = hs + as_
+                vs = None
+                if total is not None:
+                    vs = "Over" if tot > total else "Under" if tot < total else "Push"
+                h2h_games.append({
+                    "date": e["date"],
+                    "home_score": hs, "away_score": as_, "total": tot,
+                    "winner": game["home"] if hs > as_ else game["away"] if as_ > hs else "Tie",
+                    "vs_today_total": vs,
+                })
+            home_wins = sum(1 for m in h2h_games if m["winner"] == game["home"])
+            away_wins = sum(1 for m in h2h_games if m["winner"] == game["away"])
+            is_points = game.get("league") in ("NBA", "NHL", "NFL",
+                                                "College Basketball",
+                                                "College Football")
+            thresh = 5.0 if is_points else 0.5
+            l10 = game.get("last10") or {}
+            def _under(team_key, avg_scored):
+                base = ((l10.get(team_key) or {}).get("ppg"))
+                if base is None or avg_scored is None:
+                    return {"diff": None, "underperforms": False,
+                            "overperforms": False}
+                diff = round(avg_scored - base, 1)
+                return {"diff": diff, "underperforms": diff <= -thresh,
+                        "overperforms": diff >= thresh}
+            home_h2h_avg = round(sum(m["home_score"] for m in h2h_games) / len(h2h_games), 1)
+            away_h2h_avg = round(sum(m["away_score"] for m in h2h_games) / len(h2h_games), 1)
+            avg_total = round(sum(m["total"] for m in h2h_games) / len(h2h_games), 1)
+            over_count = sum(1 for m in h2h_games if m["vs_today_total"] == "Over") if total is not None else None
+            home_u = _under("home", home_h2h_avg)
+            away_u = _under("away", away_h2h_avg)
+            n_meet = len(meetings)
+            if n_meet >= 10:
+                rivalry = f"Long history — {n_meet} meetings in the last two seasons."
+            elif n_meet >= 5:
+                rivalry = f"Frequent opponents — {n_meet} meetings in the last two seasons."
+            elif n_meet >= 2:
+                rivalry = f"Have met {n_meet} times in the last two seasons."
+            else:
+                rivalry = "Met once in the last two seasons."
+            bits = []
+            bits.append(f"{game['away']} won {away_wins} of the last {len(h2h_games)}, "
+                        f"{game['home']} won {home_wins}.")
+            if over_count is not None:
+                bits.append(f"Totals went Over today's line in {over_count} of {len(h2h_games)} "
+                            f"(avg total {avg_total} vs today's line {total}).")
+            for name, u in ((game["home"], home_u), (game["away"], away_u)):
+                if u["underperforms"]:
+                    bits.append(f"{name} underperforms in this matchup — "
+                                f"averages {u['diff']} points vs its last-10 scoring average.")
+                elif u["overperforms"]:
+                    bits.append(f"{name} scores more vs this opponent than usual "
+                                f"(+{u['diff']} vs its last-10 scoring average).")
+            if not any(u["underperforms"] or u["overperforms"] for u in (home_u, away_u)):
+                bits.append("No clear rivalry edge — both teams score about their usual "
+                            "amount against each other.")
+            if home_rest is not None and home_rest <= 1:
+                bits.append(f"{game['home']} is on a back-to-back (played yesterday).")
+            if away_rest is not None and away_rest <= 1:
+                bits.append(f"{game['away']} is on a back-to-back (played yesterday).")
+            game["h2h"] = {
+                "meetings": n_meet,
+                "rivalry": rivalry,
+                "last5": h2h_games,
+                "home_wins": home_wins, "away_wins": away_wins,
+                "home_h2h_avg": home_h2h_avg, "away_h2h_avg": away_h2h_avg,
+                "avg_total": avg_total,
+                "over_vs_today": over_count,
+                "home_under": home_u, "away_under": away_u,
+                "take": " ".join(bits),
+            }
+            enriched += 1
+        except Exception as exc:
+            print(f"H2H for {game.get('away')} @ {game.get('home')} failed: {exc}")
+            game["h2h"] = None
+            game["h2h_note"] = "Head-to-head not loaded."
+    print(f"Head-to-head research: {enriched} game(s) with H2H data")
+    return enriched
 
 
 def enrich_last10(games):
@@ -405,12 +823,24 @@ def enrich_last10(games):
             lean, lean_label = "Pass", "Pass — no lean"
         home_over = sum(1 for t in home["last10_totals"] if t > total)
         away_over = sum(1 for t in away["last10_totals"] if t > total)
+        home_over20 = sum(1 for t in home.get("last20_totals") or [] if t > total)
+        away_over20 = sum(1 for t in away.get("last20_totals") or [] if t > total)
+        home_n20 = len(home.get("last20_totals") or [])
+        away_n20 = len(away.get("last20_totals") or [])
         game["last10"] = {
             "home": home,
             "away": away,
             "home_over": home_over,
             "away_over": away_over,
             "combined_over": home_over + away_over,
+            "home_over20": home_over20,
+            "away_over20": away_over20,
+            "home_n20": home_n20,
+            "away_n20": away_n20,
+            "combined_over20": home_over20 + away_over20,
+            "combined_n20": home_n20 + away_n20,
+            "combined_under": 20 - (home_over + away_over),
+            "combined_under20": (home_n20 + away_n20) - (home_over20 + away_over20),
             "combined_last10_avg": round(
                 (home["last10_avg"] + away["last10_avg"]) / 2, 1),
             "projection": projection,
@@ -422,6 +852,252 @@ def enrich_last10(games):
         enriched += 1
     print(f"Last-10 research: {enriched} game(s) enriched")
     return enriched
+
+
+
+def _haversine_miles(lat1, lon1, lat2, lon2):
+    import math as _m
+    r = 3958.8
+    p1, p2 = _m.radians(lat1), _m.radians(lat2)
+    dp = _m.radians(lat2 - lat1)
+    dl = _m.radians(lon2 - lon1)
+    a = _m.sin(dp / 2) ** 2 + _m.cos(p1) * _m.cos(p2) * _m.sin(dl / 2) ** 2
+    return round(2 * r * _m.asin(_m.sqrt(a)))
+
+
+def _geocode(city, geo_cache):
+    """Open-Meteo geocode for a city: lat/lon/elevation/timezone.
+    Returns None when the city cannot be geocoded — never guessed."""
+    if not city:
+        return None
+    if city in geo_cache:
+        return geo_cache[city]
+    try:
+        data = fetch_json(
+            "https://geocoding-api.open-meteo.com/v1/search"
+            f"?name={urllib.parse.quote(city)}&count=1&language=en"
+            "&format=json", timeout=12)
+        res = (data.get("results") or [None])[0]
+        out = None
+        if res:
+            out = {"lat": res.get("latitude"), "lon": res.get("longitude"),
+                   "elevation_ft": (round(res.get("elevation", 0) * 3.28084)
+                                    if isinstance(res.get("elevation"), (int, float)) else None),
+                   "timezone": res.get("timezone")}
+        geo_cache[city] = out
+        return out
+    except Exception as exc:
+        print(f"Geocode {city} failed: {exc}")
+        geo_cache[city] = None
+        return None
+
+
+def enrich_travel_altitude(games):
+    """Travel fatigue + altitude for every team game.
+
+    From real ESPN schedule data only (game dates, home/away,
+    venue cities): games in the last 4 nights, road-trip streak,
+    miles travelled over the last 3 venue changes, time-zone
+    changes, and rest. A team is flagged as possibly fatigued on
+    back-to-back, 3 games in 4 nights, a 3+ road-game streak, or
+    2,000+ miles in the last 3 moves; rested on 3+ days off at
+    home. Altitude: venue elevation vs the visiting team's home
+    elevation (their most common home venue city), and whether
+    the visitors played at altitude in their last 3 games.
+    Everything is a consideration for the lean, never a
+    guaranteed edge, and never a favorite-based call. If travel
+    data cannot be loaded, the game says so plainly.
+    """
+    from datetime import datetime as _dt
+    geo_cache = {}
+    sched_cache = {}
+    enriched = 0
+    for game in games:
+        game["travel"] = None
+        game["travel_note"] = None
+        game["altitude"] = None
+        if game.get("kind") in ("tennis", "golf"):
+            game["travel_note"] = "No travel data for tennis/golf."
+            continue
+        sport_path = game.get("sport_path") or ""
+        home_id, away_id = game.get("home_id"), game.get("away_id")
+        if not home_id or not away_id or not sport_path:
+            game["travel_note"] = "Rest/travel not loaded."
+            continue
+        try:
+            game_dt = _dt.fromisoformat((game.get("date") or "").replace("Z", "+00:00"))
+        except Exception:
+            game["travel_note"] = "Rest/travel not loaded."
+            continue
+
+        def _team_travel(team_id):
+            sched = get_schedule_events(sport_path, team_id, sched_cache)
+            past = [e for e in sched if (e.get("date") or "") < (game.get("date") or "")]
+            # Games in the last 4 nights (including this one).
+            four_days_ago = game_dt.date().toordinal() - 4
+            recent = [e for e in past
+                      if _dt.fromisoformat(e["date"].replace("Z", "+00:00")).date().toordinal() >= four_days_ago]
+            n4 = len(recent) + 1
+            # Road streak: consecutive away games ending with this one.
+            road = 0
+            if game.get("home_id") != team_id:
+                # This game is away: count the trailing road streak.
+                road = 1
+                for e in past:  # past is newest-first
+                    if e.get("at_home"):
+                        break
+                    road += 1
+            # If this game is at home, the road streak is 0 — it ends here.
+            # Miles + time zones over the last 3 venue changes.
+            cities = []
+            for e in past[:3]:
+                if e.get("venue_city"):
+                    cities.append(e["venue_city"])
+            venue_city = (game.get("venue") or {}).get("city")
+            if venue_city:
+                cities.insert(0, venue_city)
+            miles, tz_changes = 0, 0
+            prev_geo = None
+            seen_tz = set()
+            for city in cities:
+                g = _geocode(city, geo_cache)
+                if not g or g.get("lat") is None:
+                    continue
+                if g.get("timezone"):
+                    seen_tz.add(g["timezone"])
+                if prev_geo and prev_geo.get("lat") is not None:
+                    miles += _haversine_miles(prev_geo["lat"], prev_geo["lon"],
+                                               g["lat"], g["lon"])
+                prev_geo = g
+            tz_changes = max(0, len(seen_tz) - 1) if len(cities) > 1 else 0
+            # Rest days (already in game["rest"], recompute here for the flag).
+            rest_days = None
+            if past:
+                last = past[0]
+                try:
+                    rest_days = (game_dt.date() - _dt.fromisoformat(
+                        last["date"].replace("Z", "+00:00")).date()).days
+                except Exception:
+                    rest_days = None
+            fatigued = bool((rest_days is not None and rest_days <= 1)
+                            or n4 >= 3 or road >= 3 or miles >= 2000)
+            rested = bool(rest_days is not None and rest_days >= 3
+                          and game.get("home_id") == team_id)
+            return {"games_last_4_days": n4, "road_streak": road,
+                    "miles_last_3_moves": miles if cities else None,
+                    "tz_changes": tz_changes,
+                    "rest_days": rest_days,
+                    "fatigued": fatigued, "rested": rested,
+                    "home_city": _home_city(sched)}
+
+        def _home_city(sched):
+            # Most common home venue city = the team's home city.
+            from collections import Counter
+            cities = [e.get("venue_city") for e in sched
+                      if e.get("at_home") and e.get("venue_city")]
+            return Counter(cities).most_common(1)[0][0] if cities else None
+
+        try:
+            home_t = _team_travel(home_id)
+            away_t = _team_travel(away_id)
+            game["travel"] = {"home": home_t, "away": away_t}
+            # Altitude: venue vs the visiting team's home elevation,
+            # and whether the visitors played at altitude recently.
+            venue_elev = (game.get("weather") or {}).get("elevation_ft")
+            if venue_elev is None:
+                vg = _geocode((game.get("venue") or {}).get("city"), geo_cache)
+                venue_elev = vg.get("elevation_ft") if vg else None
+            away_home_city = away_t.get("home_city")
+            away_home_elev = None
+            if away_home_city:
+                ag = _geocode(away_home_city, geo_cache)
+                away_home_elev = ag.get("elevation_ft") if ag else None
+            away_sched = get_schedule_events(sport_path, away_id, sched_cache)
+            recent_alt = False
+            for e in away_sched[:3]:
+                eg = _geocode(e.get("venue_city"), geo_cache) if e.get("venue_city") else None
+                if eg and eg.get("elevation_ft") and eg["elevation_ft"] >= 5000:
+                    recent_alt = True
+                    break
+            from_low = bool(venue_elev is not None and away_home_elev is not None
+                            and venue_elev - away_home_elev >= 3000)
+            game["altitude"] = {
+                "venue_elev_ft": venue_elev,
+                "away_home_city": away_home_city,
+                "away_home_elev_ft": away_home_elev,
+                "away_from_low_altitude": from_low,
+                "away_recent_altitude": recent_alt,
+                "note": (f"Venue {venue_elev:,} ft." if venue_elev is not None
+                         else "Venue elevation not loaded.")
+                + (f" {game['away']} comes from {away_home_city} "
+                   f"({away_home_elev:,} ft) — a possible altitude "
+                   f"disadvantage, not a guaranteed edge." if from_low else "")
+                + (" Visitors played at altitude in their last 3 games — "
+                   "more acclimated." if recent_alt else ""),
+            }
+            enriched += 1
+        except Exception as exc:
+            print(f"Travel for {game.get('away')} @ {game.get('home')} failed: {exc}")
+            game["travel_note"] = "Rest/travel not loaded."
+    print(f"Travel/altitude research: {enriched} game(s)")
+    return enriched
+
+
+def enrich_summary(games):
+    """Injuries + season series from ESPN's game summary endpoint.
+
+    One fetch per team game (parallel, 8 workers). Injuries carry
+    player, status (Out/Questionable/...), date, and detail, with
+    the source named (ESPN injury report). Season series carries
+    the head-to-head series line. ATS records in this endpoint
+    are empty, so no ATS claim is made from it. If the summary
+    cannot load, the game says so plainly.
+    """
+    from concurrent.futures import ThreadPoolExecutor
+
+    def _one(game):
+        if game.get("kind") in ("tennis", "golf"):
+            return
+        gid = game.get("id")
+        if not gid or not game.get("sport_path"):
+            return
+        # Summary endpoint is per sport, not per soccer slug.
+        league = game.get("league")
+        path = {"NBA": "basketball/nba", "NHL": "hockey/nhl",
+                "NFL": "football/nfl",
+                "College Basketball": "basketball/mens-college-basketball",
+                "College Football": "football/college-football"}.get(league)
+        if not path:
+            return  # soccer summary shape differs; skip honestly
+        try:
+            d = fetch_json(
+                f"https://site.api.espn.com/apis/site/v2/sports/{path}/summary?event={gid}",
+                timeout=12)
+            injuries = []
+            for team_inj in d.get("injuries") or []:
+                tname = (team_inj.get("team") or {}).get("displayName")
+                for inj in team_inj.get("injuries") or []:
+                    ath = inj.get("athlete") or {}
+                    det = inj.get("details") or {}
+                    injuries.append({
+                        "team": tname,
+                        "player": ath.get("displayName"),
+                        "status": inj.get("status"),
+                        "date": inj.get("date"),
+                        "detail": (det.get("description")
+                                   or det.get("fantasyStatus", {}).get("description")),
+                    })
+            series = (d.get("seasonseries") or [{}])[0].get("summary")
+            game["summary"] = {"injuries": injuries,
+                               "season_series": series,
+                               "source": "ESPN game summary / injury report"}
+        except Exception as exc:
+            print(f"Summary for game {gid} failed: {exc}")
+            game["summary"] = None
+
+    with ThreadPoolExecutor(max_workers=8) as ex:
+        list(ex.map(_one, [g for g in games if g.get("kind") not in ("tennis", "golf")]))
+    print("Game summaries loaded")
 
 
 def fetch_league(base, league, dates, sport_path=None):
@@ -444,9 +1120,12 @@ def fetch_league(base, league, dates, sport_path=None):
 
 def main():
     now = datetime.now(timezone.utc)
-    today = now.strftime("%Y%m%d")
-    tomorrow = (now + timedelta(days=1)).strftime("%Y%m%d")
-    dates = [today, tomorrow]
+    # Cover the Denver day fully: Denver is UTC-7, so a Denver
+    # morning game is on the previous UTC date. Fetch UTC
+    # yesterday + today + tomorrow so no Denver daytime game is
+    # dropped from the feed.
+    dates = [(now + timedelta(days=d)).strftime("%Y%m%d")
+             for d in (-1, 0, 1)]
 
     all_games = []
     league_stats = {}
@@ -481,6 +1160,11 @@ def main():
     games.sort(key=lambda g: (g.get("date") or "", g.get("league") or ""))
     # Last-10 research, shown by default on the site (see enrich_last10).
     enriched = enrich_last10(games)
+    # Head-to-head / rivalry research + venue weather/altitude.
+    enrich_h2h(games)
+    # Travel fatigue + altitude, then injuries / season series.
+    enrich_travel_altitude(games)
+    enrich_summary(games)
     with_total = [g for g in games if g["total"] is not None]
     errors = [f"{lg}: {s['error']}" for lg, s in league_stats.items()
               if s.get("error")]
@@ -488,7 +1172,9 @@ def main():
     feed = {
         "generated_at_utc": now.isoformat(),
         "dates_covered_utc": dates,
-        "dates_note": "Today and tomorrow in UTC, so the Denver evening slate is covered.",
+        "dates_note": ("Yesterday, today and tomorrow in UTC, so the full "
+                      "Denver day is covered — a Denver morning game is on "
+                      "the previous UTC date."),
         "games": games,
         "with_total": len(with_total),
         "with_last10": enriched,
