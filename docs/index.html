@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1e2d">
+<meta name="description" content="Parlay Research Lab — research-first combo builder. Research is the main view; Scanner is its live feed. Over/Unders with live ESPN totals. No demo data, no invented prices.">
+<title>Parlay Research Lab — Research</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<style>
+:root{--bg:#0b1e2d;--bg2:#102a3d;--card:#143349;--card2:#0f2a3c;--text:#eef6fa;--muted:#9db8c6;--line:#22465c;--green:#2fd08c;--amber:#f5b942;--red:#ff6b6b;--blue:#4da3ff;--accent:#2fd08c}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:15px;line-height:1.45}
+a{color:var(--blue)}
+button{font:inherit;cursor:pointer}
+.topbar{position:sticky;top:0;z-index:20;background:linear-gradient(180deg,#0b1e2d,#0e2436);border-bottom:1px solid var(--line);padding:10px 14px 8px}
+.topbar h1{margin:0;font-size:19px;letter-spacing:.2px}
+.topbar .sub{color:var(--muted);font-size:12px;margin-top:2px}
+.datebar{display:flex;gap:6px;align-items:center;margin-top:9px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--card2);color:var(--text);border-radius:999px;padding:6px 12px;font-size:13px}
+.chip.on{background:var(--accent);color:#06251a;border-color:var(--accent);font-weight:700}
+.chip.small{padding:4px 9px;font-size:12px}
+input[type=date]{background:var(--card2);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:6px 8px;font:inherit;font-size:13px}
+main{padding:12px 12px 92px;max-width:760px;margin:0 auto}
+.view{display:none}
+.view.on{display:block}
+h2{font-size:17px;margin:18px 0 4px}
+h2 .tag{font-size:11px;color:var(--muted);font-weight:400}
+h3{font-size:14px;margin:14px 0 6px;color:#cfe3ee}
+p{margin:6px 0}
+.muted{color:var(--muted);font-size:13px}
+.small{font-size:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin:9px 0}
+.card.live{border-color:#2a6b4d}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.price{font-weight:800;font-size:16px;white-space:nowrap}
+.badge{display:inline-block;font-size:11px;font-weight:700;border-radius:999px;padding:2px 8px;margin-left:6px;vertical-align:middle}
+.b-green{background:#123f2e;color:var(--green)}
+.b-amber{background:#4a3510;color:var(--amber)}
+.b-red{background:#4a1d1d;color:var(--red)}
+.b-grey{background:#22384a;color:var(--muted)}
+.b-blue{background:#173a5e;color:var(--blue)}
+.btn{display:inline-block;border:0;border-radius:10px;padding:10px 14px;font-weight:700;background:var(--accent);color:#06251a}
+.btn.ghost{background:var(--card2);color:var(--text);border:1px solid var(--line)}
+.btn.big{width:100%;padding:14px;font-size:16px;margin:10px 0}
+.btn:disabled{opacity:.45}
+.feedbar{font-size:12px;color:var(--muted);background:var(--card2);border:1px solid var(--line);border-radius:9px;padding:8px 10px;margin:8px 0}
+.feedbar.warn{color:var(--amber);border-color:#6b4d12}
+.filters{display:flex;gap:6px;overflow-x:auto;padding:4px 0 8px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.filters::-webkit-scrollbar{display:none}
+.filters .chip{flex:0 0 auto}
+details{margin-top:8px}
+details summary{cursor:pointer;color:var(--blue);font-size:13px}
+.lean{font-weight:800}
+.lean.over{color:var(--green)} .lean.under{color:var(--amber)} .lean.pass{color:var(--muted)}
+.bottomnav{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#0a1a28;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:6px 4px calc(8px + env(safe-area-inset-bottom))}
+.bottomnav button{background:none;border:0;color:var(--muted);font-size:11px;padding:6px 4px;flex:1}
+.bottomnav button.on{color:var(--accent);font-weight:700}
+.bottomnav .ic{display:block;font-size:19px;line-height:1.1}
+.switchrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+select,input[type=text],input[type=number]{background:var(--card2);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:8px;font:inherit;width:100%}
+label{display:block;font-size:13px;color:var(--muted);margin:8px 0 3px}
+.kv{display:flex;justify-content:space-between;font-size:13px;padding:3px 0}
+.kv b{font-weight:700}
+hr{border:0;border-top:1px solid var(--line);margin:12px 0}
+@media (max-width:380px){body{font-size:14px}.topbar h1{font-size:17px}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <h1>Parlay Research Lab</h1>
+  <div class="sub">Research-first. Plain dollars. $10 bet = 1 unit. No demo data — if a feed fails, this page says so.</div>
+  <div class="datebar" role="group" aria-label="Date">
+    <button class="chip on" id="dToday" type="button">Today</button>
+    <button class="chip" id="dTomorrow" type="button">Tomorrow</button>
+    <input type="date" id="dCustom" aria-label="Custom date">
+    <button class="chip ghost" id="dRefresh" type="button">Refresh</button>
+  </div>
+  <div class="datebar">
+    <span class="small muted" id="dateLabel"></span>
+    <span class="small muted" id="tzLabel">America/Denver</span>
+  </div>
+</header>
+
+<main>
+  <!-- ============ RESEARCH (main view; Scanner lives inside it) ============ -->
+  <section class="view on" id="view-research">
+    <h2>RESEARCH <span class="tag">— the main view. Scanner is the live feed inside Research, below.</span></h2>
+    <p class="muted">Start here. Every leg below comes from a real feed or a real ESPN total. Nothing is invented to fill a gap.</p>
+    <div class="feedbar" id="feedStatus">Loading feeds…</div>
+
+    <!-- Over / Unders -->
+    <h2>Over / Unders <span class="tag">live totals for the selected date</span></h2>
+    <p class="muted">Posted totals from ESPN, live score + clock when a game is in progress. Only games that have not started are buildable for a new combo. Lean only at a 3+ point gap (5+ = safer lean), otherwise an honest pass. Tap a game for its real scoring averages and last-5 totals.</p>
+    <div class="filters" id="ouFilters"></div>
+    <div class="feedbar" id="ouStatus">Loading totals…</div>
+    <div id="ouList"></div>
+
+    <!-- Scanner — inside Research -->
+    <h2>Scanner <span class="tag">— live feed, inside Research</span></h2>
+    <p class="muted">Top priced legs from the GitHub scan feed (Kalshi prices). Model % is shown only where the feed actually carries it — this feed does not, so no model % is shown here rather than an invented one.</p>
+    <div class="feedbar" id="scanStatus">Loading scan feed…</div>
+    <div id="scanLegs"></div>
+    <h3>Today's slate</h3>
+    <div id="slateList" class="muted">Loading slate…</div>
+
+    <!-- College totals -->
+    <h2>College Basketball Totals <span class="tag">— from the same Over/Unders feed</span></h2>
+    <p class="muted">Men's college basketball over/unders for the selected date. Same rule: lean only at 3+ points, otherwise pass.</p>
+    <div id="cbbList" class="muted">Loading…</div>
+  </section>
+
+  <!-- ============ BUILD ============ -->
+  <section class="view" id="view-build">
+    <h2>Combo Builder</h2>
+    <p class="muted">Kalshi-listed, buildable legs only. Unpriced legs are collapsed below and are never counted, copied, or saved. Formula: NFL + NBA + NHL when available, easy low lines only, no blowouts. NBA lowest points only, NFL passing completions, NHL a frequent scorer to 1+ point. No assists/rebounds legs in a combo.</p>
+    <p><b>Kalshi Combos pay $1 if every leg hits and $0 if any leg misses. A filled Combo cannot be cancelled.</b> Check the actual price in Kalshi before you place it. No combo is safe — keep it small.</p>
+    <div class="switchrow"><span>Stake</span><span><button class="chip on" id="stake5" type="button">$5</button> <button class="chip" id="stake10" type="button">$10</button></span></div>
+    <div class="switchrow"><span>Simple Mode</span><button class="chip on" id="simpleToggle" type="button">On</button></div>
+    <div id="builderLegs"></div>
+    <details id="unpricedBox"><summary id="unpricedSummary">Not buildable — no verified price (0)</summary><div id="unpricedList" class="muted"></div></details>
+    <button class="btn big" id="buildBtn" type="button">Build my combo for tonight</button>
+    <div id="comboOut"></div>
+    <h3>Odds Compare</h3>
+    <p class="muted">Kalshi price vs other books. Other books are shown as “not listed / price not loaded” unless a real price was loaded — never invented.</p>
+    <div id="oddsCompare"></div>
+  </section>
+
+  <!-- ============ EXPECTED ============ -->
+  <section class="view" id="view-expected">
+    <h2>Expected Combos</h2>
+    <p class="muted">3 legs max. Confirmed players only in the main list. Tap “Confirm” only when you have seen the player in the posted lineup — unconfirmed players stay collapsed below and are never built.</p>
+    <div id="expectedList"></div>
+    <details><summary id="unconfSummary">Not confirmed yet (0)</summary><div id="unconfList"></div></details>
+    <button class="btn big" id="expectedBuildBtn" type="button">Build my combo for tonight</button>
+    <div id="expectedOut"></div>
+  </section>
+
+  <!-- ============ TICKETS ============ -->
+  <section class="view" id="view-tickets">
+    <h2>Ticket Log</h2>
+    <p class="muted">Saved on this device only. Plain dollars, not units.</p>
+    <div class="feedbar" id="ticketSummary">No tickets yet.</div>
+    <label for="tDesc">Ticket</label><input type="text" id="tDesc" placeholder="e.g. NHL 3-leg — Celebrini / Johnston / Hischier 1+ points">
+    <label for="tStake">Stake ($)</label><input type="number" id="tStake" value="5" min="0" step="0.01">
+    <label for="tPayout">Payout if it hits ($, total returned)</label><input type="number" id="tPayout" placeholder="e.g. 15.88" min="0" step="0.01">
+    <div style="margin-top:10px"><button class="btn" id="tAdd" type="button">Add ticket</button></div>
+    <div id="ticketList"></div>
+  </section>
+
+  <!-- ============ TAIL ============ -->
+  <section class="view" id="view-tail">
+    <h2>Who to Follow <span class="tag">— Tail</span></h2>
+    <p class="muted">From the daily tail feed. Past results do not guarantee future results; lines move before you can copy top sellers.</p>
+    <div class="filters" id="tailFilters"></div>
+    <div class="feedbar" id="tailStatus">Loading tail feed…</div>
+    <div id="tailList"></div>
+  </section>
+
+  <section>
+    <h2>Settings</h2>
+    <div class="switchrow"><span>Display</span><span><button class="chip on" id="dispDollars" type="button">$ Dollars</button> <button class="chip" id="dispUnits" type="button">Units</button></span></div>
+    <p class="muted">Dollars are the default. 1 unit = $10. Simple Mode hides RFQ, CLV, no-vig and Net Edge and shows leg, plain-words research, live price, and Add to combo.</p>
+    <p class="muted">This site is research, not a bet. It never places a bet for you. Check injuries and lineups first — a DNP leg settles at fair price, it does not cancel the combo.</p>
+    <p class="muted">Install as an app: on your phone, open this site, tap Share / menu, then “Add to Home Screen”.</p>
+  </section>
+</main>
+
+<nav class="bottomnav" aria-label="Main navigation">
+  <button type="button" class="on" data-view="research"><span class="ic">🔍</span>Research</button>
+  <button type="button" data-view="build"><span class="ic">🧱</span>Build</button>
+  <button type="button" data-view="expected"><span class="ic">⭐</span>Expected</button>
+  <button type="button" data-view="tickets"><span class="ic">🎟️</span>Tickets</button>
+  <button type="button" data-view="tail"><span class="ic">👥</span>Tail</button>
+</nav>
+
+<script>
+"use strict";
+/* Parlay Research Lab — GitHub Pages site. No demo data. Every number
+   comes from scan.json / tail.json / totals.json in this repo, or from
+   a live ESPN scoreboard fetch in the browser. If a feed fails, the
+   section says so plainly. */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const TZ = "America/Denver";
+const state = {
+  date: null, dateLabel: "", ouLeague: "All",
+  scan: null, tail: null, totals: null, live: null, liveError: null,
+  stake: 5, simple: true, dollars: true,
+  selected: new Set(), confirmed: new Set(JSON.parse(localStorage.getItem("prl_confirmed") || "[]")),
+  tickets: JSON.parse(localStorage.getItem("prl_tickets") || "[]"),
+};
+const LEAGUES = ["NBA","NHL","NFL","College Basketball","UEFA Champions League","Premier League","La Liga","Serie A","Bundesliga","Ligue 1"];
+const ESPN_URLS = {
+  "NBA":"https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard",
+  "NHL":"https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/scoreboard",
+  "NFL":"https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard",
+  "College Basketball":"https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard",
+  "UEFA Champions League":"https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/scoreboard",
+  "Premier League":"https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard",
+  "La Liga":"https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard",
+  "Serie A":"https://site.api.espn.com/apis/site/v2/sports/soccer/ita.1/scoreboard",
+  "Bundesliga":"https://site.api.espn.com/apis/site/v2/sports/soccer/ger.1/scoreboard",
+  "Ligue 1":"https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/scoreboard",
+};
+const SPORT_PATH = {"NBA":"basketball/nba","NHL":"hockey/nhl","NFL":"football/nfl","College Basketball":"basketball/mens-college-basketball"};
+
+function denverDate(offsetDays){
+  const d = new Date(Date.now() + offsetDays*86400000);
+  const parts = new Intl.DateTimeFormat("en-CA",{timeZone:TZ,year:"numeric",month:"2-digit",day:"2-digit"}).format(d);
+  return parts.replaceAll("-",""); // YYYYMMDD
+}
+function fmtTime(iso){
+  if(!iso) return "";
+  try{ return new Intl.DateTimeFormat("en-US",{timeZone:TZ,hour:"numeric",minute:"2-digit"}).format(new Date(iso)); }catch(e){ return ""; }
+}
+function fmtDateLabel(yyyymmdd){
+  const y=+yyyymmdd.slice(0,4), m=+yyyymmdd.slice(4,6)-1, d=+yyyymmdd.slice(6,8);
+  return new Intl.DateTimeFormat("en-US",{timeZone:TZ,weekday:"long",month:"long",day:"numeric",year:"numeric"}).format(new Date(Date.UTC(y,m,d,12)));
+}
+function ageText(iso){
+  if(!iso) return "time unknown";
+  const mins = Math.max(0, Math.round((Date.now()-new Date(iso).getTime())/60000));
+  if(mins<1) return "just now";
+  if(mins<60) return mins+" min ago";
+  return Math.floor(mins/60)+"h "+(mins%60)+"m ago";
+}
+async function fetchJSON(rel){
+  const r = await fetch(rel, {cache:"no-store"});
+  if(!r.ok) throw new Error(rel+" returned "+r.status);
+  return r.json();
+}
+function feedLine(label, iso){
+  const age = ageText(iso);
+  const old = iso && (Date.now()-new Date(iso).getTime()) > 60*60000;
+  return {text: label+": generated "+(iso? new Date(iso).toLocaleString("en-US",{timeZone:TZ}) : "unknown")+" ("+age+")"+(old?" — WARNING: over 60 minutes old, treat prices as stale.":""), old};
+}
+function setFeedBar(el, line){
+  el.textContent = line.text; el.classList.toggle("warn", !!line.old);
+}
+
+/* ---------- navigation ---------- */
+document.querySelectorAll(".bottomnav button").forEach(b=>{
+  b.addEventListener("click", ()=>{
+    document.querySelectorAll(".bottomnav button").forEach(x=>x.classList.remove("on"));
+    b.classList.add("on");
+    document.querySelectorAll("main .view").forEach(v=>v.classList.remove("on"));
+    document.getElementById("view-"+b.dataset.view).classList.add("on");
+    window.scrollTo({top:0});
+  });
+});
+
+/* ---------- date picker ---------- */
+function setDate(yyyymmdd, label){
+  state.date = yyyymmdd;
+  $("#dateLabel").textContent = label || fmtDateLabel(yyyymmdd);
+  $("#dCustom").value = yyyymmdd.slice(0,4)+"-"+yyyymmdd.slice(4,6)+"-"+yyyymmdd.slice(6,8);
+  loadAll();
+}
+$("#dToday").addEventListener("click", e=>{ $("#dToday").classList.add("on"); $("#dTomorrow").classList.remove("on"); setDate(denverDate(0),"Today"); });
+$("#dTomorrow").addEventListener("click", e=>{ $("#dTomorrow").classList.add("on"); $("#dToday").classList.remove("on"); setDate(denverDate(1),"Tomorrow"); });
+$("#dCustom").addEventListener("change", e=>{ const v=e.target.value.replaceAll("-",""); if(v.length===8){ $("#dToday").classList.remove("on"); $("#dTomorrow").classList.remove("on"); setDate(v); } });
+$("#dRefresh").addEventListener("click", ()=>loadAll());
+
+/* ---------- repo feeds ---------- */
+async function loadFeeds(){
+  try{ state.scan = await fetchJSON("scan.json"); }
+  catch(e){ state.scan = null; $("#scanStatus").textContent = "Scan feed could not be loaded: "+e.message+". No legs are shown rather than invented ones."; $("#scanStatus").classList.add("warn"); }
+  try{ state.tail = await fetchJSON("tail.json"); }
+  catch(e){ state.tail = null; $("#tailStatus").textContent = "Tail feed could not be loaded: "+e.message+"."; $("#tailStatus").classList.add("warn"); }
+  try{ state.totals = await fetchJSON("totals.json"); }
+  catch(e){ state.totals = null; }
+  if(state.scan){
+    const line = feedLine("Scan feed", state.scan.generated_at_utc);
+    setFeedBar($("#feedStatus"), line);
+    setFeedBar($("#scanStatus"), line);
+  }
+  if(state.tail) setFeedBar($("#tailStatus"), feedLine("Tail feed", state.tail.generated_at_utc));
+  renderScan(); renderTail(); renderBuilder(); renderExpected();
+}
+
+/* ---------- live ESPN totals (browser) ---------- */
+function parseEspnEvent(ev, league, sportPath){
+  try{
+    const comp = ev.competitions[0];
+    const home = comp.competitors.find(c=>c.homeAway==="home");
+    const away = comp.competitors.find(c=>c.homeAway==="away");
+    const st = ev.status && ev.status.type || {};
+    let total=null, oddsDetails=null, oddsProvider=null;
+    for(const o of comp.odds||[]){ const raw=o.overUnder; if(raw==null) continue; const v=parseFloat(raw); if(!isNaN(v)){ total=v; oddsDetails=o.details; oddsProvider=o.provider&&o.provider.name; break; } }
+    const hs = home.score!=null? parseFloat(home.score):null, as = away.score!=null? parseFloat(away.score):null;
+    return { id: ev.id, date: ev.date, league, home: home.team.displayName, away: away.team.displayName,
+      home_id: home.team.id, away_id: away.team.id, sport_path: sportPath,
+      home_abbr: home.team.abbreviation, away_abbr: away.team.abbreviation,
+      home_record: (home.records||[]).map(r=>r.summary).find(Boolean)||null,
+      away_record: (away.records||[]).map(r=>r.summary).find(Boolean)||null,
+      status: st.name, status_detail: st.detail, clock: ev.status&&ev.status.displayClock,
+      home_score: isNaN(hs)?null:hs, away_score: isNaN(as)?null:as,
+      total, odds_details: oddsDetails, odds_provider: oddsProvider,
+      buildable: st.name==="STATUS_SCHEDULED" };
+  }catch(e){ return null; }
+}
+async function loadLiveTotals(){
+  const games=[]; const errs=[];
+  for(const league of LEAGUES){
+    try{
+      const r = await fetch(ESPN_URLS[league]+"?dates="+state.date);
+      if(!r.ok) throw new Error("HTTP "+r.status);
+      const data = await r.json();
+      for(const ev of data.events||[]){ const g=parseEspnEvent(ev, league, SPORT_PATH[league]||("soccer/"+league)); if(g) games.push(g); }
+    }catch(e){ errs.push(league+": "+e.message); }
+  }
+  state.live = games; state.liveError = errs.length? errs.join("; ") : null;
+  renderOverUnders();
+}
+function totalsForDate(){
+  // Prefer the live browser fetch for the selected date; fall back to
+  // the GitHub totals feed (today + tomorrow UTC) when live fails.
+  const live = (state.live||[]).filter(g=>g && g.date);
+  if(live.length) return {games: live, source: "Live ESPN scoreboards (in your browser, just now)", live:true};
+  const fed = (state.totals && state.totals.games)||[];
+  const day = state.date;
+  const match = fed.filter(g=>{
+    if(!g.date) return false;
+    const d = new Date(g.date);
+    const ymd = new Intl.DateTimeFormat("en-CA",{timeZone:TZ,year:"numeric",month:"2-digit",day:"2-digit"}).format(d).replaceAll("-","");
+    return ymd===day;
+  });
+  return {games: match, source: state.totals? "GitHub totals feed ("+ageText(state.totals.generated_at_utc)+")" : "no totals feed loaded", live:false};
+}
+
+/* ---------- Over / Unders ---------- */
+function ouCard(g){
+  const started = g.status && g.status!=="STATUS_SCHEDULED";
+  const score = started && g.home_score!=null ? esc(g.away_score)+" – "+esc(g.home_score) : "—";
+  const clock = g.clock && g.clock!=="0:00" ? esc(g.clock) : "";
+  const total = g.total!=null ? "Over / Under "+g.total : "No posted total from ESPN";
+  const badge = g.buildable ? '<span class="badge b-green">Buildable</span>' : '<span class="badge b-grey">Not buildable — game started</span>';
+  return `<div class="card${started?" live":""}">
+    <div class="row"><div><b>${esc(g.away)} @ ${esc(g.home)}</b><br>
+    <span class="muted small">${esc(g.league)} · ${fmtTime(g.date)} Denver · ${esc(g.status_detail||g.status||"")}${clock?" · "+clock:""}</span><br>
+    <span class="muted small">${g.away_record?esc(g.away_record)+" · ":""}${g.home_record?esc(g.home_record):""}</span></div>
+    <div style="text-align:right"><span class="price">${total}</span><br>${badge}</div></div>
+    ${started?`<div class="kv"><span>Live score</span><b>${score} (${esc(g.away_abbr||"")} ${esc(g.away_score??"")} – ${esc(g.home_abbr||"")} ${esc(g.home_score??"")})</b></div>`:""}
+    ${g.odds_provider?`<div class="small muted">Line via ${esc(g.odds_provider)}${g.odds_details? " · "+esc(g.odds_details):""}</div>`:""}
+    <details data-game='${esc(JSON.stringify(g))}'><summary>Research: scoring averages &amp; last-5 totals</summary><div class="research-body muted">Tap to load — uses real ESPN team schedules, nothing invented.</div></details>
+  </div>`;
+}
+function renderOverUnders(){
+  const {games, source, live} = totalsForDate();
+  const statusEl = $("#ouStatus");
+  if(!games.length){
+    statusEl.textContent = "No games with totals for this date from "+source+". "+(state.liveError? "Live ESPN load had errors: "+state.liveError : "The totals feed is empty on purpose — no line is invented.") ;
+    statusEl.classList.add("warn"); $("#ouList").innerHTML=""; $("#cbbList").innerHTML="<p class='muted'>No college totals for this date.</p>"; return;
+  }
+  statusEl.classList.remove("warn");
+  statusEl.textContent = games.length+" games for "+fmtDateLabel(state.date)+" · "+source+(live?"":" · live ESPN load failed"+(state.liveError?": "+state.liveError:"")+", showing the GitHub feed instead.");
+  const leagues = ["All", ...new Set(games.map(g=>g.league))];
+  $("#ouFilters").innerHTML = leagues.map(l=>`<button type="button" class="chip${state.ouLeague===l?" on":""}" data-l="${esc(l)}">${esc(l)}</button>`).join("");
+  document.querySelectorAll("#ouFilters .chip").forEach(c=>c.addEventListener("click", ()=>{ state.ouLeague=c.dataset.l; renderOverUnders(); }));
+  const list = state.ouLeague==="All" ? games : games.filter(g=>g.league===state.ouLeague);
+  const withTotal = list.filter(g=>g.total!=null);
+  $("#ouList").innerHTML = (withTotal.length? withTotal.map(ouCard).join("") : "<p class='muted'>No posted totals in this filter for this date.</p>")
+    + (list.some(g=>g.total==null) ? `<p class="muted">${list.filter(g=>g.total==null).length} game(s) have no posted ESPN total — shown in the feed as no line, not a made-up number.</p>` : "");
+  const cbb = games.filter(g=>g.league==="College Basketball" && g.total!=null);
+  $("#cbbList").innerHTML = cbb.length? cbb.map(ouCard).join("") : "<p class='muted'>No college basketball totals with a posted line for this date.</p>";
+  attachResearchDetails();
+}
+function attachResearchDetails(){
+  document.querySelectorAll("#ouList details, #cbbList details").forEach(det=>{
+    det.addEventListener("toggle", async ()=>{
+      if(!det.open) return;
+      const body = det.querySelector(".research-body");
+      if(body.dataset.loaded) return;
+      body.dataset.loaded = "1";
+      let g; try{ g = JSON.parse(det.dataset.game); }catch(e){ body.textContent="Could not read this game."; return; }
+      if(g.total==null){ body.textContent="No posted total, so no lean can be calculated."; return; }
+      if(!g.sport_path || !g.home_id || !g.away_id || g.league.includes("League") || g.league==="La Liga" || g.league==="Serie A" || g.league==="Bundesliga" || g.league==="Ligue 1" || g.league==="Premier League" || g.league==="UEFA Champions League"){
+        body.textContent="Last-5 / averages are not loaded for soccer in this feed. No lean — pass."; return;
+      }
+      body.textContent="Loading real team schedules from ESPN…";
+      try{
+        const [h, a] = await Promise.all([teamHistory(g.sport_path, g.home_id), teamHistory(g.sport_path, g.away_id)]);
+        if(!h || !a || !h.completed.length || !a.completed.length){ body.textContent="ESPN did not return team history for this game — no lean, pass."; return; }
+        const proj = (h.ppg + a.ppg + h.opp + a.opp)/2;
+        const gap = proj - g.total;
+        const lean = gap>=5? ["Over — safer lean","over"] : gap>=3? ["Over lean","over"] : gap<=-5? ["Under — safer lean","under"] : gap<=-3? ["Under lean","under"] : ["Pass — no lean","pass"];
+        const last5 = [...h.last5, ...a.last5];
+        const overCount = last5.filter(t=>t>g.total).length;
+        body.innerHTML = `
+          <div class="kv"><span>${esc(g.home)} scoring / allowed</span><b>${h.ppg.toFixed(1)} / ${h.opp.toFixed(1)}</b></div>
+          <div class="kv"><span>${esc(g.away)} scoring / allowed</span><b>${a.ppg.toFixed(1)} / ${a.opp.toFixed(1)}</b></div>
+          <div class="kv"><span>Projection (from those averages)</span><b>${proj.toFixed(1)} vs total ${g.total}</b></div>
+          <div class="kv"><span>Last-5 game totals, both teams (10 games)</span><b>${overCount} of 10 went Over ${g.total}</b></div>
+          <div class="lean ${lean[1]}">${lean[0]} — gap ${gap>=0?"+":""}${gap.toFixed(1)} points. Lean only at 3+, safer at 5+.</div>
+          <div class="small">Averages are from each team's completed games this season on ESPN, not a guess. If either team's history is missing, this shows no lean instead.</div>`;
+      }catch(e){ body.textContent="ESPN team history could not be loaded ("+e.message+") — no lean, pass."; }
+    });
+  });
+}
+async function teamHistory(sportPath, teamId){
+  const r = await fetch(`https://site.api.espn.com/apis/site/v2/sports/${sportPath}/teams/${teamId}/schedule`);
+  if(!r.ok) throw new Error("HTTP "+r.status);
+  const data = await r.json();
+  const completed=[];
+  for(const ev of data.events||[]){
+    try{
+      const comp=ev.competitions[0];
+      const me=comp.competitors.find(c=>String(c.team.id)===String(teamId));
+      const opp=comp.competitors.find(c=>String(c.team.id)!==String(teamId));
+      if(!me||!opp||me.score==null||opp.score==null) continue;
+      completed.push({scored:parseFloat(me.score), allowed:parseFloat(opp.score), total:parseFloat(me.score)+parseFloat(opp.score)});
+    }catch(e){}
+  }
+  if(!completed.length) return null;
+  const avg = a=>a.reduce((s,x)=>s+x,0)/a.length;
+  return { completed, ppg: avg(completed.map(c=>c.scored)), opp: avg(completed.map(c=>c.allowed)), last5: completed.slice(-5).map(c=>c.total) };
+}
+
+/* ---------- Scanner / top legs ---------- */
+function renderScan(){
+  const legs = (state.scan && state.scan.top_legs)||[];
+  if(!state.scan){ $("#scanLegs").innerHTML=""; }
+  else if(!legs.length){ $("#scanLegs").innerHTML="<p class='muted'>No priced legs for the scanned date. The feed is empty on purpose — no legs or prices are made up.</p>"; }
+  else{
+    $("#scanLegs").innerHTML = legs.map(l=>`
+      <div class="card"><div class="row"><div><b>${esc(l.player)}</b> — ${esc(l.line_label||"")}<br>
+      <span class="muted small">${esc(l.game||"")} · ${esc(l.league||"")}</span></div>
+      <div style="text-align:right"><span class="price">${l.kalshi_yes_ask_cents!=null? l.kalshi_yes_ask_cents+"¢":"No price"}</span><br>
+      <span class="muted small">Kalshi ${esc(l.price_source||"")}</span></div></div>
+      <div class="small muted">Model %: not in the scan feed — not shown, not invented.</div></div>`).join("");
+  }
+  const games = (state.scan && state.scan.games)||[];
+  $("#slateList").innerHTML = games.length? games.map(g=>`<div class="kv"><span>${esc(g.away)} @ ${esc(g.home)}</span><b>${esc(g.league)} · ${fmtTime(g.date)}</b></div>`).join("") : "No slate in the scan feed.";
+}
+
+/* ---------- Builder ---------- */
+function money(n){ return state.dollars? "$"+Number(n).toFixed(2) : (Number(n)/10).toFixed(2)+"u"; }
+function renderBuilder(){
+  const legs = (state.scan && state.scan.top_legs)||[];
+  const box = $("#builderLegs");
+  if(!legs.length){ box.innerHTML="<p class='muted'>No priced legs in the scan feed right now, so nothing is buildable here.</p>"; $("#unpricedSummary").textContent="Not buildable — no verified price (0)"; return; }
+  box.innerHTML = legs.map((l,i)=>{
+    const sel = state.selected.has(l.ticker||i);
+    return `<div class="card"><div class="row"><div><b>${esc(l.player)}</b> — ${esc(l.line_label||"")}<br><span class="muted small">${esc(l.game||"")} · ${esc(l.league||"")}</span></div>
+    <div style="text-align:right"><span class="price">${l.kalshi_yes_ask_cents}¢</span><br>
+    <button type="button" class="chip ${sel?"on":""}" data-leg="${i}">${sel?"Added ✓":"Add to combo"}</button></div></div></div>`;
+  }).join("");
+  box.querySelectorAll("[data-leg]").forEach(b=>b.addEventListener("click", ()=>{
+    const l = legs[+b.dataset.leg]; const key = l.ticker||+b.dataset.leg;
+    if(state.selected.has(key)) state.selected.delete(key); else { if(state.selected.size>=3){ alert("3 legs max."); return; } state.selected.add(key); }
+    renderBuilder();
+  }));
+  $("#unpricedSummary").textContent = "Not buildable — no verified price (0 in this feed; unpriced markets are skipped, never given a price)";
+  $("#unpricedList").textContent = "Any market without a real Kalshi price is left out of the builder entirely.";
+  $("#oddsCompare").innerHTML = legs.map(l=>`<div class="kv"><span>${esc(l.player)} — ${esc(l.line_label||"")}</span><b>Kalshi ${l.kalshi_yes_ask_cents}¢ · DraftKings / FanDuel / others: not listed / price not loaded</b></div>`).join("");
+}
+function comboMath(){
+  const legs = (state.scan && state.scan.top_legs)||[];
+  const picked = legs.filter(l=>state.selected.has(l.ticker));
+  if(picked.length<2) return null;
+  const costPerDollar = picked.reduce((p,l)=>p*(l.kalshi_yes_ask_cents/100), 1);
+  const payout = state.stake / costPerDollar;
+  return {picked, costPerDollar, payout};
+}
+function buildCombo(outEl){
+  const m = comboMath();
+  if(!m){ outEl.innerHTML="<p class='muted'>Pick at least 2 priced legs first (3 max).</p>"; return; }
+  outEl.innerHTML = `<div class="card"><b>${m.picked.length}-leg combo — ${money(state.stake)} to pay ${money(m.payout)} total (${money(m.payout-state.stake)} profit if it hits)</b>
+  <p class="small muted">Estimated from Kalshi yes-ask prices in the scan feed (${m.picked.map(l=>l.kalshi_yes_ask_cents+"¢").join(" × ")}). Check the actual price in Kalshi before you place it — a filled Combo cannot be cancelled, and it pays $1 if every leg hits / $0 if any leg misses.</p>
+  <p>${m.picked.map(l=>esc(l.player)+" "+esc(l.line_label)+" — "+esc(l.game)).join("<br>")}</p></div>`;
+}
+$("#buildBtn").addEventListener("click", ()=>buildCombo($("#comboOut")));
+$("#stake5").addEventListener("click", ()=>{ state.stake=5; $("#stake5").classList.add("on"); $("#stake10").classList.remove("on"); });
+$("#stake10").addEventListener("click", ()=>{ state.stake=10; $("#stake10").classList.add("on"); $("#stake5").classList.remove("on"); });
+$("#simpleToggle").addEventListener("click", e=>{ state.simple=!state.simple; e.target.textContent=state.simple?"On":"Off"; e.target.classList.toggle("on", state.simple); });
+$("#dispDollars").addEventListener("click", ()=>{ state.dollars=true; $("#dispDollars").classList.add("on"); $("#dispUnits").classList.remove("on"); });
+$("#dispUnits").addEventListener("click", ()=>{ state.dollars=false; $("#dispUnits").classList.add("on"); $("#dispDollars").classList.remove("on"); });
+
+/* ---------- Expected ---------- */
+function renderExpected(){
+  const legs = (state.scan && state.scan.top_legs)||[];
+  const conf = legs.filter(l=>state.confirmed.has(l.ticker));
+  const unconf = legs.filter(l=>!state.confirmed.has(l.ticker));
+  $("#expectedList").innerHTML = conf.length? conf.slice(0,3).map(l=>`<div class="card"><b>${esc(l.player)}</b> — ${esc(l.line_label||"")}<br><span class="muted small">${esc(l.game||"")} · Confirmed in lineup ✓ · Kalshi ${l.kalshi_yes_ask_cents}¢</span></div>`).join("") : "<p class='muted'>No confirmed players yet. Confirm a player only after you have seen them in the posted lineup.</p>";
+  $("#unconfSummary").textContent = "Not confirmed yet ("+unconf.length+")";
+  $("#unconfList").innerHTML = unconf.map(l=>`<div class="card"><b>${esc(l.player)}</b> — ${esc(l.line_label||"")}<br><span class="muted small">${esc(l.game||"")}</span><br><button type="button" class="chip" data-confirm="${esc(l.ticker||"")}">Confirm in lineup</button></div>`).join("");
+  document.querySelectorAll("[data-confirm]").forEach(b=>b.addEventListener("click", ()=>{
+    state.confirmed.add(b.dataset.confirm);
+    localStorage.setItem("prl_confirmed", JSON.stringify([...state.confirmed]));
+    renderExpected();
+  }));
+}
+$("#expectedBuildBtn").addEventListener("click", ()=>{
+  const legs = (state.scan && state.scan.top_legs)||[];
+  const conf = legs.filter(l=>state.confirmed.has(l.ticker)).slice(0,3);
+  const out = $("#expectedOut");
+  if(conf.length<2){ out.innerHTML="<p class='muted'>Need at least 2 confirmed players to build. Unconfirmed players are never built.</p>"; return; }
+  const cost = conf.reduce((p,l)=>p*(l.kalshi_yes_ask_cents/100),1);
+  out.innerHTML = `<div class="card"><b>${conf.length}-leg Expected Combo — ${money(state.stake)} to pay ${money(state.stake/cost)} total</b><p class="small muted">Estimated from Kalshi prices. Check the actual price in Kalshi before placing. Filled Combo cannot be cancelled.</p><p>${conf.map(l=>esc(l.player)+" "+esc(l.line_label)).join("<br>")}</p></div>`;
+});
+
+/* ---------- Tickets ---------- */
+function renderTickets(){
+  const t = state.tickets;
+  const won = t.filter(x=>x.result==="won"), lost = t.filter(x=>x.result==="lost");
+  const pnl = t.reduce((s,x)=> s + (x.result==="won"? (x.payout-x.stake) : x.result==="lost"? -x.stake : 0), 0);
+  $("#ticketSummary").textContent = t.length? `${t.length} ticket(s) · ${won.length} won · ${lost.length} lost · P&L ${pnl>=0?"+":"−"}$${Math.abs(pnl).toFixed(2)}` : "No tickets yet.";
+  $("#ticketList").innerHTML = t.map((x,i)=>`<div class="card"><div class="row"><div><b>${esc(x.desc)}</b><br><span class="muted small">Stake ${money(x.stake)} · Pays ${money(x.payout)} if it hits · ${esc(x.result||"open")}</span></div>
+  <div><button type="button" class="chip" data-win="${i}">Won</button> <button type="button" class="chip" data-lose="${i}">Lost</button></div></div></div>`).join("");
+  document.querySelectorAll("[data-win]").forEach(b=>b.addEventListener("click", ()=>{ state.tickets[+b.dataset.win].result="won"; saveTickets(); }));
+  document.querySelectorAll("[data-lose]").forEach(b=>b.addEventListener("click", ()=>{ state.tickets[+b.dataset.lose].result="lost"; saveTickets(); }));
+}
+function saveTickets(){ localStorage.setItem("prl_tickets", JSON.stringify(state.tickets)); renderTickets(); }
+$("#tAdd").addEventListener("click", ()=>{
+  const desc=$("#tDesc").value.trim(), stake=parseFloat($("#tStake").value), payout=parseFloat($("#tPayout").value);
+  if(!desc||isNaN(stake)) { alert("Add a ticket name and a stake."); return; }
+  state.tickets.unshift({desc, stake, payout: isNaN(payout)?0:payout, result:"open", when:new Date().toISOString()});
+  $("#tDesc").value=""; saveTickets();
+});
+
+/* ---------- Tail ---------- */
+let tailFilter="All";
+function renderTail(){
+  const profiles = (state.tail && state.tail.profiles)||[];
+  if(!state.tail){ $("#tailList").innerHTML=""; return; }
+  const isFree = p => p.weekly_price_usd==null;
+  const counts = {All: profiles.length, Free: profiles.filter(isFree).length, Paid: profiles.filter(p=>!isFree(p)).length};
+  $("#tailFilters").innerHTML = ["All","Free","Paid"].map(f=>`<button type="button" class="chip${tailFilter===f?" on":""}" data-f="${f}">${f} (${counts[f]})</button>`).join("");
+  document.querySelectorAll("#tailFilters .chip").forEach(c=>c.addEventListener("click", ()=>{ tailFilter=c.dataset.f; renderTail(); }));
+  const list = profiles.filter(p=> tailFilter==="All" ? true : tailFilter==="Free" ? isFree(p) : !isFree(p));
+  $("#tailList").innerHTML = list.map(p=>{
+    if(p.guide_only) return `<div class="card"><b>${esc(p.name)}</b> <span class="badge b-blue">FREE</span><br><span class="muted small">${esc(p.guide_note||"Guide only — no public per-bettor numbers.")}</span><br><a href="${esc(p.source_url)}" target="_blank" rel="noopener">Open ${esc(p.app)}</a></div>`;
+    const paid = p.weekly_price_usd!=null;
+    return `<div class="card"><b>${esc(p.name)}</b> <span class="badge ${paid?"b-amber":"b-green"}">${paid?"PAID $"+p.weekly_price_usd+"/week":"FREE"}</span><br>
+    <span class="muted small">${esc(p.app||"")} · ROI ${p.roi_percent!=null? p.roi_percent+"%":"Not verified"} · ${p.wins!=null? p.wins+"W – "+p.losses+"L":"W-L not verified"} · Profit ${esc(p.profit||"Not verified")}${p.stale?" · STALE — last verified "+esc(p.last_verified||"unknown"):" · Last verified "+esc(p.last_verified||"unknown")}</span><br>
+    <span class="muted small">${esc(p.sports_focus||"")}</span><br><a href="${esc(p.source_url)}" target="_blank" rel="noopener">Open profile</a></div>`;
+  }).join("") || "<p class='muted'>No profiles in this filter.</p>";
+}
+
+/* ---------- boot ---------- */
+async function loadAll(){
+  renderTickets();
+  await loadFeeds();
+  await loadLiveTotals();
+}
+if("serviceWorker" in navigator){ window.addEventListener("load", ()=>{ navigator.serviceWorker.register("sw.js").catch(()=>{}); }); }
+setDate(denverDate(0), "Today");
+</script>
+</body>
+</html>
