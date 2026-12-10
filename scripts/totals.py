@@ -405,7 +405,12 @@ def get_schedule_events(sport_path, team_id, cache=None, season=None):
                            if str(c["team"]["id"]) != str(team_id))
                 scored = _score_value(me.get("score"))
                 allowed = _score_value(opp.get("score"))
-                if scored is None or allowed is None:
+                # A 0 score is not a real completed game total (forfeit /
+                # cancelled / not-yet-played leaking in as 0) — discard
+                # it, never count a 0 as a game total. Discarding here,
+                # before team_last10 slices [:10], lets a real 10th
+                # game fill the list instead of a 0.
+                if scored is None or allowed is None or scored <= 0 or allowed <= 0:
                     continue
                 _ev = comp.get("venue") or {}
                 _ea = _ev.get("address") or {}
@@ -666,7 +671,11 @@ def enrich_h2h(games):
                     from datetime import datetime as _dt
                     d1 = _dt.fromisoformat(game_dt.replace("Z", "+00:00"))
                     d0 = _dt.fromisoformat(last["date"].replace("Z", "+00:00"))
-                    return (d1.date() - d0.date()).days
+                    days = (d1.date() - d0.date()).days
+                    # Sanity cap (Dec 9 defect: Bluefield showed 729
+                    # days rest): a "last game" more than 60 days ago
+                    # is not a recent game — report no recent game.
+                    return days if days <= 60 else None
                 except Exception:
                     return None
             home_rest = _rest(home_dedup)
@@ -833,13 +842,14 @@ def enrich_last10(games):
             "home_over": home_over,
             "away_over": away_over,
             "combined_over": home_over + away_over,
+            "combined_n10": len(home["last10_totals"]) + len(away["last10_totals"]),
             "home_over20": home_over20,
             "away_over20": away_over20,
             "home_n20": home_n20,
             "away_n20": away_n20,
             "combined_over20": home_over20 + away_over20,
             "combined_n20": home_n20 + away_n20,
-            "combined_under": 20 - (home_over + away_over),
+            "combined_under": (len(home["last10_totals"]) + len(away["last10_totals"])) - (home_over + away_over),
             "combined_under20": (home_n20 + away_n20) - (home_over20 + away_over20),
             "combined_last10_avg": round(
                 (home["last10_avg"] + away["last10_avg"]) / 2, 1),
@@ -865,30 +875,45 @@ def _haversine_miles(lat1, lon1, lat2, lon2):
     return round(2 * r * _m.asin(_m.sqrt(a)))
 
 
-def _geocode(city, geo_cache):
+def _geocode(city, geo_cache, prefer_countries=None):
     """Open-Meteo geocode for a city: lat/lon/elevation/timezone.
-    Returns None when the city cannot be geocoded — never guessed."""
+    Returns None when the city cannot be geocoded — never guessed.
+    prefer_countries (e.g. ["US", "CA"]) picks the first result in
+    one of those countries when the name is ambiguous (Boston, UK
+    vs Boston, MA) instead of blindly taking the first hit, which
+    used to send travel miles to another continent."""
     if not city:
         return None
-    if city in geo_cache:
+    cache_key = (city, tuple(prefer_countries or ()))
+    if cache_key in geo_cache:
+        return geo_cache[cache_key]
+    if city in geo_cache and not prefer_countries:
         return geo_cache[city]
     try:
         data = fetch_json(
             "https://geocoding-api.open-meteo.com/v1/search"
-            f"?name={urllib.parse.quote(city)}&count=1&language=en"
+            f"?name={urllib.parse.quote(city)}&count=5&language=en"
             "&format=json", timeout=12)
-        res = (data.get("results") or [None])[0]
+        results = data.get("results") or []
+        res = None
+        if prefer_countries:
+            for r in results:
+                if (r.get("country_code") or "").upper() in prefer_countries:
+                    res = r
+                    break
+        if res is None:
+            res = results[0] if results else None
         out = None
         if res:
             out = {"lat": res.get("latitude"), "lon": res.get("longitude"),
                    "elevation_ft": (round(res.get("elevation", 0) * 3.28084)
                                     if isinstance(res.get("elevation"), (int, float)) else None),
                    "timezone": res.get("timezone")}
-        geo_cache[city] = out
+        geo_cache[cache_key] = out
         return out
     except Exception as exc:
         print(f"Geocode {city} failed: {exc}")
-        geo_cache[city] = None
+        geo_cache[cache_key] = None
         return None
 
 
@@ -959,8 +984,13 @@ def enrich_travel_altitude(games):
             miles, tz_changes = 0, 0
             prev_geo = None
             seen_tz = set()
+            # US leagues: prefer US/CA geocodes; soccer: prefer
+            # European ones. Ambiguous city names used to resolve
+            # to the wrong continent and inflate miles hugely.
+            _prefer = ["US", "CA"] if not sport_path.startswith("soccer/") else \
+                ["GB", "DE", "ES", "IT", "FR", "PT", "NL", "BE", "TR", "GR", "AT", "CH"]
             for city in cities:
-                g = _geocode(city, geo_cache)
+                g = _geocode(city, geo_cache, _prefer)
                 if not g or g.get("lat") is None:
                     continue
                 if g.get("timezone"):
@@ -979,12 +1009,20 @@ def enrich_travel_altitude(games):
                         last["date"].replace("Z", "+00:00")).date()).days
                 except Exception:
                     rest_days = None
+            # Sanity caps (Dec 9 defects): >60 days rest is "no recent
+            # game", not a rest number; >6,000 miles over 3 venue moves
+            # is a geocoding error, not real travel — report it as
+            # not loaded and do not let it trigger the fatigued flag.
+            if rest_days is not None and rest_days > 60:
+                rest_days = None
+            miles_ok = miles if cities and miles <= 6000 else None
             fatigued = bool((rest_days is not None and rest_days <= 1)
-                            or n4 >= 3 or road >= 3 or miles >= 2000)
+                            or n4 >= 3 or road >= 3
+                            or (miles_ok is not None and miles_ok >= 2000))
             rested = bool(rest_days is not None and rest_days >= 3
                           and game.get("home_id") == team_id)
             return {"games_last_4_days": n4, "road_streak": road,
-                    "miles_last_3_moves": miles if cities else None,
+                    "miles_last_3_moves": miles_ok,
                     "tz_changes": tz_changes,
                     "rest_days": rest_days,
                     "fatigued": fatigued, "rested": rested,
