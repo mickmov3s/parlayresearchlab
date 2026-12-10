@@ -4,7 +4,7 @@
 Stdlib only. Fetches today's ESPN scoreboards for NBA / NFL / NHL and
 soccer (UEFA Champions League, Premier League, La Liga, Serie A,
 Bundesliga, Ligue 1) and the public Kalshi markets endpoint, then picks
-up to 5 real legs for today's games using Michael's standing formula:
+up to 20 real legs for today's games using Michael's standing formula:
 
   * NBA: lowest points lines only (10-20 points)
   * NHL: 1+ point for a frequent scorer
@@ -16,8 +16,8 @@ up to 5 real legs for today's games using Michael's standing formula:
 Ranking (documented, deterministic): within each sport, legs are
 sorted by lowest line first, then highest Kalshi yes-ask. Sports are
 then interleaved round-robin (NBA, NHL, NFL, Soccer, ...) so the top
-5 is mixed when more than one sport has a priced leg today. Soccer is
-capped at 2 of the top 5 unless only soccer is priced.
+20 is mixed when more than one sport has a priced leg today. Soccer is
+capped at 8 of the top 20 unless only soccer is priced.
 
 Honesty rules: a leg is only included if it comes from a real Kalshi
 market for one of today's ESPN games AND has a real Kalshi price
@@ -128,8 +128,8 @@ KALSHI_TO_ESPN_SOCCER = {
 
 MAX_PAGES_PER_SERIES = 5      # 200 markets per page -> up to 1000 per series
 REQUEST_PAUSE = 2.0           # seconds between Kalshi requests (rate limits)
-MAX_LEGS = 5
-MAX_SOCCER_LEGS = 2           # unless only soccer is priced
+MAX_LEGS = 20
+MAX_SOCCER_LEGS = 8           # unless only soccer is priced
 
 
 def fetch_json(url, timeout=20):
@@ -544,7 +544,7 @@ def pick_top_legs(game_map, soccer_game_map):
     per_sport["Soccer"] = soccer_ranked
     stats.update(soccer_stats)
 
-    # Interleave sports round-robin so the top 5 is mixed when
+    # Interleave sports round-robin so the top 20 is mixed when
     # possible: best NBA, best NHL, best NFL, best Soccer, 2nd NBA,
     # ... Soccer is capped at MAX_SOCCER_LEGS unless only soccer
     # has priced legs left.
@@ -626,7 +626,7 @@ def main():
             + (f", including {soccer_count} soccer" if soccer_count else "")
             + ". Ranked lowest line first within each sport, then "
             "highest Kalshi yes-ask; sports interleaved round-robin "
-            "(NBA, NHL, NFL, Soccer; soccer capped at 2 unless only "
+            "(NBA, NHL, NFL, Soccer; soccer capped at 8 unless only "
             "soccer is priced). NBA points 10-20 only, NHL 1+ point "
             "only, NFL passing completions 12-24 only, soccer "
             "anytime goalscorer 1+ goals, then match total Over 2.5 "
