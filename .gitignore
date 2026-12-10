@@ -1,0 +1,13 @@
+# Parlay Research Lab — never commit secrets or local junk.
+# This repo needs no credentials at all: all feeds use free,
+# public, keyless endpoints. If a file below ever appears, it
+# must not be uploaded.
+.env
+.env.*
+*.pem
+*.key
+credentials.json
+secrets.json
+__pycache__/
+*.pyc
+.DS_Store
