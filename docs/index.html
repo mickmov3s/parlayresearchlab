@@ -93,7 +93,7 @@ hr{border:0;border-top:1px solid var(--line);margin:12px 0}
 
     <!-- Over / Unders -->
     <h2>Over / Unders <span class="tag">live totals for the selected date</span></h2>
-    <p class="muted">Posted totals from ESPN, live score + clock when a game is in progress. Only games that have not started are buildable for a new combo. Lean only at a 3+ point gap (5+ = safer lean), otherwise an honest pass. Tap a game for its real scoring averages and last-5 totals.</p>
+    <p class="muted">Today's games, live, right here — no tap needed. Posted totals from ESPN, live score + clock when a game is in progress, and each team's last-10 games shown on the card: the 10 game totals, how many went Over this line, combined last-10 average, and a projection. Lean only at a 3+ point gap (5+ = safer lean), otherwise an honest pass. Live games show the total so far and the pace vs the line. Only games that have not started are buildable for a new combo. Built from the GitHub files already uploaded (scan / tail / totals) plus fresh live ESPN research — a feed being over 60 minutes old never hides this section; its timestamp is shown above.</p>
     <div class="filters" id="ouFilters"></div>
     <div class="feedbar" id="ouStatus">Loading totals…</div>
     <div id="ouList"></div>
@@ -188,16 +188,21 @@ const TZ = "America/Denver";
 const state = {
   date: null, dateLabel: "", ouLeague: "All",
   scan: null, tail: null, totals: null, live: null, liveError: null,
+  extra: [], extraError: null, last10Cache: {},
   stake: 5, simple: true, dollars: true,
   selected: new Set(), confirmed: new Set(JSON.parse(localStorage.getItem("prl_confirmed") || "[]")),
   tickets: JSON.parse(localStorage.getItem("prl_tickets") || "[]"),
 };
-const LEAGUES = ["NBA","NHL","NFL","College Basketball","UEFA Champions League","Premier League","La Liga","Serie A","Bundesliga","Ligue 1"];
+const LEAGUES = ["NBA","NHL","NFL","College Basketball","College Football","UEFA Champions League","Premier League","La Liga","Serie A","Bundesliga","Ligue 1","Tennis","Golf","Table Tennis"];
+// Tennis and Golf do not use the team scoreboard shape (see loadExtraSports).
+// Table Tennis has NO ESPN scoreboard endpoint at all (verified 404) —
+// it is listed so the user can see that plainly, not as a made-up feed.
 const ESPN_URLS = {
   "NBA":"https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard",
   "NHL":"https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/scoreboard",
   "NFL":"https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard",
   "College Basketball":"https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard",
+  "College Football":"https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard",
   "UEFA Champions League":"https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/scoreboard",
   "Premier League":"https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard",
   "La Liga":"https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard",
@@ -205,7 +210,9 @@ const ESPN_URLS = {
   "Bundesliga":"https://site.api.espn.com/apis/site/v2/sports/soccer/ger.1/scoreboard",
   "Ligue 1":"https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/scoreboard",
 };
-const SPORT_PATH = {"NBA":"basketball/nba","NHL":"hockey/nhl","NFL":"football/nfl","College Basketball":"basketball/mens-college-basketball"};
+const SPORT_PATH = {"NBA":"basketball/nba","NHL":"hockey/nhl","NFL":"football/nfl","College Basketball":"basketball/mens-college-basketball","College Football":"football/college-football"};
+const TENNIS_URLS = {"Tennis (ATP)":"https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard","Tennis (WTA)":"https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard"};
+const GOLF_URL = "https://site.api.espn.com/apis/site/v2/sports/golf/pga/scoreboard";
 
 function denverDate(offsetDays){
   const d = new Date(Date.now() + offsetDays*86400000);
@@ -233,9 +240,13 @@ async function fetchJSON(rel){
   return r.json();
 }
 function feedLine(label, iso){
+  // Michael's rule (Dec 9): base the site on the GitHub files we already
+  // have — show the timestamp plainly, but NEVER hide the data or block
+  // a section just because a feed is over 60 minutes old. The timestamp
+  // is information, not a reason to show an empty page.
   const age = ageText(iso);
   const old = iso && (Date.now()-new Date(iso).getTime()) > 60*60000;
-  return {text: label+": generated "+(iso? new Date(iso).toLocaleString("en-US",{timeZone:TZ}) : "unknown")+" ("+age+")"+(old?" — WARNING: over 60 minutes old, treat prices as stale.":""), old};
+  return {text: label+": generated "+(iso? new Date(iso).toLocaleString("en-US",{timeZone:TZ}) : "unknown")+" ("+age+")"+(old?" — from the GitHub files already uploaded; live ESPN research on this page is loaded fresh.":""), old:false};
 }
 function setFeedBar(el, line){
   el.textContent = line.text; el.classList.toggle("warn", !!line.old);
@@ -282,6 +293,12 @@ async function loadFeeds(){
 }
 
 /* ---------- live ESPN totals (browser) ---------- */
+function scoreVal(raw){
+  // ESPN score may be a number, a numeric string, or {"value": 103}.
+  if(raw==null) return null;
+  if(typeof raw==="object") raw = raw.value!=null? raw.value : raw.displayValue;
+  const v = parseFloat(raw); return isNaN(v)? null : v;
+}
 function parseEspnEvent(ev, league, sportPath){
   try{
     const comp = ev.competitions[0];
@@ -290,13 +307,14 @@ function parseEspnEvent(ev, league, sportPath){
     const st = ev.status && ev.status.type || {};
     let total=null, oddsDetails=null, oddsProvider=null;
     for(const o of comp.odds||[]){ const raw=o.overUnder; if(raw==null) continue; const v=parseFloat(raw); if(!isNaN(v)){ total=v; oddsDetails=o.details; oddsProvider=o.provider&&o.provider.name; break; } }
-    const hs = home.score!=null? parseFloat(home.score):null, as = away.score!=null? parseFloat(away.score):null;
+    const hs = scoreVal(home.score), as = scoreVal(away.score);
     return { id: ev.id, date: ev.date, league, home: home.team.displayName, away: away.team.displayName,
       home_id: home.team.id, away_id: away.team.id, sport_path: sportPath,
       home_abbr: home.team.abbreviation, away_abbr: away.team.abbreviation,
       home_record: (home.records||[]).map(r=>r.summary).find(Boolean)||null,
       away_record: (away.records||[]).map(r=>r.summary).find(Boolean)||null,
       status: st.name, status_detail: st.detail, clock: ev.status&&ev.status.displayClock,
+      period: ev.status&&ev.status.period, last10: null, last10_note: null,
       home_score: isNaN(hs)?null:hs, away_score: isNaN(as)?null:as,
       total, odds_details: oddsDetails, odds_provider: oddsProvider,
       buildable: st.name==="STATUS_SCHEDULED" };
@@ -305,6 +323,7 @@ function parseEspnEvent(ev, league, sportPath){
 async function loadLiveTotals(){
   const games=[]; const errs=[];
   for(const league of LEAGUES){
+    if(!ESPN_URLS[league]) continue; // Tennis / Golf / Table Tennis are handled in loadExtraSports
     try{
       const r = await fetch(ESPN_URLS[league]+"?dates="+state.date);
       if(!r.ok) throw new Error("HTTP "+r.status);
@@ -313,13 +332,81 @@ async function loadLiveTotals(){
     }catch(e){ errs.push(league+": "+e.message); }
   }
   state.live = games; state.liveError = errs.length? errs.join("; ") : null;
+  await loadExtraSports();
   renderOverUnders();
 }
+/* Tennis / Golf / Table Tennis — different ESPN shapes, no posted totals.
+   Tennis: tournaments -> matches, total games is computed from set
+   scores (a real result, NOT a posted line). Golf: tournament
+   leaderboard, no total at all. Table Tennis: no ESPN endpoint (404),
+   so nothing is fetched and the section says so plainly. */
+async function loadExtraSports(){
+  const extra=[]; const errs=[];
+  for(const [label, url] of Object.entries(TENNIS_URLS)){
+    try{
+      const r = await fetch(url); if(!r.ok) throw new Error("HTTP "+r.status);
+      const data = await r.json();
+      for(const ev of data.events||[]){
+        for(const grp of ev.groupings||[]){
+          for(const comp of grp.competitions||[]){
+            const cs = comp.competitors||[];
+            if(cs.length<2) continue;
+            // Only matches for the selected date (Denver), real players only —
+            // the tennis scoreboard lists whole tournaments, past days included.
+            const compDay = comp.date? new Intl.DateTimeFormat("en-CA",{timeZone:TZ,year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(comp.date)).replaceAll("-","") : "";
+            if(compDay!==state.date) continue;
+            const a=cs[0], b=cs[1];
+            const nm = c => (c.athlete&&c.athlete.displayName) || c.displayName || "Player";
+            if(nm(a)==="TBD" || nm(b)==="TBD") continue;
+            const name = c => (c.athlete&&c.athlete.displayName) || c.displayName || "Player";
+            const lines = c => (c.linescores||[]).map(x=>scoreVal(x.value));
+            const la=lines(a), lb=lines(b);
+            const totalGames = la.reduce((s,v)=>s+(v||0),0) + lb.reduce((s,v)=>s+(v||0),0);
+            const setsA = la.filter((v,i)=>v!=null && lb[i]!=null && v>lb[i]).length;
+            const setsB = lb.filter((v,i)=>v!=null && la[i]!=null && v>la[i]).length;
+            extra.push({id:"tennis-"+comp.id, date: comp.date||ev.date, league:"Tennis", kind:"tennis",
+              home:name(b), away:name(a), home_score: setsB, away_score: setsA,
+              home_abbr:"", away_abbr:"", status:(comp.status&&comp.status.type&&comp.status.type.name)||"",
+              status_detail:(comp.status&&comp.status.type&&comp.status.type.detail)||"",
+              clock:"", period: comp.status&&comp.status.period, total:null,
+              total_games: totalGames, tournament: ev.name, round: comp.round&&comp.round.displayName,
+              buildable:false, last10:null,
+              last10_note:"No posted total from ESPN for tennis and no last-10 match totals in this feed — no lean, pass. Total games shown is the actual games played, not a line."});
+          }
+        }
+      }
+    }catch(e){ errs.push(label+": "+e.message); }
+  }
+  try{
+    const r = await fetch(GOLF_URL); if(!r.ok) throw new Error("HTTP "+r.status);
+    const data = await r.json();
+    for(const ev of data.events||[]){
+      const leaders = ((ev.competitions&&ev.competitions[0]&&ev.competitions[0].competitors)||[])
+        .slice(0,5).map(c=>({name:(c.athlete&&c.athlete.displayName)||"", score: typeof c.score==="string"? c.score : (c.score!=null? String(c.score):"")}));
+      extra.push({id:"golf-"+ev.id, date: ev.date, league:"Golf", kind:"golf",
+        home: ev.shortName||ev.name, away:"", home_score:null, away_score:null,
+        home_abbr:"", away_abbr:"", status:"", status_detail: ev.name||"",
+        clock:"", period:null, total:null, leaders, buildable:false, last10:null,
+        last10_note:"Golf has no over/under total — tournament leaderboard only, no lean, pass."});
+    }
+  }catch(e){ errs.push("Golf: "+e.message); }
+  state.extra = extra; state.extraError = errs.length? errs.join("; ") : null;
+}
 function totalsForDate(){
-  // Prefer the live browser fetch for the selected date; fall back to
-  // the GitHub totals feed (today + tomorrow UTC) when live fails.
-  const live = (state.live||[]).filter(g=>g && g.date);
-  if(live.length) return {games: live, source: "Live ESPN scoreboards (in your browser, just now)", live:true};
+  // Source of truth is the GitHub files already uploaded (totals.json
+  // carries last-10 research), layered with a fresh live ESPN fetch
+  // for scores/clocks. A feed being over 60 min old never hides data.
+  const fedMap = {};
+  for(const g of (state.totals && state.totals.games)||[]) fedMap[String(g.id)] = g;
+  const attach = g => {
+    const f = fedMap[String(g.id)];
+    if(f && f.last10){ g.last10 = f.last10; g.last10_note = f.last10_note; }
+    else if(f && f.last10_note){ g.last10_note = f.last10_note; }
+    return g;
+  };
+  const live = (state.live||[]).filter(g=>g && g.date).map(attach);
+  const extra = (state.extra||[]).map(g=>({...g}));
+  if(live.length) return {games: live.concat(extra), source: "Live ESPN scoreboards (in your browser, just now) + last-10 from the GitHub totals feed", live:true};
   const fed = (state.totals && state.totals.games)||[];
   const day = state.date;
   const match = fed.filter(g=>{
@@ -328,77 +415,166 @@ function totalsForDate(){
     const ymd = new Intl.DateTimeFormat("en-CA",{timeZone:TZ,year:"numeric",month:"2-digit",day:"2-digit"}).format(d).replaceAll("-","");
     return ymd===day;
   });
-  return {games: match, source: state.totals? "GitHub totals feed ("+ageText(state.totals.generated_at_utc)+")" : "no totals feed loaded", live:false};
+  return {games: match.concat(extra), source: state.totals? "GitHub totals feed ("+ageText(state.totals.generated_at_utc)+") — the files already uploaded, timestamp shown, not hidden for age" : "no totals feed loaded", live:false};
 }
 
-/* ---------- Over / Unders ---------- */
+/* ---------- Over / Unders — last-10 shown by default ---------- */
+const GAME_LEN = {"NBA":48,"College Basketball":40,"NHL":60,"NFL":60,"College Football":60};
+const PERIOD_LEN = {"NBA":12,"College Basketball":20,"NHL":20,"NFL":15,"College Football":15};
+function paceText(g){
+  if(g.total==null || g.home_score==null || g.away_score==null) return "";
+  const soFar = g.home_score + g.away_score;
+  if(!Number.isFinite(soFar)) return "";
+  if(g.status==="STATUS_FINAL") return "Final total "+soFar+" — "+(soFar>g.total?"Over":soFar<g.total?"Under":"Push")+" "+g.total+".";
+  if(g.status!=="STATUS_IN_PROGRESS") return "";
+  const totalLen = GAME_LEN[g.league]; const perLen = PERIOD_LEN[g.league];
+  if(!totalLen || !perLen || g.period==null) return "So far "+soFar+" pts vs total "+g.total+".";
+  const clockParts = String(g.clock||"").split(":");
+  const remain = clockParts.length===2? (+clockParts[0])*60 + (+clockParts[1]) : null;
+  if(remain==null || isNaN(remain)) return "So far "+soFar+" pts vs total "+g.total+".";
+  const elapsedMin = (g.period-1)*perLen + (perLen - remain/60);
+  if(elapsedMin<=0) return "So far "+soFar+" pts vs total "+g.total+".";
+  const pace = Math.round(soFar * totalLen / elapsedMin);
+  return "So far "+soFar+" pts · pace ~"+pace+" vs total "+g.total+".";
+}
+function isRealNum(v){ return typeof v==="number" && Number.isFinite(v); }
+function last10Valid(L){
+  if(!L || !L.home || !L.away) return false;
+  const nums = [L.home.ppg, L.home.opp, L.home.last10_avg, L.away.ppg, L.away.opp, L.away.last10_avg, L.projection, L.gap, L.combined_over];
+  if(!nums.every(isRealNum)) return false;
+  if(!Array.isArray(L.home.last10_totals) || !Array.isArray(L.away.last10_totals)) return false;
+  if(!L.home.last10_totals.every(isRealNum) || !L.away.last10_totals.every(isRealNum)) return false;
+  return true;
+}
+function last10Block(g){
+  // Shown on the card by default — never hidden behind a tap.
+  if(g.kind==="tennis") return `<div class="small muted">${esc(g.last10_note||"")}</div>
+    <div class="kv"><span>Total games played (actual, not a line)</span><b>${g.total_games!=null? g.total_games : "—"}</b></div>`;
+  if(g.kind==="golf") return `<div class="small muted">${esc(g.last10_note||"")}</div>
+    ${(g.leaders||[]).map((l,i)=>`<div class="kv"><span>${i+1}. ${esc(l.name)}</span><b>${esc(l.score||"")}</b></div>`).join("")}`;
+  const L = g.last10;
+  // NaN guard (Dec 9 bug): if the research did not load to real finite
+  // numbers, NEVER show NaN, never show "0 of 10", and never show a
+  // Pass lean based on missing data. Say plainly it did not load.
+  if(L && !last10Valid(L)){
+    return `<div class="small muted" data-last10="${esc(g.id)}">History not loaded — no lean. Team averages did not load, so no projection and no over/under count are shown.</div>`;
+  }
+  if(!L){
+    if(g.last10_note) return `<div class="small muted" data-last10="${esc(g.id)}">${esc(g.last10_note)}</div>`;
+    return `<div class="small muted" data-last10="${esc(g.id)}">Loading last-10 research from ESPN…</div>`;
+  }
+  const h=L.home, a=L.away;
+  const leanCls = L.lean==="Over"?"over":L.lean==="Under"?"under":"pass";
+  return `<div data-last10="${esc(g.id)}">
+    <div class="kv"><span>${esc(g.away)} — last 10 totals</span><b>${a.last10_totals.join(", ")}</b></div>
+    <div class="kv"><span>${esc(g.away)} — Over this line / avg</span><b>${a_over(L)} of 10 Over · avg ${a.last10_avg}</b></div>
+    <div class="kv"><span>${esc(g.home)} — last 10 totals</span><b>${h.last10_totals.join(", ")}</b></div>
+    <div class="kv"><span>${esc(g.home)} — Over this line / avg</span><b>${h_over(L)} of 10 Over · avg ${h.last10_avg}</b></div>
+    <div class="kv"><span>Combined last-10 avg total</span><b>${L.combined_last10_avg} · ${L.combined_over} of 20 went Over ${g.total}</b></div>
+    <div class="kv"><span>${esc(g.away)} scoring / allowed (last 10)</span><b>${a.ppg} / ${a.opp}</b></div>
+    <div class="kv"><span>${esc(g.home)} scoring / allowed (last 10)</span><b>${h.ppg} / ${h.opp}</b></div>
+    <div class="kv"><span>Projection</span><b>${L.projection} vs total ${g.total}</b></div>
+    <div class="lean ${leanCls}">${esc(L.lean_label)} — gap ${L.gap>=0?"+":""}${L.gap} points. Lean only at 3+, safer at 5+.</div>
+  </div>`;
+  function a_over(x){ return x.away_over; } function h_over(x){ return x.home_over; }
+}
 function ouCard(g){
+  if(g.kind==="tennis"){
+    return `<div class="card${g.status==="STATUS_IN_PROGRESS"?" live":""}">
+      <div class="row"><div><b>${esc(g.away)} vs ${esc(g.home)}</b><br>
+      <span class="muted small">Tennis · ${esc(g.tournament||"")}${g.round?" · "+esc(g.round):""} · ${fmtTime(g.date)} Denver · ${esc(g.status_detail||g.status||"")}</span></div>
+      <div style="text-align:right"><span class="price">Sets ${esc(g.away_score??"")}–${esc(g.home_score??"")}</span><br><span class="badge b-grey">No posted total</span></div></div>
+      ${last10Block(g)}
+    </div>`;
+  }
+  if(g.kind==="golf"){
+    return `<div class="card">
+      <div class="row"><div><b>${esc(g.home)}</b><br>
+      <span class="muted small">Golf · PGA Tour · ${fmtTime(g.date)} Denver</span></div>
+      <div style="text-align:right"><span class="badge b-grey">No posted total</span></div></div>
+      ${last10Block(g)}
+    </div>`;
+  }
   const started = g.status && g.status!=="STATUS_SCHEDULED";
-  const score = started && g.home_score!=null ? esc(g.away_score)+" – "+esc(g.home_score) : "—";
-  const clock = g.clock && g.clock!=="0:00" ? esc(g.clock) : "";
+  const clock = g.clock && g.clock!=="0:00" && g.clock!=="0.0" ? esc(g.clock) : "";
   const total = g.total!=null ? "Over / Under "+g.total : "No posted total from ESPN";
   const badge = g.buildable ? '<span class="badge b-green">Buildable</span>' : '<span class="badge b-grey">Not buildable — game started</span>';
+  const pace = paceText(g);
   return `<div class="card${started?" live":""}">
     <div class="row"><div><b>${esc(g.away)} @ ${esc(g.home)}</b><br>
     <span class="muted small">${esc(g.league)} · ${fmtTime(g.date)} Denver · ${esc(g.status_detail||g.status||"")}${clock?" · "+clock:""}</span><br>
     <span class="muted small">${g.away_record?esc(g.away_record)+" · ":""}${g.home_record?esc(g.home_record):""}</span></div>
     <div style="text-align:right"><span class="price">${total}</span><br>${badge}</div></div>
-    ${started?`<div class="kv"><span>Live score</span><b>${score} (${esc(g.away_abbr||"")} ${esc(g.away_score??"")} – ${esc(g.home_abbr||"")} ${esc(g.home_score??"")})</b></div>`:""}
+    ${started?`<div class="kv"><span>Live score</span><b>${esc(g.away_abbr||"")} ${esc(g.away_score??"")} – ${esc(g.home_abbr||"")} ${esc(g.home_score??"")}</b></div>`:""}
+    ${pace?`<div class="kv"><span>Live pace</span><b>${esc(pace)}</b></div>`:""}
     ${g.odds_provider?`<div class="small muted">Line via ${esc(g.odds_provider)}${g.odds_details? " · "+esc(g.odds_details):""}</div>`:""}
-    <details data-game='${esc(JSON.stringify(g))}'><summary>Research: scoring averages &amp; last-5 totals</summary><div class="research-body muted">Tap to load — uses real ESPN team schedules, nothing invented.</div></details>
+    ${last10Block(g)}
   </div>`;
+}
+function sortGames(games){
+  const rank = g => g.status==="STATUS_IN_PROGRESS"?0 : g.status==="STATUS_SCHEDULED"?1 : 2;
+  return [...games].sort((a,b)=> rank(a)-rank(b) || String(a.date).localeCompare(String(b.date)));
 }
 function renderOverUnders(){
   const {games, source, live} = totalsForDate();
   const statusEl = $("#ouStatus");
-  if(!games.length){
-    statusEl.textContent = "No games with totals for this date from "+source+". "+(state.liveError? "Live ESPN load had errors: "+state.liveError : "The totals feed is empty on purpose — no line is invented.") ;
+  const allGames = sortGames(games);
+  if(state.ouLeague==="Table Tennis"){
+    statusEl.classList.remove("warn");
+    statusEl.textContent = "Table Tennis for "+fmtDateLabel(state.date)+" · No ESPN scoreboard endpoint exists for table tennis (verified 404) — no games, totals, or results are shown, and none are invented.";
+    $("#ouList").innerHTML = "<p class='muted'>No table tennis data on ESPN. If a table tennis feed is added later, it will appear here.</p>";
+    $("#cbbList").innerHTML = "<p class='muted'>No college totals for this date.</p>";
+    return;
+  }
+  if(!allGames.length){
+    statusEl.textContent = "No games for this date from "+source+". "+(state.liveError? "Live ESPN load had errors: "+state.liveError : "The totals feed is empty on purpose — no line is invented.") ;
     statusEl.classList.add("warn"); $("#ouList").innerHTML=""; $("#cbbList").innerHTML="<p class='muted'>No college totals for this date.</p>"; return;
   }
   statusEl.classList.remove("warn");
-  statusEl.textContent = games.length+" games for "+fmtDateLabel(state.date)+" · "+source+(live?"":" · live ESPN load failed"+(state.liveError?": "+state.liveError:"")+", showing the GitHub feed instead.");
-  const leagues = ["All", ...new Set(games.map(g=>g.league))];
+  statusEl.textContent = allGames.length+" games for "+fmtDateLabel(state.date)+" · "+source+(live?"":" · live ESPN load failed"+(state.liveError?": "+state.liveError:"")+", showing the GitHub feed instead.")+(state.extraError?" · Tennis/Golf load: "+state.extraError:"");
+  // Chips for every sport, even when that sport has 0 games today —
+  // selecting it then says plainly that there are no games / no data.
+  const leagues = ["All", ...LEAGUES.filter(l=>!["Tennis","Golf","Table Tennis"].includes(l) || allGames.some(g=>g.league===l) || true), ...new Set(allGames.map(g=>g.league))].filter((v,i,a)=>a.indexOf(v)===i);
   $("#ouFilters").innerHTML = leagues.map(l=>`<button type="button" class="chip${state.ouLeague===l?" on":""}" data-l="${esc(l)}">${esc(l)}</button>`).join("");
   document.querySelectorAll("#ouFilters .chip").forEach(c=>c.addEventListener("click", ()=>{ state.ouLeague=c.dataset.l; renderOverUnders(); }));
-  const list = state.ouLeague==="All" ? games : games.filter(g=>g.league===state.ouLeague);
-  const withTotal = list.filter(g=>g.total!=null);
-  $("#ouList").innerHTML = (withTotal.length? withTotal.map(ouCard).join("") : "<p class='muted'>No posted totals in this filter for this date.</p>")
-    + (list.some(g=>g.total==null) ? `<p class="muted">${list.filter(g=>g.total==null).length} game(s) have no posted ESPN total — shown in the feed as no line, not a made-up number.</p>` : "");
-  const cbb = games.filter(g=>g.league==="College Basketball" && g.total!=null);
+  const list = state.ouLeague==="All" ? allGames : allGames.filter(g=>g.league===state.ouLeague);
+  // Show every game in the filter, not just ones with a total — a game
+  // with no posted total is shown as no line, never a made-up number.
+  $("#ouList").innerHTML = list.length? list.map(ouCard).join("") : "<p class='muted'>No games in this filter for this date.</p>";
+  const cbb = allGames.filter(g=>g.league==="College Basketball");
   $("#cbbList").innerHTML = cbb.length? cbb.map(ouCard).join("") : "<p class='muted'>No college basketball totals with a posted line for this date.</p>";
-  attachResearchDetails();
+  loadMissingLast10(list);
 }
-function attachResearchDetails(){
-  document.querySelectorAll("#ouList details, #cbbList details").forEach(det=>{
-    det.addEventListener("toggle", async ()=>{
-      if(!det.open) return;
-      const body = det.querySelector(".research-body");
-      if(body.dataset.loaded) return;
-      body.dataset.loaded = "1";
-      let g; try{ g = JSON.parse(det.dataset.game); }catch(e){ body.textContent="Could not read this game."; return; }
-      if(g.total==null){ body.textContent="No posted total, so no lean can be calculated."; return; }
-      if(!g.sport_path || !g.home_id || !g.away_id || g.league.includes("League") || g.league==="La Liga" || g.league==="Serie A" || g.league==="Bundesliga" || g.league==="Ligue 1" || g.league==="Premier League" || g.league==="UEFA Champions League"){
-        body.textContent="Last-5 / averages are not loaded for soccer in this feed. No lean — pass."; return;
-      }
-      body.textContent="Loading real team schedules from ESPN…";
-      try{
-        const [h, a] = await Promise.all([teamHistory(g.sport_path, g.home_id), teamHistory(g.sport_path, g.away_id)]);
-        if(!h || !a || !h.completed.length || !a.completed.length){ body.textContent="ESPN did not return team history for this game — no lean, pass."; return; }
-        const proj = (h.ppg + a.ppg + h.opp + a.opp)/2;
-        const gap = proj - g.total;
-        const lean = gap>=5? ["Over — safer lean","over"] : gap>=3? ["Over lean","over"] : gap<=-5? ["Under — safer lean","under"] : gap<=-3? ["Under lean","under"] : ["Pass — no lean","pass"];
-        const last5 = [...h.last5, ...a.last5];
-        const overCount = last5.filter(t=>t>g.total).length;
-        body.innerHTML = `
-          <div class="kv"><span>${esc(g.home)} scoring / allowed</span><b>${h.ppg.toFixed(1)} / ${h.opp.toFixed(1)}</b></div>
-          <div class="kv"><span>${esc(g.away)} scoring / allowed</span><b>${a.ppg.toFixed(1)} / ${a.opp.toFixed(1)}</b></div>
-          <div class="kv"><span>Projection (from those averages)</span><b>${proj.toFixed(1)} vs total ${g.total}</b></div>
-          <div class="kv"><span>Last-5 game totals, both teams (10 games)</span><b>${overCount} of 10 went Over ${g.total}</b></div>
-          <div class="lean ${lean[1]}">${lean[0]} — gap ${gap>=0?"+":""}${gap.toFixed(1)} points. Lean only at 3+, safer at 5+.</div>
-          <div class="small">Averages are from each team's completed games this season on ESPN, not a guess. If either team's history is missing, this shows no lean instead.</div>`;
-      }catch(e){ body.textContent="ESPN team history could not be loaded ("+e.message+") — no lean, pass."; }
-    });
-  });
+/* Last-10, loaded automatically on render for any game that does not
+   already carry it from totals.json. No tap needed. Cached per team. */
+async function loadMissingLast10(list){
+  for(const g of list||[]){
+    if(g.last10 || !g.total || !g.sport_path || !g.home_id || !g.away_id) continue;
+    if(g.sport_path.startsWith("soccer/")) continue;
+    const slot = document.querySelector(`[data-last10="${CSS.escape(String(g.id))}"]`);
+    try{
+      const [h, a] = await Promise.all([teamHistoryCached(g.sport_path, g.home_id), teamHistoryCached(g.sport_path, g.away_id)]);
+      if(!h || !a || !Number.isFinite(h.ppg) || !Number.isFinite(h.opp) || !Number.isFinite(a.ppg) || !Number.isFinite(a.opp)){ if(slot) slot.textContent = "History not loaded — no lean. Team averages did not load, so no projection and no over/under count are shown."; continue; }
+      const proj = Math.round(((h.ppg + a.ppg + h.opp + a.opp)/2)*10)/10;
+      const gap = Math.round((proj - g.total)*10)/10;
+      const lean = gap>=5? ["Over — safer lean","Over"] : gap>=3? ["Over lean","Over"] : gap<=-5? ["Under — safer lean","Under"] : gap<=-3? ["Under lean","Under"] : ["Pass — no lean","Pass"];
+      const homeOver = h.last10.filter(t=>t>g.total).length, awayOver = a.last10.filter(t=>t>g.total).length;
+      g.last10 = {home:{...h, last10_totals:h.last10, last10_avg: Math.round(h.last10.reduce((s,v)=>s+v,0)/h.last10.length*10)/10},
+                  away:{...a, last10_totals:a.last10, last10_avg: Math.round(a.last10.reduce((s,v)=>s+v,0)/a.last10.length*10)/10},
+                  home_over: homeOver, away_over: awayOver, combined_over: homeOver+awayOver,
+                  combined_last10_avg: Math.round(((h.last10.reduce((s,v)=>s+v,0)/h.last10.length + a.last10.reduce((s,v)=>s+v,0)/a.last10.length)/2)*10)/10,
+                  projection: proj, gap, lean: lean[1], lean_label: lean[0]};
+      // Re-render just this card's research block by re-rendering the list
+      // only if this game is still on screen — simplest safe refresh:
+      if(slot) slot.outerHTML = last10Block(g);
+    }catch(e){ if(slot) slot.textContent = "ESPN team history could not be loaded ("+e.message+") — no lean, pass."; }
+  }
+}
+async function teamHistoryCached(sportPath, teamId){
+  const key = sportPath+"/"+teamId;
+  if(state.last10Cache[key]!==undefined) return state.last10Cache[key];
+  const h = await teamHistory(sportPath, teamId);
+  state.last10Cache[key] = h; return h;
 }
 async function teamHistory(sportPath, teamId){
   const r = await fetch(`https://site.api.espn.com/apis/site/v2/sports/${sportPath}/teams/${teamId}/schedule`);
@@ -410,13 +586,18 @@ async function teamHistory(sportPath, teamId){
       const comp=ev.competitions[0];
       const me=comp.competitors.find(c=>String(c.team.id)===String(teamId));
       const opp=comp.competitors.find(c=>String(c.team.id)!==String(teamId));
-      if(!me||!opp||me.score==null||opp.score==null) continue;
-      completed.push({scored:parseFloat(me.score), allowed:parseFloat(opp.score), total:parseFloat(me.score)+parseFloat(opp.score)});
+      const scored=scoreVal(me&&me.score), allowed=scoreVal(opp&&opp.score);
+      if(!me||!opp||scored==null||allowed==null) continue;
+      completed.push({date:ev.date, scored, allowed, total:scored+allowed});
     }catch(e){}
   }
-  if(!completed.length) return null;
+  completed.sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+  const last10 = completed.slice(0,10).filter(c=>Number.isFinite(c.scored) && Number.isFinite(c.allowed) && Number.isFinite(c.total));
+  if(!last10.length) return null;
   const avg = a=>a.reduce((s,x)=>s+x,0)/a.length;
-  return { completed, ppg: avg(completed.map(c=>c.scored)), opp: avg(completed.map(c=>c.allowed)), last5: completed.slice(-5).map(c=>c.total) };
+  const out = { completed: last10, ppg: Math.round(avg(last10.map(c=>c.scored))*10)/10, opp: Math.round(avg(last10.map(c=>c.allowed))*10)/10, last10: last10.map(c=>c.total) };
+  if(!Number.isFinite(out.ppg) || !Number.isFinite(out.opp)) return null; // never return NaN averages
+  return out;
 }
 
 /* ---------- Scanner / top legs ---------- */
@@ -548,6 +729,7 @@ async function loadAll(){
 }
 if("serviceWorker" in navigator){ window.addEventListener("load", ()=>{ navigator.serviceWorker.register("sw.js").catch(()=>{}); }); }
 setDate(denverDate(0), "Today");
+setInterval(()=>{ if(document.getElementById("view-research").classList.contains("on")) loadLiveTotals(); }, 90000);
 </script>
 </body>
 </html>
