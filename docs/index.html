@@ -160,7 +160,7 @@ hr{border:0;border-top:1px solid var(--line);margin:12px 0}
     <p class="muted">Every priced leg from the GitHub scan feed (Kalshi prices), including the ones that did not qualify as safe. Safe props are shown first at the top of this page; the rest live here. Model % is shown only where the feed actually carries it — this feed does not, so no model % is shown here rather than an invented one.</p>
     <div class="feedbar" id="scanStatus">Loading scan feed…</div>
     <div id="scanLegs"></div>
-    <h3>Today's slate</h3>
+    <h3 id="slateHeading">Today's slate</h3>
     <div id="slateList" class="muted">Loading slate…</div>
 
     <!-- College basketball lives in the combined list above — filter
@@ -297,6 +297,14 @@ function fmtDateLabel(yyyymmdd){
   const y=+yyyymmdd.slice(0,4), m=+yyyymmdd.slice(4,6)-1, d=+yyyymmdd.slice(6,8);
   return new Intl.DateTimeFormat("en-US",{timeZone:TZ,weekday:"long",month:"long",day:"numeric",year:"numeric"}).format(new Date(Date.UTC(y,m,d,12)));
 }
+function slateHeadingText(yyyymmdd){
+  // Dec 10: the slate heading was hardcoded "Today's slate" even when
+  // Tomorrow (or a custom date) was selected, and the list itself came
+  // from the stale scan feed, not the selected date.
+  if(yyyymmdd===denverDate(0)) return "Today's slate";
+  if(yyyymmdd===denverDate(1)) return "Tomorrow's slate";
+  return fmtDateLabel(yyyymmdd)+" slate";
+}
 function ageText(iso){
   if(!iso) return "time unknown";
   const mins = Math.max(0, Math.round((Date.now()-new Date(iso).getTime())/60000));
@@ -361,6 +369,11 @@ function setDate(yyyymmdd, label){
   const sf = $("#safeLegs"); if(sf) sf.innerHTML = "<p class='muted'>Checking last-10 / last-20 history for each leg — safe props appear here once verified…</p>";
   const ns = $("#notSafeSummary"); if(ns) ns.textContent = "Not safe yet (0)";
   const nl = $("#notSafeList"); if(nl) nl.textContent = "Checking history…";
+  // Dec 10: clear the slate to the SELECTED date too — the old list
+  // (e.g. Dec 10 games) stayed on screen under a "Today's slate"
+  // heading when Tomorrow was picked.
+  const sh = $("#slateHeading"); if(sh) sh.textContent = slateHeadingText(yyyymmdd);
+  const sl = $("#slateList"); if(sl) sl.innerHTML = "<p class='muted'>Loading slate for "+esc(fmtDateLabel(yyyymmdd))+"…</p>";
   loadAll();
 }
 $("#dToday").addEventListener("click", e=>{ $("#dToday").classList.add("on"); $("#dTomorrow").classList.remove("on"); setDate(denverDate(0),"Today"); });
@@ -431,6 +444,11 @@ async function loadLiveTotals(){
   await loadExtraSports();
   if(seq !== state.loadSeq) return; // a newer date was picked mid-fetch
   renderOverUnders();
+  // Dec 10: refresh just the slate now that live games for the
+  // selected date have loaded — renderScan() in loadFeeds only had
+  // the feed fallback. Only the slate is re-rendered here, not the
+  // full scanner, so player-history loading is not reset.
+  renderSlate();
 }
 /* Tennis / Golf / Table Tennis — different ESPN shapes, no posted totals.
    Tennis: tournaments -> matches, total games is computed from set
@@ -618,8 +636,8 @@ function last10Block(g){
     </div>
     <div class="kv"><span>${esc(g.away)} — last ${a.games||a.last10_totals.length} totals</span><b>${a.last10_totals.join(", ")}</b></div>
     <div class="kv"><span>${esc(g.home)} — last ${h.games||h.last10_totals.length} totals</span><b>${h.last10_totals.join(", ")}</b></div>
-    <div class="kv"><span>Unders — how many went Under this line</span><b>Last ${L.combined_n10||((h.games||h.last10_totals.length)+(a.games||a.last10_totals.length))}: ${L.combined_under!=null? L.combined_under+" of "+(L.combined_n10||((h.games||h.last10_totals.length)+(a.games||a.last10_totals.length))):"not loaded"} · Last 20: ${L.combined_under20!=null && L.combined_n20? L.combined_under20+" of "+L.combined_n20:"not loaded"}</b></div>
-    <div class="kv"><span>Overs — how many went Over this line</span><b>Last ${L.combined_n10||((h.games||h.last10_totals.length)+(a.games||a.last10_totals.length))}: ${L.combined_over} of ${L.combined_n10||((h.games||h.last10_totals.length)+(a.games||a.last10_totals.length))} · Last 20: ${L.combined_over20!=null && L.combined_n20? L.combined_over20+" of "+L.combined_n20:"not loaded"}</b></div>
+    <div class="kv"><span>Unders — how many went Under this line</span><b>Last ${L.combined_n10||((h.games||h.last10_totals.length)+(a.games||a.last10_totals.length))}: ${L.combined_under!=null? L.combined_under+" of "+(L.combined_n10||((h.games||h.last10_totals.length)+(a.games||a.last10_totals.length))):"not loaded"} · Last ${L.combined_n20||40}: ${L.combined_under20!=null && L.combined_n20? L.combined_under20+" of "+L.combined_n20:"not loaded"}</b></div>
+    <div class="kv"><span>Overs — how many went Over this line</span><b>Last ${L.combined_n10||((h.games||h.last10_totals.length)+(a.games||a.last10_totals.length))}: ${L.combined_over} of ${L.combined_n10||((h.games||h.last10_totals.length)+(a.games||a.last10_totals.length))} · Last ${L.combined_n20||40}: ${L.combined_over20!=null && L.combined_n20? L.combined_over20+" of "+L.combined_n20:"not loaded"}</b></div>
     ${g.dk && g.dk.under && g.dk.under.close && g.dk.under.close.odds!=null? `<div class="kv"><span>Under leg — DraftKings price</span><b>Under ${g.total} at ${g.dk.under.close.odds} (American odds)</b></div>` : `<div class="small muted">Under price: DraftKings Under odds not loaded for this game.</div>`}
     <div class="lean ${leanCls}">${esc(L.lean_label)} — gap ${isRealNum(L.gap)? (L.gap>=0?"+":"")+L.gap : "—"} points. Lean only at 3+, safer at 5+.</div>
   </div>`;
@@ -1142,7 +1160,7 @@ function renderRecommended(){
     return `<div class="card"><b>#${i+1} ${esc(g.away)} @ ${esc(g.home)}</b> · ${esc(g.league)} · ${fmtTime(g.date)} Denver<br>
     <span class="lean ${L.lean==="Over"?"over":L.lean==="Under"?"under":"pass"}">${esc(L.lean_label)}</span> — total ${g.total} · projection ${L.projection} · gap ${L.gap>=0?"+":""}${L.gap}${dk.steam? ' · <span class="lean over">STEAM</span>':""}<br>
     <span class="small muted">${esc(dkLine)}</span><br>
-    <span class="small muted">Last ${L.combined_n10||20}: ${L.combined_over} of ${L.combined_n10||20} Over · ${L.combined_under!=null? L.combined_under+" of "+(L.combined_n10||20)+" Under":"Under count not loaded"} — Last 20: ${L.combined_over20!=null? L.combined_over20+" of "+L.combined_n20+" Over · "+L.combined_under20+" of "+L.combined_n20+" Under":"not loaded"}</span><br>
+    <span class="small muted">Last ${L.combined_n10||20}: ${L.combined_over} of ${L.combined_n10||20} Over · ${L.combined_under!=null? L.combined_under+" of "+(L.combined_n10||20)+" Under":"Under count not loaded"} — Last ${L.combined_n20||40}: ${L.combined_over20!=null? L.combined_over20+" of "+L.combined_n20+" Over · "+L.combined_under20+" of "+L.combined_n20+" Under":"not loaded"}</span><br>
     <button type="button" class="chip" data-add-total="${esc(g.id)}" data-side="over">Add Over ${g.total}</button>
     <button type="button" class="chip" data-add-total="${esc(g.id)}" data-side="under">Add Under ${g.total}</button></div>`;
   }).join("");
@@ -1456,8 +1474,20 @@ function renderScan(){
     const games = (state.live||[]).concat((state.totals&&state.totals.games)||[]);
     loadPlayerHistory(legs, games);
   }
-  const games = (state.scan && state.scan.games)||[];
-  $("#slateList").innerHTML = games.length? games.map(g=>`<div class="kv"><span>${esc(g.away)} @ ${esc(g.home)}</span><b>${esc(g.league)} · ${fmtTime(g.date)}</b></div>`).join("") : "No slate in the scan feed.";
+  renderSlate();
+}
+function renderSlate(){
+  // Dec 10: the slate used to come from state.scan.games — the scan
+  // feed is a single stale snapshot (Dec 8–9 games), unfiltered by
+  // date, so Tomorrow still showed Dec 10 games under a "Today's
+  // slate" heading. Use totalsForDate() instead: the same
+  // date-filtered games the Over/Unders board shows (live ESPN for
+  // the selected date, falling back to the totals feed filtered by
+  // Denver date), and label the heading for the selected date.
+  const sh = $("#slateHeading"); if(sh) sh.textContent = slateHeadingText(state.date);
+  const {games: slateGames} = totalsForDate();
+  const games = slateGames.filter(g=>g && g.home && g.away);
+  $("#slateList").innerHTML = games.length? games.map(g=>`<div class="kv"><span>${esc(g.away)} @ ${esc(g.home)}</span><b>${esc(g.league)} · ${fmtTime(g.date)}</b></div>`).join("") : "No games on "+esc(fmtDateLabel(state.date))+" — that is a real empty day, not a hidden feed.";
 }
 
 /* ---------- Builder ---------- */
