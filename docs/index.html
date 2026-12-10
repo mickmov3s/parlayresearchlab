@@ -120,18 +120,33 @@ hr{border:0;border-top:1px solid var(--line);margin:12px 0}
 </header>
 
 <main>
-  <!-- ============ RESEARCH (main view; Scanner lives inside it) ============ -->
+  <!-- ============ RESEARCH (main view; Player Props ahead of Over/Unders) ============ -->
   <section class="view on" id="view-research">
-    <h2>RESEARCH <span class="tag">— the main view. Scanner is the live feed inside Research, below.</span></h2>
-    <p class="muted">Start here. Flow: <b>Research</b> (Over/Unders with last-10 + head-to-head, then Scanner, then College totals) → <b>Build</b> → <b>Expected</b> → <b>Tickets</b> → <b>Tail</b>. Every leg below comes from a real feed or a real ESPN total. Nothing is invented to fill a gap. Leans are ranked by research only — never by who the favorite is.</p>
+    <h2>RESEARCH <span class="tag">— player props first, then over/unders</span></h2>
+    <p class="muted">Start here. Flow: <b>Research</b> (Player Props first when available, then Best Guesses and Over/Unders with last-10 + head-to-head) → <b>Build</b> → <b>Expected</b> → <b>Tickets</b> → <b>Tail</b>. Use the filter to see Player Props or Over/Unders on their own. Every leg below comes from a real feed or a real ESPN total. Nothing is invented to fill a gap. Leans are ranked by research only — never by who the favorite is.</p>
     <div class="feedbar" id="feedStatus">Loading feeds…</div>
-
+    <div class="filters" id="researchFilters">
+      <button type="button" class="chip on" data-rfilter="all">All</button>
+      <button type="button" class="chip" data-rfilter="props">Player Props</button>
+      <button type="button" class="chip" data-rfilter="ou">Over / Unders</button>
+    </div>
+    <div id="secProps">
+    <!-- Player Props (Scanner feed) — own filter, ahead of Over/Unders -->
+    <h2>Player Props <span class="tag">— Scanner live feed (Kalshi), ahead of Over/Unders</span></h2>
+    <p class="muted">Top priced player-prop legs from the GitHub scan feed (Kalshi prices), shown ahead of the Over/Unders when available. Model % is shown only where the feed actually carries it — this feed does not, so no model % is shown here rather than an invented one.</p>
+    <div class="feedbar" id="scanStatus">Loading scan feed…</div>
+    <div id="scanLegs"></div>
+    <h3>Today's slate</h3>
+    <div id="slateList" class="muted">Loading slate…</div>
+    </div>
+    <div id="secBest">
     <!-- Best guesses: data-ranked, never favorites -->
     <h2>Best Guesses Tonight <span class="tag">— ranked by the data, not by favorites</span></h2>
     <p class="muted">The strongest leans on the board, ranked by projection gap and hit rate. Each one shows why — tap nothing, the numbers are on the card.</p>
     <div id="bestList"><p class="muted">Loading best guesses…</p></div>
     <p class="small muted">No push notifications on a static site — check back at 6:00 PM Denver for lineup locks, and tap Refresh to re-check prices and lineups.</p>
-
+    </div>
+    <div id="secOU">
     <!-- Over / Unders -->
     <h2>Over / Unders <span class="tag">live totals for the selected date</span></h2>
     <p class="muted">Today's games, live, right here — no tap needed. Posted totals from ESPN, live score + clock when a game is in progress, and each team's last-10 games shown on the card: the 10 game totals, how many went Over this line, combined last-10 average, and a projection. Lean only at a 3+ point gap (5+ = safer lean), otherwise an honest pass. Live games show the total so far and the pace vs the line. Only games that have not started are buildable for a new combo. Built from the GitHub files already uploaded (scan / tail / totals) plus fresh live ESPN research — a feed being over 60 minutes old never hides this section; its timestamp is shown above.</p>
@@ -139,20 +154,13 @@ hr{border:0;border-top:1px solid var(--line);margin:12px 0}
     <div class="small muted" id="ouCounts"></div>
     <div class="feedbar" id="ouStatus">Loading totals…</div>
     <div id="ouList"></div>
-
+    </div>
+    <div id="secRec">
     <!-- Most Recommended Over / Unders (DraftKings data) -->
     <h2>Most Recommended Over / Unders <span class="tag">— DraftKings odds, ranked by gap</span></h2>
     <p class="muted">Ranked by the gap between the projection and the DraftKings total — biggest gap first. Shows the DraftKings Over and Under prices, and how many games went Over and Under in the last 10 and last 20. If DraftKings odds are not loaded for a game, it says so plainly — no invented odds, no invented recommendation.</p>
     <div id="recList"><p class="muted">Loading most recommended…</p></div>
-
-    <!-- Scanner — inside Research -->
-    <h2>Scanner <span class="tag">— live feed, inside Research</span></h2>
-    <p class="muted">Top priced legs from the GitHub scan feed (Kalshi prices). Model % is shown only where the feed actually carries it — this feed does not, so no model % is shown here rather than an invented one.</p>
-    <div class="feedbar" id="scanStatus">Loading scan feed…</div>
-    <div id="scanLegs"></div>
-    <h3>Today's slate</h3>
-    <div id="slateList" class="muted">Loading slate…</div>
-
+    </div>
     <!-- College basketball lives in the combined list above — filter
          by "College Basketball" to see it. No separate section, so all
          sports flow together in one chronological list. -->
@@ -170,6 +178,11 @@ hr{border:0;border-top:1px solid var(--line);margin:12px 0}
     <div class="small muted" id="kellyOut">Quarter Kelly (capped at 2% of bankroll) shows after you build a combo — it needs a hit rate for every leg.</div></div>
     <div class="small muted" id="lossLimitNote"></div>
     <p class="small muted">⏰ Lineup locks: check back at 6:00 PM Denver for lineup locks. This static site cannot push a notification to your phone — tap Refresh to re-check lineups and prices.</p>
+    <div class="filters" id="builderFilters">
+      <button type="button" class="chip on" data-bfilter="all">All legs</button>
+      <button type="button" class="chip" data-bfilter="props">Player Props</button>
+      <button type="button" class="chip" data-bfilter="ou">Over / Unders</button>
+    </div>
     <div id="builderLegs"></div>
     <div id="builderWarn"></div>
     <details id="unpricedBox"><summary id="unpricedSummary">Not buildable — no verified price (0)</summary><div id="unpricedList" class="muted"></div></details>
@@ -275,7 +288,7 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const TZ = "America/Denver";
 const state = {
-  date: null, dateLabel: "", ouLeague: "All",
+  date: null, dateLabel: "", ouLeague: "All", researchFilter: "all", builderFilter: "all",
   scan: null, tail: null, totals: null, live: null, liveError: null,
   extra: [], extraError: null, last10Cache: {},
   stake: 5, simple: true, dollars: true,
@@ -1396,7 +1409,20 @@ async function loadPlayerHistory(legs, games){
   }
 }
 
-/* ---------- Scanner / top legs ---------- */
+/* ---------- Research filter: Player Props vs Over/Unders ----------
+   Player props are their own filter, separate from over/unders,
+   and sit ahead of them when available (Mike's rule). */
+function applyResearchFilter(){
+  const f = state.researchFilter||"all";
+  const show = (id,on)=>{ const el=$(id); if(el) el.style.display = on? "" : "none"; };
+  show("#secProps", f==="all" || f==="props");
+  show("#secBest", f==="all" || f==="ou");
+  show("#secOU", f==="all" || f==="ou");
+  show("#secRec", f==="all" || f==="ou");
+  document.querySelectorAll("#researchFilters .chip").forEach(c=>c.classList.toggle("on", c.dataset.rfilter===f));
+}
+
+/* ---------- Player Props (Scanner) / top legs ---------- */
 function renderScan(){
   const legs = (state.scan && state.scan.top_legs)||[];
   if(!state.scan){ $("#scanLegs").innerHTML=""; }
@@ -1495,13 +1521,15 @@ function kellySuggestion(picked, payout){
 function renderBuilder(){
   const legs = (state.scan && state.scan.top_legs)||[];
   const box = $("#builderLegs");
-  if(!legs.length){ box.innerHTML="<p class='muted'>No priced legs in the scan feed right now, so nothing is buildable here.</p>"; $("#unpricedSummary").textContent="Not buildable — no verified price (0)"; const bw0=$("#builderWarn"); if(bw0) bw0.innerHTML=""; return; }
-  box.innerHTML = legs.map((l,i)=>{
+  const bf = state.builderFilter||"all";
+  // Player props and Over/Unders are separate filters here, with
+  // props listed ahead of over/unders when available.
+  box.innerHTML = bf==="ou" ? "" : (legs.length? legs.map((l,i)=>{
     const sel = state.selected.has(l.ticker||i);
     return `<div class="card"><div class="row"><div><b>${esc(l.player)}</b> — ${esc(l.line_label||"")}<br><span class="muted small">${esc(l.game||"")} · ${esc(l.league||"")}</span></div>
     <div style="text-align:right"><span class="price">${l.kalshi_yes_ask_cents}¢</span><br>
     <button type="button" class="chip ${sel?"on":""}" data-leg="${i}">${sel?"Added ✓":"Add to combo"}</button></div></div></div>`;
-  }).join("");
+  }).join("") : "<p class='muted'>No priced player props in the scan feed right now.</p>");
   box.querySelectorAll("[data-leg]").forEach(b=>b.addEventListener("click", ()=>{
     const l = legs[+b.dataset.leg]; const key = l.ticker||+b.dataset.leg;
     if(state.selected.has(key)) state.selected.delete(key); else { if(state.selected.size>=3){ alert("3 legs max."); return; } state.selected.add(key); }
@@ -1512,13 +1540,16 @@ function renderBuilder(){
   // Over/Under total legs added from Research sit in the builder too.
   const totals = state.totalLegs||{};
   const selT = state.selectedTotals||new Set();
+  let totalCards = 0;
   for(const k of Object.keys(totals)){
-    if(!selT.has(k)) continue;
+    if(bf==="props" || !selT.has(k)) continue;
+    totalCards++;
     const t = totals[k];
     box.innerHTML += `<div class="card"><div class="row"><div><b>${esc(t.game)}</b> — ${esc(t.side==="over"?"Over ":"Under ")}${t.total}<br><span class="muted small">DraftKings total · ${esc(t.league||"")}</span></div>
     <div style="text-align:right"><span class="price">${t.price}</span><br>
     <button type="button" class="chip on" data-total-leg="${esc(k)}">Added ✓</button></div></div></div>`;
   }
+  if(bf==="ou" && !totalCards) box.innerHTML += "<p class='muted'>No Over/Under legs picked yet — add them from the Research cards (Best Guesses / Over-Unders). Player props live under the Player Props filter.</p>";
   box.querySelectorAll("[data-total-leg]").forEach(b=>b.addEventListener("click", ()=>{
     state.selectedTotals.delete(b.dataset.totalLeg); renderBuilder();
   }));
@@ -1708,7 +1739,10 @@ function coachCandidates(){
       out.push({type:"total", gameId:g.id, side, total:g.total, price, score, reasons, label:(side==="over"?"Over ":"Under ")+g.total+" — "+g.away+" @ "+g.home, game:g.away+" @ "+g.home, gameLabel:(g.away+" @ "+g.home).toLowerCase(), priceTxt:String(price), league:g.league||""});
     }
   }
-  out.sort((a,b)=>b.score-a.score);
+  // Player props ahead of over/unders when available (Mike's
+  // rule): props ranked by situation first, totals only fill
+  // the slots props cannot. No props priced -> totals fill all.
+  out.sort((a,b)=> a.type!==b.type ? (a.type==="scan"? -1 : 1) : b.score-a.score);
   const picks = [];
   for(const c of out){
     const k = (c.gameLabel||c.game||"").toLowerCase().trim();
@@ -1723,9 +1757,9 @@ function coachPicksHTML(){
   const picks = coachCandidates();
   if(!picks.length) return "<div class='card'><b>Coach's picks</b><p class='muted'>No buildable legs to rank right now — the scan feed or totals have not loaded a priced, buildable leg yet. Nothing is invented to fill this spot.</p></div>";
   return "<div class='card'><b>Coach's picks — ranked by situation, not favorites</b>"
-    + picks.map((p,i)=>"<div class='kv'><span><b>#"+(i+1)+" "+esc(p.label)+"</b><br><span class='small muted'>"+esc(p.game||"")+" · "+esc(p.priceTxt||"")+" · why: "+esc(p.reasons.slice(0,3).join("; ")||"cleanest price/sample on the board")+"</span></span></div>").join("")
+    + picks.map((p,i)=>"<div class='kv'><span><b>#"+(i+1)+" "+esc(p.label)+"</b><br><span class='small muted'>"+esc(p.game||"")+" · "+(p.type==="scan"? "Player prop" : "Over/Under")+" · "+esc(p.priceTxt||"")+" · why: "+esc(p.reasons.slice(0,3).join("; ")||"cleanest price/sample on the board")+"</span></span></div>").join("")
     + "<p><button type='button' class='chip' id='coachUseBtn'>Use these picks (replaces current picks)</button></p>"
-    + "<p class='small muted'>Ranked on hit rate with sample size, price discipline, home/away splits, fatigue and injuries. Star names and favorite status count for nothing here.</p></div>";
+    + "<p class='small muted'>Player props rank ahead of over/unders when available; totals only fill the slots props cannot. Within each, ranked on hit rate with sample size, price discipline, home/away splits, fatigue and injuries. Star names and favorite status count for nothing here.</p></div>";
 }
 function coachUsePicks(){
   const picks = coachCandidates();
@@ -1764,10 +1798,10 @@ function coachSnapshot(){
     const inj = coachInjuries(g);
     lines.push("- "+g.away+" @ "+g.home+" ("+(g.league||"")+") — total "+(g.total!=null? g.total : "none posted")+(se? "; home/away: "+se.text : "; home/away splits not loaded")+(coachFatigueNotes(g).length? "; fatigue: "+coachFatigueNotes(g).join("; ") : "")+(inj.length? "; injuries: "+inj.slice(0,4).map(i=>(i.player||"")+" "+(i.status||"")).join(", ") : ""));
   }
-  lines.push("House rules: no same-game stacks; no 20+ NBA points tiers on safe builds; no UFC on safe builds; prefer role-player floors and usage spikes over star names; steer away from blowout games; a DNP settles at fair price and does not cancel a combo; team name next to every player.");
+  lines.push("House rules: player props ahead of over/unders when available; no same-game stacks; no 20+ NBA points tiers on safe builds; no UFC on safe builds; prefer role-player floors and usage spikes over star names; steer away from blowout games; a DNP settles at fair price and does not cancel a combo; team name next to every player.");
   return lines.join("\n");
 }
-const COACH_SYSTEM = "You are the Lab Coach inside Parlay Research Lab. Answer like a sharp, honest betting coach using ONLY the data snapshot provided — never invent prices, stats, injuries or records, and say plainly when data is missing. Rank and judge by home/away form, fatigue, injuries, price discipline and sample size — never by favorites or star names. Enforce the house rules in the snapshot. Keep answers short, plain-dollar, and end with one clear recommendation: build it, trim it, or pass.";
+const COACH_SYSTEM = "You are the Lab Coach inside Parlay Research Lab. Answer like a sharp, honest betting coach using ONLY the data snapshot provided — never invent prices, stats, injuries or records, and say plainly when data is missing. Player props come ahead of over/under totals when available. Rank and judge by home/away form, fatigue, injuries, price discipline and sample size — never by favorites or star names. Enforce the house rules in the snapshot. Keep answers short, plain-dollar, and end with one clear recommendation: build it, trim it, or pass.";
 let coachHistory = [];
 function coachRenderChat(){
   const log = $("#coachChatLog"); if(!log) return;
@@ -1877,6 +1911,8 @@ $("#lossLimit").addEventListener("change", e=>{ localStorage.setItem("prl_loss_l
 $("#stake5").addEventListener("click", ()=>{ state.stake=5; $("#stake5").classList.add("on"); $("#stake10").classList.remove("on"); });
 $("#stake10").addEventListener("click", ()=>{ state.stake=10; $("#stake10").classList.add("on"); $("#stake5").classList.remove("on"); });
 $("#simpleToggle").addEventListener("click", e=>{ state.simple=!state.simple; e.target.textContent=state.simple?"On":"Off"; e.target.classList.toggle("on", state.simple); });
+document.querySelectorAll("#researchFilters .chip").forEach(c=>c.addEventListener("click", ()=>{ state.researchFilter=c.dataset.rfilter; applyResearchFilter(); }));
+document.querySelectorAll("#builderFilters .chip").forEach(c=>c.addEventListener("click", ()=>{ state.builderFilter=c.dataset.bfilter; document.querySelectorAll("#builderFilters .chip").forEach(x=>x.classList.toggle("on", x===c)); renderBuilder(); }));
 $("#dispDollars").addEventListener("click", ()=>{ state.dollars=true; $("#dispDollars").classList.add("on"); $("#dispUnits").classList.remove("on"); });
 $("#dispUnits").addEventListener("click", ()=>{ state.dollars=false; $("#dispUnits").classList.add("on"); $("#dispDollars").classList.remove("on"); });
 
