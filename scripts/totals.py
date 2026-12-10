@@ -64,15 +64,18 @@ indoor/outdoor) comes from the ESPN event; weather (Open-Meteo,
 free, no key) and altitude (venue elevation from Open-Meteo
 geocoding) are included only for outdoor sports — indoor venues
 say so plainly, and if weather cannot load the game says
-"Weather not loaded". ESPN has no working head-to-head or injuries
-endpoint (both return {}), so injuries are never listed here —
-the site reminds you to check injuries and lineups first.
+"Weather not loaded". Injuries DO come from ESPN's game summary
+endpoint (see enrich_summary) and are roster-verified there, so a
+game's Injury/Out list only ever names players on the two teams
+in that game.
 
 Output: docs/totals.json (timestamps in UTC).
 """
 
 import json
 import math
+import re
+import unicodedata
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -1081,6 +1084,45 @@ def enrich_travel_altitude(games):
     return enriched
 
 
+def norm_name(name):
+    """Normalize a player name for roster matching (same rules as
+    scan.py and the site's normName in docs/index.html): lowercase,
+    accents stripped, Jr/Sr/II/III/IV dropped, punctuation to spaces."""
+    text = unicodedata.normalize("NFD", str(name or "").lower())
+    text = "".join(c for c in text if unicodedata.category(c) != "Mn")
+    text = re.sub(r"\b(jr|sr|ii|iii|iv)\b", "", text)
+    text = re.sub(r"[^a-z ]", " ", text)
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def roster_name_set(sport_path, team_id):
+    """Normalized player names on one team's ESPN roster, or None if
+    the roster cannot load. ESPN roster athletes are usually a flat
+    list, but some endpoints group them by position
+    ({position, items:[...]}) — both shapes are handled, same as
+    scan.py / the site's rosterAthletes."""
+    try:
+        data = fetch_json(
+            f"https://site.api.espn.com/apis/site/v2/sports/"
+            f"{sport_path}/teams/{team_id}/roster",
+            timeout=15)
+    except Exception as exc:
+        print(f"Roster {sport_path}/{team_id} failed: {exc}")
+        return None
+    names = set()
+    for entry in data.get("athletes") or []:
+        if isinstance(entry, dict) and isinstance(entry.get("items"), list):
+            items = entry["items"]
+        else:
+            items = [entry]
+        for athlete in items:
+            name = norm_name(athlete.get("fullName")
+                             or athlete.get("displayName"))
+            if name:
+                names.add(name)
+    return names
+
+
 def enrich_summary(games):
     """Injuries + season series from ESPN's game summary endpoint.
 
@@ -1090,6 +1132,33 @@ def enrich_summary(games):
     the head-to-head series line. ATS records in this endpoint
     are empty, so no ATS claim is made from it. If the summary
     cannot load, the game says so plainly.
+
+    Dec 10 fix — roster verification: ESPN's summary groups its
+    injuries under the two teams in the game, but the grouping is
+    only as good as ESPN's data on the day, and a stale grouping
+    (e.g. a player traded since the report was written) would put
+    a wrong name on a card. So every injury entry is checked
+    against the two teams' live ESPN rosters before it is kept:
+    * player on either team's roster -> kept (and the team label
+      is corrected to the roster team if ESPN grouped it under
+      the other team in the same game);
+    * player on neither roster and status is Injured Reserve ->
+      kept: ESPN's roster endpoint lists the ACTIVE roster only
+      and omits IR players (verified Dec 10: Jesper Bratt is a
+      Devil on IR, Torey Krug a Blue on LTIR, Mikhail Sergachev
+      a Mammoth on IR, Filip Chytil a Canuck on IR — none of them
+      appears on his team's roster endpoint, and all four are
+      confirmed on those teams by NHL.com / Hockey-Reference);
+    * player on neither roster and NOT on injured reserve ->
+      dropped: a non-IR player who is on neither roster is a
+      stale grouping, not a current injury for this game;
+    * either roster fails to load -> the game's entries are kept
+      as-is and the summary is marked unverified, because an
+      unverified list is still ESPN's own report, while a
+      wrongly-dropped list would hide a real injury.
+    A summary whose entries were all dropped is marked with
+    injuries_note so the site says "Injury report not loaded"
+    instead of showing a wrong list or claiming no injuries.
     """
     from concurrent.futures import ThreadPoolExecutor
 
@@ -1128,14 +1197,89 @@ def enrich_summary(games):
             series = (d.get("seasonseries") or [{}])[0].get("summary")
             game["summary"] = {"injuries": injuries,
                                "season_series": series,
-                               "source": "ESPN game summary / injury report"}
+                               "source": "ESPN game summary / injury report",
+                               "verified": False}
         except Exception as exc:
             print(f"Summary for game {gid} failed: {exc}")
             game["summary"] = None
 
     with ThreadPoolExecutor(max_workers=8) as ex:
         list(ex.map(_one, [g for g in games if g.get("kind") not in ("tennis", "golf")]))
+    # Roster verification pass (see docstring): only the teams in
+    # games that actually carry injuries are fetched, cached per
+    # (sport_path, team_id) so each roster loads once.
+    _verify_rosters(games)
     print("Game summaries loaded")
+
+
+def _verify_rosters(games):
+    """Roster-verify every game's summary injuries in place."""
+    from concurrent.futures import ThreadPoolExecutor
+
+    with_inj = [g for g in games
+                if (g.get("summary") or {}).get("injuries")]
+    if not with_inj:
+        return
+    keys = {}
+    for g in with_inj:
+        for tid in (g.get("home_id"), g.get("away_id")):
+            if tid:
+                keys[(g.get("sport_path"), str(tid))] = True
+    rosters = {}
+    with ThreadPoolExecutor(max_workers=8) as ex:
+        for key, names in ex.map(
+                lambda k: (k, roster_name_set(k[0], k[1])),
+                list(keys)):
+            rosters[key] = names
+    kept_total = 0
+    dropped_total = 0
+    for g in with_inj:
+        home_key = (g.get("sport_path"), str(g.get("home_id")))
+        away_key = (g.get("sport_path"), str(g.get("away_id")))
+        home_roster = rosters.get(home_key)
+        away_roster = rosters.get(away_key)
+        if home_roster is None or away_roster is None:
+            # Cannot verify this game — keep ESPN's own list and
+            # say so, rather than dropping a real injury blind.
+            g["summary"]["verified"] = False
+            kept_total += len(g["summary"]["injuries"])
+            continue
+        kept = []
+        dropped = []
+        for inj in g["summary"]["injuries"]:
+            name = norm_name(inj.get("player"))
+            if name in home_roster:
+                if inj.get("team") != g.get("home"):
+                    inj["team"] = g.get("home")
+                kept.append(inj)
+            elif name in away_roster:
+                if inj.get("team") != g.get("away"):
+                    inj["team"] = g.get("away")
+                kept.append(inj)
+            elif (inj.get("status") or "") == "Injured Reserve":
+                # Roster endpoint is the ACTIVE roster: IR players
+                # are not on it, but they are still on the team.
+                kept.append(inj)
+            else:
+                dropped.append(inj.get("player"))
+        g["summary"]["injuries"] = kept
+        g["summary"]["verified"] = True
+        if dropped:
+            g["summary"]["dropped"] = dropped
+        if kept:
+            g["summary"].pop("injuries_note", None)
+        else:
+            # ESPN listed injuries but none could be verified
+            # against either roster — say the report did not load
+            # instead of claiming there are no injuries.
+            g["summary"]["injuries_note"] = (
+                "Injury report not loaded — ESPN listed injuries for "
+                "this game but none of them could be verified against "
+                "the two teams' current rosters.")
+        kept_total += len(kept)
+        dropped_total += len(dropped)
+    print(f"Injury roster check: {kept_total} kept, "
+          f"{dropped_total} dropped as unverifiable")
 
 
 def fetch_league(base, league, dates, sport_path=None):
