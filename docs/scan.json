@@ -1,10 +1,10 @@
 {
-  "generated_at_utc": "2026-12-11T18:42:57.450057+00:00",
+  "generated_at_utc": "2026-12-11T20:16:04.337797+00:00",
   "live_available": true,
   "kalshi": {
     "live_available": true,
-    "last_tried_utc": "2026-12-11T18:42:57.450057+00:00",
-    "open_markets_returned": 864,
+    "last_tried_utc": "2026-12-11T20:16:04.337797+00:00",
+    "open_markets_returned": 1001,
     "series_fetched": [
       "KXNBAPTS",
       "KXNHLPTS",
@@ -30,17 +30,17 @@
     ],
     "series_stats": {
       "KXNBAPTS": {
-        "markets_fetched": 48,
+        "markets_fetched": 52,
         "for_todays_games": 0,
         "priced_in_formula_range": 0,
         "distinct_players": 0,
         "error": null
       },
       "KXNHLPTS": {
-        "markets_fetched": 177,
-        "for_todays_games": 128,
-        "priced_in_formula_range": 55,
-        "distinct_players": 55,
+        "markets_fetched": 179,
+        "for_todays_games": 130,
+        "priced_in_formula_range": 56,
+        "distinct_players": 56,
         "error": null
       },
       "KXNFLPASSCOMP": {
@@ -93,7 +93,7 @@
         "error": null
       },
       "KXLALIGAGOAL": {
-        "markets_fetched": 0,
+        "markets_fetched": 26,
         "for_todays_games": 0,
         "priced_in_formula_range": 0,
         "distinct_players": 0,
@@ -101,48 +101,48 @@
       },
       "KXLALIGATOTAL": {
         "markets_fetched": 60,
-        "for_todays_games": 6,
-        "priced_in_formula_range": 1,
+        "for_todays_games": 0,
+        "priced_in_formula_range": 0,
         "distinct_players": null,
         "error": null
       },
       "KXLALIGAGAME": {
         "markets_fetched": 60,
-        "for_todays_games": 3,
-        "priced_in_formula_range": 2,
+        "for_todays_games": 0,
+        "priced_in_formula_range": 0,
         "distinct_players": null,
         "error": null
       },
       "KXSERIEAGOAL": {
-        "markets_fetched": 0,
+        "markets_fetched": 36,
         "for_todays_games": 0,
         "priced_in_formula_range": 0,
         "distinct_players": 0,
         "error": null
       },
       "KXSERIEATOTAL": {
-        "markets_fetched": 66,
-        "for_todays_games": 6,
-        "priced_in_formula_range": 1,
+        "markets_fetched": 74,
+        "for_todays_games": 0,
+        "priced_in_formula_range": 0,
         "distinct_players": null,
         "error": null
       },
       "KXSERIEAGAME": {
         "markets_fetched": 60,
-        "for_todays_games": 3,
-        "priced_in_formula_range": 2,
+        "for_todays_games": 0,
+        "priced_in_formula_range": 0,
         "distinct_players": null,
         "error": null
       },
       "KXBUNDESLIGAGOAL": {
-        "markets_fetched": 15,
+        "markets_fetched": 31,
         "for_todays_games": 0,
         "priced_in_formula_range": 0,
         "distinct_players": 0,
         "error": null
       },
       "KXBUNDESLIGATOTAL": {
-        "markets_fetched": 54,
+        "markets_fetched": 62,
         "for_todays_games": 0,
         "priced_in_formula_range": 0,
         "distinct_players": null,
@@ -156,14 +156,14 @@
         "error": null
       },
       "KXLIGUE1GOAL": {
-        "markets_fetched": 0,
+        "markets_fetched": 31,
         "for_todays_games": 0,
         "priced_in_formula_range": 0,
         "distinct_players": 0,
         "error": null
       },
       "KXLIGUE1TOTAL": {
-        "markets_fetched": 48,
+        "markets_fetched": 54,
         "for_todays_games": 0,
         "priced_in_formula_range": 0,
         "distinct_players": null,
@@ -180,7 +180,7 @@
     "note": "Kalshi responded. Prices are real yes-ask (or last-price fallback) values from the public markets endpoint, filtered to the formula series."
   },
   "player_team_check": {
-    "verified": 55,
+    "verified": 56,
     "unverified_kept": 0,
     "dropped_wrong_game": 0
   },
@@ -225,28 +225,28 @@
       "league": "La Liga",
       "home": "Elche",
       "away": "Sevilla",
-      "status": "STATUS_SCHEDULED"
+      "status": "STATUS_FIRST_HALF"
     },
     {
       "date": "2026-12-11T19:45Z",
       "league": "Serie A",
       "home": "Udinese",
       "away": "Frosinone",
-      "status": "STATUS_SCHEDULED"
+      "status": "STATUS_FIRST_HALF"
     },
     {
       "date": "2026-12-11T19:30Z",
       "league": "Bundesliga",
       "home": "Hamburg SV",
       "away": "Schalke 04",
-      "status": "STATUS_SCHEDULED"
+      "status": "STATUS_FIRST_HALF"
     },
     {
       "date": "2026-12-11T19:45Z",
       "league": "Ligue 1",
       "home": "AJ Auxerre",
       "away": "Toulouse",
-      "status": "STATUS_SCHEDULED"
+      "status": "STATUS_FIRST_HALF"
     }
   ],
   "top_legs": [
@@ -260,21 +260,7 @@
       "team": "Carolina Hurricanes",
       "team_verified": true,
       "ticker": "KXNHLPTS-26DEC11NYICAR-CARSAHO20-1",
-      "kalshi_yes_ask_cents": 73,
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "player": "Match total",
-      "league": "Serie A",
-      "stat": "match total goals",
-      "line": 2.5,
-      "line_label": "Over 2.5 goals",
-      "game": "Frosinone @ Udinese",
-      "team": null,
-      "team_verified": false,
-      "ticker": "KXSERIEATOTAL-26DEC11UDIFRO-3",
-      "kalshi_yes_ask_cents": 61,
+      "kalshi_yes_ask_cents": 75,
       "price_source": "yes_ask",
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     },
@@ -293,20 +279,6 @@
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     },
     {
-      "player": "Match total",
-      "league": "La Liga",
-      "stat": "match total goals",
-      "line": 2.5,
-      "line_label": "Over 2.5 goals",
-      "game": "Sevilla @ Elche",
-      "team": null,
-      "team_verified": false,
-      "ticker": "KXLALIGATOTAL-26DEC11ELCSEV-3",
-      "kalshi_yes_ask_cents": 51,
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
       "player": "Jackson Blake",
       "league": "NHL",
       "stat": "points",
@@ -317,20 +289,6 @@
       "team_verified": true,
       "ticker": "KXNHLPTS-26DEC11NYICAR-CARJBLAKE53-1",
       "kalshi_yes_ask_cents": 65,
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "player": "Sevilla",
-      "league": "La Liga",
-      "stat": "match winner",
-      "line": 1,
-      "line_label": "to win",
-      "game": "Sevilla @ Elche",
-      "team": null,
-      "team_verified": false,
-      "ticker": "KXLALIGAGAME-26DEC11ELCSEV-SEV",
-      "kalshi_yes_ask_cents": 51,
       "price_source": "yes_ask",
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     },
@@ -349,20 +307,6 @@
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     },
     {
-      "player": "Frosinone",
-      "league": "Serie A",
-      "stat": "match winner",
-      "line": 1,
-      "line_label": "to win",
-      "game": "Frosinone @ Udinese",
-      "team": null,
-      "team_verified": false,
-      "ticker": "KXSERIEAGAME-26DEC11UDIFRO-FRO",
-      "kalshi_yes_ask_cents": 44,
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
       "player": "Lucas Raymond",
       "league": "NHL",
       "stat": "points",
@@ -373,20 +317,6 @@
       "team_verified": true,
       "ticker": "KXNHLPTS-26DEC11NYRDET-DETLRAYMOND23-1",
       "kalshi_yes_ask_cents": 61,
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "player": "Udinese",
-      "league": "Serie A",
-      "stat": "match winner",
-      "line": 1,
-      "line_label": "to win",
-      "game": "Frosinone @ Udinese",
-      "team": null,
-      "team_verified": false,
-      "ticker": "KXSERIEAGAME-26DEC11UDIFRO-UDI",
-      "kalshi_yes_ask_cents": 32,
       "price_source": "yes_ask",
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     },
@@ -405,20 +335,6 @@
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     },
     {
-      "player": "Elche",
-      "league": "La Liga",
-      "stat": "match winner",
-      "line": 1,
-      "line_label": "to win",
-      "game": "Sevilla @ Elche",
-      "team": null,
-      "team_verified": false,
-      "ticker": "KXLALIGAGAME-26DEC11ELCSEV-ELC",
-      "kalshi_yes_ask_cents": 23,
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
       "player": "Alex DeBrincat",
       "league": "NHL",
       "stat": "points",
@@ -433,20 +349,6 @@
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     },
     {
-      "player": "J.T. Miller",
-      "league": "NHL",
-      "stat": "points",
-      "line": 1,
-      "line_label": "1+ points",
-      "game": "New York Rangers @ Detroit Red Wings",
-      "team": "New York Rangers",
-      "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC11NYRDET-NYRJMILLER8-1",
-      "kalshi_yes_ask_cents": 59,
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
       "player": "Matvei Michkov",
       "league": "NHL",
       "stat": "points",
@@ -456,6 +358,20 @@
       "team": "Philadelphia Flyers",
       "team_verified": true,
       "ticker": "KXNHLPTS-26DEC11CGYPHI-PHIMMICHKOV39-1",
+      "kalshi_yes_ask_cents": 60,
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "player": "J.T. Miller",
+      "league": "NHL",
+      "stat": "points",
+      "line": 1,
+      "line_label": "1+ points",
+      "game": "New York Rangers @ Detroit Red Wings",
+      "team": "New York Rangers",
+      "team_verified": true,
+      "ticker": "KXNHLPTS-26DEC11NYRDET-NYRJMILLER8-1",
       "kalshi_yes_ask_cents": 59,
       "price_source": "yes_ask",
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
@@ -529,8 +445,92 @@
       "kalshi_yes_ask_cents": 57,
       "price_source": "yes_ask",
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "player": "Viktor Arvidsson",
+      "league": "NHL",
+      "stat": "points",
+      "line": 1,
+      "line_label": "1+ points",
+      "game": "New York Rangers @ Detroit Red Wings",
+      "team": "Detroit Red Wings",
+      "team_verified": true,
+      "ticker": "KXNHLPTS-26DEC11NYRDET-DETVARVIDSSON33-1",
+      "kalshi_yes_ask_cents": 56,
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "player": "Alexis Lafreniere",
+      "league": "NHL",
+      "stat": "points",
+      "line": 1,
+      "line_label": "1+ points",
+      "game": "New York Rangers @ Detroit Red Wings",
+      "team": "New York Rangers",
+      "team_verified": true,
+      "ticker": "KXNHLPTS-26DEC11NYRDET-NYRALAFRENIERE13-1",
+      "kalshi_yes_ask_cents": 55,
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "player": "Taylor Hall",
+      "league": "NHL",
+      "stat": "points",
+      "line": 1,
+      "line_label": "1+ points",
+      "game": "New York Islanders @ Carolina Hurricanes",
+      "team": "Carolina Hurricanes",
+      "team_verified": true,
+      "ticker": "KXNHLPTS-26DEC11NYICAR-CARTHALL71-1",
+      "kalshi_yes_ask_cents": 53,
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "player": "Bo Horvat",
+      "league": "NHL",
+      "stat": "points",
+      "line": 1,
+      "line_label": "1+ points",
+      "game": "New York Islanders @ Carolina Hurricanes",
+      "team": "New York Islanders",
+      "team_verified": true,
+      "ticker": "KXNHLPTS-26DEC11NYICAR-NYIBHORVAT14-1",
+      "kalshi_yes_ask_cents": 51,
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "player": "Joel Farabee",
+      "league": "NHL",
+      "stat": "points",
+      "line": 1,
+      "line_label": "1+ points",
+      "game": "Calgary Flames @ Philadelphia Flyers",
+      "team": "Calgary Flames",
+      "team_verified": true,
+      "ticker": "KXNHLPTS-26DEC11CGYPHI-CGYJFARABEE86-1",
+      "kalshi_yes_ask_cents": 51,
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "player": "Matthew Schaefer",
+      "league": "NHL",
+      "stat": "points",
+      "line": 1,
+      "line_label": "1+ points",
+      "game": "New York Islanders @ Carolina Hurricanes",
+      "team": "New York Islanders",
+      "team_verified": true,
+      "ticker": "KXNHLPTS-26DEC11NYICAR-NYIMSCHAEFER48-1",
+      "kalshi_yes_ask_cents": 51,
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     }
   ],
-  "top_legs_note": "Top 20 priced legs for today's games, including 6 soccer. Ranked lowest line first within each sport, then highest Kalshi yes-ask; sports interleaved round-robin (NBA, NHL, NFL, Soccer; soccer capped at 8 unless only soccer is priced). NBA points 10-20 only, NHL 1+ point only, NFL passing completions 12-24 only, soccer anytime goalscorer 1+ goals, then match total Over 2.5 goals, then match winner; no assists/rebounds. No soccer team-total series exists on Kalshi, so team totals are not offered. Prices are Kalshi yes-ask in cents.",
+  "top_legs_note": "Top 20 priced legs for today's games. Ranked lowest line first within each sport, then highest Kalshi yes-ask; sports interleaved round-robin (NBA, NHL, NFL, Soccer; soccer capped at 8 unless only soccer is priced). NBA points 10-20 only, NHL 1+ point only, NFL passing completions 12-24 only, soccer anytime goalscorer 1+ goals, then match total Over 2.5 goals, then match winner; no assists/rebounds. No soccer team-total series exists on Kalshi, so team totals are not offered. Prices are Kalshi yes-ask in cents.",
   "note": "Public scan feed for Parlay Research Lab. Games come from ESPN scoreboards. Kalshi prices are only included when the public endpoint actually returns them; otherwise live_available is false and no price is shown. Each leg's game is checked against the player's team on ESPN rosters (team_verified=true); a leg whose verified team is not playing today is dropped, never published under the wrong game."
 }
