@@ -14,7 +14,7 @@
      sent anywhere. The inline script/style this single-file page
      uses needs 'unsafe-inline' — there is no eval and no external
      script, so that is the honest minimum for this design. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https://site.api.espn.com https://api.open-meteo.com https://geocoding-api.open-meteo.com https://mickmov3s.github.io; img-src 'self' data: https://a.espncdn.com; font-src 'self'; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https://site.api.espn.com https://api.open-meteo.com https://geocoding-api.open-meteo.com https://mickmov3s.github.io https://api.groq.com; img-src 'self' data: https://a.espncdn.com; font-src 'self'; object-src 'none'; base-uri 'self'">
 <meta name="referrer" content="no-referrer">
 <title>Parlay Research Lab — Research</title>
 <link rel="manifest" href="manifest.json">
@@ -107,7 +107,7 @@ hr{border:0;border-top:1px solid var(--line);margin:12px 0}
 <header class="topbar">
   <h1>Parlay Research Lab</h1>
   <div class="sub">Research-first. Plain dollars. $10 bet = 1 unit. No demo data — if a feed fails, this page says so.</div>
-  <div class="small muted">Site build 2026-12-10 v5 — injury lists roster-verified (sport|id keying, no mismatched Injury/Out lists), any-book combo builder, top-20 Safe Props. If this line is missing, your browser is showing an old cached copy: in Brave, use the menu → Reload, or clear this site's data.</div>
+  <div class="small muted">Site build 2026-12-11 v6 — Lab Coach + Edge Library restored, team next to every player, CLV closing-price field in the Ticket Log, Player Props / Over-Unders filter chips; keeps v5 roster-verified injuries, any-book builder, top-20 Safe Props. If this line is missing, your browser is showing an old cached copy: in Brave, use the menu → Reload, or clear this site's data.</div>
   <div class="datebar" role="group" aria-label="Date">
     <button class="chip on" id="dToday" type="button">Today</button>
     <button class="chip" id="dTomorrow" type="button">Tomorrow</button>
@@ -124,15 +124,23 @@ hr{border:0;border-top:1px solid var(--line);margin:12px 0}
   <!-- ============ RESEARCH (main view; Scanner lives inside it) ============ -->
   <section class="view on" id="view-research">
     <h2>RESEARCH <span class="tag">— the main view. Safe Player Props first, then Over/Unders.</span></h2>
-    <p class="muted">Start here. Flow: <b>Research</b> (Safe Player Props first, then Over/Unders, then Most Recommended, Best Guesses, and the full Scanner) → <b>Build</b> → <b>Expected</b> → <b>Tickets</b> → <b>Tail</b>. Every leg below comes from a real feed or a real ESPN total. Nothing is invented to fill a gap. Leans are ranked by research only — never by who the favorite is.</p>
+    <p class="muted">Start here. Flow: <b>Research</b> (Safe Player Props first, then Over/Unders, then Most Recommended, Best Guesses, and the full Scanner) → <b>Build</b> → <b>Expected</b> → <b>Coach</b> (grade the combo) → <b>Tickets</b> → <b>Tail</b>. Every leg below comes from a real feed or a real ESPN total. Nothing is invented to fill a gap. Leans are ranked by research only — never by who the favorite is.</p>
     <div class="feedbar" id="feedStatus">Loading feeds…</div>
+    <div class="filters" id="researchFilters" role="group" aria-label="Research filter">
+      <button type="button" class="chip on" data-rfilter="all">All</button>
+      <button type="button" class="chip" data-rfilter="props">Player Props</button>
+      <button type="button" class="chip" data-rfilter="ou">Over / Unders</button>
+    </div>
 
+    <div id="secSafe">
     <!-- Safe Player Props — FIRST in Research, above Over/Unders -->
     <h2>Safe Player Props <span class="tag">— top 20 safest first, verified hit rate + verified any-book price only</span></h2>
     <p class="muted">Only player props that are safe by the numbers go here: the top 20 safest — a verified price from any book (Kalshi, or DraftKings where ESPN lists one), the player found in ESPN roster / boxscores for his team, and a hit rate of 70% or more in BOTH the last 10 and the last 20 games (at least 5 games in the last 10, at least 10 in the last 20), sorted safest first. The pool is 20, not 10 — but the bar is not lowered to fill it: if fewer than 20 qualify, only those are shown and the page says so plainly. History loads from ESPN boxscores, so safe props appear here as each leg is verified — a leg is never shown here before its history loads. Everything else stays in the Scanner below. No prop here is guaranteed to hit — "safe" means the recent numbers are strong, not that it cannot lose.</p>
     <div id="safeLegs"><p class="muted">Checking last-10 / last-20 history for each leg — safe props appear here once verified…</p></div>
     <details id="notSafeBox"><summary id="notSafeSummary">Not safe yet (0)</summary><div id="notSafeList" class="muted">Checking history…</div></details>
 
+    </div>
+    <div id="secOU">
     <!-- Over / Unders -->
     <h2>Over / Unders <span class="tag">live totals for the selected date</span></h2>
     <p class="muted">Today's games, live, right here — no tap needed. Posted totals from ESPN, live score + clock when a game is in progress, and each team's last-10 games shown on the card: the 10 game totals, how many went Over this line, combined last-10 average, and a projection. Lean only at a 3+ point gap (5+ = safer lean), otherwise an honest pass. Live games show the total so far and the pace vs the line. Only games that have not started are buildable for a new combo. Built from the GitHub files already uploaded (scan / tail / totals) plus fresh live ESPN research — a feed being over 60 minutes old never hides this section; its timestamp is shown above.</p>
@@ -142,12 +150,16 @@ hr{border:0;border-top:1px solid var(--line);margin:12px 0}
     <div id="ouList"></div>
 
 
+    </div>
+    <div id="secRec">
     <!-- Most Recommended Over / Unders (DraftKings data) -->
     <h2>Most Recommended Over / Unders <span class="tag">— DraftKings odds, ranked by gap</span></h2>
     <p class="muted">Ranked by the gap between the projection and the DraftKings total — biggest gap first. Shows the DraftKings Over and Under prices, and how many games went Over and Under in the last 10 and last 20. If DraftKings odds are not loaded for a game, it says so plainly — no invented odds, no invented recommendation.</p>
     <div id="recList"><p class="muted">Loading most recommended…</p></div>
 
 
+    </div>
+    <div id="secBest">
     <!-- Best guesses: data-ranked, never favorites -->
     <h2>Best Guesses Tonight <span class="tag">— ranked by the data, not by favorites</span></h2>
     <p class="muted">The strongest leans on the board, ranked by projection gap and hit rate. Each one shows why — tap nothing, the numbers are on the card.</p>
@@ -155,6 +167,8 @@ hr{border:0;border-top:1px solid var(--line);margin:12px 0}
     <p class="small muted">No push notifications on a static site — check back at 6:00 PM Denver for lineup locks, and tap Refresh to re-check prices and lineups.</p>
 
 
+    </div>
+    <div id="secScan">
     <!-- Scanner — inside Research -->
     <h2>Scanner — All Player Props <span class="tag">— live feed, inside Research; safe props are at the top of this page</span></h2>
     <p class="muted">Every priced leg from the GitHub scan feed (Kalshi prices, plus DraftKings game-total prices where ESPN lists them), including the ones that did not qualify as safe. Safe props are shown first at the top of this page; the rest live here. Model % is shown only where the feed actually carries it — this feed does not, so no model % is shown here rather than an invented one.</p>
@@ -163,6 +177,7 @@ hr{border:0;border-top:1px solid var(--line);margin:12px 0}
     <h3 id="slateHeading">Today's slate</h3>
     <div id="slateList" class="muted">Loading slate…</div>
 
+    </div>
     <!-- College basketball lives in the combined list above — filter
          by "College Basketball" to see it. No separate section, so all
          sports flow together in one chronological list. -->
@@ -180,6 +195,11 @@ hr{border:0;border-top:1px solid var(--line);margin:12px 0}
     <div class="small muted" id="kellyOut">Quarter Kelly (capped at 2% of bankroll) shows after you build a combo — it needs a hit rate for every leg.</div></div>
     <div class="small muted" id="lossLimitNote"></div>
     <p class="small muted">⏰ Lineup locks: check back at 6:00 PM Denver for lineup locks. This static site cannot push a notification to your phone — tap Refresh to re-check lineups and prices.</p>
+    <div class="filters" id="builderFilters" role="group" aria-label="Builder filter">
+      <button type="button" class="chip on" data-bfilter="all">All legs</button>
+      <button type="button" class="chip" data-bfilter="props">Player Props</button>
+      <button type="button" class="chip" data-bfilter="ou">Over / Unders</button>
+    </div>
     <div id="builderLegs"></div>
     <details id="unpricedBox"><summary id="unpricedSummary">Not buildable — no verified price (0)</summary><div id="unpricedList" class="muted"></div></details>
     <button class="btn big" id="buildBtn" type="button">Build my combo for tonight</button>
@@ -215,8 +235,31 @@ hr{border:0;border-top:1px solid var(--line);margin:12px 0}
     <label for="tDesc">Ticket</label><input type="text" id="tDesc" placeholder="e.g. NHL 3-leg — Celebrini / Johnston / Hischier 1+ points">
     <label for="tStake">Stake ($)</label><input type="number" id="tStake" value="5" min="0" step="0.01">
     <label for="tPayout">Payout if it hits ($, total returned)</label><input type="number" id="tPayout" placeholder="e.g. 15.88" min="0" step="0.01">
+    <label for="tClose">Closing price % (optional — what this ticket cost at close, for CLV; fill in later on the ticket if you don't know yet)</label><input type="number" id="tClose" placeholder="e.g. 42" min="0" max="100" step="0.1">
     <div style="margin-top:10px"><button class="btn" id="tAdd" type="button">Add ticket</button></div>
     <div id="ticketList"></div>
+  </section>
+
+  <!-- ============ COACH ============ -->
+  <section class="view" id="view-coach">
+    <h2>Lab Coach <span class="tag">— grades your combo, ranks situational picks, never favorites</span></h2>
+    <p class="muted">The Coach grades the legs you have added in Build (or tonight's auto-pick if you have added none) against the house rules: 5–6 legs max on a safe build, no 20+ point NBA tiers, no same-game stacks, no UFC on a safe build, player props ahead of over/unders, and every player's team shown next to their name. It compares the price's break-even % against the legs' real hit rates and flags passenger legs, injury risk, fatigue, home/away splits, small samples, and regression risk. Nothing here is invented — a check that cannot run on loaded data says so.</p>
+    <button class="btn big" id="coachGradeBtn" type="button">Grade my combo</button>
+    <div id="coachOut"><p class="muted">Add legs in Build, then grade them here — or tap Grade with nothing added and the Coach grades tonight's research auto-pick.</p></div>
+    <h3>Coach's picks — by situation, not by favorite</h3>
+    <p class="muted">Ranked on home/away form, fatigue, injury news, price discipline, and sample size. Player props rank ahead of over/unders; totals only fill slots props cannot. One pick per game.</p>
+    <div id="coachPicks"><p class="muted">Picks appear once leg history loads.</p></div>
+    <h3>Ask the Coach</h3>
+    <p class="muted">Optional chat that answers only from this page's loaded snapshot and the house rules. Bring your own free Groq API key — it is saved on this device only and sent only to Groq. No key? Use Copy AI prompt and paste it into any AI chat instead.</p>
+    <label for="groqKey">Groq API key (saved on this device only)</label>
+    <input type="password" id="groqKey" placeholder="gsk_…" autocomplete="off">
+    <label for="coachQ">Your question</label>
+    <input type="text" id="coachQ" placeholder="e.g. What do I cut from this combo?">
+    <div style="margin-top:10px"><button class="btn" id="coachAskBtn" type="button">Ask</button>
+    <button class="btn ghost" id="coachCopyBtn" type="button">Copy AI prompt</button></div>
+    <div id="coachChatOut" style="margin-top:10px"></div>
+    <h3>Edge Library <span class="tag">— 9 principles from the betting books, in plain English</span></h3>
+    <div id="edgeLibrary"></div>
   </section>
 
   <!-- ============ TAIL ============ -->
@@ -234,7 +277,7 @@ hr{border:0;border-top:1px solid var(--line);margin:12px 0}
     <p class="muted">Dollars are the default. 1 unit = $10. Simple Mode hides RFQ, CLV, no-vig and Net Edge and shows leg, plain-words research, live price, and Add to combo.</p>
     <p class="muted">This site is research, not a bet. It never places a bet for you. Check injuries and lineups first — a DNP leg settles at fair price, it does not cancel the combo.</p>
     <p class="muted">Install as an app: on your phone, open this site, tap Share / menu, then “Add to Home Screen”.</p>
-    <p class="muted"><b>Privacy:</b> this site collects nothing, has no trackers, and sends no data anywhere. Your Ticket Log and confirmed players stay on this device only. It loads data only from ESPN scoreboards, Open-Meteo weather, and this site's own feed files.</p>
+    <p class="muted"><b>Privacy:</b> this site collects nothing, has no trackers, and sends no data anywhere. Your Ticket Log and confirmed players stay on this device only. It loads data only from ESPN scoreboards, Open-Meteo weather, and this site's own feed files. The one exception is Ask the Coach: if you enter your own Groq API key and ask a question, that question and a snapshot of the loaded lab data go to Groq — nothing is sent anywhere unless you do that.</p>
   </section>
 </main>
 
@@ -243,6 +286,7 @@ hr{border:0;border-top:1px solid var(--line);margin:12px 0}
   <button type="button" data-view="build"><span class="ic">🧱</span>Build</button>
   <button type="button" data-view="expected"><span class="ic">⭐</span>Expected</button>
   <button type="button" data-view="tickets"><span class="ic">🎟️</span>Tickets</button>
+  <button type="button" data-view="coach"><span class="ic">🧠</span>Coach</button>
   <button type="button" data-view="tail"><span class="ic">👥</span>Tail</button>
 </nav>
 
@@ -350,6 +394,7 @@ document.querySelectorAll(".bottomnav button").forEach(b=>{
     b.classList.add("on");
     document.querySelectorAll("main .view").forEach(v=>v.classList.remove("on"));
     document.getElementById("view-"+b.dataset.view).classList.add("on");
+    if(b.dataset.view==="coach"){ const o=$("#coachOut"); if(o) o.innerHTML = coachGradeHTML(); renderCoachPicks(); }
     window.scrollTo({top:0});
   });
 });
@@ -395,7 +440,7 @@ async function loadFeeds(){
     setFeedBar($("#scanStatus"), line);
   }
   if(state.tail) setFeedBar($("#tailStatus"), feedLine("Tail feed", state.tail.generated_at_utc));
-  renderScan(); renderSafeLegs(); renderTail(); renderBuilder(); renderExpected();
+  renderScan(); renderSafeLegs(); renderTail(); renderBuilder(); renderExpected(); renderCoachPicks();
 }
 
 /* ---------- live ESPN totals (browser) ---------- */
@@ -1483,6 +1528,11 @@ async function playerHistory(leg, game){
     }
     if(!who){ out.error = leg.player+" is not on either team's current ESPN roster, and no recent boxscore lists him — history not loaded."; return out; }
     out.athleteId = who.id; out.position = who.position;
+    // Roster match knows the player's team — keep it for labels.
+    if(game && who.teamId!=null){
+      if(String(who.teamId)===String(game.home_id)) out.teamName = game.home;
+      else if(String(who.teamId)===String(game.away_id)) out.teamName = game.away;
+    }
     const sched = await teamScheduleCached(game.sport_path, who.teamId);
     const ids = sched.slice(0,20).map(e=>e.id).filter(Boolean);
     const sk = statKeyFor(leg.line_label, game.sport_path);
@@ -1494,7 +1544,7 @@ async function playerHistory(leg, game){
       const s = sums[i];
       if(!s || !s.raw) continue;
       const v = extractPlayerStat(s.raw, who.id, sk.match, sk.derived);
-      if(v!=null) vals.push({date: sched[i].date, value:v});
+      if(v!=null) vals.push({date: sched[i].date, value:v, at_home: sched[i].at_home});
       if(vals.length>=20) break;
     }
     out.values = vals;
@@ -1547,8 +1597,9 @@ async function loadPlayerHistory(legs, games){
     leg._hitCount = h20; leg._hitN = v20.length;
     leg._hitCount10 = h10; leg._hitN10 = v10.length;
     leg._historyError = null;
-    leg._history = {h10, n10:v10.length, h20, n20:v20.length, avg, values:h.values.map(x=>x.value), statLabel:h.statLabel, disappoints};
-    renderSafeLegs(); try{ renderBuilder(); }catch(e){}
+    leg._history = {h10, n10:v10.length, h20, n20:v20.length, avg, values:h.values.map(x=>x.value), dates:h.values.map(x=>x.date), venues:h.values.map(x=>x.at_home), statLabel:h.statLabel, disappoints};
+    if(!leg.team && h.teamName){ leg.team = h.teamName; leg.team_verified = true; }
+    renderSafeLegs(); try{ renderBuilder(); renderExpected(); renderCoachPicks(); }catch(e){}
   }
 }
 
@@ -1638,7 +1689,7 @@ function renderSafeLegs(){
   if(ns) ns.textContent = "Not safe yet ("+notSafe.length+")";
   const nl = $("#notSafeList");
   if(nl) nl.innerHTML = notSafe.length
-    ? notSafe.map(j=>`<div class="kv"><span>${esc(j.leg.player)} — ${esc(j.leg.line_label||"")}</span><b>${esc(j.reason)}</b></div>`).join("")
+    ? notSafe.map(j=>`<div class="kv"><span>${esc(playerLabel(j.leg))} — ${esc(j.leg.line_label||"")}</span><b>${esc(j.reason)}</b></div>`).join("")
     : "Every priced leg qualified as safe.";
   if(!safe.length){
     box.innerHTML = pending
@@ -1654,7 +1705,7 @@ function renderSafeLegs(){
   box.innerHTML = "<p class='muted'>"+esc(poolNote)+"</p>" + safe.map(({leg:l})=>{
     const h = l._history;
     const worst = Math.min(l._hitRate10, l._hitRate20);
-    return `<div class="card"><div class="row"><div><b>✓ Safe — ${esc(l.player)}</b> — ${esc(l.line_label||"")}<br>
+    return `<div class="card"><div class="row"><div><b>✓ Safe — ${esc(playerLabel(l))}</b> — ${esc(l.line_label||"")}<br>
     <span class="muted small">${esc(l.game||"")} · ${esc(l.league||"")}</span></div>
     <div style="text-align:right"><span class="price">${esc(priceText(l))}</span><br>
     <span class="muted small">${esc((anyBookPrice(l)||{}).book||"")} ${esc(l.price_source||"")}</span></div></div>
@@ -1678,7 +1729,7 @@ function renderScan(){
   else if(!legs.length){ $("#scanLegs").innerHTML="<p class='muted'>No priced legs for the scanned date. The feed is empty on purpose — no legs or prices are made up.</p>"; }
   else{
     $("#scanLegs").innerHTML = legs.map(l=>`
-      <div class="card"><div class="row"><div><b>${esc(l.player)}</b> — ${esc(l.line_label||"")}<br>
+      <div class="card"><div class="row"><div><b>${esc(playerLabel(l))}</b> — ${esc(l.line_label||"")}<br>
       <span class="muted small">${esc(l.game||"")} · ${esc(l.league||"")}</span></div>
       <div style="text-align:right"><span class="price">${esc(priceText(l))}</span><br>
       <span class="muted small">${esc(bookPricesForLeg(l).map(p=>p.book+" "+p.label).join(" · ")||"No price — research only")}</span></div></div>
@@ -1707,6 +1758,25 @@ function renderSlate(){
 
 /* ---------- Builder ---------- */
 function money(n){ return state.dollars? "$"+Number(n).toFixed(2) : (Number(n)/10).toFixed(2)+"u"; }
+/* Team next to every player (house rule). The scan feed carries
+   "team" on player legs (scripts/scan.py verifies it against ESPN
+   rosters); when the feed has none, loadPlayerHistory backfills
+   leg.team from the roster match — never guessed. Match-total and
+   match-winner legs are teams/games already, so they print bare. */
+function playerTeam(l){
+  if(!l) return "";
+  const t = (l.team||"").trim();
+  if(!t) return "";
+  if(/match total/i.test(l.player||"")) return "";
+  if(t.toLowerCase()===(l.player||"").trim().toLowerCase()) return "";
+  return t;
+}
+function playerLabel(l){
+  if(!l) return "";
+  const name = l.player||"";
+  const t = playerTeam(l);
+  return t ? name+" ("+t+")" : name;
+}
 function americanToDecimal(odds){
   if(odds==null || isNaN(odds)) return null;
   return odds>0 ? 1 + odds/100 : 1 + 100/Math.abs(odds);
@@ -1728,11 +1798,15 @@ function pickedLegs(){
   const out = legs.filter(l=>state.selected.has(l.ticker)).map(l=>{
     const p = anyBookPrice(l);
     if(!p) return null;
-    return {kind: p.book==="Kalshi"?"kalshi":"dk", book: p.book, player:l.player, line_label:l.line_label, game:l.game||"",
+    return {kind: p.book==="Kalshi"?"kalshi":"dk", book: p.book, player:l.player, team:l.team||null, stat:l.stat||"", line:l.line,
+    line_label:l.line_label, game:l.game||"",
     league:l.league||"", price_cents: p.book==="Kalshi"? l.kalshi_yes_ask_cents : null,
     price_american: p.book==="Kalshi"? null : parseInt(p.label,10),
     price_label: p.book+" "+p.label, decimal: p.decimal,
     hitRate: (typeof l._hitRate10==="number")? l._hitRate10 : null,
+    hitRate20: (typeof l._hitRate20==="number")? l._hitRate20 : null,
+    n10: l._history? l._history.n10 : null, n20: l._history? l._history.n20 : null,
+    history: l._history||null, ticker: l.ticker||null,
     gameKey: (l.game||"").toLowerCase(), side:"over"};
   }).filter(Boolean);
   const totals = state.totalLegs||{};
@@ -1746,7 +1820,7 @@ function pickedLegs(){
     out.push({kind:"total", book:"DraftKings", player:t.game, line_label:(t.side==="over"?"Over ":"Under ")+t.total,
       game:t.game, league:t.league||"", price_american:t.price,
       price_label:"DraftKings "+t.price,
-      decimal: americanToDecimal(t.price), hitRate: rate,
+      decimal: americanToDecimal(t.price), hitRate: rate, hitRate20: null, n10: n10, n20: null, team: null, stat: "game total",
       gameKey:"total:"+t.gameId, side:t.side, gameId:t.gameId, total:t.total});
   }
   return out;
@@ -1759,12 +1833,15 @@ function autoPickLegs(){
   for(const l of (state.scan && state.scan.top_legs)||[]){
     const p = anyBookPrice(l);
     if(!p) continue;
-    cand.push({kind: p.book==="Kalshi"?"kalshi":"dk", book: p.book, player:l.player, line_label:l.line_label, game:l.game||"",
+    cand.push({kind: p.book==="Kalshi"?"kalshi":"dk", book: p.book, player:l.player, team:l.team||null, stat:l.stat||"", line:l.line,
+      line_label:l.line_label, game:l.game||"",
       league:l.league||"", price_cents: p.book==="Kalshi"? l.kalshi_yes_ask_cents : null,
       price_american: p.book==="Kalshi"? null : parseInt(p.label,10),
       price_label: p.book+" "+p.label, decimal: p.decimal,
       hitRate: (typeof l._hitRate10==="number")? l._hitRate10 : null,
       hitRate20: (typeof l._hitRate20==="number")? l._hitRate20 : null,
+      n10: l._history? l._history.n10 : null, n20: l._history? l._history.n20 : null,
+      history: l._history||null, ticker: l.ticker||null,
       gameKey:(l.game||"").toLowerCase(), side:"over"});
   }
   // DraftKings totals with a real lean are research legs too.
@@ -1790,8 +1867,8 @@ function whyOnlyExplainer(picked){
   const built = new Set(picked.map(l=>l.player+"|"+l.line_label));
   const lines = all.filter(l=>!built.has(l.player+"|"+l.line_label)).map(l=>{
     const p = anyBookPrice(l);
-    if(p) return l.player+" "+l.line_label+" — has a price ("+p.book+" "+p.label+") but was not picked for this combo; the research ranked the picked legs above it.";
-    return l.player+" "+l.line_label+" — "+priceReason(l);
+    if(p) return playerLabel(l)+" "+l.line_label+" — has a price ("+p.book+" "+p.label+") but was not picked for this combo; the research ranked the picked legs above it.";
+    return playerLabel(l)+" "+l.line_label+" — "+priceReason(l);
   });
   const scanNote = !state.scan ? "The scan feed could not be loaded, so no Kalshi prices are in this list."
     : (state.scan.live_available===false ? "Kalshi did not answer when the scan feed was made ("+(state.scan.generated_at_utc||"time unknown")+"), so its prices are missing from this list." : "");
@@ -1816,7 +1893,7 @@ function correlationWarning(picked){
     const grp = byGame[k];
     const sides = new Set(grp.map(l=>l.side));
     if(grp.length>1 && sides.size>1){
-      warns.push("⚠ Correlation warning — these legs fight each other in "+(grp[0].game||"the same game")+": "+grp.map(l=>l.player+" "+l.line_label).join(" + ")+". One of them has to lose for the other to win. Do not build this as one combo.");
+      warns.push("⚠ Correlation warning — these legs fight each other in "+(grp[0].game||"the same game")+": "+grp.map(l=>playerLabel(l)+" "+l.line_label).join(" + ")+". One of them has to lose for the other to win. Do not build this as one combo.");
     }
   }
   return warns;
@@ -1842,7 +1919,8 @@ function renderBuilder(){
     const sel = state.selected.has(l.ticker||i);
     const p = anyBookPrice(l);
     const hr = (typeof l._hitRate10==="number")? " · hit "+Math.round(l._hitRate10*100)+"% last 10" : "";
-    return `<div class="card"><div class="row"><div><b>${esc(l.player)}</b> — ${esc(l.line_label||"")}<br><span class="muted small">${esc(l.game||"")} · ${esc(l.league||"")}${hr}</span></div>
+    const isTot = /match total|total goals/i.test(l.line_label||"") || /match total/i.test(l.player||"");
+    return `<div class="card" data-kind="${isTot?"ou":"props"}"><div class="row"><div><b>${esc(playerLabel(l))}</b> — ${esc(l.line_label||"")}<br><span class="muted small">${esc(l.game||"")} · ${esc(l.league||"")}${hr}</span></div>
     <div style="text-align:right"><span class="price">${esc(priceText(l))}</span><br>
     ${p? `<button type="button" class="chip ${sel?"on":""}" data-leg="${i}">${sel?"Added ✓":"Add to combo"}</button>` : `<span class="muted small">Research only — price not loaded yet, check again closer to game time</span>`}</div></div></div>`;
   }).join("");
@@ -1854,7 +1932,7 @@ function renderBuilder(){
   const unpriced = legs.filter(l=>!anyBookPrice(l));
   $("#unpricedSummary").textContent = "Research only — no price from any book yet ("+unpriced.length+")";
   $("#unpricedList").innerHTML = unpriced.length
-    ? unpriced.map(l=>`<div class="kv"><span>${esc(l.player)} — ${esc(l.line_label||"")}</span><b>${esc(priceReason(l))}</b></div>`).join("")
+    ? unpriced.map(l=>`<div class="kv"><span>${esc(playerLabel(l))} — ${esc(l.line_label||"")}</span><b>${esc(priceReason(l))}</b></div>`).join("")
     : "Every leg in this feed has a verified price from at least one book.";
   // Over/Under total legs added from Research sit in the builder too.
   const totals = state.totalLegs||{};
@@ -1862,7 +1940,7 @@ function renderBuilder(){
   for(const k of Object.keys(totals)){
     if(!selT.has(k)) continue;
     const t = totals[k];
-    box.innerHTML += `<div class="card"><div class="row"><div><b>${esc(t.game)}</b> — ${esc(t.side==="over"?"Over ":"Under ")}${t.total}<br><span class="muted small">DraftKings total · ${esc(t.league||"")}</span></div>
+    box.innerHTML += `<div class="card" data-kind="ou"><div class="row"><div><b>${esc(t.game)}</b> — ${esc(t.side==="over"?"Over ":"Under ")}${t.total}<br><span class="muted small">DraftKings total · ${esc(t.league||"")}</span></div>
     <div style="text-align:right"><span class="price">${t.price}</span><br>
     <button type="button" class="chip on" data-total-leg="${esc(k)}">Added ✓</button></div></div></div>`;
   }
@@ -1882,9 +1960,35 @@ function renderBuilder(){
   $("#oddsCompare").innerHTML = legs.map(l=>{
     const ps = bookPricesForLeg(l);
     const kal = ps.find(p=>p.book==="Kalshi"), other = ps.find(p=>p.book!=="Kalshi");
-    return `<div class="kv"><span>${esc(l.player)} — ${esc(l.line_label||"")}</span><b>${kal? "Kalshi "+kal.label : "Kalshi: no price"} · ${other? other.book+" "+other.label : "DraftKings: no price in the ESPN feed for this leg (player props are not listed there)"}</b></div>`;
+    return `<div class="kv"><span>${esc(playerLabel(l))} — ${esc(l.line_label||"")}</span><b>${kal? "Kalshi "+kal.label : "Kalshi: no price"} · ${other? other.book+" "+other.label : "DraftKings: no price in the ESPN feed for this leg (player props are not listed there)"}</b></div>`;
   }).join("");
+  applyBuilderFilter();
 }
+let builderFilter = "all";
+function applyBuilderFilter(){
+  document.querySelectorAll("#builderLegs .card[data-kind]").forEach(c=>{
+    c.style.display = (builderFilter==="all" || c.dataset.kind===builderFilter) ? "" : "none";
+  });
+}
+document.querySelectorAll("#builderFilters .chip").forEach(ch=>ch.addEventListener("click", ()=>{
+  builderFilter = ch.dataset.bfilter;
+  document.querySelectorAll("#builderFilters .chip").forEach(x=>x.classList.toggle("on", x===ch));
+  applyBuilderFilter();
+}));
+let researchFilter = "all";
+function applyResearchFilter(){
+  const show = {all:["secSafe","secOU","secRec","secBest","secScan"],
+    props:["secSafe","secScan"], ou:["secOU","secRec","secBest"]}[researchFilter] || [];
+  for(const id of ["secSafe","secOU","secRec","secBest","secScan"]){
+    const el = document.getElementById(id);
+    if(el) el.style.display = show.includes(id) ? "" : "none";
+  }
+}
+document.querySelectorAll("#researchFilters .chip").forEach(ch=>ch.addEventListener("click", ()=>{
+  researchFilter = ch.dataset.rfilter;
+  document.querySelectorAll("#researchFilters .chip").forEach(x=>x.classList.toggle("on", x===ch));
+  applyResearchFilter();
+}));
 function comboMath(){
   const picked = pickedLegs();
   if(picked.length<2) return null;
@@ -1909,7 +2013,7 @@ function buildCombo(outEl){
   const why = whyOnlyExplainer(m.picked);
   const whyLine = l => {
     const hr = l.hitRate!=null? ` — hit rate ${Math.round(l.hitRate*100)}% (last 10)` : " — hit rate not loaded";
-    return esc(l.player)+" "+esc(l.line_label)+" — "+esc(l.price_label)+hr;
+    return esc(playerLabel(l))+" "+esc(l.line_label)+" — "+esc(l.price_label)+hr;
   };
   const payoutHtml = m.byBook.map(g=>`<div class="kv"><span>${esc(g.book)} ${g.legs.length}-leg ticket — ${money(state.stake)} stake</span><b>pays ${money(g.payout)} total (${money(g.payout-state.stake)} profit if it hits)</b></div>`).join("");
   const mixedNote = m.mixed ? `<div class="take">⚠ These legs are on different books, so they cannot be placed as one ticket. Place each book's legs as its own ticket — one on Kalshi, one on DraftKings — or pick legs from one book only.</div>` : "";
@@ -1917,7 +2021,7 @@ function buildCombo(outEl){
   ${payoutHtml}
   ${mixedNote}
   ${warns.length? `<div class="take">${warns.map(esc).join("<br>")}</div>` : `<div class="small muted">No correlation conflict: no legs in this combo fight each other.</div>`}
-  <p class="small"><b>Weakest leg first:</b> ${esc(weakest.player)} ${esc(weakest.line_label)}${weakest.hitRate!=null? " — lowest hit rate, "+Math.round(weakest.hitRate*100)+"% in the last 10":" — hit rate not loaded, treat it as the riskiest leg"}</p>
+  <p class="small"><b>Weakest leg first:</b> ${esc(playerLabel(weakest))} ${esc(weakest.line_label)}${weakest.hitRate!=null? " — lowest hit rate, "+Math.round(weakest.hitRate*100)+"% in the last 10":" — hit rate not loaded, treat it as the riskiest leg"}</p>
   <p>${sorted.map(whyLine).join("<br>")}</p>
   <details><summary>Why only ${why.built} of ${why.total} legs?</summary><div class="small muted">${why.scanNote? esc(why.scanNote)+"<br>":""}${why.lines.length? why.lines.map(esc).join("<br>") : "Every research leg in this feed was built."}</div></details>
   <p class="small muted">${esc(kelly.text)}</p>
@@ -1928,8 +2032,8 @@ function buildCombo(outEl){
   $("#copyCombo").addEventListener("click", ()=>{
     const text = `${m.picked.length}-leg combo — picked by research\n`
       + m.byBook.map(g=>`${g.book}: $${state.stake} to pay $${g.payout.toFixed(2)} total ($${(g.payout-state.stake).toFixed(2)} profit if it hits)`).join("\n")+"\n"
-      + `Weakest leg first: ${weakest.player} ${weakest.line_label}${weakest.hitRate!=null? " — "+Math.round(weakest.hitRate*100)+"% last 10":""}\n`
-      + sorted.map(l=>`- ${l.player} ${l.line_label} (${l.price_label})${l.hitRate!=null? " — hit "+Math.round(l.hitRate*100)+"% last 10":" — hit rate not loaded"}`).join("\n")
+      + `Weakest leg first: ${playerLabel(weakest)} ${weakest.line_label}${weakest.hitRate!=null? " — "+Math.round(weakest.hitRate*100)+"% last 10":""}\n`
+      + sorted.map(l=>`- ${playerLabel(l)} ${l.line_label} (${l.price_label})${l.hitRate!=null? " — hit "+Math.round(l.hitRate*100)+"% last 10":" — hit rate not loaded"}`).join("\n")
       + `\nWhy only ${why.built} of ${why.total} legs?\n` + why.lines.join("\n")
       + (warns.length? "\n"+warns.join("\n") : "") + "\n" + kelly.text;
     (navigator.clipboard? navigator.clipboard.writeText(text) : Promise.reject()).then(()=>alert("Combo copied — paste it anywhere.")).catch(()=>{ prompt("Copy this combo:", text); });
@@ -1937,10 +2041,10 @@ function buildCombo(outEl){
   $("#saveComboTicket").addEventListener("click", ()=>{
     for(const g of m.byBook){
       const gs = [...g.legs].sort((a,b)=>(a.hitRate??1)-(b.hitRate??1));
-      state.tickets.unshift({desc: g.book+" "+gs.length+"-leg — "+gs.map(l=>l.player+" "+l.line_label).join(" + "), stake: state.stake, payout: +g.payout.toFixed(2),
+      state.tickets.unshift({desc: g.book+" "+gs.length+"-leg — "+gs.map(l=>playerLabel(l)+" "+l.line_label).join(" + "), stake: state.stake, payout: +g.payout.toFixed(2),
       result:"open", when:new Date().toISOString(),
-      legs: gs.map(l=>({kind:l.kind, book:l.book, player:l.player, line_label:l.line_label, side:l.side, game:l.game,
-        priceAtAdd: l.price_label,
+      legs: gs.map(l=>({kind:l.kind, book:l.book, player:l.player, team:l.team||null, line_label:l.line_label, side:l.side, game:l.game,
+        priceAtAdd: l.price_label, priceAmericanAtAdd: (l.price_american!=null? l.price_american : null), priceCentsAtAdd: (l.price_cents!=null? l.price_cents : null),
         hitRate: l.hitRate, gameId: l.gameId||null, total: l.total||null}))});
     }
     saveTickets(); alert(m.mixed? "Saved as one ticket per book to the Ticket Log — they cannot be one ticket across books." : "Saved to Ticket Log. It will self-grade when the games finish — check Tickets after the games.");
@@ -1960,9 +2064,9 @@ function renderExpected(){
   const legs = (state.scan && state.scan.top_legs)||[];
   const conf = legs.filter(l=>state.confirmed.has(l.ticker));
   const unconf = legs.filter(l=>!state.confirmed.has(l.ticker));
-  $("#expectedList").innerHTML = conf.length? conf.slice(0,3).map(l=>`<div class="card"><b>${esc(l.player)}</b> — ${esc(l.line_label||"")}<br><span class="muted small">${esc(l.game||"")} · Confirmed in lineup ✓ · ${esc(priceText(l))}</span></div>`).join("") : "<p class='muted'>No confirmed players yet. Confirm a player only after you have seen them in the posted lineup.</p>";
+  $("#expectedList").innerHTML = conf.length? conf.slice(0,3).map(l=>`<div class="card"><b>${esc(playerLabel(l))}</b> — ${esc(l.line_label||"")}<br><span class="muted small">${esc(l.game||"")} · Confirmed in lineup ✓ · ${esc(priceText(l))}</span></div>`).join("") : "<p class='muted'>No confirmed players yet. Confirm a player only after you have seen them in the posted lineup.</p>";
   $("#unconfSummary").textContent = "Not confirmed yet ("+unconf.length+")";
-  $("#unconfList").innerHTML = unconf.map(l=>`<div class="card"><b>${esc(l.player)}</b> — ${esc(l.line_label||"")}<br><span class="muted small">${esc(l.game||"")}</span><br><button type="button" class="chip" data-confirm="${esc(l.ticker||"")}">Confirm in lineup</button></div>`).join("");
+  $("#unconfList").innerHTML = unconf.map(l=>`<div class="card"><b>${esc(playerLabel(l))}</b> — ${esc(l.line_label||"")}<br><span class="muted small">${esc(l.game||"")}</span><br><button type="button" class="chip" data-confirm="${esc(l.ticker||"")}">Confirm in lineup</button></div>`).join("");
   document.querySelectorAll("[data-confirm]").forEach(b=>b.addEventListener("click", ()=>{
     state.confirmed.add(b.dataset.confirm);
     localStorage.setItem("prl_confirmed", JSON.stringify([...state.confirmed]));
@@ -1976,21 +2080,44 @@ $("#expectedBuildBtn").addEventListener("click", ()=>{
   if(conf.length<2){ out.innerHTML="<p class='muted'>Need at least 2 confirmed players to build. Unconfirmed players are never built.</p>"; return; }
   const picked = conf.map(l=>{
     const p = anyBookPrice(l);
-    return p? {kind: p.book==="Kalshi"?"kalshi":"dk", book: p.book, player:l.player, line_label:l.line_label, game:l.game||"", price_label: p.book+" "+p.label, decimal: p.decimal, hitRate: (typeof l._hitRate10==="number")? l._hitRate10 : null} : null;
+    return p? {kind: p.book==="Kalshi"?"kalshi":"dk", book: p.book, player:l.player, team:l.team||null, stat:l.stat||"", line:l.line, line_label:l.line_label, game:l.game||"", league:l.league||"", price_cents: p.book==="Kalshi"? l.kalshi_yes_ask_cents : null, price_american: p.book==="Kalshi"? null : parseInt(p.label,10), price_label: p.book+" "+p.label, decimal: p.decimal, hitRate: (typeof l._hitRate10==="number")? l._hitRate10 : null, hitRate20: (typeof l._hitRate20==="number")? l._hitRate20 : null, n10: l._history? l._history.n10 : null, n20: l._history? l._history.n20 : null, history: l._history||null, gameKey:(l.game||"").toLowerCase(), side:"over"} : null;
   }).filter(Boolean);
   if(picked.length<2){ out.innerHTML="<p class='muted'>The confirmed players have no verified price from any book yet — research only for now. Check again closer to game time; no payout is invented.</p>"; return; }
   const byBook = payoutByBook(picked);
-  out.innerHTML = `<div class="card"><b>${picked.length}-leg Expected Combo</b>${byBook.map(g=>`<div class="kv"><span>${esc(g.book)} — ${money(state.stake)} stake</span><b>pays ${money(g.payout)} total</b></div>`).join("")}${byBook.length>1? `<div class="take">⚠ Legs on different books cannot be placed as one ticket — place one ticket per book.</div>`:""}<p class="small muted">Estimated from real prices — Kalshi for player props, DraftKings for game totals. Check the actual price on the book you place it with. A filled Kalshi Combo cannot be cancelled.</p><p>${picked.map(l=>esc(l.player)+" "+esc(l.line_label)+" — "+esc(l.price_label)).join("<br>")}</p></div>`;
+  out.innerHTML = `<div class="card"><b>${picked.length}-leg Expected Combo</b>${byBook.map(g=>`<div class="kv"><span>${esc(g.book)} — ${money(state.stake)} stake</span><b>pays ${money(g.payout)} total</b></div>`).join("")}${byBook.length>1? `<div class="take">⚠ Legs on different books cannot be placed as one ticket — place one ticket per book.</div>`:""}<p class="small muted">Estimated from real prices — Kalshi for player props, DraftKings for game totals. Check the actual price on the book you place it with. A filled Kalshi Combo cannot be cancelled.</p><p>${picked.map(l=>esc(playerLabel(l))+" "+esc(l.line_label)+" — "+esc(l.price_label)).join("<br>")}</p></div>`;
 });
 
 /* ---------- Tickets ---------- */
+/* CLV (closing line value), per ticket: entry price implied by
+   stake/payout vs the closing price you enter (in %, same units as
+   Kalshi cents). Positive = you beat the close — the market moved
+   your way after you got in. Saved on-device with the ticket. */
+function ticketEntryPct(x){
+  const stake = +x.stake, payout = +x.payout;
+  return (stake>0 && payout>stake) ? stake/payout*100 : null;
+}
+function ticketClv(x){
+  const entry = ticketEntryPct(x);
+  const close = (x.closingPrice==null || x.closingPrice==="") ? null : +x.closingPrice;
+  if(entry==null || close==null || !isFinite(close)) return null;
+  return {entry, close, clv: close-entry};
+}
 function renderTickets(){
   const t = state.tickets;
   const won = t.filter(x=>x.result==="won"), lost = t.filter(x=>x.result==="lost");
   const pnl = t.reduce((s,x)=> s + (x.result==="won"? (x.payout-x.stake) : x.result==="lost"? -x.stake : 0), 0);
   $("#ticketSummary").textContent = t.length? `${t.length} ticket(s) · ${won.length} won · ${lost.length} lost · P&L ${pnl>=0?"+":"−"}$${Math.abs(pnl).toFixed(2)}` : "No tickets yet.";
-  $("#ticketList").innerHTML = t.map((x,i)=>`<div class="card"><div class="row"><div><b>${esc(x.desc)}</b><br><span class="muted small">Stake ${money(x.stake)} · Pays ${money(x.payout)} if it hits · ${esc(x.result||"open")}</span>${x.gradedNote? `<br><span class="small muted">${esc(x.gradedNote)}</span>`:""}</div>
-  <div><button type="button" class="chip" data-win="${i}">Won</button> <button type="button" class="chip" data-lose="${i}">Lost</button></div></div></div>`).join("");
+  $("#ticketList").innerHTML = t.map((x,i)=>{
+    const c = ticketClv(x);
+    const clvLine = c
+      ? `<br><span class="small ${c.clv>=0?"lean over":"lean under"}">CLV ${c.clv>=0?"+":""}${c.clv.toFixed(1)} pts — entered at ${c.entry.toFixed(1)}%, closed at ${c.close.toFixed(1)}% (${c.clv>=0?"beat the close":"the close beat you"})</span>`
+      : `<br><span class="small muted">CLV: enter the closing price % to track whether you beat the close.</span>`;
+    return `<div class="card"><div class="row"><div><b>${esc(x.desc)}</b><br><span class="muted small">Stake ${money(x.stake)} · Pays ${money(x.payout)} if it hits · ${esc(x.result||"open")}</span>${x.gradedNote? `<br><span class="small muted">${esc(x.gradedNote)}</span>`:""}${clvLine}</div>
+  <div><button type="button" class="chip" data-win="${i}">Won</button> <button type="button" class="chip" data-lose="${i}">Lost</button></div></div>
+  <div class="row" style="margin-top:8px;align-items:center"><label style="margin:0" for="clv-${i}">Closing price %</label>
+  <span><input type="number" id="clv-${i}" data-clv="${i}" value="${x.closingPrice==null?"":esc(x.closingPrice)}" min="0" max="100" step="0.1" style="max-width:110px" placeholder="e.g. 42">
+  <button type="button" class="chip" data-clv-save="${i}">Save CLV</button></span></div></div>`;
+  }).join("");
   // Closing line value: for graded tickets, compare the price at
   // add vs the closing price (DraftKings close odds from the feed
   // for total legs). Kalshi closing prices are not in the feed.
@@ -2003,11 +2130,18 @@ function renderTickets(){
       const close = g && g.dk && g.dk[leg.side] && g.dk[leg.side].close ? g.dk[leg.side].close.odds : null;
       if(close==null) continue;
       checked++;
-      const add = leg.priceAtAdd, better = (add<0 && close<0 && add>close) || (add>0 && close>0 && add>close) || (add>0 && close<0) || (add<0 && close>0);
+      const add = leg.priceAmericanAtAdd!=null ? leg.priceAmericanAtAdd
+        : (typeof leg.priceAtAdd==="number" ? leg.priceAtAdd
+        : parseInt(String(leg.priceAtAdd||"").replace(/[^0-9+-]/g,""),10));
+      const better = isFinite(add) && ((add<0 && close<0 && add>close) || (add>0 && close>0 && add>close) || (add>0 && close<0) || (add<0 && close>0));
       if(better) beat++;
     }
   }
-  $("#clvSummary").textContent = checked? `Closing line value: ${beat} of ${checked} total legs beat the close (price at add vs DraftKings close). Kalshi closing prices are not in the feed — those legs are not counted.` : "Closing line value: no graded total legs with a closing price loaded yet.";
+  const manual = t.map(ticketClv).filter(Boolean);
+  const manualNote = manual.length
+    ? ` Your entered closing prices: ${manual.filter(c=>c.clv>0).length} of ${manual.length} ticket(s) beat the close, average CLV ${(manual.reduce((a,c)=>a+c.clv,0)/manual.length>=0?"+":"")}${(manual.reduce((a,c)=>a+c.clv,0)/manual.length).toFixed(1)} pts.`
+    : " Enter a closing price % on any ticket below to track your CLV.";
+  $("#clvSummary").textContent = (checked? `Closing line value: ${beat} of ${checked} total legs beat the close (price at add vs DraftKings close). Kalshi closing prices are not in the feed — those legs are not counted.` : "Closing line value: no graded total legs with a closing price loaded yet.") + manualNote;
   const ll = $("#lossLimit"); if(ll) ll.value = localStorage.getItem("prl_loss_limit")||"20";
   const lo = $("#lossTodayOut"); if(lo) lo.textContent = "Lost today: $"+todayLost().toFixed(2)+" of a $"+lossLimit()+" daily limit.";
   // Results calendar — last 14 days, P&L per day + Over/Under leans.
@@ -2025,6 +2159,13 @@ function renderTickets(){
   document.querySelectorAll("[data-win]").forEach(b=>b.addEventListener("click", ()=>{ state.tickets[+b.dataset.win].result="won"; saveTickets(); }));
   gradeTickets();
   document.querySelectorAll("[data-lose]").forEach(b=>b.addEventListener("click", ()=>{ state.tickets[+b.dataset.lose].result="lost"; saveTickets(); }));
+  document.querySelectorAll("[data-clv-save]").forEach(b=>b.addEventListener("click", ()=>{
+    const i = +b.dataset.clvSave;
+    const inp = document.querySelector(`[data-clv="${i}"]`);
+    const v = inp? parseFloat(inp.value) : NaN;
+    state.tickets[i].closingPrice = isNaN(v)? null : Math.max(0, Math.min(100, v));
+    saveTickets();
+  }));
 }
 function saveTickets(){ localStorage.setItem("prl_tickets", JSON.stringify(state.tickets)); renderTickets(); }
 /* Self-grading Ticket Log: for tickets saved from the builder, the
@@ -2067,7 +2208,7 @@ async function gradeTickets(){
       const sorted = [...t.legs].sort((a,b)=>(a.hitRate??1)-(b.hitRate??1));
       weakest = sorted[0];
       t.result = "lost";
-      t.gradedNote = "Graded by the site: lost because "+lostLegs.map(l=>l.player+" "+l.line_label+" ("+(l.kind==="total"? "final total "+l._final+" vs line "+l.total : "final "+l._final+" vs line")+")").join("; ")+". Weakest leg was "+weakest.player+" "+weakest.line_label+".";
+      t.gradedNote = "Graded by the site: lost because "+lostLegs.map(l=>playerLabel(l)+" "+l.line_label+" ("+(l.kind==="total"? "final total "+l._final+" vs line "+l.total : "final "+l._final+" vs line")+")").join("; ")+". Weakest leg was "+playerLabel(weakest)+" "+weakest.line_label+".";
     } else {
       t.result = "won";
       t.gradedNote = "Graded by the site: every leg hit.";
@@ -2079,8 +2220,10 @@ async function gradeTickets(){
 $("#tAdd").addEventListener("click", ()=>{
   const desc=$("#tDesc").value.trim(), stake=parseFloat($("#tStake").value), payout=parseFloat($("#tPayout").value);
   if(!desc||isNaN(stake)) { alert("Add a ticket name and a stake."); return; }
-  state.tickets.unshift({desc, stake, payout: isNaN(payout)?0:payout, result:"open", when:new Date().toISOString()});
-  $("#tDesc").value=""; saveTickets();
+  const close = parseFloat($("#tClose").value);
+  state.tickets.unshift({desc, stake, payout: isNaN(payout)?0:payout, result:"open", when:new Date().toISOString(),
+    closingPrice: isNaN(close)? null : close});
+  $("#tDesc").value=""; $("#tClose").value=""; saveTickets();
 });
 
 /* ---------- Tail ---------- */
@@ -2102,6 +2245,378 @@ function renderTail(){
   }).join("") || "<p class='muted'>No profiles in this filter.</p>";
 }
 
+/* ---------- Lab Coach (restored in v6, adapted to v5 data) ----------
+   Grades a combo on home/away form, fatigue, injuries, price and
+   sample size — never on favorites or star names. Rules only: it
+   reads the same real feeds as the rest of the lab and invents
+   nothing. Optional chat uses the visitor's OWN free Groq key,
+   saved only in this browser; without a key it hands you a prompt
+   to paste into any free AI chat. */
+function coachGameFor(l){
+  const games = (totalsForDate().games)||[];
+  if(l.gameId!=null){ const byId = games.find(g=>String(g.id)===String(l.gameId)); if(byId) return byId; }
+  const label = (l.game||"").toLowerCase().trim();
+  if(!label) return null;
+  let g = games.find(x=>((x.away||"")+" @ "+(x.home||"")).toLowerCase()===label);
+  if(g) return g;
+  const lastWord = s=>String(s||"").toLowerCase().split(" ").pop();
+  return games.find(x=>label.includes(lastWord(x.home)) && label.includes(lastWord(x.away))) || null;
+}
+function coachInjuries(g){ return (g && g.summary && g.summary.injuries) || []; }
+function coachPlayerInjured(l, g){
+  const inj = coachInjuries(g);
+  if(!inj.length || !l.player || /match total/i.test(l.player)) return null;
+  const last = String(l.player||"").toLowerCase().split(" ").pop();
+  if(!last) return null;
+  return inj.find(i=>String(i.player||"").toLowerCase().split(" ").pop()===last) || null;
+}
+function coachFatigueNotes(g){
+  const out = [];
+  if(!g) return out;
+  const t = g.travel||{};
+  const side = (name, x)=>{
+    if(!x) return;
+    if(x.fatigued) out.push(name+" look fatigued: "+x.games_last_4_days+" games in the last 4 nights"+(x.rest_days!=null && x.rest_days<=1? ", played yesterday (back-to-back)":"")+(x.road_streak>=2? ", on a "+x.road_streak+"-game road streak":""));
+    else if(x.rested) out.push(name+" are rested ("+(x.rest_days!=null? x.rest_days+" days rest":"light schedule")+")");
+  };
+  side(g.home, t.home); side(g.away, t.away);
+  const r = g.rest||{};
+  if(r.home_rest_days===1 && !(t.home && t.home.fatigued)) out.push(g.home+" played yesterday (back-to-back)");
+  if(r.away_rest_days===1 && !(t.away && t.away.fatigued)) out.push(g.away+" played yesterday (back-to-back)");
+  return out;
+}
+function coachSplitsEdge(g){
+  if(!g || !g.last10 || !g.last10.home || !g.last10.away) return null;
+  const hs = g.last10.home.splits, as = g.last10.away.splits;
+  if(!hs || !as) return null;
+  const hp = (hs.home_w+hs.home_l)? hs.home_w/(hs.home_w+hs.home_l) : null;
+  const ap = (as.away_w+as.away_l)? as.away_w/(as.away_w+as.away_l) : null;
+  if(hp==null || ap==null) return null;
+  return {diff: hp-ap, text: g.home+" are "+hs.home_w+"-"+hs.home_l+" at home (last "+hs.n+"); "+g.away+" are "+as.away_w+"-"+as.away_l+" on the road (last "+as.n+")"};
+}
+function coachPlayerB2B(l){
+  const h = l.history;
+  if(!h || !h.dates || !h.dates.length || !state.date) return false;
+  const last = new Date(h.dates[0]);
+  const sel = new Date(state.date.slice(0,4)+"-"+state.date.slice(4,6)+"-"+state.date.slice(6,8)+"T12:00:00Z");
+  if(isNaN(last) || isNaN(sel)) return false;
+  const diffDays = Math.round((sel - new Date(last.toISOString().slice(0,10)+"T12:00:00Z"))/86400000);
+  return diffDays===1;
+}
+function coachVenueSplit(l, g){
+  const h = l.history;
+  if(!h || !h.venues || !h.values || !g || !l.team) return null;
+  const line = lineNumber(l.line_label);
+  if(line==null) return null;
+  const tonightHome = l.team===g.home ? true : l.team===g.away ? false : null;
+  if(tonightHome==null) return null;
+  let hn=0, hh=0, an=0, ah=0;
+  h.values.forEach((v,i)=>{
+    if(h.venues[i]==null) return;
+    if(h.venues[i]){ hn++; if(v>=line) hh++; } else { an++; if(v>=line) ah++; }
+  });
+  const n = tonightHome? hn : an, hits = tonightHome? hh : ah;
+  if(n<4) return null;
+  return {home: tonightHome, n, hits, rate: hits/n};
+}
+function coachLegNotes(l){
+  const good = [], bad = [], warn = [];
+  const cents = l.price_cents!=null? l.price_cents : (l.decimal? Math.round(100/l.decimal) : null);
+  if(cents!=null){
+    if(cents>=97) bad.push("Passenger price: "+cents+"¢ pays almost nothing and still adds a way to lose. Cut it or swap it.");
+    else if(cents<=92) good.push("Fair price at "+cents+"¢ — not paying the star tax.");
+  }
+  const line = lineNumber(l.line_label);
+  if(l.league==="NBA" && line!=null && line>=20 && /points/i.test(l.stat||l.line_label||""))
+    bad.push("20+ points tier — against your safe-build rule. NBA legs stay at 15+ or lower.");
+  if(/ufc|mma/i.test(l.league||"")) bad.push("UFC/MMA leg — never on a safe build, per your rules. Fun ticket only.");
+  if(l.hitRate==null){ warn.push("Hit rate not loaded — treat this as the riskiest leg until its history loads."); }
+  else{
+    const n = l.n20!=null? l.n20 : l.n10;
+    if(l.hitRate>=0.999 && l.n10!=null && l.n10<=12) warn.push("Perfect run in the last "+l.n10+" — regression warning: a spotless short run usually cools off. Do not size up for it.");
+    else if(l.hitRate>=0.8) good.push("Hits "+Math.round(l.hitRate*100)+"% of the time in the last 10"+(l.hitRate20!=null? " ("+Math.round(l.hitRate20*100)+"% last 20)":"")+".");
+    if(n!=null && n<20) warn.push("Small sample: only "+n+" games behind that hit rate — treat the % as shaky (the books' rule: under 20 is a story, not a stat).");
+    if(l.hitRate<0.6) bad.push("Coin-flip leg: hits only "+Math.round(l.hitRate*100)+"% in its sample. A combo is only as strong as this leg.");
+  }
+  if(coachPlayerB2B(l)) warn.push("Fatigue: "+playerLabel(l)+" played yesterday — back-to-back legs, stars get benched early in blowouts.");
+  const g = coachGameFor(l);
+  if(g){
+    const inj = coachPlayerInjured(l, g);
+    if(inj) bad.push("INJURY: "+playerLabel(l)+" is on the ESPN injury report ("+(inj.status||"questionable")+") — a DNP settles at fair price, it does not cancel the combo. Swap him out.");
+    const others = coachInjuries(g).filter(i=>i!==inj);
+    if(others.length) warn.push("Injuries in this game: "+others.slice(0,3).map(i=>(i.player||"")+(i.team?" ("+i.team+")":"")+" — "+(i.status||"")).join(", ")+". A star sitting can mean more usage for the role players behind him — your kind of edge.");
+    for(const f of coachFatigueNotes(g)) warn.push("Fatigue: "+f+".");
+    const se = coachSplitsEdge(g);
+    if(se && Math.abs(se.diff)>=0.25) (se.diff>0? good : warn).push("Home/away edge: "+se.text+".");
+    const vs = coachVenueSplit(l, g);
+    if(vs){
+      const txt = "Venue split: hits this line "+vs.hits+" of "+vs.n+" "+(vs.home? "at home":"on the road")+" — tonight is "+(vs.home? "a home":"a road")+" game.";
+      if(vs.rate>=0.75) good.push(txt); else if(vs.rate<=0.45) warn.push(txt);
+    }
+  } else if(l.kind!=="total"){
+    warn.push("Game not matched in tonight's totals — injury and fatigue checks could not run for this leg.");
+  }
+  return {good, bad, warn};
+}
+function coachGradeLegs(){
+  const picked = pickedLegs();
+  if(picked.length>=2) return {legs: picked, auto:false};
+  const ap = autoPickLegs();
+  return {legs: ap, auto: ap.length>=2};
+}
+function coachGradeHTML(){
+  const {legs: picked, auto} = coachGradeLegs();
+  if(picked.length<2) return "<p class='muted'>No priced legs to grade yet — add legs in Build once the scan feed loads, or check back closer to game time. Nothing is graded on invented prices.</p>";
+  const warns = correlationWarning(picked);
+  // House rule: no same-game stacks at all on a safe build.
+  const byGame = {};
+  for(const l of picked){ const k=(l.game||"").toLowerCase().trim(); if(k) (byGame[k]=byGame[k]||[]).push(l); }
+  const stacks = Object.values(byGame).filter(gr=>gr.length>1);
+  let modelP = null;
+  if(picked.every(l=>l.hitRate!=null)) modelP = picked.reduce((a,l)=>a*l.hitRate,1);
+  const impliedP = picked.reduce((a,l)=>a*(l.decimal? 1/l.decimal : 1),1);
+  const payout = state.stake/impliedP;
+  const kelly = kellySuggestion(picked, payout);
+  let badCt = 0;
+  const perLeg = picked.map(l=>{
+    const n = coachLegNotes(l); badCt += n.bad.length;
+    const bits = [];
+    if(n.bad.length) bits.push("<span class='lean under'>✗ "+n.bad.map(esc).join("</span><br><span class='lean under'>✗ ")+"</span>");
+    if(n.warn.length) bits.push("<span class='small'>⚠ "+n.warn.map(esc).join("</span><br><span class='small'>⚠ ")+"</span>");
+    if(n.good.length) bits.push("<span class='small muted'>✓ "+n.good.map(esc).join("</span><br><span class='small muted'>✓ ")+"</span>");
+    return "<div class='kv'><span><b>"+esc(playerLabel(l))+"</b> "+esc(l.line_label)+" — "+esc(l.price_label||"")+"<br><span class='small muted'>"+esc(l.game||"")+(l.league? " · "+esc(l.league):"")+"</span>"+(bits.length? "<br>"+bits.join("<br>") : "<br><span class='small muted'>No flags from home/away, fatigue, injuries or price.</span>")+"</span></div>";
+  }).join("");
+  const injured = picked.some(l=>{ const g = coachGameFor(l); return g && coachPlayerInjured(l, g); });
+  const weakest = [...picked].sort((a,b)=>(a.hitRate??1)-(b.hitRate??1))[0];
+  let verdict;
+  if(injured) verdict = "PASS — an injured leg sinks this build";
+  else if(stacks.length) verdict = "SHAKY — same-game stack breaks your house rule";
+  else if(kelly && kelly.stake===0 && modelP!=null) verdict = "PASS — the price eats the edge";
+  else if(warns.length || badCt>=2) verdict = "SHAKY — fix the flags before you build";
+  else if(modelP!=null && modelP>impliedP && badCt===0) verdict = "STRONG — data-backed and the price leaves an edge";
+  else if(modelP!=null && modelP>impliedP) verdict = "PLAYABLE — an edge on price, with a flag to respect";
+  else verdict = "THIN — the price eats the edge; win rate has to beat the break-even below";
+  const vcls = verdict.startsWith("STRONG")? "over" : verdict.startsWith("PASS") || verdict.startsWith("SHAKY")? "under" : "pass";
+  return "<div class='card'><div class='lean "+vcls+"' style='font-size:16px'>Coach grade: "+esc(verdict)+"</div>"
+    + "<p class='small muted'>"+(auto? "Grading tonight's research auto-pick (you have no legs added in Build). " : "Grading the legs you added in Build. ")
+    + picked.length+" legs · $"+state.stake+" pays $"+payout.toFixed(2)+" total if it hits. Weakest leg: <b>"+esc(playerLabel(weakest))+" "+esc(weakest.line_label)+"</b>"+(weakest.hitRate!=null? " ("+Math.round(weakest.hitRate*100)+"% last 10)":" (hit rate not loaded)")+".</p>"
+    + (stacks.length? "<div class='take'>⚠ Same-game stack: "+stacks.map(gr=>gr.map(l=>esc(playerLabel(l))).join(" + ")+" ("+esc(gr[0].game)+")").join("; ")+". Your rule is no same-game stacks — one blowout or slow pace sinks both.</div>" : "")
+    + (warns.length? "<div class='take'>"+warns.map(esc).join("<br>")+"</div>" : "")
+    + (modelP!=null? "<div class='kv'><span>Break-even (from the prices)</span><b>"+Math.round(impliedP*100)+"%</b></div><div class='kv'><span>Your hit rates say</span><b>"+Math.round(modelP*100)+"%</b></div><div class='small muted'>"+(modelP>impliedP? "Your number beats the break-even — that gap is the whole game (Wong: your % must beat the price's %, not just feel good)." : "The prices demand more than your hit rates give. That is a negative-edge build as priced.")+"</div>" : "<div class='small muted'>Break-even from prices: "+Math.round(impliedP*100)+"%. The hit-rate side needs a hit rate on every leg — they load on the leg cards in Research.</div>")
+    + perLeg
+    + (kelly? "<p class='small muted'>"+esc(kelly.text)+"</p>" : "")
+    + "</div>";
+}
+function coachCandidates(){
+  const out = [];
+  const usedGames = new Set();
+  for(const l of pickedLegs()){ const k=(l.game||"").toLowerCase().trim(); if(k) usedGames.add(k); }
+  for(const l of (state.scan && state.scan.top_legs)||[]){
+    if(state.selected.has(l.ticker)) continue;
+    if(/ufc|mma/i.test(l.league||"")) continue;
+    const p = anyBookPrice(l);
+    if(!p) continue; // unpriced = research only, never a pick
+    const fake = {kind: p.book==="Kalshi"?"kalshi":"dk", book:p.book, player:l.player, team:l.team||null, stat:l.stat||"", line:l.line,
+      ticker:l.ticker||"", line_label:l.line_label, game:l.game||"", league:l.league||"",
+      price_cents: p.book==="Kalshi"? l.kalshi_yes_ask_cents : null,
+      price_american: p.book==="Kalshi"? null : parseInt(p.label,10),
+      price_label: p.book+" "+p.label, decimal:p.decimal,
+      hitRate:(typeof l._hitRate10==="number")? l._hitRate10 : null,
+      hitRate20:(typeof l._hitRate20==="number")? l._hitRate20 : null,
+      n10: l._history? l._history.n10 : null, n20: l._history? l._history.n20 : null,
+      history: l._history||null, side:"over"};
+    const g = coachGameFor(fake);
+    if(g && coachPlayerInjured(fake, g)) continue;
+    const isTotal = /match total|total goals/i.test(l.line_label||"") || /match total/i.test(l.player||"");
+    let score = 50; const reasons = [];
+    if(fake.hitRate==null){ score -= 8; reasons.push("hit rate not loaded yet"); }
+    else score += Math.round((fake.hitRate-0.55)*80);
+    if(fake.n20!=null){ if(fake.n20>=20){ score += 5; reasons.push("full 20-game sample"); } else if(fake.n20<10){ score -= 6; reasons.push("small sample ("+fake.n20+" games)"); } }
+    const cents = fake.price_cents!=null? fake.price_cents : Math.round(100/p.decimal);
+    if(cents<=90){ score += 6; reasons.push("fair price "+cents+"¢"); }
+    else if(cents>=98){ score -= 10; reasons.push("passenger price "+cents+"¢"); }
+    const line = lineNumber(l.line_label);
+    if(l.league==="NBA" && line!=null && line>=20 && /points/i.test(l.stat||l.line_label||"")){ score -= 14; reasons.push("20+ tier — docked by your safe-build rule"); }
+    if(coachPlayerB2B(fake)){ score -= 4; reasons.push("played yesterday (back-to-back)"); }
+    if(g){
+      const fat = coachFatigueNotes(g);
+      if(fat.some(f=>/fatigued|back-to-back/.test(f))){ score -= 4; reasons.push("fatigue in this game"); }
+      const se = coachSplitsEdge(g);
+      if(se && Math.abs(se.diff)>=0.3) reasons.push("home/away split: "+se.text);
+      const vs = coachVenueSplit(fake, g);
+      if(vs && vs.rate>=0.75){ score += 4; reasons.push("venue split "+vs.hits+" of "+vs.n+" "+(vs.home?"at home":"on the road")); }
+    }
+    if(fake.hitRate!=null) reasons.unshift("hits "+Math.round(fake.hitRate*100)+"% last 10"+(fake.hitRate20!=null? ", "+Math.round(fake.hitRate20*100)+"% last 20":""));
+    out.push({type: isTotal? "total":"scan", ticker:l.ticker, score, reasons,
+      label: playerLabel(l)+" "+l.line_label, game:l.game||"", priceTxt: p.book+" "+p.label, league:l.league||""});
+  }
+  for(const g of (totalsForDate().games)||[]){
+    if(!g.buildable || g.total==null || !g.last10 || !last10Valid(g.last10)) continue;
+    const L = g.last10, n10 = L.combined_n10 || 20;
+    for(const side of ["over","under"]){
+      const dk = (g.dk||{})[side]||{}; const price = dk.close && dk.close.odds;
+      if(price==null) continue;
+      const rate = side==="over"? L.combined_over/n10 : (L.combined_under!=null? L.combined_under/n10 : null);
+      let score = 50; const reasons = [];
+      if(rate==null){ score -= 8; reasons.push("no last-10 rate"); }
+      else score += Math.round((rate-0.55)*80);
+      if(L.gap!=null){ if(Math.abs(L.gap)>=5){ score += 8; reasons.push("projection gap "+(L.gap>=0?"+":"")+L.gap+" pts"); } else if(Math.abs(L.gap)>=3){ score += 4; reasons.push("projection gap "+(L.gap>=0?"+":"")+L.gap); } }
+      const se = coachSplitsEdge(g);
+      if(se && Math.abs(se.diff)>=0.3) reasons.push("home/away split: "+se.text);
+      const fat = coachFatigueNotes(g);
+      if(fat.length) reasons.push(fat[0]);
+      if(rate!=null) reasons.unshift(Math.round(rate*100)+"% "+side+" in the last "+n10);
+      out.push({type:"total", gameId:g.id, side, total:g.total, price, score, reasons,
+        label:(side==="over"?"Over ":"Under ")+g.total+" — "+g.away+" @ "+g.home,
+        game:g.away+" @ "+g.home, priceTxt:"DraftKings "+price, league:g.league||""});
+    }
+  }
+  // Player props ahead of over/unders when available (Mike's rule):
+  // props ranked by situation first, totals only fill the slots
+  // props cannot. No props priced -> totals fill all.
+  out.sort((a,b)=> a.type!==b.type ? (a.type==="scan"? -1 : 1) : b.score-a.score);
+  const picks = [];
+  for(const c of out){
+    const k = (c.game||"").toLowerCase().trim();
+    if(k && usedGames.has(k)) continue;
+    if(k) usedGames.add(k);
+    picks.push(c);
+    if(picks.length>=3) break;
+  }
+  return picks;
+}
+function renderCoachPicks(){
+  const pk = $("#coachPicks"); if(!pk) return;
+  try{
+    const picks = coachCandidates();
+    if(!picks.length){
+      pk.innerHTML = "<div class='card'><b>Coach's picks</b><p class='muted'>No buildable legs to rank right now — the scan feed or totals have not loaded a priced, buildable leg yet. Nothing is invented to fill this spot.</p></div>";
+      return;
+    }
+    pk.innerHTML = "<div class='card'><b>Coach's picks — ranked by situation, not favorites</b>"
+      + picks.map((p,i)=>"<div class='kv'><span><b>#"+(i+1)+" "+esc(p.label)+"</b><br><span class='small muted'>"+esc(p.game||"")+" · "+(p.type==="scan"? "Player prop" : "Over/Under")+" · "+esc(p.priceTxt||"")+" · why: "+esc(p.reasons.slice(0,3).join("; ")||"cleanest price/sample on the board")+"</span></span></div>").join("")
+      + "<p><button type='button' class='chip' id='coachUseBtn'>Use these picks in Build (replaces current picks)</button></p>"
+      + "<p class='small muted'>Player props rank ahead of over/unders when available; totals only fill the slots props cannot. Within each, ranked on hit rate with sample size, price discipline, home/away splits, fatigue and injuries. Star names and favorite status count for nothing here.</p></div>";
+    const ub = $("#coachUseBtn"); if(ub) ub.addEventListener("click", coachUsePicks);
+  }catch(e){ pk.innerHTML = "<p class='muted'>Coach's picks could not load ("+esc(e.message)+").</p>"; }
+}
+function coachUsePicks(){
+  const picks = coachCandidates();
+  if(!picks.length) return;
+  state.selected = new Set();
+  if(state.selectedTotals===undefined) state.selectedTotals = new Set(); else state.selectedTotals.clear();
+  for(const p of picks){
+    if(p.type==="scan" && p.ticker){ state.selected.add(p.ticker); }
+    else if(p.type==="total" && p.gameId!=null){
+      const key = "total:"+p.gameId+":"+p.side;
+      state.totalLegs = state.totalLegs||{};
+      state.totalLegs[key] = {gameId:p.gameId, side:p.side, total:p.total, price:p.price, game:p.game, league:p.league};
+      state.selectedTotals.add(key);
+    }
+  }
+  renderBuilder();
+  const out = $("#coachOut"); if(out) out.innerHTML = coachGradeHTML();
+  alert("Coach's picks loaded into Build — check the Builder tab, then grade here.");
+}
+function coachSnapshot(){
+  const lines = [];
+  lines.push("Parlay Research Lab — data snapshot, "+(state.dateLabel||"today")+" (America/Denver). Stake: $"+state.stake+".");
+  const {legs: picked, auto} = coachGradeLegs();
+  lines.push(picked.length? (auto? "Tonight's research auto-pick (no legs added yet):" : "My current picks:") : "No legs picked yet.");
+  for(const l of picked){
+    const n = coachLegNotes(l);
+    lines.push("- "+playerLabel(l)+" "+l.line_label+" ("+(l.game||"")+", "+(l.league||"")+") — "+(l.price_label||"no price")+(l.hitRate!=null? ", hit rate "+Math.round(l.hitRate*100)+"% (last 10)"+(l.hitRate20!=null? ", "+Math.round(l.hitRate20*100)+"% (last 20)":"") : ", hit rate not loaded")+(n.bad.length? " FLAGS: "+n.bad.join(" "):"")+(n.warn.length? " NOTES: "+n.warn.join(" "):""));
+  }
+  const cw = correlationWarning(picked);
+  if(cw.length) lines.push("Correlation: "+cw.join(" "));
+  const picks = coachCandidates();
+  if(picks.length) lines.push("Coach's situational picks: "+picks.map(p=>p.label+" ("+(p.game||"")+", "+(p.type==="scan"?"player prop":"over/under")+") — "+p.reasons.slice(0,2).join("; ")).join(" | "));
+  const games = (totalsForDate().games)||[];
+  lines.push("Tonight's games (up to 14):");
+  for(const g of games.slice(0,14)){
+    const se = coachSplitsEdge(g);
+    const inj = coachInjuries(g);
+    lines.push("- "+g.away+" @ "+g.home+" ("+(g.league||"")+") — total "+(g.total!=null? g.total : "none posted")+(se? "; home/away: "+se.text : "; home/away splits not loaded")+(coachFatigueNotes(g).length? "; fatigue: "+coachFatigueNotes(g).join("; ") : "")+(inj.length? "; injuries: "+inj.slice(0,4).map(i=>(i.player||"")+(i.team?" ("+i.team+")":"")+" "+(i.status||"")).join(", ") : ""));
+  }
+  lines.push("House rules: safe builds 5-6 legs max (Builder caps at 3); player props ahead of over/unders when available; no same-game stacks; no 20+ NBA points tiers on safe builds; no UFC on safe builds; prefer role-player floors and usage spikes over star names; steer away from blowout games; a DNP settles at fair price and does not cancel a combo; team name next to every player.");
+  return lines.join("\n");
+}
+const COACH_SYSTEM = "You are the Lab Coach inside Parlay Research Lab. Answer like a sharp, honest betting coach using ONLY the data snapshot provided — never invent prices, stats, injuries or records, and say plainly when data is missing. Player props come ahead of over/under totals when available. Rank and judge by home/away form, fatigue, injuries, price discipline and sample size — never by favorites or star names. Enforce the house rules in the snapshot. Keep answers short, plain-dollar, and end with one clear recommendation: build it, trim it, or pass.";
+let coachHistory = [];
+function coachRenderChat(){
+  const log = $("#coachChatOut"); if(!log) return;
+  log.innerHTML = coachHistory.map(m=>"<div class='kv'><span><b>"+(m.role==="user"? "You" : "Coach")+":</b> "+esc(m.content).replaceAll("\n","<br>")+"</span></div>").join("");
+}
+async function coachAsk(){
+  const inp = $("#coachQ"); const q = (inp && inp.value || "").trim();
+  if(!q) return;
+  coachHistory.push({role:"user", content:q});
+  if(inp) inp.value = "";
+  coachRenderChat();
+  const key = (localStorage.getItem("prl_groq_key")||"").trim();
+  if(!key){
+    coachHistory.push({role:"assistant", content:"No free AI key is set on this device yet, so I can't chat live. Two free options: (1) tap \"Copy AI prompt\" and paste it into any free AI chat — it carries tonight's real data with it; or (2) paste a free Groq key above (groq.com, free tier, no subscription), and I'll answer right here. The built-in grade and picks above need no key at all."});
+    coachRenderChat(); return;
+  }
+  coachHistory.push({role:"assistant", content:"Thinking…"});
+  coachRenderChat();
+  try{
+    const msgs = [{role:"system", content:COACH_SYSTEM+"\n\nDATA SNAPSHOT:\n"+coachSnapshot()}]
+      .concat(coachHistory.slice(0,-2).slice(-6))
+      .concat([{role:"user", content:q}]);
+    const r = await fetch("https://api.groq.com/openai/v1/chat/completions", {method:"POST", headers:{"Content-Type":"application/json", "Authorization":"Bearer "+key}, body: JSON.stringify({model:"openai/gpt-oss-120b", messages:msgs, temperature:0.4})});
+    const d = await r.json();
+    if(!r.ok) throw new Error((d && d.error && d.error.message) || ("Groq returned "+r.status));
+    const txt = d.choices && d.choices[0] && d.choices[0].message && d.choices[0].message.content;
+    coachHistory[coachHistory.length-1] = {role:"assistant", content: txt || "The AI answered with nothing readable — try again."};
+  }catch(e){
+    coachHistory[coachHistory.length-1] = {role:"assistant", content:"The free AI call failed: "+e.message+". Check the key, or use Copy AI prompt instead — it works in any free AI chat."};
+  }
+  coachRenderChat();
+}
+function coachCopyPrompt(){
+  const text = COACH_SYSTEM+"\n\n"+coachSnapshot()+"\n\nMy question: grade my picks (or the Coach's picks if I have none), tell me the weakest leg and why, and give me one build / trim / pass call. Use only this data.";
+  const done = ()=>{ const b = $("#coachCopyBtn"); if(b){ const old = b.textContent; b.textContent = "Copied ✓ — paste it into any free AI chat"; setTimeout(()=>{ b.textContent = old; }, 2600); } };
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(done).catch(()=>{ prompt("Copy this prompt:", text); }); }
+  else prompt("Copy this prompt:", text);
+}
+/* Edge Library — principles only, no book text. */
+const EDGE_LIBRARY = [
+  ["1. Closing line value (CLV)", "The closing price is the market's best guess. Consistently getting a better price than the close is the real skill signal — one night's win or loss is not. <i>In this lab:</i> enter the closing price % on each ticket in the Ticket Log and judge your tickets by CLV, not just the result."],
+  ["2. No-vig fair price", "Every price has the juice baked in. Fair price = the price with the vig stripped out. Pay above fair and the math is against you before the game starts. <i>In this lab:</i> the Coach docks 97¢+ \"passenger\" legs that pay almost nothing."],
+  ["3. Your % must beat the break-even %", "A combo's prices imply a win probability. Your hit rates have to beat that number, not just feel good. <i>In this lab:</i> every Coach grade shows break-even vs your hit rates side by side."],
+  ["4. Sample size honesty", "Ten games is a story, not a stat. Honest numbers shrink a hot small sample toward the player's season baseline. <i>In this lab:</i> under 20 games, the Coach calls the hit rate shaky."],
+  ["5. Regression to the mean", "A player at 10-for-10 is usually due to cool off, not \"locked in.\" Books price the streak; sharp bettors fade the price, not the player. <i>In this lab:</i> perfect short runs get a regression warning, not a bigger stake."],
+  ["6. Home/away is real — and partly schedule", "Home edge exists, but raw splits flatter teams that hosted weak opponents. <i>In this lab:</i> the Coach checks each player's home/road venue split and the teams' home/away form — use them as a lean, never a lock."],
+  ["7. Fractional Kelly staking", "Full Kelly sizing is a rollercoaster; most pros bet a quarter of it or less, and flat small units when the edge is unclear. <i>In this lab:</i> quarter Kelly capped at 2% of bankroll, and a daily loss limit that locks the Builder."],
+  ["8. Correlation multiplies risk", "Legs from the same game do not fail independently — one blowout, one slow pace, one injury can sink all of them at once. <i>In this lab:</i> same-game stacks and fighting legs are flagged by the Coach and in the Builder."],
+  ["9. Grade decisions, not results", "A good price that lost is a better bet than a bad price that won. Score your process (price, CLV, rules followed) separately from the scoreboard. <i>In this lab:</i> the Coach grades the build before the game, not after it."],
+];
+function renderEdgeLibrary(){
+  const box = $("#edgeLibrary"); if(!box) return;
+  box.innerHTML = "<p class='small muted'>From the books Reddit's sharp communities recommend most: <i>The Logic of Sports Betting</i> (Miller &amp; Davidow), <i>Sharp Sports Betting</i> (Wong), <i>Weighing the Odds in Sports Betting</i> (King Yao), <i>Squares and Sharps, Suckers and Sharks</i> (Buchdahl), <i>Trading Bases</i> (Peta). Principles only — no book text, and each rule says where this lab already uses it.</p>"
+    + EDGE_LIBRARY.map(c=>"<div class='card'><b>"+esc(c[0])+"</b><br><span class='small muted'>"+c[1]+"</span></div>").join("");
+}
+(function coachInit(){
+  const grade = $("#coachGradeBtn");
+  if(grade) grade.addEventListener("click", ()=>{
+    const out = $("#coachOut"); if(out) out.innerHTML = coachGradeHTML();
+    renderCoachPicks();
+  });
+  const ask = $("#coachAskBtn"); if(ask) ask.addEventListener("click", coachAsk);
+  const cp = $("#coachCopyBtn"); if(cp) cp.addEventListener("click", coachCopyPrompt);
+  const keyInp = $("#groqKey");
+  if(keyInp){
+    if((localStorage.getItem("prl_groq_key")||"").trim()) keyInp.placeholder = "Key saved on this device — paste a new one to replace it";
+    keyInp.addEventListener("change", ()=>{
+      const v = keyInp.value.trim();
+      if(v){ localStorage.setItem("prl_groq_key", v); keyInp.value=""; keyInp.placeholder = "Key saved on this device — paste a new one to replace it"; }
+    });
+  }
+  const q = $("#coachQ"); if(q) q.addEventListener("keydown", e=>{ if(e.key==="Enter"){ e.preventDefault(); coachAsk(); } });
+  renderEdgeLibrary();
+})();
+
 /* ---------- boot ---------- */
 async function loadAll(){
   renderTickets();
@@ -2109,7 +2624,7 @@ async function loadAll(){
   await loadLiveTotals();
   gradeTickets();
 }
-if("serviceWorker" in navigator){ window.addEventListener("load", ()=>{ navigator.serviceWorker.register("sw.js?v=5").then(r=>{ try{ r.update(); }catch(e){} }).catch(()=>{}); }); }
+if("serviceWorker" in navigator){ window.addEventListener("load", ()=>{ navigator.serviceWorker.register("sw.js?v=6").then(r=>{ try{ r.update(); }catch(e){} }).catch(()=>{}); }); }
 setDate(denverDate(0), "Today");
 setInterval(()=>{ if(document.getElementById("view-research").classList.contains("on")) loadLiveTotals(); }, 90000);
 </script>

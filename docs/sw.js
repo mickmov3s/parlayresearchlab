@@ -5,7 +5,7 @@
    It also cached live ESPN scoreboard responses, so old totals
    (e.g. Bulls @ Magic 221.5) stayed on screen after the line moved.
    New rules:
-   - Cache name bumped to "prl-v5" so every old cache is deleted
+   - Cache name bumped to "prl-v6" (v6: Lab Coach restored) so every old cache is deleted
      on activate.
    - index.html (and "/") is NETWORK-FIRST: always try the network,
      update the cache, fall back to cache only when offline.
@@ -14,7 +14,7 @@
    - Cross-origin requests (ESPN scoreboards, Open-Meteo) are never
      cached — the worker lets them go straight to the network.
    - Only same-origin manifest.json / icon.svg stay cache-first. */
-const CACHE = "prl-v5";
+const CACHE = "prl-v6";
 const SHELL = ["manifest.json", "icon.svg"];
 
 self.addEventListener("install", (event) => {
