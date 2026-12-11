@@ -1,10 +1,10 @@
 {
-  "generated_at_utc": "2026-12-11T06:10:01.860117+00:00",
+  "generated_at_utc": "2026-12-11T17:12:32.863671+00:00",
   "live_available": true,
   "kalshi": {
     "live_available": true,
-    "last_tried_utc": "2026-12-11T06:10:01.860117+00:00",
-    "open_markets_returned": 632,
+    "last_tried_utc": "2026-12-11T17:12:32.863671+00:00",
+    "open_markets_returned": 840,
     "series_fetched": [
       "KXNBAPTS",
       "KXNHLPTS",
@@ -30,17 +30,17 @@
     ],
     "series_stats": {
       "KXNBAPTS": {
-        "markets_fetched": 17,
+        "markets_fetched": 48,
         "for_todays_games": 0,
         "priced_in_formula_range": 0,
         "distinct_players": 0,
         "error": null
       },
       "KXNHLPTS": {
-        "markets_fetched": 0,
-        "for_todays_games": 0,
-        "priced_in_formula_range": 0,
-        "distinct_players": 0,
+        "markets_fetched": 177,
+        "for_todays_games": 128,
+        "priced_in_formula_range": 55,
+        "distinct_players": 55,
         "error": null
       },
       "KXNFLPASSCOMP": {
@@ -180,7 +180,7 @@
     "note": "Kalshi responded. Prices are real yes-ask (or last-price fallback) values from the public markets endpoint, filtered to the formula series."
   },
   "player_team_check": {
-    "verified": 0,
+    "verified": 55,
     "unverified_kept": 0,
     "dropped_wrong_game": 0
   },
@@ -251,6 +251,20 @@
   ],
   "top_legs": [
     {
+      "player": "Sebastian Aho",
+      "league": "NHL",
+      "stat": "points",
+      "line": 1,
+      "line_label": "1+ points",
+      "game": "New York Islanders @ Carolina Hurricanes",
+      "team": "Carolina Hurricanes",
+      "team_verified": true,
+      "ticker": "KXNHLPTS-26DEC11NYICAR-CARSAHO20-1",
+      "kalshi_yes_ask_cents": 73,
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
       "player": "Match total",
       "league": "Serie A",
       "stat": "match total goals",
@@ -260,7 +274,21 @@
       "team": null,
       "team_verified": false,
       "ticker": "KXSERIEATOTAL-26DEC11UDIFRO-3",
-      "kalshi_yes_ask_cents": 63,
+      "kalshi_yes_ask_cents": 61,
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "player": "Andrei Svechnikov",
+      "league": "NHL",
+      "stat": "points",
+      "line": 1,
+      "line_label": "1+ points",
+      "game": "New York Islanders @ Carolina Hurricanes",
+      "team": "Carolina Hurricanes",
+      "team_verified": true,
+      "ticker": "KXNHLPTS-26DEC11NYICAR-CARASVECHNIKOV37-1",
+      "kalshi_yes_ask_cents": 66,
       "price_source": "yes_ask",
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     },
@@ -274,7 +302,21 @@
       "team": null,
       "team_verified": false,
       "ticker": "KXLALIGATOTAL-26DEC11ELCSEV-3",
-      "kalshi_yes_ask_cents": 50,
+      "kalshi_yes_ask_cents": 51,
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "player": "Jackson Blake",
+      "league": "NHL",
+      "stat": "points",
+      "line": 1,
+      "line_label": "1+ points",
+      "game": "New York Islanders @ Carolina Hurricanes",
+      "team": "Carolina Hurricanes",
+      "team_verified": true,
+      "ticker": "KXNHLPTS-26DEC11NYICAR-CARJBLAKE53-1",
+      "kalshi_yes_ask_cents": 65,
       "price_source": "yes_ask",
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     },
@@ -288,7 +330,21 @@
       "team": null,
       "team_verified": false,
       "ticker": "KXLALIGAGAME-26DEC11ELCSEV-SEV",
-      "kalshi_yes_ask_cents": 50,
+      "kalshi_yes_ask_cents": 51,
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "player": "Seth Jarvis",
+      "league": "NHL",
+      "stat": "points",
+      "line": 1,
+      "line_label": "1+ points",
+      "game": "New York Islanders @ Carolina Hurricanes",
+      "team": "Carolina Hurricanes",
+      "team_verified": true,
+      "ticker": "KXNHLPTS-26DEC11NYICAR-CARSJARVIS24-1",
+      "kalshi_yes_ask_cents": 64,
       "price_source": "yes_ask",
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     },
@@ -307,6 +363,20 @@
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     },
     {
+      "player": "Lucas Raymond",
+      "league": "NHL",
+      "stat": "points",
+      "line": 1,
+      "line_label": "1+ points",
+      "game": "New York Rangers @ Detroit Red Wings",
+      "team": "Detroit Red Wings",
+      "team_verified": true,
+      "ticker": "KXNHLPTS-26DEC11NYRDET-DETLRAYMOND23-1",
+      "kalshi_yes_ask_cents": 62,
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
       "player": "Udinese",
       "league": "Serie A",
       "stat": "match winner",
@@ -316,7 +386,21 @@
       "team": null,
       "team_verified": false,
       "ticker": "KXSERIEAGAME-26DEC11UDIFRO-UDI",
-      "kalshi_yes_ask_cents": 31,
+      "kalshi_yes_ask_cents": 32,
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "player": "Travis Konecny",
+      "league": "NHL",
+      "stat": "points",
+      "line": 1,
+      "line_label": "1+ points",
+      "game": "Calgary Flames @ Philadelphia Flyers",
+      "team": "Philadelphia Flyers",
+      "team_verified": true,
+      "ticker": "KXNHLPTS-26DEC11CGYPHI-PHITKONECNY11-1",
+      "kalshi_yes_ask_cents": 62,
       "price_source": "yes_ask",
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     },
@@ -330,11 +414,123 @@
       "team": null,
       "team_verified": false,
       "ticker": "KXLALIGAGAME-26DEC11ELCSEV-ELC",
-      "kalshi_yes_ask_cents": 24,
+      "kalshi_yes_ask_cents": 23,
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "player": "Alex DeBrincat",
+      "league": "NHL",
+      "stat": "points",
+      "line": 1,
+      "line_label": "1+ points",
+      "game": "New York Rangers @ Detroit Red Wings",
+      "team": "Detroit Red Wings",
+      "team_verified": true,
+      "ticker": "KXNHLPTS-26DEC11NYRDET-DETADEBRINCAT93-1",
+      "kalshi_yes_ask_cents": 60,
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "player": "Matvei Michkov",
+      "league": "NHL",
+      "stat": "points",
+      "line": 1,
+      "line_label": "1+ points",
+      "game": "Calgary Flames @ Philadelphia Flyers",
+      "team": "Philadelphia Flyers",
+      "team_verified": true,
+      "ticker": "KXNHLPTS-26DEC11CGYPHI-PHIMMICHKOV39-1",
+      "kalshi_yes_ask_cents": 60,
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "player": "Mika Zibanejad",
+      "league": "NHL",
+      "stat": "points",
+      "line": 1,
+      "line_label": "1+ points",
+      "game": "New York Rangers @ Detroit Red Wings",
+      "team": "New York Rangers",
+      "team_verified": true,
+      "ticker": "KXNHLPTS-26DEC11NYRDET-NYRMZIBANEJAD93-1",
+      "kalshi_yes_ask_cents": 60,
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "player": "J.T. Miller",
+      "league": "NHL",
+      "stat": "points",
+      "line": 1,
+      "line_label": "1+ points",
+      "game": "New York Rangers @ Detroit Red Wings",
+      "team": "New York Rangers",
+      "team_verified": true,
+      "ticker": "KXNHLPTS-26DEC11NYRDET-NYRJMILLER8-1",
+      "kalshi_yes_ask_cents": 59,
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "player": "Shayne Gostisbehere",
+      "league": "NHL",
+      "stat": "points",
+      "line": 1,
+      "line_label": "1+ points",
+      "game": "New York Islanders @ Carolina Hurricanes",
+      "team": "Carolina Hurricanes",
+      "team_verified": true,
+      "ticker": "KXNHLPTS-26DEC11NYICAR-CARSGOSTISBEHERE4-1",
+      "kalshi_yes_ask_cents": 58,
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "player": "Adam Fox",
+      "league": "NHL",
+      "stat": "points",
+      "line": 1,
+      "line_label": "1+ points",
+      "game": "New York Rangers @ Detroit Red Wings",
+      "team": "New York Rangers",
+      "team_verified": true,
+      "ticker": "KXNHLPTS-26DEC11NYRDET-NYRAFOX23-1",
+      "kalshi_yes_ask_cents": 57,
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "player": "Viktor Arvidsson",
+      "league": "NHL",
+      "stat": "points",
+      "line": 1,
+      "line_label": "1+ points",
+      "game": "New York Rangers @ Detroit Red Wings",
+      "team": "Detroit Red Wings",
+      "team_verified": true,
+      "ticker": "KXNHLPTS-26DEC11NYRDET-DETVARVIDSSON33-1",
+      "kalshi_yes_ask_cents": 56,
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "player": "Alexis Lafreniere",
+      "league": "NHL",
+      "stat": "points",
+      "line": 1,
+      "line_label": "1+ points",
+      "game": "New York Rangers @ Detroit Red Wings",
+      "team": "New York Rangers",
+      "team_verified": true,
+      "ticker": "KXNHLPTS-26DEC11NYRDET-NYRALAFRENIERE13-1",
+      "kalshi_yes_ask_cents": 55,
       "price_source": "yes_ask",
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     }
   ],
-  "top_legs_note": "Top 6 priced legs for today's games, including 6 soccer. Ranked lowest line first within each sport, then highest Kalshi yes-ask; sports interleaved round-robin (NBA, NHL, NFL, Soccer; soccer capped at 8 unless only soccer is priced). NBA points 10-20 only, NHL 1+ point only, NFL passing completions 12-24 only, soccer anytime goalscorer 1+ goals, then match total Over 2.5 goals, then match winner; no assists/rebounds. No soccer team-total series exists on Kalshi, so team totals are not offered. Prices are Kalshi yes-ask in cents.",
+  "top_legs_note": "Top 20 priced legs for today's games, including 6 soccer. Ranked lowest line first within each sport, then highest Kalshi yes-ask; sports interleaved round-robin (NBA, NHL, NFL, Soccer; soccer capped at 8 unless only soccer is priced). NBA points 10-20 only, NHL 1+ point only, NFL passing completions 12-24 only, soccer anytime goalscorer 1+ goals, then match total Over 2.5 goals, then match winner; no assists/rebounds. No soccer team-total series exists on Kalshi, so team totals are not offered. Prices are Kalshi yes-ask in cents.",
   "note": "Public scan feed for Parlay Research Lab. Games come from ESPN scoreboards. Kalshi prices are only included when the public endpoint actually returns them; otherwise live_available is false and no price is shown. Each leg's game is checked against the player's team on ESPN rosters (team_verified=true); a leg whose verified team is not playing today is dropped, never published under the wrong game."
 }
