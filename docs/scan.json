@@ -1,10 +1,10 @@
 {
-  "generated_at_utc": "2026-12-11T20:16:04.337797+00:00",
+  "generated_at_utc": "2026-12-11T21:33:19.049095+00:00",
   "live_available": true,
   "kalshi": {
     "live_available": true,
-    "last_tried_utc": "2026-12-11T20:16:04.337797+00:00",
-    "open_markets_returned": 1001,
+    "last_tried_utc": "2026-12-11T21:33:19.049095+00:00",
+    "open_markets_returned": 946,
     "series_fetched": [
       "KXNBAPTS",
       "KXNHLPTS",
@@ -93,7 +93,7 @@
         "error": null
       },
       "KXLALIGAGOAL": {
-        "markets_fetched": 26,
+        "markets_fetched": 25,
         "for_todays_games": 0,
         "priced_in_formula_range": 0,
         "distinct_players": 0,
@@ -114,7 +114,7 @@
         "error": null
       },
       "KXSERIEAGOAL": {
-        "markets_fetched": 36,
+        "markets_fetched": 29,
         "for_todays_games": 0,
         "priced_in_formula_range": 0,
         "distinct_players": 0,
@@ -135,28 +135,28 @@
         "error": null
       },
       "KXBUNDESLIGAGOAL": {
-        "markets_fetched": 31,
+        "markets_fetched": 0,
         "for_todays_games": 0,
         "priced_in_formula_range": 0,
         "distinct_players": 0,
         "error": null
       },
       "KXBUNDESLIGATOTAL": {
-        "markets_fetched": 62,
-        "for_todays_games": 0,
-        "priced_in_formula_range": 0,
-        "distinct_players": null,
-        "error": null
-      },
-      "KXBUNDESLIGAGAME": {
         "markets_fetched": 54,
         "for_todays_games": 0,
         "priced_in_formula_range": 0,
         "distinct_players": null,
         "error": null
       },
+      "KXBUNDESLIGAGAME": {
+        "markets_fetched": 51,
+        "for_todays_games": 0,
+        "priced_in_formula_range": 0,
+        "distinct_players": null,
+        "error": null
+      },
       "KXLIGUE1GOAL": {
-        "markets_fetched": 31,
+        "markets_fetched": 26,
         "for_todays_games": 0,
         "priced_in_formula_range": 0,
         "distinct_players": 0,
@@ -225,28 +225,28 @@
       "league": "La Liga",
       "home": "Elche",
       "away": "Sevilla",
-      "status": "STATUS_FIRST_HALF"
+      "status": "STATUS_SECOND_HALF"
     },
     {
       "date": "2026-12-11T19:45Z",
       "league": "Serie A",
       "home": "Udinese",
       "away": "Frosinone",
-      "status": "STATUS_FIRST_HALF"
+      "status": "STATUS_SECOND_HALF"
     },
     {
       "date": "2026-12-11T19:30Z",
       "league": "Bundesliga",
       "home": "Hamburg SV",
       "away": "Schalke 04",
-      "status": "STATUS_FIRST_HALF"
+      "status": "STATUS_FULL_TIME"
     },
     {
       "date": "2026-12-11T19:45Z",
       "league": "Ligue 1",
       "home": "AJ Auxerre",
       "away": "Toulouse",
-      "status": "STATUS_FIRST_HALF"
+      "status": "STATUS_SECOND_HALF"
     }
   ],
   "top_legs": [
@@ -260,7 +260,7 @@
       "team": "Carolina Hurricanes",
       "team_verified": true,
       "ticker": "KXNHLPTS-26DEC11NYICAR-CARSAHO20-1",
-      "kalshi_yes_ask_cents": 75,
+      "kalshi_yes_ask_cents": 74,
       "price_source": "yes_ask",
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     },
@@ -274,7 +274,7 @@
       "team": "Carolina Hurricanes",
       "team_verified": true,
       "ticker": "KXNHLPTS-26DEC11NYICAR-CARASVECHNIKOV37-1",
-      "kalshi_yes_ask_cents": 67,
+      "kalshi_yes_ask_cents": 65,
       "price_source": "yes_ask",
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     },
@@ -400,7 +400,7 @@
       "team": "Carolina Hurricanes",
       "team_verified": true,
       "ticker": "KXNHLPTS-26DEC11NYICAR-CARSGOSTISBEHERE4-1",
-      "kalshi_yes_ask_cents": 58,
+      "kalshi_yes_ask_cents": 59,
       "price_source": "yes_ask",
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     },
@@ -442,20 +442,6 @@
       "team": "Philadelphia Flyers",
       "team_verified": true,
       "ticker": "KXNHLPTS-26DEC11CGYPHI-PHITZEGRAS46-1",
-      "kalshi_yes_ask_cents": 57,
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "player": "Viktor Arvidsson",
-      "league": "NHL",
-      "stat": "points",
-      "line": 1,
-      "line_label": "1+ points",
-      "game": "New York Rangers @ Detroit Red Wings",
-      "team": "Detroit Red Wings",
-      "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC11NYRDET-DETVARVIDSSON33-1",
       "kalshi_yes_ask_cents": 56,
       "price_source": "yes_ask",
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
@@ -475,6 +461,20 @@
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     },
     {
+      "player": "Viktor Arvidsson",
+      "league": "NHL",
+      "stat": "points",
+      "line": 1,
+      "line_label": "1+ points",
+      "game": "New York Rangers @ Detroit Red Wings",
+      "team": "Detroit Red Wings",
+      "team_verified": true,
+      "ticker": "KXNHLPTS-26DEC11NYRDET-DETVARVIDSSON33-1",
+      "kalshi_yes_ask_cents": 55,
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
       "player": "Taylor Hall",
       "league": "NHL",
       "stat": "points",
@@ -485,6 +485,20 @@
       "team_verified": true,
       "ticker": "KXNHLPTS-26DEC11NYICAR-CARTHALL71-1",
       "kalshi_yes_ask_cents": 53,
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "player": "Joel Farabee",
+      "league": "NHL",
+      "stat": "points",
+      "line": 1,
+      "line_label": "1+ points",
+      "game": "Calgary Flames @ Philadelphia Flyers",
+      "team": "Calgary Flames",
+      "team_verified": true,
+      "ticker": "KXNHLPTS-26DEC11CGYPHI-CGYJFARABEE86-1",
+      "kalshi_yes_ask_cents": 52,
       "price_source": "yes_ask",
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     },
@@ -503,30 +517,16 @@
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     },
     {
-      "player": "Joel Farabee",
+      "player": "Emmitt Finnie",
       "league": "NHL",
       "stat": "points",
       "line": 1,
       "line_label": "1+ points",
-      "game": "Calgary Flames @ Philadelphia Flyers",
-      "team": "Calgary Flames",
+      "game": "New York Rangers @ Detroit Red Wings",
+      "team": "Detroit Red Wings",
       "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC11CGYPHI-CGYJFARABEE86-1",
-      "kalshi_yes_ask_cents": 51,
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "player": "Matthew Schaefer",
-      "league": "NHL",
-      "stat": "points",
-      "line": 1,
-      "line_label": "1+ points",
-      "game": "New York Islanders @ Carolina Hurricanes",
-      "team": "New York Islanders",
-      "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC11NYICAR-NYIMSCHAEFER48-1",
-      "kalshi_yes_ask_cents": 51,
+      "ticker": "KXNHLPTS-26DEC11NYRDET-DETEFINNIE58-1",
+      "kalshi_yes_ask_cents": 50,
       "price_source": "yes_ask",
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     }
