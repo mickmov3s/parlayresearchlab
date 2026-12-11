@@ -20,7 +20,7 @@ showing old or fake numbers.
 
 - `docs/index.html` — **the whole site in one file.** Phone-first,
   dashboard-first, bottom nav (Research, Build, Expected, Tickets,
-  Tail), plain dollars everywhere ($10 bet = 1 unit), Simple Mode on
+  Coach, Tail), plain dollars everywhere ($10 bet = 1 unit), Simple Mode on
   by default, a big "Build my combo for tonight" button, full team
   names with no abbreviations under player names including the
   opponent team, slim synced filters, and one shared date picker
@@ -53,6 +53,31 @@ showing old or fake numbers.
     the main list, unconfirmed players collapsed below and never
     built. Confirm a player only after you have seen them in the
     posted lineup.
+  - **Lab Coach (Coach tab):** grades the legs added in Build (or
+    tonight's research auto-pick) against the house rules — 5–6 legs
+    max on a safe build, no 20+ NBA points tiers, no same-game
+    stacks, no UFC on a safe build, player props ahead of
+    over/unders — comparing the prices' break-even % against the
+    legs' real hit rates and flagging passenger legs (97¢+), injury
+    risk, fatigue/back-to-backs, home/away venue splits, small
+    samples, and regression risk. Coach's picks are ranked by
+    situation (form, fatigue, injuries, price, sample), never by
+    favorites, props before totals, one per game. Ask the Coach
+    answers only from the loaded snapshot using your own free Groq
+    key (saved on-device only, sent only to Groq), or Copy AI prompt
+    works in any free AI chat with no key.
+  - **Edge Library:** 9 plain-English principles from the betting
+    books sharp communities recommend (Miller & Davidow, Wong, King
+    Yao, Buchdahl, Peta), each noting where this lab already uses
+    it. Principles only, no book text.
+  - **Player Props / Over-Unders filter chips:** Research and Build
+    both filter All / Player Props / Over-Unders; Safe Player Props
+    stay first in Research either way.
+  - **Team next to every player:** every player prop shows
+    "Name (Team)" — Safe Props, Scanner, Builder, Expected, Coach,
+    copy text, and saved tickets — from the scan feed's verified
+    team field, backfilled from the ESPN roster match when the feed
+    has none. Never guessed.
   - **Combo Builder:** Kalshi-listed / buildable legs only.
     Unpriced legs are collapsed and never counted, copied, or
     saved. Standing formula: NFL + NBA + NHL when available, easy
@@ -455,10 +480,14 @@ the scan feed, so it is never shown.
    a game Under) are flagged on the combo card before building.
 2. **Line movement / steam alerts** — see the DraftKings section
    above; 1.0+ point total moves are flagged as steam.
-3. **Closing line value (CLV)** — for logged tickets, the Ticket Log
-   compares the price at add vs the DraftKings closing price and
-   shows how often the total legs beat the close. Kalshi closing
-   prices are not in the feed, so those legs are not counted.
+3. **Closing line value (CLV)** — every ticket in the Ticket Log has
+   a closing-price % field: enter what the same ticket cost at close
+   and the log shows your CLV in points (entry price implied by
+   stake/payout vs the close; positive = you beat the close), saved
+   on-device with the ticket, with a running average in the CLV
+   summary. The log also auto-compares total legs' price at add vs
+   the DraftKings closing price. Kalshi closing prices are not in
+   the feed, so enter those by hand.
 4. **Injury / lineup-lock alerts** — injuries from the ESPN injury
    report on every game card, plus a warning when games tip within
    the hour. If lineup/injury data is not loaded, the card says so.
