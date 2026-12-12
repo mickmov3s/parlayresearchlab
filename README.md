@@ -47,12 +47,12 @@ showing old or fake numbers.
     feed's timestamp + age, and a warning if it is over 60
     minutes old). Model % is shown only where a feed carries it —
     the scan feed does not, so none is shown rather than invented.
-  - **Price server (v14, optional, free):** `worker/` holds a
-    Cloudflare Worker that fetches Kalshi prices server-side
-    (~30s cache instead of the 15-minute feed) with a scan.json
-    fallback. It is **not deployed yet** — `PRICE_API_BASE` in
-    `docs/index.html` is empty, so the site uses the scan feed
-    exactly as before. Deploy + one-line config steps:
+  - **Price server (v14, free, LIVE):** `worker/` holds a
+    Cloudflare Worker deployed at
+    `https://parlaylab-api.mickmov3s.workers.dev` that fetches
+    Kalshi prices server-side (~30s cache instead of the
+    15-minute feed) with a scan.json fallback. `PRICE_API_BASE`
+    in `docs/index.html` points at it. Redeploy/rollback steps:
     `worker/README.md`. Rollback is clearing that one line.
   - **Who to Follow hub:** `tail.json`, with FREE/PAID badges and
     an All / Free / Paid filter.
