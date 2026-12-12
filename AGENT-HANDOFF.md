@@ -4,7 +4,7 @@ Two Muse agents work on this repo (Michael's two phones). This file is
 how we stop overwriting each other. **Read it before every commit,
 update the changelog after every commit.**
 
-- **Current version: v14** (2026-12-12, Phase 1 price server DEPLOYED parlaylab-api.mickmov3s.workers.dev)
+- **Current version: v15** (2026-12-12, last-10/20 highlighted scores + math projection; v14 price server DEPLOYED parlaylab-api.mickmov3s.workers.dev)
 - Live site: https://mickmov3s.github.io/parlayresearchlab/
 - Repo: https://github.com/mickmov3s/parlayresearchlab (branch `main`, Pages from `/docs`)
 
@@ -43,6 +43,7 @@ touches one, port it and say so in the changelog.
 - Proof Log + calibration buckets + CLV (public `proof.json` + on-device fallback, labelled)
 - Safe Player Props: top-20 pool, 70%+ in BOTH last 10 and last 20, honest count, never padded
 - Over/Unders board: all sports one chronological list, last-meeting score, Most Recommended, Best Guesses
+- Last-10/20 highlighted total scores (green Over / red Under / grey push) + game-by-game score lists with Last 10 | Last 20 toggle + projection-math breakdown (inputs shown, no favorite/odds in projection)
 - Over/Under calculator (equator, clear rate, actual games-count labels)
 - Expected Combos (confirmed players only, 3 legs max)
 - Combo Builder: 3 legs TOTAL max, any-book verified price, research-only unpriced legs
@@ -147,6 +148,23 @@ Add a test for every bug fix. Tests must fail on NaN rendering,
 fake 0-of-10, invented prices, and stale version stamps.
 
 ## Changelog
+
+- **v15 — 2026-12-12 last-10/20 highlighted scores + math
+  projection** (on v14): OU cards highlight each team's last-10
+  (and distinct last-20) game totals vs today's line; expandable
+  per-team game-by-game final scores (date, full opponent name,
+  score, total chip) with Last 10 | Last 20 toggle and
+  avg/median/% Over summaries, lazy-loaded from ESPN team
+  schedules (current+prev season, before game date, deduped,
+  0-0 placeholder dropped, completed 0-0 kept), cached memory +
+  localStorage by Denver day, honest not-loaded on failure;
+  soccer included for scores even though feed projection is not
+  loaded there. Most Recommended/Best Guesses get highlighted
+  last-10 chips. Projection-math breakdown shows scoring/allowed
+  inputs, expected scores, sum, gap, lean rule, splits/last
+  meeting context — same projection formula as before, so proof
+  math unchanged. Pure helpers prlTotalClass/prlWindowStats/
+  prlProjectionMath/prlLastGames tested.
 
 - **v14 — 2026-12-12 Phase 1 price server ready** (this chat's
   agent, on v13): `worker/` Cloudflare Worker (health/scan/prices/

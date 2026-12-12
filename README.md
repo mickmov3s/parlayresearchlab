@@ -54,6 +54,13 @@ showing old or fake numbers.
     15-minute feed) with a scan.json fallback. `PRICE_API_BASE`
     in `docs/index.html` points at it. Redeploy/rollback steps:
     `worker/README.md`. Rollback is clearing that one line.
+  - **Last 10 / Last 20 scores (v15):** Over/Under cards highlight
+    each team's game totals green (Over today's line) / red (Under)
+    / grey (push); tap “Last 10 / Last 20 scores” for game-by-game
+    final scores per team (lazy ESPN schedule load, cached by Denver
+    day). “Projection math” shows the inputs — expected score =
+    (own scoring avg + opponent allowed avg) ÷ 2, summed; no
+    favorite or odds in the projection.
   - **Who to Follow hub:** `tail.json`, with FREE/PAID badges and
     an All / Free / Paid filter.
   - **Expected Combos:** 3 legs max, confirmed players only in
