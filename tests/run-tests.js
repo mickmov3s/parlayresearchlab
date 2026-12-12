@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* Parlay Research Lab tests (v17.1).
+/* Parlay Research Lab tests (v18).
    Run: node tests/run-tests.js
    Fails (exit 1) if any known bug class can render:
    - ESPN score object {"value":103} not unwrapped (-> NaN)
@@ -93,7 +93,7 @@ check("proof stats record and P&L", st.won === 1 && st.lost === 1 && eq(st.pnl, 
 check("proof CLV average per $5", st.clvN === 2 && eq(st.clvAvg, 0.125));
 
 // 9. stamp / cache / CLV-on-every-ticket wiring
-check("v17.1 stamp present + v17 notes kept", html.includes("Site build 2026-12-12 v17.1") && html.includes("v17 — UI REVAMP"));
+check("v18 stamp present + v17.1/v17 notes kept", html.includes("Site build 2026-12-12 v18") && html.includes("v17.1 — NULL-TOTAL FIX") && html.includes("v17 — UI REVAMP"));
 check("v16 build notes kept", html.includes("v16 — COLOR CODE + BOOK-STYLE LINES"));
 check("v15 build notes kept", html.includes("v15 — LAST 10/20 SCORES HIGHLIGHTED"));
 check("v14 build notes kept", html.includes("v14 — PRICE SERVER LIVE"));
@@ -101,7 +101,7 @@ check("v13 build notes kept", html.includes("v13 — FINISH AUDIT"));
 check("v12/v11 build notes kept", html.includes("v12 — UI REDO") && html.includes("v11 — SPEED"));
 check("closing-price-not-loaded text present", html.includes("closing price not loaded"));
 const sw = fs.readFileSync(path.join(__dirname, "..", "docs", "sw.js"), "utf8");
-check("service worker cache is prl-v17.1", sw.includes('"prl-v17.1"') && html.includes("sw.js?v=17.1"));
+check("service worker cache is prl-v18", sw.includes('"prl-v18"') && html.includes("sw.js?v=18"));
 check("offline shell precaches index", sw.includes('"index.html"'));
 
 // 10. v10 parity pure logic: dashboard stats, recap, calendar
@@ -190,7 +190,7 @@ check("scan runs mornings (14 UTC) with concurrency+rebase",
   scanYml.includes("*/15 14-23,0-5") && scanYml.includes("concurrency:") && scanYml.includes("git pull --rebase"));
 const handoff = fs.readFileSync(path.join(__dirname, "..", "AGENT-HANDOFF.md"), "utf8");
 check("AGENT-HANDOFF never-drop checklist present",
-  handoff.includes("Lab Coach") && handoff.includes("Live Sweat") && handoff.includes("Current version: v17"));
+  handoff.includes("Lab Coach") && handoff.includes("Live Sweat") && handoff.includes("Current version: v18"));
 
 
 // 13b. v15 highlighted last-10/20 totals + math projection
@@ -344,7 +344,7 @@ check("real total still renders Over count vs line",
   rctx.last10Block(_gLine).includes("went Over 145.5") && rctx.displayGap(_gLine).gap===-1.5);
 
 // 14. v14 Worker price server (pure helpers + mocked fetch/cache)
-check("PRICE_API_BASE deployed worker + CSP", html.includes('const PRICE_API_BASE = "https://parlaylab-api.mickmov3s.workers.dev";') && html.includes("connect-src") && html.includes("https://parlaylab-api.mickmov3s.workers.dev;"));
+check("PRICE_API_BASE deployed worker + CSP", html.includes('const PRICE_API_BASE = "https://parlaylab-api.mickmov3s.workers.dev";') && html.includes("connect-src") && html.includes("https://parlaylab-api.mickmov3s.workers.dev https://*.supabase.co;"));
 check("site tries worker then falls back to scan.json",
   html.includes('"/api/scan"') && html.includes("validScanShape") &&
   html.includes("Live price server not loaded — showing the GitHub scan.json fallback"));
@@ -476,6 +476,44 @@ function mockCache() {
     { fetch: mockFetchFactory(false), cache: mockCache() });
   const health = await rHealth.json();
   check("worker health", health.ok === true && health.version === "v16" && !!health.time);
+
+
+// 18. v18 Phase 2 scaffold: sync merge, config-empty disabled, RLS, no master key
+check("sync merge by id, last-write-wins, sorted newest first", (() => {
+  const m = ctx.prlMergeById(
+    [{id:"a", result:"won", updated_at:"2026-12-12T10:00:00Z"}, {id:"b", result:"open", updated_at:"2026-12-12T09:00:00Z"}],
+    [{id:"a", result:"open", updated_at:"2026-12-12T08:00:00Z"}, {id:"c", result:"lost", updated_at:"2026-12-12T11:00:00Z"}]);
+  return m.length===3 && m[0].id==="c" && m.find(x=>x.id==="a").result==="won";
+})());
+check("sync merge drops id-less rows, bad timestamp loses", (() => {
+  const m = ctx.prlMergeById([{result:"won"}], [{id:"x", updated_at:"garbage"}, {id:"x", result:"lost", updated_at:"2026-12-12T00:00:00Z"}]);
+  return m.length===1 && m[0].result==="lost";
+})());
+check("settings merge last-write-wins", ctx.prlMergeSettings({bankroll:100, updated_at:"2026-12-12T10:00:00Z"}, {bankroll:250, updated_at:"2026-12-12T11:00:00Z"}).bankroll===250
+  && ctx.prlMergeSettings({bankroll:100, updated_at:"2026-12-12T12:00:00Z"}, {bankroll:250, updated_at:"2026-12-12T11:00:00Z"}).bankroll===100);
+check("sync config empty = disabled, real shape = enabled",
+  ctx.prlSyncConfigured("", "")===false && ctx.prlSyncConfigured("https://abc.supabase.co", "")===false
+  && ctx.prlSyncConfigured("https://evil.example.com", "x".repeat(30))===false
+  && ctx.prlSyncConfigured("https://abcdefgh.supabase.co", "eyJ"+"x".repeat(30))===true);
+check("site ships with empty Supabase config + not-set-up label + CSP",
+  html.includes('const SUPABASE_URL = "";') && html.includes('const SUPABASE_ANON_KEY = "";')
+  && html.includes("Accounts not set up yet") && html.includes("https://*.supabase.co"));
+const schema = fs.readFileSync(path.join(__dirname, "..", "supabase", "schema.sql"), "utf8");
+check("schema tables + RLS owner-only + public tail read",
+  ["profiles","tickets","bankroll_settings","tail_picks","push_subscriptions"].every(t =>
+    schema.includes("create table if not exists public."+t) && schema.includes("alter table public."+t+" enable row level security"))
+  && schema.includes("auth.uid() = user_id") && schema.includes("is_public = true"));
+const guide = fs.readFileSync(path.join(__dirname, "..", "supabase", "README.md"), "utf8");
+check("setup guide has exact Michael steps + key warning",
+  guide.includes("SQL Editor") && guide.includes("anon") && guide.includes("service_role")
+  && guide.includes("mickmov3s.github.io/parlayresearchlab"));
+check("no service_role key value anywhere in site/schema/guide",
+  !/service_role[^a-z]{0,12}eyJ/.test(html+schema+guide) && !html.includes("SUPABASE_SERVICE"));
+check("push handler + subscribe disabled without VAPID",
+  sw.includes('addEventListener("push"') && sw.includes("notificationclick")
+  && html.includes('const VAPID_PUBLIC_KEY = "";') && html.includes("Push alerts — not set up yet"));
+check("magic link + offline queue wiring",
+  html.includes("/auth/v1/otp") && html.includes("prl_sync_queue") && html.includes("merge-duplicates"));
 
   console.log("\\n" + pass + " passed, " + fail + " failed");
   process.exit(fail ? 1 : 0);
