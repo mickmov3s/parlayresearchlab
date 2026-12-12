@@ -19,8 +19,8 @@
      feed with ?prl_fresh=… (network-first here) and re-renders.
    - First visit (no cache) is a plain network fetch, then cached.
    - Offline: last copy serves with its honest timestamp. */
-const CACHE = "prl-v16";
-const SHELL = ["./", "index.html", "manifest.json", "icon.svg"]; // offline shell
+const CACHE = "prl-v17";
+const SHELL = ["./", "index.html", "manifest.json", "icon.svg", "icon-192.png", "icon-512.png"]; // offline shell
 const FEEDS = ["scan.json", "tail.json", "totals.json", "proof.json"];
 
 self.addEventListener("install", (event) => {

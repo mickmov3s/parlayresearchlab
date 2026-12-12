@@ -22,7 +22,7 @@
 <link rel="dns-prefetch" href="https://site.api.espn.com">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icon.svg">
+<link rel="apple-touch-icon" href="icon-192.png">
 <style>
 /* ===== Parlay Research Lab v12 — UI redo (Pikkit-style, side menu) =====
    Clean dark sporty cards, bold numbers, one green accent, big tap
@@ -260,6 +260,37 @@ details.explainer.card-more{margin-top:10px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 #ouList .card,#scanLegs .card,#safeLegs .card{content-visibility:auto;contain-intrinsic-size:auto 160px}
+/* ===== v17 UI revamp ===== */
+:root{--topbar-h:118px}
+.card{padding:12px 13px;margin:8px 0}
+.chip.small{min-height:40px}
+details summary{min-height:40px;display:flex;align-items:center}
+details.explainer summary{min-height:44px}
+.card.started{opacity:.58}
+.card .countdown{display:inline-block;font-size:11.5px;font-weight:800;border-radius:999px;padding:3px 9px;background:rgba(64,169,255,.15);color:var(--blue)}
+.card .countdown.live{background:rgba(0,200,83,.18);color:var(--green2)}
+.card .countdown.final{background:var(--card3);color:var(--muted)}
+.price.flash-down{animation:flashDown 1.6s ease}
+.price.flash-up{animation:flashUp 1.6s ease}
+@keyframes flashDown{0%,60%{background:rgba(0,200,83,.35);border-radius:8px}100%{background:transparent}}
+@keyframes flashUp{0%,60%{background:rgba(255,82,82,.35);border-radius:8px}100%{background:transparent}}
+.searchbar{position:sticky;top:var(--topbar-h);z-index:35;background:rgba(10,15,20,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:14px;padding:8px;margin:10px 0}
+.searchrow{display:flex;gap:7px;align-items:center}
+.searchrow input[type=search]{flex:1;min-width:0;background:var(--card2);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:11px 12px;font:inherit;min-height:44px;color-scheme:dark}
+.searchrow .chip{flex:0 0 auto}
+#searchCount{font-size:12px;color:var(--muted);margin-top:5px}
+#ouFilters{position:sticky;top:calc(var(--topbar-h) + 74px);z-index:34;background:rgba(10,15,20,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:12px;padding:7px 4px}
+#installHeaderBtn{flex:0 0 auto}
+.slipbar{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:45;max-width:740px;margin:0 auto;background:linear-gradient(180deg,#17301f,#10231a);border:1px solid rgba(0,230,118,.55);border-radius:16px;box-shadow:0 10px 28px rgba(0,0,0,.5);padding:10px 12px;display:flex;align-items:center;gap:10px}
+.slipbar[hidden]{display:none}
+.slipbar .slipmain{flex:1;min-width:0;text-align:left;background:none;border:0;padding:4px 2px;min-height:44px}
+.slipbar .slipmain b{font-size:15px}
+.slipbar .slipsub{display:block;font-size:12.5px;color:#b9d8c4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.slipdrawer{position:fixed;left:10px;right:10px;bottom:calc(86px + env(safe-area-inset-bottom));z-index:46;max-width:740px;margin:0 auto;background:linear-gradient(180deg,var(--card),var(--card2));border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:14px;max-height:62vh;overflow-y:auto}
+.slipdrawer[hidden]{display:none}
+.slipdrawer .chip{margin:4px 4px 0 0}
+body.has-slip main{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
+
 </style>
 </head>
 <body>
@@ -270,10 +301,11 @@ details.explainer.card-more{margin-top:10px}
       <h1>Parlay Research Lab<span class="dot">.</span></h1>
       <div class="sub">Research-first · plain dollars · $10 = 1 unit · no invented prices</div>
     </div>
+    <button type="button" class="chip small" id="installHeaderBtn" hidden>Install app</button>
     <span class="livepill"><i></i>LIVE</span>
   </div>
-  <details class="buildline"><summary>Site build 2026-12-12 v16 — COLOR CODE + BOOK-STYLE LINES: green/red/blue everywhere, estimated DraftKings-style main lines from the Kalshi ladder. Tap for full build notes.</summary>
-  <p>Site build 2026-12-12 v16 — COLOR CODE + BOOK-STYLE LINES: totals and player-prop game-by-game chips are green (Over/hit), red (Under/missed), blue (exactly on the line/push, still a hit on X+ props), with legends on cards. Player props now carry the full Kalshi ladder (scan feed + price server): each card shows safe alt vs estimated book-style main line (ladder 50% crossing, nearest .5, labelled estimate — not a DraftKings quote; DK/FanDuel props are not in the ESPN feed) vs high alt, Kalshi cents with American-odds equivalents, Builder/Safe/Expected badges, and Copy for DraftKings uses main-line wording. Real book totals (DraftKings/FanDuel via ESPN) shown first with Kalshi difference flagged. Plus Site build 2026-12-12 v15 — LAST 10/20 SCORES HIGHLIGHTED + MATH PROJECTION: Over/Under cards (all sports incl. soccer, College, Most Recommended, Best Guesses) highlight each team's last-10 and last-20 game totals green when Over today's posted total, red when Under, blue push; tap “Last 10 / Last 20 scores” for game-by-game date, opponent (full name), final score and total chip per team with Last 10 | Last 20 toggle, avg/median/% Over summaries — lazy-loaded from ESPN team schedules on open, cached by Denver day, “History not loaded” plainly on failure, never invented. “Projection math — math, not favorites” shows every input: scoring/allowed averages, expected score = (own scored + opponent allowed) ÷ 2 per team, projection = sum, gap vs posted total, lean rule, home/away splits and last-meeting total as context; no favorite or odds enters the projection, price stays separate, missing inputs = projection not loaded. Plus Site build 2026-12-12 v14 — PRICE SERVER LIVE (Phase 1): free Cloudflare Worker at parlaylab-api.mickmov3s.workers.dev (live Kalshi scan/prices + allowlisted ESPN cache, no keys, CORS locked to this site). The site tries the Worker first (4s timeout, shape+timestamp validated, age shown, stale copies labelled) and falls back to scan.json on any failure — never fake live. ESPN fetches stay direct in v14 (Live Sweat freshness + v13 retry logic); the Worker ESPN endpoint is ready for a later switch. AGENT-HANDOFF.md updated. Plus Site build 2026-12-12 v13 — FINISH AUDIT on top of v12: Safe Props no longer empty from a load race (scan landing before today's games cached "No game found" forever — history now retries when games land, both teams must match, soccer game totals are classified as game totals everywhere, never player props); scan/totals feeds run from 7am Mountain so mornings are not last night's prices, workflows queue instead of racing pushes; proof log dedupes same game+market+side at adjacent lines, records only the next 36 hours, scan legs need a loaded model, CLV only after start from the same book; projection gap recomputed against the displayed total everywhere; calculator labels actual games count; Simple Mode really hides advanced detail; NaN guards on feed age/money/P&amp;L; missing combined count never defaults to 20; 3-leg cap is 3 total including restore; daily loss limit on Denver day. AGENT-HANDOFF.md added so both agents check the live stamp and never drop features. Plus Site build 2026-12-12 v12 — UI REDO (Pikkit-style dark cards, side-menu drawer replacing the bottom nav, big tap targets, skeleton loading, house rules shown in Builder, every player shown as Name (Team)) plus RESTORED Lab Coach tab (combo grading, situational picks, Edge Library, Ask-the-Coach with your own free Groq key or copy-prompt — both dropped after v6, back now). Plus Site build 2026-12-11 v11 — SPEED: feeds and ESPN scoreboards load in parallel and each section renders as soon as its own data lands (Safe Props no longer wait on the big totals file or on 11 scoreboards loading one after another); on repeat visits the last loaded feed copy paints instantly with its real generated-at timestamp shown above while a fresh copy loads in the background and replaces it — cached prices are never shown as current, check the timestamp; Tail and proof load when needed instead of blocking first paint. Plus v10 PARITY PACK, GitHub site made to feel like the private lab: dashboard home with morning recap, P&amp;L/ROI tiles, profit calendar and open tickets; Live Sweat in Tickets (live ESPN scores + each open leg's running stat, refreshing about every 30 seconds, pace win chance, fair cash-out and hedge math on this device — “live stat not loaded” when a stat cannot load, never faked); slip import by pasting text with a confirm step before saving; Copy-to-Kalshi on combos; install-as-app prompt; and a public proof log read from proof.json when the GitHub Action has committed one, falling back to the on-device log labelled as such. Scan/totals feeds now refresh every 15 minutes in US game hours. Plus v9 PROOF-FIRST: every Safe Prop / Most Recommended / Expected Combo leg shown as recommended is recorded once in the Proof Log (Tickets tab) at pick time with its verified price and model %, graded only from real final scores/boxscores (otherwise “result not loaded”, never guessed), with record, ROI at $5 flat, CLV per $5, by-sport breakdown, and calibration buckets (model % vs actual hit %, warning under 30 graded picks). The proof log lives on this device only — a static site cannot grade picks server-side for other visitors. CLV now shows on every ticket (“closing price not loaded” when missing). Quarter Kelly is capped at 2% of bankroll everywhere, including flat-stake fallbacks. Plus v8 — LAST-MEETING SCORE on every Over/Under card: one visible line with the date, final score with full team names, total, and whether it went Over/Under today's posted total, plus the last 3 meetings and their Over/Under count vs today's total in the collapsed “More research” arrow (score objects unwrapped, 0-0 placeholders dropped, teams keyed by sport so scores are never swapped between opponents; if the last meeting did not load it says “Last meeting not loaded”, never a fake score). Plus v7 SAVE-PROGRESS: tab, date, filters, Simple Mode / dollars-units, stake, Combo Builder legs, confirmed players, Over/Under calculator, open explainers and scroll position are saved on this device and restored where you left off (stale legs from a past day / started games are removed and said plainly; Clear saved progress is in Settings). FanDuel prices are shown next to Kalshi/DraftKings only where ESPN actually lists a FanDuel price — otherwise “price not loaded — research only”, never invented. CLV in the Ticket Log now shows dollars per $5 leg. Plus v6: Over/Under calculator + clear rate + good-time verdict, collapsible explainers (tap ▸ to expand), ODDS AUDIT: player props show Kalshi cents only, never DraftKings odds; no verified price = research only, injury lists roster-verified (sport|id keying), any-book combo builder, top-20 Safe Props. If this line is missing, your browser is showing an old cached copy: in Brave, use the menu → Reload, or clear this site's data.</p></details>
+  <details class="buildline"><summary>Site build 2026-12-12 v17 — UI REVAMP: sticky combo slip, search, countdowns, price flashes, install button. Tap for full build notes.</summary>
+  <p>Site build 2026-12-12 v17 — UI REVAMP: sticky combo slip bar at the bottom whenever legs are added (legs, stake, payout/profit in plain dollars, tap to expand for remove/clear/copy-to-Kalshi/copy-for-DraftKings-main-lines/save ticket; hidden with 0 legs and in the full Builder view); search box sticky under the top bar filtering Safe Props / Over-Unders / Most Recommended / Best Guesses / Scanner cards by player, team or game with a result count and honest no-results, sport filter chips sticky too; cleaner denser cards with 40px+ tap targets, research collapsed; “starts in 42m” countdowns ticking every minute (Mountain Time), LIVE badge in progress, started games greyed and pruned from the Builder as before; skeleton placeholders while feeds load, Refresh button shows Refreshing, Kalshi prices flash green when cheaper / red when pricier after a refresh; Install app button in the header when the browser offers it, iPhone Add-to-Home-Screen instructions otherwise, PNG app icons. Plus Site build 2026-12-12 v16 — COLOR CODE + BOOK-STYLE LINES: totals and player-prop game-by-game chips are green (Over/hit), red (Under/missed), blue (exactly on the line/push, still a hit on X+ props), with legends on cards. Player props now carry the full Kalshi ladder (scan feed + price server): each card shows safe alt vs estimated book-style main line (ladder 50% crossing, nearest .5, labelled estimate — not a DraftKings quote; DK/FanDuel props are not in the ESPN feed) vs high alt, Kalshi cents with American-odds equivalents, Builder/Safe/Expected badges, and Copy for DraftKings uses main-line wording. Real book totals (DraftKings/FanDuel via ESPN) shown first with Kalshi difference flagged. Plus Site build 2026-12-12 v15 — LAST 10/20 SCORES HIGHLIGHTED + MATH PROJECTION: Over/Under cards (all sports incl. soccer, College, Most Recommended, Best Guesses) highlight each team's last-10 and last-20 game totals green when Over today's posted total, red when Under, blue push; tap “Last 10 / Last 20 scores” for game-by-game date, opponent (full name), final score and total chip per team with Last 10 | Last 20 toggle, avg/median/% Over summaries — lazy-loaded from ESPN team schedules on open, cached by Denver day, “History not loaded” plainly on failure, never invented. “Projection math — math, not favorites” shows every input: scoring/allowed averages, expected score = (own scored + opponent allowed) ÷ 2 per team, projection = sum, gap vs posted total, lean rule, home/away splits and last-meeting total as context; no favorite or odds enters the projection, price stays separate, missing inputs = projection not loaded. Plus Site build 2026-12-12 v14 — PRICE SERVER LIVE (Phase 1): free Cloudflare Worker at parlaylab-api.mickmov3s.workers.dev (live Kalshi scan/prices + allowlisted ESPN cache, no keys, CORS locked to this site). The site tries the Worker first (4s timeout, shape+timestamp validated, age shown, stale copies labelled) and falls back to scan.json on any failure — never fake live. ESPN fetches stay direct in v14 (Live Sweat freshness + v13 retry logic); the Worker ESPN endpoint is ready for a later switch. AGENT-HANDOFF.md updated. Plus Site build 2026-12-12 v13 — FINISH AUDIT on top of v12: Safe Props no longer empty from a load race (scan landing before today's games cached "No game found" forever — history now retries when games land, both teams must match, soccer game totals are classified as game totals everywhere, never player props); scan/totals feeds run from 7am Mountain so mornings are not last night's prices, workflows queue instead of racing pushes; proof log dedupes same game+market+side at adjacent lines, records only the next 36 hours, scan legs need a loaded model, CLV only after start from the same book; projection gap recomputed against the displayed total everywhere; calculator labels actual games count; Simple Mode really hides advanced detail; NaN guards on feed age/money/P&amp;L; missing combined count never defaults to 20; 3-leg cap is 3 total including restore; daily loss limit on Denver day. AGENT-HANDOFF.md added so both agents check the live stamp and never drop features. Plus Site build 2026-12-12 v12 — UI REDO (Pikkit-style dark cards, side-menu drawer replacing the bottom nav, big tap targets, skeleton loading, house rules shown in Builder, every player shown as Name (Team)) plus RESTORED Lab Coach tab (combo grading, situational picks, Edge Library, Ask-the-Coach with your own free Groq key or copy-prompt — both dropped after v6, back now). Plus Site build 2026-12-11 v11 — SPEED: feeds and ESPN scoreboards load in parallel and each section renders as soon as its own data lands (Safe Props no longer wait on the big totals file or on 11 scoreboards loading one after another); on repeat visits the last loaded feed copy paints instantly with its real generated-at timestamp shown above while a fresh copy loads in the background and replaces it — cached prices are never shown as current, check the timestamp; Tail and proof load when needed instead of blocking first paint. Plus v10 PARITY PACK, GitHub site made to feel like the private lab: dashboard home with morning recap, P&amp;L/ROI tiles, profit calendar and open tickets; Live Sweat in Tickets (live ESPN scores + each open leg's running stat, refreshing about every 30 seconds, pace win chance, fair cash-out and hedge math on this device — “live stat not loaded” when a stat cannot load, never faked); slip import by pasting text with a confirm step before saving; Copy-to-Kalshi on combos; install-as-app prompt; and a public proof log read from proof.json when the GitHub Action has committed one, falling back to the on-device log labelled as such. Scan/totals feeds now refresh every 15 minutes in US game hours. Plus v9 PROOF-FIRST: every Safe Prop / Most Recommended / Expected Combo leg shown as recommended is recorded once in the Proof Log (Tickets tab) at pick time with its verified price and model %, graded only from real final scores/boxscores (otherwise “result not loaded”, never guessed), with record, ROI at $5 flat, CLV per $5, by-sport breakdown, and calibration buckets (model % vs actual hit %, warning under 30 graded picks). The proof log lives on this device only — a static site cannot grade picks server-side for other visitors. CLV now shows on every ticket (“closing price not loaded” when missing). Quarter Kelly is capped at 2% of bankroll everywhere, including flat-stake fallbacks. Plus v8 — LAST-MEETING SCORE on every Over/Under card: one visible line with the date, final score with full team names, total, and whether it went Over/Under today's posted total, plus the last 3 meetings and their Over/Under count vs today's total in the collapsed “More research” arrow (score objects unwrapped, 0-0 placeholders dropped, teams keyed by sport so scores are never swapped between opponents; if the last meeting did not load it says “Last meeting not loaded”, never a fake score). Plus v7 SAVE-PROGRESS: tab, date, filters, Simple Mode / dollars-units, stake, Combo Builder legs, confirmed players, Over/Under calculator, open explainers and scroll position are saved on this device and restored where you left off (stale legs from a past day / started games are removed and said plainly; Clear saved progress is in Settings). FanDuel prices are shown next to Kalshi/DraftKings only where ESPN actually lists a FanDuel price — otherwise “price not loaded — research only”, never invented. CLV in the Ticket Log now shows dollars per $5 leg. Plus v6: Over/Under calculator + clear rate + good-time verdict, collapsible explainers (tap ▸ to expand), ODDS AUDIT: player props show Kalshi cents only, never DraftKings odds; no verified price = research only, injury lists roster-verified (sport|id keying), any-book combo builder, top-20 Safe Props. If this line is missing, your browser is showing an old cached copy: in Brave, use the menu → Reload, or clear this site's data.</p></details>
   <div class="datebar" role="group" aria-label="Date">
     <button class="chip on" id="dToday" type="button">Today</button>
     <button class="chip" id="dTomorrow" type="button">Tomorrow</button>
@@ -293,6 +325,14 @@ details.explainer.card-more{margin-top:10px}
     <h2>RESEARCH <span class="tag">— the main view. Safe Player Props first, then Over/Unders.</span></h2>
     <details class="explainer"><summary>▸ How this page works — Research first</summary><p class="muted">Start here. Flow: <b>Research</b> (Safe Player Props first, then Over/Unders, then Most Recommended, Best Guesses, and the full Scanner) → <b>Build</b> → <b>Expected</b> → <b>Tickets</b> → <b>Tail</b>. Every leg below comes from a real feed or a real ESPN total. Nothing is invented to fill a gap. Leans are ranked by research only — never by who the favorite is.</p></details>
     <div class="feedbar" id="feedStatus">Loading feeds…</div>
+    <div class="searchbar" id="searchBar">
+      <div class="searchrow">
+        <input type="search" id="cardSearch" placeholder="Search player, team, or game…" aria-label="Search player, team, or game" autocomplete="off">
+        <button type="button" class="chip" id="searchClear" hidden>Clear</button>
+      </div>
+      <div id="searchCount" aria-live="polite"></div>
+    </div>
+    <div class="feedbar warn" id="searchNoResults" hidden></div>
     <h2>Home <span class="tag">— dashboard, like the private lab</span></h2>
     <div id="homeDash"><div class="skel" aria-hidden="true"><div class="ln w60"></div><div class="ln w80"></div><div class="ln w40"></div></div><p class="loadnote">Loading your dashboard…</p></div>
     <div id="installBox"></div>
@@ -469,6 +509,7 @@ details.explainer.card-more{margin-top:10px}
 
   <section>
     <h2>Settings</h2>
+    <div id="installBoxSettings"></div>
     <div class="switchrow"><span>Display</span><span><button class="chip on" id="dispDollars" type="button">$ Dollars</button> <button class="chip" id="dispUnits" type="button">Units</button></span></div>
     <div class="card"><b>Saved progress</b><br>
     <span class="small muted">This lab saves where you were on this device only — tab, date, filters, toggles, Combo Builder legs, confirmed players, calculator and scroll position — and restores it when you reopen. Stale legs from a past day or a game that already started are removed, not shown as live. Clearing saved progress does <b>not</b> delete your Ticket Log.</span>
@@ -478,6 +519,14 @@ details.explainer.card-more{margin-top:10px}
   </section>
 </main>
 
+<div class="slipdrawer" id="slipDrawer" hidden aria-label="Combo slip"></div>
+<div class="slipbar" id="slipBar" hidden>
+  <button type="button" class="slipmain" id="slipToggle" aria-expanded="false">
+    <b id="slipTitle">Combo slip</b>
+    <span class="slipsub" id="slipSub"></span>
+  </button>
+  <button type="button" class="btn" id="slipSaveBtn">Save ticket</button>
+</div>
 <div class="scrim" id="menuScrim"></div>
 <nav class="sidenav" id="sideMenu" aria-label="Main menu">
   <div class="menuhead"><b>Parlay Lab<span class="dot">.</span></b>
@@ -827,6 +876,43 @@ function prlLadderRole(entry, book){
   if(entry.line===book.nearest.line) return "main";
   return entry.line<book.nearest.line? "safe" : "high";
 }
+function prlSearchMatch(text, query){
+  const q=String(query||"").trim().toLowerCase();
+  if(!q) return true;
+  const t=String(text||"").toLowerCase();
+  return q.split(/\s+/).every(w=>t.includes(w));
+}
+function prlCountdownText(iso, nowMs, status){
+  const st=String(status||"");
+  if(/FINAL|FULL_TIME/i.test(st)) return "Final";
+  if(st && st!=="STATUS_SCHEDULED") return "LIVE";
+  const t=new Date(iso).getTime(), now=Number.isFinite(nowMs)?nowMs:Date.now();
+  if(!Number.isFinite(t)) return "";
+  const mins=Math.round((t-now)/60000);
+  if(mins<=0) return "Starting now";
+  if(mins<60) return "starts in "+mins+"m";
+  const h=Math.floor(mins/60), m=mins%60;
+  if(h<24) return "starts in "+h+"h"+(m?" "+m+"m":"");
+  const d=Math.floor(h/24);
+  return "starts in "+d+"d "+(h%24)+"h";
+}
+function prlSlipTotals(legs, stake){
+  const ls=(legs||[]).filter(l=>l&&Number.isFinite(l.decimal)&&l.decimal>1);
+  const st=Number.isFinite(stake)&&stake>0?stake:5;
+  if(!ls.length) return {count:0, stake:st, payout:null, profit:null, books:0, byBook:[]};
+  const groups={};
+  for(const l of ls) (groups[l.book||"Book"]=groups[l.book||"Book"]||[]).push(l);
+  const byBook=Object.keys(groups).map(book=>{
+    const cost=groups[book].reduce((p,l)=>p*(1/l.decimal),1);
+    return {book, legs:groups[book].length, payout:st/cost, profit:st/cost-st};
+  });
+  const payout=byBook.reduce((s,g)=>s+g.payout,0);
+  return {count:ls.length, stake:st, payout, profit:payout-st*byBook.length, books:byBook.length, byBook};
+}
+function prlPriceFlashClass(oldCents, newCents){
+  if(!Number.isFinite(oldCents)||!Number.isFinite(newCents)||oldCents===newCents) return "";
+  return newCents<oldCents ? "flash-down" : "flash-up"; // cheaper = green, pricier = red
+}
 /* PRL-CORE-END */
 let tailFilter = "All";
 const state = {
@@ -876,6 +962,15 @@ function denverDate(offsetDays){
 function fmtTime(iso){
   if(!iso) return "";
   try{ return new Intl.DateTimeFormat("en-US",{timeZone:TZ,hour:"numeric",minute:"2-digit"}).format(new Date(iso)); }catch(e){ return ""; }
+}
+function countdownBadge(dateIso, status){
+  const txt = prlCountdownText(dateIso, Date.now(), status);
+  if(!txt) return "";
+  const cls = txt==="LIVE" ? "countdown live" : txt==="Final" ? "countdown final" : "countdown";
+  return ' <span class="'+cls+'" data-countdown="'+esc(dateIso||"")+'" data-status="'+esc(status||"")+'">'+esc(txt)+'</span>';
+}
+function legCountdownBadge(l){
+  try{ const g = matchGameForLeg(l); return g? countdownBadge(g.date, g.status) : ""; }catch(e){ return ""; }
 }
 function fmtDateLabel(yyyymmdd){
   const y=+yyyymmdd.slice(0,4), m=+yyyymmdd.slice(4,6)-1, d=+yyyymmdd.slice(6,8);
@@ -1029,6 +1124,7 @@ function showView(view, opts){
     restoreScrollPending = false;
     window.scrollTo({top:0});
   }
+  try{ renderSlip(); }catch(e){}
 }
 function pruneStaleLegs(){
   // Called after feeds load. Only prunes on positive evidence:
@@ -1160,10 +1256,10 @@ function setDate(yyyymmdd, label, mode){
   // Dec 9 defect #5: the previous date's games (e.g. Dec 9 finals,
   // "15 games") stayed on screen while the new date loaded. Show a
   // loading state for the SELECTED date instead of stale games.
-  const ou = $("#ouList"); if(ou) ou.innerHTML = "<p class='muted'>Loading games for "+esc(fmtDateLabel(yyyymmdd))+"…</p>";
+  const ou = $("#ouList"); if(ou) ou.innerHTML = skeletonCards("Loading games for "+fmtDateLabel(yyyymmdd)+"…");
   const os = $("#ouStatus"); if(os) os.textContent = "Loading totals for "+fmtDateLabel(yyyymmdd)+"…";
-  const bl = $("#bestList"); if(bl) bl.innerHTML = "<p class='muted'>Loading best guesses…</p>";
-  const sf = $("#safeLegs"); if(sf) sf.innerHTML = "<p class='muted'>Checking last-10 / last-20 history for each leg — safe props appear here once verified…</p>";
+  const bl = $("#bestList"); if(bl) bl.innerHTML = skeletonCards("Loading best guesses…");
+  const sf = $("#safeLegs"); if(sf) sf.innerHTML = skeletonCards("Checking last-10 / last-20 history — safe props appear once verified…");
   const ns = $("#notSafeSummary"); if(ns) ns.textContent = "Not safe yet (0)";
   const nl = $("#notSafeList"); if(nl) nl.textContent = "Checking history…";
   // Dec 10: clear the slate to the SELECTED date too — the old list
@@ -1193,6 +1289,8 @@ function validScanShape(d){
   return Number.isFinite(t) && t <= Date.now()+5*60000;
 }
 async function loadScanFeed(fresh){
+  const prevCents = {};
+  for(const l of (state.scan&&state.scan.top_legs)||[]) if(l.ticker) prevCents[l.ticker]=l.kalshi_yes_ask_cents;
   state.scanSource = null;
   if(PRICE_API_BASE){
     try{
@@ -1219,6 +1317,8 @@ async function loadScanFeed(fresh){
     setFeedBar($("#scanStatus"), line);
   }
   renderScan(); renderSafeLegs(); renderBuilder(); renderExpected(); pruneStaleLegs();
+  try{ applyPriceFlashes(prevCents); }catch(e){}
+  try{ applyCardSearch(); }catch(e){}
 }
 async function loadTotalsFeed(fresh){
   try{ state.totals = await fetchJSON("totals.json", fresh); }
@@ -1911,8 +2011,8 @@ document.addEventListener("click", e=>{
 
 function ouCard(g){
   if(g.kind==="tennis"){
-    return `<div class="card${g.status==="STATUS_IN_PROGRESS"?" live":""}">
-      <div class="row"><div><b>${esc(g.away)} vs ${esc(g.home)}</b><br>
+    return `<div class="card${g.status==="STATUS_IN_PROGRESS"?" live started":""}">
+      <div class="row"><div><b>${esc(g.away)} vs ${esc(g.home)}</b>${countdownBadge(g.date,g.status)}<br>
       <span class="muted small">Tennis · ${esc(g.tournament||"")}${g.round?" · "+esc(g.round):""} · ${fmtTime(g.date)} Denver · ${esc(g.status_detail||g.status||"")}</span></div>
       <div style="text-align:right"><span class="price">Sets ${esc(g.away_score??"")}–${esc(g.home_score??"")}</span><br><span class="badge b-grey">No posted total</span></div></div>
       ${lastMeetingLine(g)}
@@ -1921,7 +2021,7 @@ function ouCard(g){
   }
   if(g.kind==="golf"){
     return `<div class="card">
-      <div class="row"><div><b>${esc(g.home)}</b><br>
+      <div class="row"><div><b>${esc(g.home)}</b>${countdownBadge(g.date,g.status)}<br>
       <span class="muted small">Golf · PGA Tour · ${fmtTime(g.date)} Denver</span></div>
       <div style="text-align:right"><span class="badge b-grey">No posted total</span></div></div>
       ${lastMeetingLine(g)}
@@ -1933,8 +2033,8 @@ function ouCard(g){
   const total = g.total!=null ? "Over / Under "+g.total : "No posted total from ESPN";
   const badge = g.buildable ? '<span class="badge b-green">Buildable</span>' : '<span class="badge b-grey">Not buildable — game started</span>';
   const pace = paceText(g);
-  return `<div class="card${started?" live":""}">
-    <div class="row"><div><b>${esc(g.away)} @ ${esc(g.home)}</b><br>
+  return `<div class="card${started?" live started":""}">
+    <div class="row"><div><b>${esc(g.away)} @ ${esc(g.home)}</b>${countdownBadge(g.date,g.status)}<br>
     <span class="muted small">${esc(g.league)} · ${fmtTime(g.date)} Denver · ${esc(g.status_detail||g.status||"")}${clock?" · "+clock:""}</span><br>
     <span class="muted small">${g.away_record?esc(g.away_record)+" · ":""}${g.home_record?esc(g.home_record):""}</span></div>
     <div style="text-align:right"><span class="price">${total}</span><br>${badge}</div></div>
@@ -2595,7 +2695,7 @@ function bestGuessCards(){
   if(!top.length){ $("#bestList").innerHTML = "<p class='muted'>No leans with a real projection gap for this date yet.</p>"; return; }
   $("#bestList").innerHTML = top.map((g,i)=>{
     const L=g.last10, _dg=displayGap(g);
-    return `<div class="card"><b>#${i+1} Best guess — ${esc(g.away)} @ ${esc(g.home)}</b> · ${esc(g.league)} · ${fmtTime(g.date)} Denver<br>
+    return `<div class="card${g.status&&g.status!=="STATUS_SCHEDULED"?" started":""}"><b>#${i+1} Best guess — ${esc(g.away)} @ ${esc(g.home)}</b>${countdownBadge(g.date,g.status)} · ${esc(g.league)} · ${fmtTime(g.date)} Denver<br>
     <span class="lean ${_dg.lean==="Over"?"over":_dg.lean==="Under"?"under":"pass"}">${esc(_dg.lean_label)}</span> — total ${g.total}, projection ${L.projection}, gap ${_dg.gap>=0?"+":""}${_dg.gap} pts.<br>
     <span class="small muted">Why: ${L.combined_n10? L.combined_over+" of "+L.combined_n10+" went Over in the last 10 per team" : "Over count not loaded"}; ${L.combined_under!=null&&L.combined_n10? L.combined_under+" of "+L.combined_n10+" went Under":""}; ${lastMeetingText(g)? "Last meeting: "+esc(lastMeetingText(g)) : (g.h2h_note && /No recent meeting/i.test(g.h2h_note))? "Last meeting not loaded — no recent meeting found." : g._h2hFailed? "Last meeting not loaded" : "last meeting loading…"}</span><br>
     ${totChipsRow(g.away, L.away.last10_totals, g.total, "last 10 totals")}${totChipsRow(g.home, L.home.last10_totals, g.total, "last 10 totals")}
@@ -2623,7 +2723,7 @@ function renderRecommended(){
     const dkLine = (oC.odds!=null || uC.odds!=null)
       ? `DraftKings Over ${oC.odds!=null?oC.odds:"—"} · Under ${uC.odds!=null?uC.odds:"—"}`
       : "DraftKings odds not loaded for this game — no price invented.";
-    return `<div class="card"><b>#${i+1} ${esc(g.away)} @ ${esc(g.home)}</b> · ${esc(g.league)} · ${fmtTime(g.date)} Denver<br>
+    return `<div class="card${g.status&&g.status!=="STATUS_SCHEDULED"?" started":""}"><b>#${i+1} ${esc(g.away)} @ ${esc(g.home)}</b>${countdownBadge(g.date,g.status)} · ${esc(g.league)} · ${fmtTime(g.date)} Denver<br>
     <span class="lean ${_dg.lean==="Over"?"over":_dg.lean==="Under"?"under":"pass"}">${esc(_dg.lean_label)}</span> — total ${g.total} · projection ${L.projection} · gap ${_dg.gap>=0?"+":""}${_dg.gap}${dk.steam? ' · <span class="lean over">STEAM</span>':""}<br>
     <span class="small muted">${esc(dkLine)}</span><br>
     <span class="small muted">${L.combined_n10? "Last "+L.combined_n10+": "+L.combined_over+" of "+L.combined_n10+" Over · "+(L.combined_under!=null? L.combined_under+" of "+L.combined_n10+" Under":"Under count not loaded") : "Last-10 count not loaded"}${_rec20}</span><br>
@@ -2661,7 +2761,7 @@ function addTotalLeg(gameId, side){
   state.totalLegs[key] = {gameId, side, total:g.total, price, book:bookName, game:g.away+" @ "+g.home, league:g.league, date:g.date||null};
   saveProgressSoon();
   renderBuilder(); renderBestGuesses(); renderRecommended();
-  alert((side==="over"?"Over ":"Under ")+g.total+" ("+g.away+" @ "+g.home+") added to your combo. Check Build to see it.");
+  try{ renderSlip(); }catch(e){}
 }
 function renderBestGuesses(){ try{ bestGuessCards(); }catch(e){} }
 
@@ -3106,7 +3206,7 @@ function renderSafeLegs(){
   box.innerHTML = "<p class='muted'>"+esc(poolNote)+"</p>" + safe.map(({leg:l})=>{
     const h = l._history;
     const worst = Math.min(l._hitRate10, l._hitRate20);
-    return `<div class="card"><div class="row"><div><b>✓ Safe — ${esc(playerLabel(l))}</b> — ${esc(l.line_label||"")}<br>
+    return `<div class="card" data-ticker="${esc(l.ticker||"")}"><div class="row"><div><b>✓ Safe — ${esc(playerLabel(l))}</b> — ${esc(l.line_label||"")}${legCountdownBadge(l)}<br>
     <span class="muted small">${esc(l.game||"")} · ${esc(l.league||"")}</span></div>
     <div style="text-align:right"><span class="price">${esc(priceText(l))}</span><br>
     <span class="muted small">${esc(priceSubLabel(l))}</span></div></div>
@@ -3132,7 +3232,7 @@ function renderScan(){
   else if(!legs.length){ $("#scanLegs").innerHTML="<p class='muted'>No priced legs for the scanned date. The feed is empty on purpose — no legs or prices are made up.</p>"; }
   else{
     $("#scanLegs").innerHTML = legs.map(l=>`
-      <div class="card"><div class="row"><div><b>${esc(playerLabel(l))}</b> — ${esc(l.line_label||"")}<br>
+      <div class="card" data-ticker="${esc(l.ticker||"")}"><div class="row"><div><b>${esc(playerLabel(l))}</b> — ${esc(l.line_label||"")}${legCountdownBadge(l)}<br>
       <span class="muted small">${esc(l.game||"")} · ${esc(l.league||"")}</span></div>
       <div style="text-align:right"><span class="price">${esc(priceText(l))}</span><br>
       <span class="muted small">${esc(bookPricesForLeg(l).map(p=>p.book+" "+p.label).join(" · ")||"price not loaded — research only")}</span></div></div>
@@ -3186,7 +3286,7 @@ function pickedLegs(){
   const out = legs.filter(l=>state.selected.has(l.ticker)).map(l=>{
     const p = anyBookPrice(l);
     if(!p) return null;
-    return {kind: p.book==="Kalshi"?"kalshi":"dk", book: p.book, player:l.player, line_label:l.line_label, game:l.game||"",
+    return {kind: p.book==="Kalshi"?"kalshi":"dk", book: p.book, player:l.player, line_label:l.line_label, game:l.game||"", ticker:l.ticker||null, slipKey:"leg:"+(l.ticker||""),
     league:l.league||"", price_cents: p.book==="Kalshi"? l.kalshi_yes_ask_cents : null,
     price_american: p.book==="Kalshi"? null : parseInt(p.label,10),
     price_label: p.book+" "+p.label, decimal: p.decimal,
@@ -3200,7 +3300,7 @@ function pickedLegs(){
     const g = ((state.totals&&state.totals.games)||[]).find(x=>String(x.id)===String(t.gameId));
     const L = g && g.last10;
     const rate = L? prlCombinedRate(t.side==="over"? L.combined_over : L.combined_under, L.combined_n10) : null;
-    out.push({kind:"total", book:t.book||"DraftKings", player:t.game, line_label:(t.side==="over"?"Over ":"Under ")+t.total,
+    out.push({kind:"total", book:t.book||"DraftKings", player:t.game, slipKey:"total:"+k, line_label:(t.side==="over"?"Over ":"Under ")+t.total,
       game:t.game, league:t.league||"", price_american:t.price,
       price_label:(t.book||"DraftKings")+" "+t.price,
       decimal: americanToDecimal(t.price), hitRate: rate,
@@ -3294,13 +3394,13 @@ function kellySuggestion(picked, payout){
 function renderBuilder(){
   const legs = (state.scan && state.scan.top_legs)||[];
   const box = $("#builderLegs");
-  if(!legs.length){ box.innerHTML="<p class='muted'>No priced legs in the scan feed right now, so nothing is buildable here.</p>"; $("#unpricedSummary").textContent="Not buildable — no verified price (0)"; return; }
+  if(!legs.length){ box.innerHTML="<p class='muted'>No priced legs in the scan feed right now, so nothing is buildable here.</p>"; $("#unpricedSummary").textContent="Not buildable — no verified price (0)"; try{ renderSlip(); }catch(e){} return; }
   const legCard = (l)=>{
     const i = legs.indexOf(l);
     const sel = state.selected.has(l.ticker||i);
     const p = anyBookPrice(l);
     const hr = (typeof l._hitRate10==="number")? " · hit "+Math.round(l._hitRate10*100)+"% last 10" : "";
-    return `<div class="card"><div class="row"><div><b>${esc(playerLabel(l))}</b> — ${esc(l.line_label||"")}<br><span class="muted small">${esc(l.game||"")} · ${esc(l.league||"")}${hr}</span></div>
+    return `<div class="card" data-ticker="${esc(l.ticker||"")}"><div class="row"><div><b>${esc(playerLabel(l))}</b> — ${esc(l.line_label||"")}${legCountdownBadge(l)}<br><span class="muted small">${esc(l.game||"")} · ${esc(l.league||"")}${hr}</span></div>
     <div style="text-align:right"><span class="price">${esc(priceText(l))}</span><br>
     <span class="muted small">${esc(priceSubLabel(l))}</span><br>
     ${p? `<button type="button" class="chip ${sel?"on":""}" data-leg="${i}">${sel?"Added ✓":"Add to combo"}</button>` : `<span class="muted small">Research only — price not loaded — check again closer to game time</span>`}</div></div>
@@ -3346,6 +3446,7 @@ function renderBuilder(){
   }
   $("#lossLimitNote").textContent = "Today's losses: $"+lost.toFixed(2)+" of a $"+lim+" daily limit.";
   const br = $("#bankroll"); if(br) br.value = localStorage.getItem("prl_bankroll")||"100";
+  try{ renderSlip(); }catch(e){}
   $("#oddsCompare").innerHTML = legs.map(l=>{
     const ps = bookPricesForLeg(l);
     const kal = ps.find(p=>p.book==="Kalshi"), other = ps.find(p=>p.book!=="Kalshi");
@@ -3437,8 +3538,8 @@ function buildCombo(outEl){
 $("#buildBtn").addEventListener("click", ()=>buildCombo($("#comboOut")));
 $("#bankroll").addEventListener("change", e=>{ localStorage.setItem("prl_bankroll", e.target.value||"100"); });
 $("#lossLimit").addEventListener("change", e=>{ localStorage.setItem("prl_loss_limit", e.target.value||"20"); renderTickets(); renderBuilder(); });
-$("#stake5").addEventListener("click", ()=>{ state.stake=5; $("#stake5").classList.add("on"); $("#stake10").classList.remove("on"); });
-$("#stake10").addEventListener("click", ()=>{ state.stake=10; $("#stake10").classList.add("on"); $("#stake5").classList.remove("on"); });
+$("#stake5").addEventListener("click", ()=>{ state.stake=5; $("#stake5").classList.add("on"); $("#stake10").classList.remove("on"); try{ renderSlip(); }catch(e){} });
+$("#stake10").addEventListener("click", ()=>{ state.stake=10; $("#stake10").classList.add("on"); $("#stake5").classList.remove("on"); try{ renderSlip(); }catch(e){} });
 $("#simpleToggle").addEventListener("click", ()=>{ state.simple=!state.simple; applySettingsUI(); saveProgressSoon(); });
 $("#dispDollars").addEventListener("click", ()=>{ state.dollars=true; $("#dispDollars").classList.add("on"); $("#dispUnits").classList.remove("on"); });
 $("#dispUnits").addEventListener("click", ()=>{ state.dollars=false; $("#dispUnits").classList.add("on"); $("#dispDollars").classList.remove("on"); });
@@ -3877,15 +3978,38 @@ function renderHome(){
 let deferredInstall=null;
 window.addEventListener("beforeinstallprompt", e=>{ e.preventDefault(); deferredInstall=e; renderInstall(); });
 window.addEventListener("appinstalled", ()=>{ deferredInstall=null; renderInstall(); });
+function isIosDevice(){
+  return /iphone|ipad|ipod/i.test(navigator.userAgent||"") || (navigator.platform==="MacIntel" && navigator.maxTouchPoints>1);
+}
+async function promptInstall(){
+  if(deferredInstall){
+    deferredInstall.prompt();
+    try{ await deferredInstall.userChoice; }catch(e){}
+    deferredInstall=null; renderInstall(); return;
+  }
+  alert(isIosDevice()
+    ? "Install on iPhone/iPad: tap the Share button in Safari, then “Add to Home Screen”. It opens full-screen like an app."
+    : "Install: open your browser menu (⋮) and tap “Install app” or “Add to Home Screen”. It opens full-screen like an app.");
+}
 function renderInstall(){
-  const box=$("#installBox"); if(!box) return;
   const standalone = window.matchMedia && window.matchMedia("(display-mode: standalone)").matches;
+  const hb=$("#installHeaderBtn");
+  if(hb){
+    hb.hidden = !!standalone;
+    hb.textContent = deferredInstall? "Install app" : "Install";
+    if(!hb._wired){ hb._wired=true; hb.addEventListener("click", promptInstall); }
+  }
+  const box=$("#installBox"); if(!box) return;
   if(standalone){ box.innerHTML=""; return; }
   box.innerHTML = deferredInstall
     ? `<div class="card"><b>Install Parlay Research Lab as an app</b><br><span class="small muted">Home-screen icon, opens full-screen like the private lab, works offline for the shell (feeds still need network).</span><br><button type="button" class="btn" id="installBtn" style="margin-top:8px">Install app</button></div>`
-    : `<div class="card"><b>Install as an app</b><br><span class="small muted">On your phone: browser menu / Share → “Add to Home Screen”. It opens full-screen like the private lab; the shell works offline, live feeds still need network.</span></div>`;
+    : `<div class="card"><b>Install as an app</b><br><span class="small muted">${isIosDevice()? "On iPhone/iPad: tap Share in Safari → “Add to Home Screen”." : "On your phone: browser menu / Share → “Add to Home Screen”."} It opens full-screen like the private lab; the shell works offline, live feeds still need network.</span><br><button type="button" class="btn" id="installBtn" style="margin-top:8px">Install app</button></div>`;
   const b=$("#installBtn");
-  if(b) b.addEventListener("click", async ()=>{ if(!deferredInstall) return; deferredInstall.prompt(); try{ await deferredInstall.userChoice; }catch(e){} deferredInstall=null; renderInstall(); });
+  if(b) b.addEventListener("click", promptInstall);
+  const sb=$("#installBoxSettings");
+  if(sb) sb.innerHTML = standalone? "" : '<div class="switchrow"><span>Install as app</span><button type="button" class="chip" id="installSettingsBtn">Install app</button></div>';
+  const sbtn=$("#installSettingsBtn");
+  if(sbtn) sbtn.addEventListener("click", promptInstall);
 }
 
 /* ---------- v10 parity: public proof.json (GitHub Action) ---------- */
@@ -4028,9 +4152,161 @@ async function renderLiveSweat(){
   sweatTimer=setInterval(()=>{ if(state.view==="tickets"&&!document.hidden) renderLiveSweat(); },30000);
 })();
 
+
+/* ===== v17 UI revamp: sticky slip, search, countdowns, flashes ===== */
+function skeletonCards(note){
+  const one = '<div class="skel" aria-hidden="true"><div class="ln w60"></div><div class="ln w80"></div><div class="ln w40"></div></div>';
+  return one+one+'<p class="loadnote">'+esc(note||"Loading…")+'</p>';
+}
+function applyPriceFlashes(prevCents){
+  if(!prevCents || !Object.keys(prevCents).length) return;
+  for(const l of (state.scan&&state.scan.top_legs)||[]){
+    const cls = prlPriceFlashClass(prevCents[l.ticker], l.kalshi_yes_ask_cents);
+    if(!cls) continue;
+    document.querySelectorAll('[data-ticker="'+CSS.escape(l.ticker)+'"] .price').forEach(el=>{
+      el.classList.remove("flash-down","flash-up"); void el.offsetWidth; el.classList.add(cls);
+      el.title = "Price moved "+prevCents[l.ticker]+"¢ → "+l.kalshi_yes_ask_cents+"¢ ("+(cls==="flash-down"?"cheaper":"pricier")+")";
+    });
+  }
+}
+/* --- search: filters Research cards by player/team/game text --- */
+const SEARCH_CONTAINERS = ["#safeLegs","#ouList","#recList","#bestList","#scanLegs"];
+function applyCardSearch(){
+  const input=$("#cardSearch"); if(!input) return;
+  const q=input.value||"";
+  const clear=$("#searchClear"); if(clear) clear.hidden=!q.trim();
+  let shown=0, total=0;
+  for(const sel of SEARCH_CONTAINERS){
+    const box=$(sel); if(!box) continue;
+    box.querySelectorAll(":scope > .card").forEach(card=>{
+      total++;
+      const hit=prlSearchMatch(card.textContent, q);
+      card.style.display=hit?"":"none";
+      if(hit) shown++;
+    });
+  }
+  const count=$("#searchCount"), none=$("#searchNoResults");
+  if(!q.trim()){ if(count) count.textContent=""; if(none) none.hidden=true; return; }
+  if(count) count.textContent=shown+" of "+total+" cards match “"+q.trim()+"” (Safe Props, Over/Unders, Most Recommended, Best Guesses, Scanner).";
+  if(none){
+    none.hidden=shown>0;
+    if(!shown) none.textContent="No cards match “"+q.trim()+"” — that player/team/game is not on today's loaded board. Clear the search to see everything; nothing is hidden from the feeds.";
+  }
+}
+(function(){
+  const input=$("#cardSearch"), clear=$("#searchClear");
+  if(input) input.addEventListener("input", applyCardSearch);
+  if(clear) clear.addEventListener("click", ()=>{ if(input) input.value=""; applyCardSearch(); if(input) input.focus(); });
+  // Re-apply after section re-renders (history landing, refresh).
+  let t=null;
+  const obs=new MutationObserver(()=>{ if(t) return; t=setTimeout(()=>{ t=null; if(($("#cardSearch")||{}).value) applyCardSearch(); },300); });
+  for(const sel of SEARCH_CONTAINERS){ const box=$(sel); if(box) obs.observe(box,{childList:true}); }
+  // Sticky offsets follow the real top-bar height.
+  const setTop=()=>{ const tb=document.querySelector(".topbar"); if(tb) document.documentElement.style.setProperty("--topbar-h", tb.offsetHeight+"px"); };
+  setTop(); window.addEventListener("resize", setTop);
+})();
+/* --- countdown ticker: update badges every minute --- */
+setInterval(()=>{
+  document.querySelectorAll("[data-countdown]").forEach(el=>{
+    const txt=prlCountdownText(el.dataset.countdown, Date.now(), el.dataset.status);
+    if(txt && el.textContent!==txt){
+      el.textContent=txt;
+      el.className="countdown"+(txt==="LIVE"?" live":txt==="Final"?" final":"");
+      const card=el.closest(".card");
+      if(card && (txt==="LIVE"||txt==="Final")) card.classList.add("started");
+    }
+  });
+}, 60000);
+/* --- sticky combo slip --- */
+let slipOpen=false;
+function slipCopyText(kind){
+  const picked=pickedLegs();
+  if(kind==="kalshi"){
+    const kg=payoutByBook(picked).find(g=>g.book==="Kalshi");
+    return prlKalshiCopyText(picked, state.stake, kg?kg.payout:null);
+  }
+  const scanLegs=(state.scan&&state.scan.top_legs)||[];
+  const lines=picked.map(l=>{
+    const src=scanLegs.find(x=>x.player===l.player&&x.line_label===l.line_label);
+    const book=src?prlBookLineFromLadder(src.ladder):null;
+    if(book) return "- "+l.player+" Over "+book.mainLine+" "+(src.stat||"")+" (est. book main line from Kalshi ladder — check DraftKings for the real line/price; safe alt was "+l.line_label+")";
+    return "- "+l.player+" "+l.line_label+" (no ladder loaded — check DraftKings main line; this is the safe alt wording)";
+  });
+  return "DraftKings-style combo (main lines, check real DK lines/prices before placing):\n"+lines.join("\n");
+}
+function copySlipText(text, okMsg){
+  (navigator.clipboard? navigator.clipboard.writeText(text) : Promise.reject())
+    .then(()=>alert(okMsg)).catch(()=>{ prompt("Copy this:", text); });
+}
+function saveSlipTicket(){
+  const picked=pickedLegs();
+  if(!picked.length) return;
+  const byBook=payoutByBook(picked);
+  for(const g of byBook){
+    const gs=[...g.legs].sort((a,b)=>(a.hitRate??1)-(b.hitRate??1));
+    state.tickets.unshift({desc:g.book+" "+gs.length+"-leg — "+gs.map(l=>l.player+" "+l.line_label).join(" + "),
+      stake:state.stake, payout:+g.payout.toFixed(2), result:"open", when:new Date().toISOString(),
+      legs:gs.map(l=>({kind:l.kind, book:l.book, player:l.player, line_label:l.line_label, side:l.side, game:l.game,
+        priceAtAdd:l.price_label, price_american:(typeof l.price_american==="number"?l.price_american:null),
+        price_cents:(typeof l.price_cents==="number"?l.price_cents:null), hitRate:l.hitRate,
+        gameId:l.gameId||null, total:l.total||null}))});
+  }
+  saveTickets();
+  alert(byBook.length>1? "Saved as one ticket per book to the Ticket Log — they cannot be one ticket across books."
+    : "Saved to Ticket Log. It will self-grade when the games finish — check Tickets after the games.");
+}
+function renderSlip(){
+  const bar=$("#slipBar"), drawer=$("#slipDrawer");
+  if(!bar||!drawer) return;
+  let picked=[]; try{ picked=pickedLegs(); }catch(e){}
+  const totals=prlSlipTotals(picked, state.stake);
+  const hide = !totals.count || currentView()==="build";
+  bar.hidden=hide;
+  document.body.classList.toggle("has-slip", !hide);
+  if(hide){ drawer.hidden=true; slipOpen=false; const tg=$("#slipToggle"); if(tg) tg.setAttribute("aria-expanded","false"); return; }
+  $("#slipTitle").textContent="Combo slip · "+totals.count+" leg"+(totals.count===1?"":"s");
+  $("#slipSub").textContent = totals.books>1
+    ? money(state.stake)+"/book · "+totals.books+" tickets · pays "+money(totals.payout)+" total if all hit"
+    : money(state.stake)+" to pay "+money(totals.payout)+" ("+money(totals.profit)+" profit) if it hits";
+  drawer.hidden=!slipOpen;
+  if(!slipOpen) return;
+  drawer.innerHTML="<b>Your combo slip</b> <span class='muted small'>"+totals.count+" of 3 legs max · stake "+money(state.stake)+(totals.books>1?" per book":"")+"</span>"
+    + picked.map(l=>'<div class="kv"><span>'+esc(l.player)+" — "+esc(l.line_label)+'<br><span class="muted small">'+esc(l.game||"")+" · "+esc(l.price_label)+'</span></span>'
+      +'<button type="button" class="chip" data-slip-remove="'+esc(l.slipKey||"")+'">Remove</button></div>').join("")
+    + totals.byBook.map(g=>'<div class="kv"><span>'+esc(g.book)+" "+g.legs+"-leg ticket</span><b>pays "+money(g.payout)+" ("+money(g.profit)+" profit)</b></div>").join("")
+    + (totals.books>1? '<div class="take">⚠ Different books = separate tickets, one per book.</div>' : "")
+    + '<div class="small muted">Check the actual price on the book before placing. A filled Kalshi Combo cannot be cancelled.</div>'
+    + '<button type="button" class="chip" id="slipCopyKalshi">Copy to Kalshi</button>'
+    + '<button type="button" class="chip" id="slipCopyDK">Copy for DraftKings (book main lines)</button>'
+    + '<button type="button" class="chip" id="slipSave2">Save ticket</button>'
+    + '<button type="button" class="chip" id="slipClear">Clear all</button>'
+    + '<button type="button" class="chip" id="slipGoBuild">Open Builder</button>';
+  drawer.querySelectorAll("[data-slip-remove]").forEach(b=>b.addEventListener("click", ()=>{
+    const key=b.dataset.slipRemove||"";
+    if(key.startsWith("leg:")) state.selected.delete(key.slice(4));
+    else if(key.startsWith("total:")){ const k=key.slice(6); state.selectedTotals.delete(k); if(state.totalLegs) delete state.totalLegs[k]; }
+    saveProgressSoon(); renderBuilder(); renderSlip();
+  }));
+  const ck=$("#slipCopyKalshi"); if(ck) ck.addEventListener("click", ()=>copySlipText(slipCopyText("kalshi"),"Kalshi combo copied — check the actual price in Kalshi before placing."));
+  const cd=$("#slipCopyDK"); if(cd) cd.addEventListener("click", ()=>copySlipText(slipCopyText("dk"),"DraftKings wording copied — main lines are estimates, verify on DraftKings."));
+  const sv=$("#slipSave2"); if(sv) sv.addEventListener("click", saveSlipTicket);
+  const cl=$("#slipClear"); if(cl) cl.addEventListener("click", ()=>{
+    state.selected.clear(); if(state.selectedTotals) state.selectedTotals.clear(); state.totalLegs={};
+    slipOpen=false; saveProgressSoon(); renderBuilder(); renderSlip();
+  });
+  const gb=$("#slipGoBuild"); if(gb) gb.addEventListener("click", ()=>{ slipOpen=false; showView("build"); saveProgress(); });
+}
+(function(){
+  const tg=$("#slipToggle");
+  if(tg) tg.addEventListener("click", ()=>{ slipOpen=!slipOpen; tg.setAttribute("aria-expanded", String(slipOpen)); renderSlip(); });
+  const sv=$("#slipSaveBtn");
+  if(sv) sv.addEventListener("click", saveSlipTicket);
+})();
+
 /* ---------- boot ---------- */
 async function loadAll(){
-  renderTickets(); renderProof(); renderHome();
+  const rb=$("#dRefresh"); if(rb){ rb.disabled=true; rb.textContent="Refreshing…"; }
+  try{ renderTickets(); renderProof(); renderHome();
   // v11 SPEED: repo feeds and live ESPN scoreboards load at the
   // same time (was feeds fully, then ESPN); proof.json (Tickets /
   // Home tile) and tail.json (Tail tab) defer to idle so they
@@ -4040,8 +4316,9 @@ async function loadAll(){
   await Promise.allSettled([loadFeeds(), loadLiveTotals()]);
   gradeTickets(); gradeProofLog(); renderHome();
   if(state.view==="tickets") renderLiveSweat();
+  } finally { const rb2=$("#dRefresh"); if(rb2){ rb2.disabled=false; rb2.textContent="Refresh"; } try{ applyCardSearch(); renderSlip(); }catch(e){} }
 }
-if("serviceWorker" in navigator){ window.addEventListener("load", ()=>{ navigator.serviceWorker.register("sw.js?v=16").then(r=>{ try{ r.update(); }catch(e){} }).catch(()=>{}); }); }
+if("serviceWorker" in navigator){ window.addEventListener("load", ()=>{ navigator.serviceWorker.register("sw.js?v=17").then(r=>{ try{ r.update(); }catch(e){} }).catch(()=>{}); }); }
 (function(){ const b=$("#ouCalcBtn"); if(b) b.addEventListener("click", ()=>{ runOuCalc(); saveProgress(); });
   const s=$("#ouCalcGame"); if(s) s.addEventListener("change", ()=>{ const inp=$("#ouCalcTotal"); const {games}=totalsForDate(); const g=(games||[]).find(x=>ouGameKey(x)===s.value); if(g && inp && !inp.value) inp.value=g.total; runOuCalc(); saveProgress(); });
   const t=$("#ouCalcTotal"); if(t){ t.addEventListener("change", ()=>{ runOuCalc(); saveProgress(); }); t.addEventListener("input", saveProgressSoon); } })();
