@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* Parlay Research Lab tests (v17).
+/* Parlay Research Lab tests (v17.1).
    Run: node tests/run-tests.js
    Fails (exit 1) if any known bug class can render:
    - ESPN score object {"value":103} not unwrapped (-> NaN)
@@ -55,7 +55,7 @@ check("missing history says not loaded", ctx.prlHitText(null, 0) === "History no
 check("missing history never renders 0 of 10", !/0 of 10/.test(ctx.prlHitText(undefined, undefined)));
 check("real history renders its real count", ctx.prlHitText(8, 10, "Over") === "8 of 10 Over");
 check("page keeps the History-not-loaded guard", html.includes("History not loaded — no lean"));
-check("page keeps the NaN safety net", /\/NaN\/\.test\(html\)/.test(html));
+check("page keeps the NaN/null safety net", /NaN\|went Over null/.test(html) && html.includes(".test(html)) return"));
 
 // 5. No invented price
 check("no price = price not loaded", ctx.prlPriceText(null) === "price not loaded — research only");
@@ -93,7 +93,7 @@ check("proof stats record and P&L", st.won === 1 && st.lost === 1 && eq(st.pnl, 
 check("proof CLV average per $5", st.clvN === 2 && eq(st.clvAvg, 0.125));
 
 // 9. stamp / cache / CLV-on-every-ticket wiring
-check("v17 stamp present", html.includes("Site build 2026-12-12 v17"));
+check("v17.1 stamp present + v17 notes kept", html.includes("Site build 2026-12-12 v17.1") && html.includes("v17 — UI REVAMP"));
 check("v16 build notes kept", html.includes("v16 — COLOR CODE + BOOK-STYLE LINES"));
 check("v15 build notes kept", html.includes("v15 — LAST 10/20 SCORES HIGHLIGHTED"));
 check("v14 build notes kept", html.includes("v14 — PRICE SERVER LIVE"));
@@ -101,7 +101,7 @@ check("v13 build notes kept", html.includes("v13 — FINISH AUDIT"));
 check("v12/v11 build notes kept", html.includes("v12 — UI REDO") && html.includes("v11 — SPEED"));
 check("closing-price-not-loaded text present", html.includes("closing price not loaded"));
 const sw = fs.readFileSync(path.join(__dirname, "..", "docs", "sw.js"), "utf8");
-check("service worker cache is prl-v17", sw.includes('"prl-v17"') && html.includes("sw.js?v=17"));
+check("service worker cache is prl-v17.1", sw.includes('"prl-v17.1"') && html.includes("sw.js?v=17.1"));
 check("offline shell precaches index", sw.includes('"index.html"'));
 
 // 10. v10 parity pure logic: dashboard stats, recap, calendar
@@ -296,6 +296,52 @@ check("manifest standalone + PNG 192/512 icons exist",
   fs.existsSync(path.join(__dirname,"..","docs","icon-192.png")) &&
   fs.existsSync(path.join(__dirname,"..","docs","icon-512.png")));
 
+
+
+// 17. v17.1 null-total rendering: no line = research only, never
+// "went Over null" / "PROJECTION VS TOTAL NULL" / "Under null".
+function extractFn(name){
+  const i = html.indexOf("function "+name+"(");
+  if(i<0) throw new Error("missing fn "+name);
+  let d=0, j=html.indexOf("{", i);
+  for(let k=j;k<html.length;k++){ if(html[k]==="{")d++; else if(html[k]==="}"){ d--; if(!d) return html.slice(i,k+1); } }
+  throw new Error("unbalanced "+name);
+}
+const rctx = { console, Math, JSON, Date, Intl, Number, String, Array, Object, Set, Map,
+  esc: v=>String(v==null?"":v), TZ:"America/Denver", state:{},
+  countdownBadge:()=>"", fmtTime:()=>"10:00 AM",
+  lastMeetingLine:()=>"", lastMeetingText:()=>null,
+  h2hBlock:()=>"", travelBlock:()=>"", altitudeBlock:()=>"", sourcesBlock:()=>"", disappointsBlock:()=>"" };
+vm.createContext(rctx);
+vm.runInContext(m[0], rctx); // PRL-CORE helpers
+vm.runInContext(["isRealNum","displayGap","last10Valid","last10Block","paceText","totChip","totChipsRow",
+  "mathBreakdownBlock","gameKey","registerGame","scoreHistBlock","dkRow","ouCard"].map(extractFn).join("\n"), rctx);
+const _team=(ppg,opp)=>({ppg,opp,last10_avg:ppg+opp,games:10,
+  last10_totals:[140,150,160,145,155,148,152,149,151,147],
+  last20_totals:[140,150,160,145,155,148,152,149,151,147,143,146,154,150,148,152,149,151,147,145]});
+const _L={home:_team(75,70),away:_team(72,71),projection:144,gap:null,lean:"Pass",lean_label:"Pass — no lean",
+  combined_over:9,combined_under:11,combined_n10:20,combined_over20:18,combined_under20:22,combined_n20:40,combined_last10_avg:144.5};
+for(const badTotal of [null, undefined, NaN]){
+  const g={id:"ucf-ind",away:"UCF Knights",home:"Indiana Hoosiers",league:"College Basketball",
+    date:"2026-12-12T18:00:00Z",status:"STATUS_SCHEDULED",total:badTotal,buildable:true,last10:_L,
+    sport_path:"basketball/mens-college-basketball",home_id:"84",away_id:"2116",
+    dk:{under:{close:{odds:-110}},over:{close:{odds:-110}}}};
+  const outs=[rctx.last10Block(g), rctx.mathBreakdownBlock(g,_L), rctx.scoreHistBlock(g),
+    rctx.ouCard(g), rctx.dkRow(g), rctx.paceText({...g,status:"STATUS_IN_PROGRESS",home_score:40,away_score:38})];
+  const joined=outs.join("\n");
+  check("null-total ("+String(badTotal)+") renders no null/undefined/NaN",
+    !/\bnull\b|\bundefined\b|NaN/.test(joined));
+  check("null-total ("+String(badTotal)+") says No posted total / research only",
+    /No posted total/.test(joined) && /research only/i.test(joined) && /no line to compare/.test(joined));
+  check("null-total ("+String(badTotal)+") add buttons disabled with reason",
+    /disabled[^>]*>Add Over — no posted total/.test(joined) && /disabled[^>]*>Add Under — no posted total/.test(joined));
+  check("null-total ("+String(badTotal)+") displayGap has no gap/lean",
+    rctx.displayGap(g).gap===null && rctx.displayGap(g).lean==="Pass");
+}
+const _gLine={id:"x",away:"UCF Knights",home:"Indiana Hoosiers",league:"College Basketball",
+  date:"2026-12-12T18:00:00Z",status:"STATUS_SCHEDULED",total:145.5,buildable:true,last10:_L};
+check("real total still renders Over count vs line",
+  rctx.last10Block(_gLine).includes("went Over 145.5") && rctx.displayGap(_gLine).gap===-1.5);
 
 // 14. v14 Worker price server (pure helpers + mocked fetch/cache)
 check("PRICE_API_BASE deployed worker + CSP", html.includes('const PRICE_API_BASE = "https://parlaylab-api.mickmov3s.workers.dev";') && html.includes("connect-src") && html.includes("https://parlaylab-api.mickmov3s.workers.dev;"));
