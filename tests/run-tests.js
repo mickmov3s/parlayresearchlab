@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* Parlay Research Lab tests (v14).
+/* Parlay Research Lab tests (v15).
    Run: node tests/run-tests.js
    Fails (exit 1) if any known bug class can render:
    - ESPN score object {"value":103} not unwrapped (-> NaN)
@@ -93,12 +93,13 @@ check("proof stats record and P&L", st.won === 1 && st.lost === 1 && eq(st.pnl, 
 check("proof CLV average per $5", st.clvN === 2 && eq(st.clvAvg, 0.125));
 
 // 9. stamp / cache / CLV-on-every-ticket wiring
-check("v14 stamp present", html.includes("Site build 2026-12-12 v14"));
+check("v15 stamp present", html.includes("Site build 2026-12-12 v15"));
+check("v14 build notes kept", html.includes("v14 — PRICE SERVER LIVE"));
 check("v13 build notes kept", html.includes("v13 — FINISH AUDIT"));
 check("v12/v11 build notes kept", html.includes("v12 — UI REDO") && html.includes("v11 — SPEED"));
 check("closing-price-not-loaded text present", html.includes("closing price not loaded"));
 const sw = fs.readFileSync(path.join(__dirname, "..", "docs", "sw.js"), "utf8");
-check("service worker cache is prl-v14", sw.includes('"prl-v14"'));
+check("service worker cache is prl-v15", sw.includes('"prl-v15"'));
 check("offline shell precaches index", sw.includes('"index.html"'));
 
 // 10. v10 parity pure logic: dashboard stats, recap, calendar
@@ -187,8 +188,43 @@ check("scan runs mornings (14 UTC) with concurrency+rebase",
   scanYml.includes("*/15 14-23,0-5") && scanYml.includes("concurrency:") && scanYml.includes("git pull --rebase"));
 const handoff = fs.readFileSync(path.join(__dirname, "..", "AGENT-HANDOFF.md"), "utf8");
 check("AGENT-HANDOFF never-drop checklist present",
-  handoff.includes("Lab Coach") && handoff.includes("Live Sweat") && handoff.includes("Current version: v14"));
+  handoff.includes("Lab Coach") && handoff.includes("Live Sweat") && handoff.includes("Current version: v15"));
 
+
+// 13b. v15 highlighted last-10/20 totals + math projection
+check("total class over/under/push/none",
+  ctx.prlTotalClass(230, 220.5)==="over" && ctx.prlTotalClass(210, 220.5)==="under" &&
+  ctx.prlTotalClass(220, 220)==="push" && ctx.prlTotalClass(220, null)==="none" &&
+  ctx.prlTotalClass(NaN, 220)==="none");
+const w10 = ctx.prlWindowStats([230,210,220,240,200,225,215,235,205,220,999], 220, 10);
+check("window stats last10 avg/median/% (999 excluded by window)",
+  w10.n===10 && eq(w10.avg,220) && eq(w10.median,220) && w10.over===4 && w10.under===4 && w10.push===2 && w10.pctOver===40);
+const wShort = ctx.prlWindowStats([{total:100},{total:120},null,{total:NaN}], 110, 20);
+check("window divides by loaded games, not 20", wShort.n===2 && eq(wShort.avg,110) && wShort.pctOver===50);
+check("window empty = null, not NaN/fake", ctx.prlWindowStats([], 220, 10)===null && ctx.prlWindowStats(null,220,10)===null);
+const pm = ctx.prlProjectionMath({ppg:80.2,opp:67.4},{ppg:83.6,opp:80.4});
+check("projection math expected scores + sum = old formula",
+  eq(pm.homeExp,80.3) && eq(pm.awayExp,75.5) && eq(pm.projection,155.8) &&
+  eq(pm.projection, Math.round(((80.2+83.6+67.4+80.4)/2)*10)/10));
+check("projection missing inputs = null, never invented",
+  ctx.prlProjectionMath({ppg:80},{ppg:83,opp:80})===null && ctx.prlProjectionMath(null,null)===null &&
+  ctx.prlProjectionMath({ppg:NaN,opp:70},{ppg:83,opp:80})===null);
+const lg = ctx.prlLastGames([
+  {id:"1",date:"2026-12-10T00:00Z",scored:110,allowed:100,completed:true,opponent_id:"9"},
+  {id:"2",date:"2026-12-11T00:00Z",scored:0,allowed:0,completed:false,opponent_id:"8"},
+  {id:"3",date:"2026-12-09T00:00Z",scored:0,allowed:0,completed:true,opponent_id:"7"},
+  {id:"1",date:"2026-12-10T00:00Z",scored:110,allowed:100,completed:true,opponent_id:"9"},
+  {id:"4",date:"2026-12-13T00:00Z",scored:120,allowed:110,completed:true,opponent_id:"6"},
+  {id:"5",date:"2026-12-08T00:00Z",scored:NaN,allowed:90,completed:true,opponent_id:"5"},
+], "2026-12-12T17:00Z", 20);
+check("last games: placeholder/future/NaN/dup dropped, real 0-0 kept, sorted",
+  lg.length===2 && lg[0].total===210 && lg[1].total===0);
+check("last games toggle slice counts", ctx.prlLastGames(lg,"2026-12-12T17:00Z",1).length===1);
+check("score history UI wiring (toggle, lazy, not-loaded, math)",
+  html.includes("Last 10 / Last 20 scores") && html.includes("data-score-win") &&
+  html.includes("loadScoreHistory") && html.includes("prl_scorehist_v1") &&
+  html.includes("Projection math — math, not favorites") &&
+  html.includes("totchip over")===false && html.includes(".totchip.over") && html.includes(".totchip.under"));
 
 // 14. v14 Worker price server (pure helpers + mocked fetch/cache)
 check("PRICE_API_BASE deployed worker + CSP", html.includes('const PRICE_API_BASE = "https://parlaylab-api.mickmov3s.workers.dev";') && html.includes("connect-src") && html.includes("https://parlaylab-api.mickmov3s.workers.dev;"));
