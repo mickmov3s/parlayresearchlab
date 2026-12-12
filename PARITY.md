@@ -8,7 +8,7 @@ dollars, Simple Mode, only upcoming games, only verified loaded
 prices, never invent a price/score/hit rate ("not loaded" instead),
 Mountain Time.
 
-## At parity (GitHub v13 — see AGENT-HANDOFF.md for version/changelog)
+## At parity (GitHub v14 — see AGENT-HANDOFF.md for version/changelog)
 
 - [x] Research-first home: Safe Player Props top, Over/Unders under,
       Most Recommended, Best Guesses, Scanner inside Research
@@ -48,9 +48,11 @@ Mountain Time.
 
 ## Needs a server — private lab only (honest limits)
 
-- [ ] Tick-by-tick live Kalshi prices. Kalshi returns 403 to browser
-      requests; the private lab fetches server-side. GitHub uses the
-      scan feed (up to ~15 min old in game hours) and says its age.
+- [ ] Tick-by-tick live Kalshi prices. v14 adds an optional free
+      Cloudflare Worker price server (`worker/`, ~30s cache) — built
+      but NOT deployed/configured yet, so GitHub still uses the scan
+      feed (up to ~15 min old) and says its age. Tick-by-tick needs
+      a paid always-on WebSocket (Phase 3).
 - [ ] Cross-device sync of tickets/bankroll/proof. GitHub storage is
       per-device localStorage; the public proof.json is shared, your
       tickets are not.

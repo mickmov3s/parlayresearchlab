@@ -4,7 +4,7 @@ Two Muse agents work on this repo (Michael's two phones). This file is
 how we stop overwriting each other. **Read it before every commit,
 update the changelog after every commit.**
 
-- **Current version: v13** (2026-12-12, finish audit on top of v12)
+- **Current version: v14** (2026-12-12, Phase 1 price server DEPLOYED parlaylab-api.mickmov3s.workers.dev)
 - Live site: https://mickmov3s.github.io/parlayresearchlab/
 - Repo: https://github.com/mickmov3s/parlayresearchlab (branch `main`, Pages from `/docs`)
 
@@ -98,13 +98,38 @@ touches one, port it and say so in the changelog.
   timeout, `git pull --rebase` before push. Don't remove these —
   overlapping runs raced pushes and failed.
 
+## Price server (v14, Phase 1 — DEPLOYED 2026-12-12)
+
+- `worker/` is a free Cloudflare Worker (`parlaylab-api`, plain JS,
+  no build, no secrets/keys — Kalshi public REST is keyless):
+  `/health`, `/api/scan` (scan.json shape, 30s edge cache,
+  stale-if-error labelled), `/api/prices?tickers=` (max 50, 15s),
+  `/api/espn?path=` (allowlisted ESPN paths only, fixed host, no
+  open proxy). CORS: mickmov3s.github.io + localhost only.
+- **Deploy state: DEPLOYED** https://parlaylab-api.mickmov3s.workers.dev (Michael connected Cloudflare Dec 12, 2026; redeploy worker/index.js via API/wrangler after edits, verify /health). Was: not deployed until Michael connects a free
+  Cloudflare account. Deploy steps in `worker/README.md`
+  (wrangler deploy or dashboard paste).
+- Site config rule: `PRICE_API_BASE` in `docs/index.html` stays
+  `""` until the Worker URL exists; empty = v13 behavior exactly.
+  Setting it requires also adding the workers.dev origin to the
+  CSP `connect-src`, then re-uploading `docs/index.html` only.
+  Rollback = clear it back to `""`. Site validates Worker scan
+  shape+timestamp, shows age, falls back to scan.json on any
+  failure — never fake live.
+- Worker legs are not roster-verified (`team_verified:false`,
+  free-plan subrequest budget); the GitHub scan feed still
+  roster-verifies. ESPN fetches stay direct in v14 (Live Sweat
+  freshness + retry logic); Worker ESPN endpoint is for later.
+- Phase 2 (accounts/sync/push) and Phase 3 (tick WebSocket, paid)
+  are not built. Don't claim them.
+
 ## Known limits (honest, don't paper over)
 
-- Kalshi returns 403 to browser requests: public prices come from
-  the GitHub scan feed and can be up to ~15 min old (timestamp shown).
-- GitHub Pages is static: no tick-by-tick Kalshi, no cross-device
-  ticket sync, no push notifications, no live book cash-out offers.
-  Those need a server (the private Muse lab has one).
+- Until the Worker is deployed + configured, Kalshi prices come
+  from the GitHub scan feed and can be up to ~15 min old
+  (timestamp shown); after, ~30s cache. Not tick-by-tick.
+- No cross-device ticket sync, no push notifications, no live
+  book cash-out offers yet. Those need Phase 2/3.
 - Public proof exists only once the Action commits picks; on-device
   proof is per-browser. Calibration under 30 graded = too small.
 - FanDuel/DraftKings player props are not in the ESPN feed; only
@@ -123,6 +148,15 @@ fake 0-of-10, invented prices, and stale version stamps.
 
 ## Changelog
 
+- **v14 — 2026-12-12 Phase 1 price server ready** (this chat's
+  agent, on v13): `worker/` Cloudflare Worker (health/scan/prices/
+  allowlisted ESPN, edge cache, stale-if-error, CORS locked, no
+  keys) + `worker/wrangler.toml` + `worker/README.md` deploy/
+  rollback steps; site `PRICE_API_BASE=""` default with validated
+  Worker-first scan load and scan.json fallback, age/stale
+  labelled; worker unit tests with mocked fetch/cache. NOT
+  deployed and config empty until Michael connects Cloudflare —
+  live behavior identical to v13 until then.
 - **v13 — 2026-12-12 finish audit** (this chat's agent, on cloned
   live v12): Safe Props load-race retry + both-teams match + leg
   `kind` classification (game totals out of Safe/Expected, separate
