@@ -131,19 +131,21 @@ showing old or fake numbers.
 
 ### The workflows (`.github/workflows/`)
 
-- `.github/workflows/scan.yml` — runs the scan every 30 minutes
-  during US sports hours (16:00–05:59 UTC), and on manual dispatch.
+- `.github/workflows/scan.yml` — runs the scan every 15 minutes
+  14:00–05:59 UTC (7am–10:59pm MST, mornings included), and on
+  manual dispatch. See `AGENT-HANDOFF.md` before changing anything.
 - `.github/workflows/tail.yml` — runs the tail script daily at
   14:00 UTC (7:00 AM MST), and on manual dispatch.
-- `.github/workflows/totals.yml` — **new.** Runs the totals script
-  every 30 minutes during US sports hours (same schedule as the
-  scan), and on manual dispatch. Same pattern as `scan.yml` — it
-  commits `docs/totals.json` back only when it changed.
+- `.github/workflows/totals.yml` — runs the totals script every
+  15 minutes (same schedule as the scan), and on manual dispatch.
+  It commits `docs/totals.json` back only when it changed.
+- `.github/workflows/proof.yml` — public proof writer every
+  30 minutes offset 5 min (14:05–07:35 UTC).
 
 ## How the scan workflow works
 
-1. GitHub Actions runs `scripts/scan.py` every 30 minutes during US
-   sports hours (16:00–05:59 UTC), and you can also run it by hand
+1. GitHub Actions runs `scripts/scan.py` every 15 minutes
+   14:00–05:59 UTC (7am–10:59pm MST), and you can also run it by hand
    from the Actions tab (Run workflow).
 2. The script writes fresh results to `docs/scan.json`.
 3. If the file changed, the workflow commits it back to `main`.
@@ -185,8 +187,8 @@ The feed is honest on purpose:
 
 ## How the totals workflow works
 
-1. GitHub Actions runs `scripts/totals.py` every 30 minutes during
-   US sports hours (16:00–05:59 UTC), and on manual dispatch.
+1. GitHub Actions runs `scripts/totals.py` every 15 minutes
+   14:00–05:59 UTC (7am–10:59pm MST), and on manual dispatch.
 2. The script writes fresh results to `docs/totals.json`.
 3. If the file changed, the workflow commits it back to `main`.
 
@@ -401,7 +403,7 @@ Hornets 208.5, both DraftKings via ESPN.
 3. The `.github` folder is hidden in some views — if you cannot
    find it, upload the workflows from a computer instead.
 
-After uploading, the three Actions (scan, totals every 30 minutes
+After uploading, the Actions (scan, totals every 15 minutes
 in sports hours; tail daily 7:00 AM MST) run on their own and keep
 `scan.json`, `totals.json`, and `tail.json` fresh — the site picks
 them up with no republish step.

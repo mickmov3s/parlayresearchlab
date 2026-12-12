@@ -8,7 +8,7 @@ dollars, Simple Mode, only upcoming games, only verified loaded
 prices, never invent a price/score/hit rate ("not loaded" instead),
 Mountain Time.
 
-## At parity (GitHub v10)
+## At parity (GitHub v13 — see AGENT-HANDOFF.md for version/changelog)
 
 - [x] Research-first home: Safe Player Props top, Over/Unders under,
       Most Recommended, Best Guesses, Scanner inside Research
@@ -39,8 +39,8 @@ Mountain Time.
 - [x] Installable app: manifest + service worker (network-first shell,
       offline fallback, feeds never cached), install prompt /
       Add-to-Home-Screen instructions
-- [x] Fresher feeds: scan + totals GitHub Actions every 15 min in US
-      game hours, proof writer every 30 min; timestamps/age shown,
+- [x] Fresher feeds: scan + totals GitHub Actions every 15 min from
+      7am Mountain, proof writer every 30 min; timestamps/age shown,
       old feeds never hide data
 - [x] Tests that fail the build on the known bug classes
       (score-object NaN, 0-0 placeholders, fake 0-of-10, invented

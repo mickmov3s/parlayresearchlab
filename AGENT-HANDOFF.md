@@ -1,0 +1,153 @@
+# AGENT HANDOFF — Parlay Research Lab
+
+Two Muse agents work on this repo (Michael's two phones). This file is
+how we stop overwriting each other. **Read it before every commit,
+update the changelog after every commit.**
+
+- **Current version: v13** (2026-12-12, finish audit on top of v12)
+- Live site: https://mickmov3s.github.io/parlayresearchlab/
+- Repo: https://github.com/mickmov3s/parlayresearchlab (branch `main`, Pages from `/docs`)
+
+## Rules — every ship, no exceptions
+
+1. **Pull latest first.** Never patch from an older local copy. (v10
+   lost Lab Coach this way; a v11 built on a stale v10 copy nearly
+   rolled back v12 on 2026-12-12.)
+2. **Read this file** before patching.
+3. **Check the live build stamp** at the live URL (hard refresh) and
+   confirm your base is that version or newer before uploading.
+4. **Bump the version every ship**: stamp line + build notes in
+   `docs/index.html`, `CACHE = "prl-vN"` in `docs/sw.js`, and the
+   `sw.js?v=N` register call.
+5. **Update the changelog below** in the same commit, and set
+   "Current version" above.
+6. **Never overwrite `docs/*.json` feeds** (scan/totals/tail/proof)
+   with local copies — the GitHub Actions bot commits newer ones
+   constantly. Upload code/docs/workflows only.
+7. Run tests before uploading: `node tests/run-tests.js`,
+   `python3 -m py_compile scripts/*.py`, `node --check` on the
+   inline script / `docs/sw.js` / tests.
+8. Michael's blanket approval covers public fixes; the system
+   approval-card tap for publishing is separate and still required
+   where it appears.
+
+## Never-drop feature checklist
+
+Do not remove or break any of these in a rewrite. If a redesign
+touches one, port it and say so in the changelog.
+
+- Lab Coach tab, Edge Library, Ask-the-Coach (own free Groq key or copy-prompt)
+- Pikkit-style side menu (no bottom bar), big tap targets, skeleton loading
+- Team labels: full team names, no abbreviations, under player incl. opponent — `Name (Team)`
+- Live Sweat (ESPN live scores/leg stats, pace %, fair cash-out, hedge)
+- Proof Log + calibration buckets + CLV (public `proof.json` + on-device fallback, labelled)
+- Safe Player Props: top-20 pool, 70%+ in BOTH last 10 and last 20, honest count, never padded
+- Over/Unders board: all sports one chronological list, last-meeting score, Most Recommended, Best Guesses
+- Over/Under calculator (equator, clear rate, actual games-count labels)
+- Expected Combos (confirmed players only, 3 legs max)
+- Combo Builder: 3 legs TOTAL max, any-book verified price, research-only unpriced legs
+- Slip import (paste → preview → confirm), Copy-to-Kalshi with $1/$0 cannot-cancel warning
+- Simple Mode (must actually hide advanced detail), plain dollars default ($10 = 1 unit toggle)
+- Save-progress restore (tab/date/filters/stake/legs/scroll; stale legs pruned, Ticket Log never deleted by reset)
+- Who to Follow hub (FREE/PAID badges, All/Free/Paid filter)
+- Odds Compare (best price first, 5¢+ flags), Quarter Kelly capped at 2%, Monte Carlo
+- Dashboard home: morning recap, P&L/ROI tiles, 14-day profit calendar, open tickets
+- Installable PWA: manifest + service worker (network-first HTML, feeds stale-while-revalidate with honest timestamps)
+
+## Data rules — never break these
+
+- **Never invent** a price, score, hit rate, model %, or payout.
+  Missing data says "not loaded" / "History not loaded — no lean".
+- Unwrap ESPN score objects (`{"value": 103}`), drop 0-0
+  placeholders, divide averages by games **actually loaded**.
+- Missing `combined_n10` must never default to 20 or invent a rate.
+- Projection gap is always recomputed at render:
+  `gap = projection − displayed total` (single source).
+- NHL points = goals + assists. Key lookups by sport+team and
+  event+team (ids repeat across sports).
+- Soccer match totals / match winners are **game legs, not player
+  props** — classify by `kind` (`player` / `game_total` /
+  `game_winner`), never by name alone. Safe Props and Expected
+  Combos are player props only.
+- Player-history lookup must retry when games land after the scan
+  feed (v11 parallel load race) — never cache a transient
+  "No game found". Both teams must match the leg's game.
+- Only upcoming games are buildable/recordable; prune legs at start.
+  Only verified-price legs are buildable; unpriced = research only.
+- Proof picks: recorded once before start at pick-time price,
+  immutable, deduped by same game+market+side (adjacent lines are
+  the same pick), next ~36h only, scan legs need a loaded model.
+  CLV only after game start, same book only. Existing picks are
+  never edited or deleted to make the record look better.
+- Research over favorites: last-10/20 overall and vs opponent,
+  hit rate at the line, form, head-to-head — shown before the combo.
+- Times in **Mountain Time** (America/Denver). Daily loss limit and
+  proof days are Denver days, not UTC.
+- Feed timestamps always shown with age; cached prices never
+  labelled current. Invalid/future timestamps say so, never NaN.
+
+## Feeds & workflows
+
+- `scan.yml` / `totals.yml`: every 15 min 14:00–05:59 UTC
+  (7am–10:59pm MST; 8am–11:59pm MDT). Cron is UTC — Denver window
+  shifts with DST. GitHub may delay/disable schedules after ~60
+  days of repo inactivity.
+- `proof.yml`: every 30 min offset 5 min, 14:05–07:35 UTC.
+- `tail.yml`: daily 14:00 UTC (7am MST / 8am MDT).
+- Every workflow: concurrency queue (totals takes ~14 min),
+  timeout, `git pull --rebase` before push. Don't remove these —
+  overlapping runs raced pushes and failed.
+
+## Known limits (honest, don't paper over)
+
+- Kalshi returns 403 to browser requests: public prices come from
+  the GitHub scan feed and can be up to ~15 min old (timestamp shown).
+- GitHub Pages is static: no tick-by-tick Kalshi, no cross-device
+  ticket sync, no push notifications, no live book cash-out offers.
+  Those need a server (the private Muse lab has one).
+- Public proof exists only once the Action commits picks; on-device
+  proof is per-browser. Calibration under 30 graded = too small.
+- FanDuel/DraftKings player props are not in the ESPN feed; only
+  game-total prices come from ESPN books. No price is invented.
+
+## Tests
+
+```
+node tests/run-tests.js          # pure helpers extracted from index.html + wiring checks
+python3 -m py_compile scripts/*.py
+node --check docs/sw.js tests/run-tests.js
+```
+
+Add a test for every bug fix. Tests must fail on NaN rendering,
+fake 0-of-10, invented prices, and stale version stamps.
+
+## Changelog
+
+- **v13 — 2026-12-12 finish audit** (this chat's agent, on cloned
+  live v12): Safe Props load-race retry + both-teams match + leg
+  `kind` classification (game totals out of Safe/Expected, separate
+  Builder section); morning scan/totals from 7am MT, workflow
+  concurrency/timeouts/rebase; proof dedupe adjacent lines, 36h
+  window, scan legs require loaded model, match-total exclusion,
+  earliest-matchup attribution, CLV after start same-book only;
+  gap recomputed vs displayed total; calculator actual-count
+  labels; Simple Mode hides advanced; NaN guards (feed age, money,
+  ticket P&L); no `combined_n10||20`; 3-leg cap total incl.
+  restore; Denver-day loss limit; bankroll/loss guards; proof.py
+  hardening (naive dates, NaN/bool, allow_nan=False, multi-block
+  boxscores); AGENT-HANDOFF.md added. Existing 55 public proof
+  picks left immutable — fixes are forward-looking.
+- **v12 — 2026-12-11 9:43pm MT UI redo** (other-phone agent):
+  Pikkit-style cards, side-menu drawer replacing bottom nav, big
+  tap targets, skeleton loading, house rules in Builder, `Name
+  (Team)` labels, Lab Coach + Edge Library + Ask-the-Coach restored.
+- **v11 — 2026-12-11 speed** (other-phone agent): feeds/ESPN load
+  in parallel, sections render as data lands, stale-while-revalidate
+  feed cache with honest timestamps, Tail/proof lazy.
+- **v10 — 2026-12-11 parity pack**: dashboard/morning recap, Live
+  Sweat, slip import, copy-to-Kalshi, public proof writer Action,
+  installable PWA, PARITY.md, 15-min feeds.
+- **v9 — proof-first**: Proof Log, calibration, CLV every ticket,
+  Quarter Kelly cap, NaN tests. **v8**: last-meeting scores.
+  **v7**: save-progress. **v6**: OU calculator, odds audit, top-20
+  Safe Props.
