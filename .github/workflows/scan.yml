@@ -2,8 +2,9 @@ name: Parlay Lab public scan
 
 on:
   schedule:
-    # Every 30 minutes during US sports hours (16:00-05:59 UTC).
-    - cron: "*/30 16-23,0-5 * * *"
+    # Every 15 minutes during US game hours (16:00-05:59 UTC = 9am-10:59pm MST / 10am-11:59pm MDT).
+    # Cron is UTC, so the Denver window shifts an hour with daylight saving.
+    - cron: "*/15 16-23,0-5 * * *"
   workflow_dispatch:
 
 permissions:
