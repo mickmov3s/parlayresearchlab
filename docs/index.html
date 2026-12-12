@@ -3,129 +3,249 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0b1e2d">
+<meta name="theme-color" content="#0a0f14">
 <meta name="description" content="Parlay Research Lab — research-first combo builder. Research is the main view; Scanner is its live feed. Over/Unders with live ESPN totals. No demo data, no invented prices.">
 <!-- Free security for a static GitHub Pages site: a Content-Security-
      Policy delivered as a meta tag (Pages cannot set response headers).
      It allows only this site's own code, and network calls only to
      the origins this page actually uses: ESPN scoreboards, the
-     Open-Meteo weather/geocoding APIs, and this GitHub Pages site
-     for its own feed JSON. No other scripts, no trackers, no data
-     sent anywhere. The inline script/style this single-file page
+     the Open-Meteo weather/geocoding APIs, this GitHub Pages site
+     for its own feed JSON, and — only when the visitor taps Ask
+     the Coach with their own Groq key — api.groq.com. No other
+     scripts, no trackers. The inline script/style this single-file page
      uses needs 'unsafe-inline' — there is no eval and no external
      script, so that is the honest minimum for this design. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https://site.api.espn.com https://api.open-meteo.com https://geocoding-api.open-meteo.com https://mickmov3s.github.io; img-src 'self' data: https://a.espncdn.com; font-src 'self'; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https://site.api.espn.com https://api.open-meteo.com https://geocoding-api.open-meteo.com https://mickmov3s.github.io https://api.groq.com; img-src 'self' data: https://a.espncdn.com; font-src 'self'; object-src 'none'; base-uri 'self'">
 <meta name="referrer" content="no-referrer">
 <title>Parlay Research Lab — Research</title>
+<link rel="preconnect" href="https://site.api.espn.com" crossorigin>
+<link rel="dns-prefetch" href="https://site.api.espn.com">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon.svg">
 <style>
-:root{--bg:#0b1e2d;--bg2:#102a3d;--card:#143349;--card2:#0f2a3c;--text:#eef6fa;--muted:#9db8c6;--line:#22465c;--green:#2fd08c;--amber:#f5b942;--red:#ff6b6b;--blue:#4da3ff;--accent:#2fd08c}
-*{box-sizing:border-box}
-html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:15px;line-height:1.45}
+/* ===== Parlay Research Lab v12 — UI redo (Pikkit-style, side menu) =====
+   Clean dark sporty cards, bold numbers, one green accent, big tap
+   targets. System fonts only, no external assets — fast on phone. */
+:root{
+  --bg:#0a0f14; --bg2:#0e151d; --card:#141e28; --card2:#101922; --card3:#1a2735;
+  --text:#f2f7fa; --muted:#93a7b8; --faint:#64798c; --line:#223242;
+  --green:#00c853; --green2:#00e676; --green-ink:#04150a;
+  --amber:#ffb300; --red:#ff5252; --blue:#40a9ff; --accent:#00c853;
+  --radius:16px; --radius-s:11px;
+  --shadow:0 6px 18px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  font-size:15px;line-height:1.45}
+body{background:
+  radial-gradient(900px 420px at 85% -120px,rgba(0,200,83,.14),transparent 60%),
+  radial-gradient(700px 380px at -10% 0,rgba(64,169,255,.10),transparent 55%),
+  var(--bg)}
 a{color:var(--blue)}
-button{font:inherit;cursor:pointer}
-.topbar{position:sticky;top:0;z-index:20;background:linear-gradient(180deg,#0b1e2d,#0e2436);border-bottom:1px solid var(--line);padding:10px 14px 8px}
-.topbar h1{margin:0;font-size:19px;letter-spacing:.2px}
-.topbar .sub{color:var(--muted);font-size:12px;margin-top:2px}
-.datebar{display:flex;gap:6px;align-items:center;margin-top:9px;flex-wrap:wrap}
-.chip{border:1px solid var(--line);background:var(--card2);color:var(--text);border-radius:999px;padding:6px 12px;font-size:13px}
-.chip.on{background:var(--accent);color:#06251a;border-color:var(--accent);font-weight:700}
-.chip.small{padding:4px 9px;font-size:12px}
-input[type=date]{background:var(--card2);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:6px 8px;font:inherit;font-size:13px}
-main{padding:12px 12px 92px;max-width:760px;margin:0 auto}
+button{font:inherit;cursor:pointer;color:inherit}
+b,strong{font-weight:700}
+
+/* ---------- top bar ---------- */
+.topbar{position:sticky;top:0;z-index:40;background:rgba(10,15,20,.92);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);padding:10px 14px 10px}
+.toprow{display:flex;align-items:center;gap:10px}
+.burger{flex:0 0 auto;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);
+  background:var(--card2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+.burger span{display:block;width:20px;height:2.5px;border-radius:2px;background:var(--text)}
+.burger:active{background:var(--card3)}
+.brand{min-width:0;flex:1}
+.topbar h1{margin:0;font-size:19px;font-weight:800;letter-spacing:.1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topbar h1 .dot{color:var(--green2)}
+.topbar .sub{color:var(--muted);font-size:11.5px;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.livepill{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;
+  letter-spacing:.6px;color:var(--green2);border:1px solid rgba(0,230,118,.45);
+  background:rgba(0,200,83,.12);border-radius:999px;padding:5px 10px}
+.livepill i{width:7px;height:7px;border-radius:50%;background:var(--green2);animation:pulse 1.6s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+.buildline{margin-top:6px}
+.buildline summary{list-style:none;cursor:pointer;color:var(--faint);font-size:11px}
+.buildline summary::-webkit-details-marker{display:none}
+.buildline summary::before{content:"▸ ";color:var(--green)}
+.buildline[open] summary::before{content:"▾ "}
+.buildline p{color:var(--muted);font-size:11.5px;margin:6px 0 2px}
+.datebar{display:flex;gap:7px;align-items:center;margin-top:10px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--card2);color:var(--text);
+  border-radius:999px;padding:9px 15px;font-size:13.5px;font-weight:600;min-height:40px}
+.chip:active{transform:scale(.97)}
+.chip.on{background:var(--green);color:var(--green-ink);border-color:var(--green);font-weight:800}
+.chip.small{padding:6px 11px;font-size:12px;min-height:34px}
+.chip.ghost{background:transparent}
+input[type=date]{background:var(--card2);color:var(--text);border:1px solid var(--line);
+  border-radius:999px;padding:8px 12px;font:inherit;font-size:13px;min-height:40px;color-scheme:dark}
+
+/* ---------- side menu drawer (replaces bottom nav) ---------- */
+.scrim{position:fixed;inset:0;background:rgba(2,6,10,.62);z-index:50;opacity:0;pointer-events:none;transition:opacity .22s}
+.scrim.open{opacity:1;pointer-events:auto}
+.sidenav{position:fixed;top:0;left:0;bottom:0;z-index:60;width:min(300px,84vw);
+  background:linear-gradient(180deg,#0d1620,#0a1119);border-right:1px solid var(--line);
+  transform:translateX(-105%);transition:transform .24s ease;display:flex;flex-direction:column;
+  padding:calc(14px + env(safe-area-inset-top)) 12px calc(14px + env(safe-area-inset-bottom));
+  box-shadow:var(--shadow)}
+.sidenav.open{transform:translateX(0)}
+.sidenav .menuhead{display:flex;align-items:center;justify-content:space-between;padding:2px 6px 12px}
+.sidenav .menuhead b{font-size:17px;font-weight:800}
+.sidenav .menuhead b .dot{color:var(--green2)}
+.menuclose{width:40px;height:40px;border-radius:11px;border:1px solid var(--line);background:var(--card2);font-size:17px}
+.sidenav button[data-view]{display:flex;align-items:center;gap:13px;width:100%;text-align:left;
+  background:none;border:0;border-radius:13px;padding:14px 12px;font-size:16px;font-weight:650;color:var(--muted)}
+.sidenav button[data-view] .ic{font-size:21px;width:28px;text-align:center;flex:0 0 auto}
+.sidenav button[data-view] .hint{display:block;font-size:11.5px;font-weight:500;color:var(--faint);margin-top:1px}
+.sidenav button[data-view]:active{background:var(--card3)}
+.sidenav button[data-view].on{background:rgba(0,200,83,.14);color:var(--text);
+  box-shadow:inset 3px 0 0 var(--green)}
+.sidenav button[data-view].on .hint{color:var(--muted)}
+.menufoot{margin-top:auto;color:var(--faint);font-size:11.5px;padding:12px 6px 0;border-top:1px solid var(--line)}
+
+/* ---------- layout / sections ---------- */
+main{padding:14px 13px calc(34px + env(safe-area-inset-bottom));max-width:760px;margin:0 auto}
 .view{display:none}
-.view.on{display:block}
-h2{font-size:17px;margin:18px 0 4px}
-h2 .tag{font-size:11px;color:var(--muted);font-weight:400}
-h3{font-size:14px;margin:14px 0 6px;color:#cfe3ee}
+.view.on{display:block;animation:fadein .18s ease}
+@keyframes fadein{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+h2{font-size:19px;font-weight:800;margin:24px 0 6px;letter-spacing:.1px;display:flex;flex-wrap:wrap;align-items:baseline;gap:7px}
+h2:first-child{margin-top:4px}
+h2 .tag{font-size:11.5px;color:var(--muted);font-weight:500}
+h3{font-size:15px;font-weight:750;margin:18px 0 7px;color:#d7e6f0}
 p{margin:6px 0}
 .muted{color:var(--muted);font-size:13px}
 .small{font-size:12px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin:9px 0}
-.card.live{border-color:#2a6b4d}
-.row{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
-.price{font-weight:800;font-size:16px;white-space:nowrap}
-.badge{display:inline-block;font-size:11px;font-weight:700;border-radius:999px;padding:2px 8px;margin-left:6px;vertical-align:middle}
-.b-green{background:#123f2e;color:var(--green)}
-.b-amber{background:#4a3510;color:var(--amber)}
-.b-red{background:#4a1d1d;color:var(--red)}
-.b-grey{background:#22384a;color:var(--muted)}
-.b-blue{background:#173a5e;color:var(--blue)}
-.btn{display:inline-block;border:0;border-radius:10px;padding:10px 14px;font-weight:700;background:var(--accent);color:#06251a}
-.btn.ghost{background:var(--card2);color:var(--text);border:1px solid var(--line)}
-.btn.big{width:100%;padding:14px;font-size:16px;margin:10px 0}
-.btn:disabled{opacity:.45}
-.feedbar{font-size:12px;color:var(--muted);background:var(--card2);border:1px solid var(--line);border-radius:9px;padding:8px 10px;margin:8px 0}
-.feedbar.warn{color:var(--amber);border-color:#6b4d12}
-.filters{display:flex;gap:6px;overflow-x:auto;padding:4px 0 8px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
-.filters::-webkit-scrollbar{display:none}
-.filters .chip{flex:0 0 auto}
-details{margin-top:8px}
-details summary{cursor:pointer;color:var(--blue);font-size:13px}
-/* v6: every long explainer is a small arrow, collapsed by default.
-   Native <details> keeps it working on phone with no JS. The
-   default marker is replaced with a plain ▸ / ▾ so the page never
-   shows a wall of text on load. */
-details.explainer{border:1px solid var(--line);border-radius:9px;padding:0;margin:9px 0;background:var(--card2)}
-details.explainer summary{list-style:none;color:var(--text);font-size:13px;font-weight:700;padding:9px 11px}
-details.explainer summary::-webkit-details-marker{display:none}
-details.explainer summary::before{content:"▸ ";color:var(--accent)}
-details.explainer[open ] summary::before{content:"▾ ";color:var(--accent)}
-details.explainer p{padding:0 11px 10px;margin:6px 0 0}
-details.explainer.card-more{margin-top:10px}
-.lean{font-weight:800}
-.lean.over{color:var(--green)} .lean.under{color:var(--amber)} .lean.pass{color:var(--muted)}
-.bottomnav{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#0a1a28;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:6px 4px calc(8px + env(safe-area-inset-bottom))}
-.bottomnav button{background:none;border:0;color:var(--muted);font-size:11px;padding:6px 4px;flex:1}
-.bottomnav button.on{color:var(--accent);font-weight:700}
-.bottomnav .ic{display:block;font-size:19px;line-height:1.1}
-.switchrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
-select,input[type=text],input[type=number]{background:var(--card2);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:8px;font:inherit;width:100%}
-label{display:block;font-size:13px;color:var(--muted);margin:8px 0 3px}
-.kv{display:flex;justify-content:space-between;gap:8px;font-size:13px;padding:3px 0}
-.kv span{min-width:0;overflow-wrap:anywhere}
-.kv b{font-weight:700;overflow-wrap:anywhere;text-align:right}
-.row{flex-wrap:wrap}
+hr{border:0;border-top:1px solid var(--line);margin:14px 0}
+
+/* ---------- cards & leg rows ---------- */
+.card{background:linear-gradient(180deg,var(--card),var(--card2));border:1px solid var(--line);
+  border-radius:var(--radius);padding:14px;margin:10px 0;box-shadow:var(--shadow);overflow-wrap:anywhere}
+.card.live{border-color:rgba(0,230,118,.5)}
+.row{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}
 .row>div{min-width:0}
-.card{overflow-wrap:anywhere}
-/* Stat presentation: clean cards + bars so a number reads at a glance.
-   Colour means something only: green = lean/Over, amber = Under,
-   grey = pass / no lean. A missing stat shows "not loaded", never a bar. */
-.statgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
-.statcard{background:var(--card2);border:1px solid var(--line);border-radius:9px;padding:8px 10px;min-width:0}
-.statcard .lab{font-size:11px;color:var(--muted)}
-.statcard .val{font-size:16px;font-weight:800;overflow-wrap:anywhere}
-.statcard .sub2{font-size:12px;color:var(--muted)}
-.bar{height:8px;background:#22384a;border-radius:99px;overflow:hidden;margin-top:6px}
-.barfill{height:100%;background:var(--green);border-radius:99px}
-.barfill.under{background:var(--amber)}
-.barfill.pass{background:var(--muted)}
-.gapbar{position:relative;height:8px;background:#22384a;border-radius:99px;margin-top:6px}
-.gapbar .mid{position:absolute;left:50%;top:0;bottom:0;width:2px;background:var(--muted)}
-.gapbar .fill{position:absolute;top:0;bottom:0;background:var(--green)}
-.gapbar .fill.neg{background:var(--amber)}
-.h2h{border-top:1px solid var(--line);margin-top:10px;padding-top:8px}
-.h2h h4{margin:2px 0 6px;font-size:13px;color:#cfe3ee}
+.price{font-weight:850;font-size:19px;white-space:nowrap;color:var(--green2);letter-spacing:.2px}
+.badge{display:inline-block;font-size:11px;font-weight:800;border-radius:999px;padding:2.5px 9px;margin-left:6px;vertical-align:middle}
+.b-green{background:rgba(0,200,83,.16);color:var(--green2)}
+.b-amber{background:rgba(255,179,0,.15);color:var(--amber)}
+.b-red{background:rgba(255,82,82,.15);color:var(--red)}
+.b-grey{background:var(--card3);color:var(--muted)}
+.b-blue{background:rgba(64,169,255,.15);color:var(--blue)}
+.lean{font-weight:800;font-size:15px}
+.lean.over{color:var(--green2)} .lean.under{color:var(--amber)} .lean.pass{color:var(--muted)}
 .take{font-weight:700}
 .flow-note{font-size:12px;color:var(--muted)}
-hr{border:0;border-top:1px solid var(--line);margin:12px 0}
-.tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
-.tile{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:10px}
-.tile .lab{font-size:11px;color:var(--muted)} .tile .val{font-size:19px;font-weight:800}
-textarea{width:100%;background:var(--card2);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:8px;font:inherit}
-.calgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:8px 0}
-.calcell{background:var(--card2);border:1px solid var(--line);border-radius:7px;padding:5px 2px;text-align:center;font-size:11px;min-height:44px}
-.calcell.pos{border-color:#2a6b4d;color:var(--green)} .calcell.neg{border-color:#6b2a2a;color:var(--red)}
-@media (max-width:380px){body{font-size:14px}.topbar h1{font-size:17px}}
+
+/* ---------- buttons / inputs ---------- */
+.btn{display:inline-block;border:0;border-radius:13px;padding:12px 18px;font-weight:800;
+  background:var(--green);color:var(--green-ink);min-height:46px}
+.btn:active{transform:scale(.98)}
+.btn.ghost{background:var(--card2);color:var(--text);border:1px solid var(--line)}
+.btn.big{width:100%;padding:16px;font-size:16.5px;margin:12px 0;border-radius:15px;
+  box-shadow:0 8px 22px rgba(0,200,83,.28)}
+.btn:disabled{opacity:.45}
+select,input[type=text],input[type=number]{background:var(--card2);color:var(--text);
+  border:1px solid var(--line);border-radius:12px;padding:12px;font:inherit;width:100%;min-height:46px;color-scheme:dark}
+textarea{width:100%;background:var(--card2);color:var(--text);border:1px solid var(--line);
+  border-radius:12px;padding:12px;font:inherit}
+label{display:block;font-size:13px;color:var(--muted);margin:10px 0 4px;font-weight:600}
+.switchrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}
+.filters{display:flex;gap:7px;overflow-x:auto;padding:5px 0 9px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.filters::-webkit-scrollbar{display:none}
+.filters .chip{flex:0 0 auto}
+
+/* ---------- feed status / staleness ---------- */
+.feedbar{font-size:12.5px;color:var(--muted);background:var(--card2);border:1px solid var(--line);
+  border-radius:12px;padding:10px 12px;margin:9px 0}
+.feedbar.warn{color:var(--amber);border-color:rgba(255,179,0,.45);background:rgba(255,179,0,.07)}
+
+/* ---------- explainers ---------- */
+details{margin-top:8px}
+details summary{cursor:pointer;color:var(--blue);font-size:13.5px;padding:6px 0}
+details.explainer{border:1px solid var(--line);border-radius:13px;padding:0;margin:10px 0;background:var(--card2)}
+details.explainer summary{list-style:none;color:var(--text);font-size:13.5px;font-weight:700;padding:12px 13px}
+details.explainer summary::-webkit-details-marker{display:none}
+details.explainer summary::before{content:"▸ ";color:var(--green2)}
+details.explainer[open] summary::before{content:"▾ "}
+details.explainer p{padding:0 13px 12px;margin:6px 0 0;color:var(--muted);font-size:13.5px}
+details.explainer.card-more{margin-top:10px}
+
+/* ---------- house rules banner (Builder) ---------- */
+.houserules{background:linear-gradient(135deg,rgba(0,200,83,.16),rgba(64,169,255,.08));
+  border:1px solid rgba(0,230,118,.4);border-radius:var(--radius);padding:13px 14px;margin:10px 0}
+.houserules b{font-size:14px;letter-spacing:.3px}
+.houserules ul{margin:8px 0 2px;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.houserules li{font-size:12px;font-weight:700;background:rgba(4,21,10,.45);border:1px solid rgba(0,230,118,.35);
+  border-radius:999px;padding:5px 10px}
+
+/* ---------- stats, tiles, calendar ---------- */
+.kv{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;padding:5px 0;border-bottom:1px dashed rgba(34,50,66,.7)}
+.kv:last-child{border-bottom:0}
+.kv span{min-width:0;overflow-wrap:anywhere;color:var(--muted)}
+.kv b{font-weight:750;overflow-wrap:anywhere;text-align:right}
+.statgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:9px 0}
+.statcard{background:var(--card2);border:1px solid var(--line);border-radius:13px;padding:11px 12px;min-width:0}
+.statcard .lab{font-size:11px;color:var(--muted);font-weight:650;letter-spacing:.3px;text-transform:uppercase}
+.statcard .val{font-size:18px;font-weight:850;overflow-wrap:anywhere}
+.statcard .sub2{font-size:12px;color:var(--muted)}
+.bar{height:9px;background:var(--card3);border-radius:99px;overflow:hidden;margin-top:7px}
+.barfill{height:100%;background:linear-gradient(90deg,var(--green),var(--green2));border-radius:99px}
+.barfill.under{background:var(--amber)}
+.barfill.pass{background:var(--faint)}
+.gapbar{position:relative;height:9px;background:var(--card3);border-radius:99px;margin-top:7px}
+.gapbar .mid{position:absolute;left:50%;top:0;bottom:0;width:2px;background:var(--muted)}
+.gapbar .fill{position:absolute;top:0;bottom:0;background:var(--green2)}
+.gapbar .fill.neg{background:var(--amber)}
+.h2h{border-top:1px solid var(--line);margin-top:11px;padding-top:9px}
+.h2h h4{margin:2px 0 6px;font-size:13px;color:#d7e6f0}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:9px 0}
+.tile{background:linear-gradient(180deg,var(--card),var(--card2));border:1px solid var(--line);
+  border-radius:var(--radius);padding:13px;box-shadow:var(--shadow)}
+.tile .lab{font-size:11px;color:var(--muted);font-weight:650;letter-spacing:.3px;text-transform:uppercase}
+.tile .val{font-size:23px;font-weight:850;letter-spacing:.2px}
+.calgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:9px 0}
+.calcell{background:var(--card2);border:1px solid var(--line);border-radius:9px;padding:6px 2px;
+  text-align:center;font-size:11px;min-height:48px}
+.calcell.pos{border-color:rgba(0,230,118,.55);color:var(--green2)}
+.calcell.neg{border-color:rgba(255,82,82,.5);color:var(--red)}
+
+/* ---------- skeleton loading ---------- */
+.skel{border:1px solid var(--line);border-radius:var(--radius);padding:14px;margin:10px 0;background:var(--card2)}
+.skel .ln{height:13px;border-radius:7px;margin:8px 0;
+  background:linear-gradient(90deg,var(--card3) 25%,#24384c 50%,var(--card3) 75%);
+  background-size:200% 100%;animation:shimmer 1.25s infinite}
+.skel .ln.w60{width:60%}.skel .ln.w40{width:40%}.skel .ln.w80{width:80%}
+@keyframes shimmer{from{background-position:200% 0}to{background-position:-200% 0}}
+.loadnote{color:var(--muted);font-size:13px;margin:4px 0 0}
+
+/* ---------- Coach / Edge Library / chat (restored) ---------- */
+.coach-grade{font-size:15px}
+.edgegrid{display:grid;grid-template-columns:1fr;gap:9px;margin:9px 0}
+@media (min-width:560px){.edgegrid{grid-template-columns:1fr 1fr}}
+.chatlog{display:flex;flex-direction:column;gap:8px;margin:10px 0;max-height:52vh;overflow-y:auto}
+.chatmsg{border-radius:14px;padding:10px 13px;font-size:14px;max-width:92%;overflow-wrap:anywhere;white-space:pre-wrap}
+.chatmsg.me{align-self:flex-end;background:rgba(0,200,83,.18);border:1px solid rgba(0,230,118,.4)}
+.chatmsg.ai{align-self:flex-start;background:var(--card2);border:1px solid var(--line)}
+
+@media (max-width:380px){body{font-size:14.5px}.topbar h1{font-size:17px}.price{font-size:17px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+#ouList .card,#scanLegs .card,#safeLegs .card{content-visibility:auto;contain-intrinsic-size:auto 160px}
 </style>
 </head>
 <body>
 <header class="topbar">
-  <h1>Parlay Research Lab</h1>
-  <div class="sub">Research-first. Plain dollars. $10 bet = 1 unit. No demo data — if a feed fails, this page says so.</div>
-  <div class="small muted">Site build 2026-12-11 v10 — PARITY PACK, GitHub site made to feel like the private lab: dashboard home with morning recap, P&amp;L/ROI tiles, profit calendar and open tickets; Live Sweat in Tickets (live ESPN scores + each open leg's running stat, refreshing about every 30 seconds, pace win chance, fair cash-out and hedge math on this device — “live stat not loaded” when a stat cannot load, never faked); slip import by pasting text with a confirm step before saving; Copy-to-Kalshi on combos; install-as-app prompt; and a public proof log read from proof.json when the GitHub Action has committed one, falling back to the on-device log labelled as such. Scan/totals feeds now refresh every 15 minutes in US game hours. Plus v9 PROOF-FIRST: every Safe Prop / Most Recommended / Expected Combo leg shown as recommended is recorded once in the Proof Log (Tickets tab) at pick time with its verified price and model %, graded only from real final scores/boxscores (otherwise “result not loaded”, never guessed), with record, ROI at $5 flat, CLV per $5, by-sport breakdown, and calibration buckets (model % vs actual hit %, warning under 30 graded picks). The proof log lives on this device only — a static site cannot grade picks server-side for other visitors. CLV now shows on every ticket (“closing price not loaded” when missing). Quarter Kelly is capped at 2% of bankroll everywhere, including flat-stake fallbacks. Plus v8 — LAST-MEETING SCORE on every Over/Under card: one visible line with the date, final score with full team names, total, and whether it went Over/Under today's posted total, plus the last 3 meetings and their Over/Under count vs today's total in the collapsed “More research” arrow (score objects unwrapped, 0-0 placeholders dropped, teams keyed by sport so scores are never swapped between opponents; if the last meeting did not load it says “Last meeting not loaded”, never a fake score). Plus v7 SAVE-PROGRESS: tab, date, filters, Simple Mode / dollars-units, stake, Combo Builder legs, confirmed players, Over/Under calculator, open explainers and scroll position are saved on this device and restored where you left off (stale legs from a past day / started games are removed and said plainly; Clear saved progress is in Settings). FanDuel prices are shown next to Kalshi/DraftKings only where ESPN actually lists a FanDuel price — otherwise “price not loaded — research only”, never invented. CLV in the Ticket Log now shows dollars per $5 leg. Plus v6: Over/Under calculator + clear rate + good-time verdict, collapsible explainers (tap ▸ to expand), ODDS AUDIT: player props show Kalshi cents only, never DraftKings odds; no verified price = research only, injury lists roster-verified (sport|id keying), any-book combo builder, top-20 Safe Props. If this line is missing, your browser is showing an old cached copy: in Brave, use the menu → Reload, or clear this site's data.</div>
+  <div class="toprow">
+    <button class="burger" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <div class="brand">
+      <h1>Parlay Research Lab<span class="dot">.</span></h1>
+      <div class="sub">Research-first · plain dollars · $10 = 1 unit · no invented prices</div>
+    </div>
+    <span class="livepill"><i></i>LIVE</span>
+  </div>
+  <details class="buildline"><summary>Site build 2026-12-12 v12 — UI REDO: Pikkit-style cards, side menu (no bottom bar), Lab Coach + Edge Library + Ask-the-Coach restored. Tap for full build notes.</summary>
+  <p>Site build 2026-12-12 v12 — UI REDO (Pikkit-style dark cards, side-menu drawer replacing the bottom nav, big tap targets, skeleton loading, house rules shown in Builder, every player shown as Name (Team)) plus RESTORED Lab Coach tab (combo grading, situational picks, Edge Library, Ask-the-Coach with your own free Groq key or copy-prompt — both dropped after v6, back now). Plus Site build 2026-12-11 v11 — SPEED: feeds and ESPN scoreboards load in parallel and each section renders as soon as its own data lands (Safe Props no longer wait on the big totals file or on 11 scoreboards loading one after another); on repeat visits the last loaded feed copy paints instantly with its real generated-at timestamp shown above while a fresh copy loads in the background and replaces it — cached prices are never shown as current, check the timestamp; Tail and proof load when needed instead of blocking first paint. Plus v10 PARITY PACK, GitHub site made to feel like the private lab: dashboard home with morning recap, P&amp;L/ROI tiles, profit calendar and open tickets; Live Sweat in Tickets (live ESPN scores + each open leg's running stat, refreshing about every 30 seconds, pace win chance, fair cash-out and hedge math on this device — “live stat not loaded” when a stat cannot load, never faked); slip import by pasting text with a confirm step before saving; Copy-to-Kalshi on combos; install-as-app prompt; and a public proof log read from proof.json when the GitHub Action has committed one, falling back to the on-device log labelled as such. Scan/totals feeds now refresh every 15 minutes in US game hours. Plus v9 PROOF-FIRST: every Safe Prop / Most Recommended / Expected Combo leg shown as recommended is recorded once in the Proof Log (Tickets tab) at pick time with its verified price and model %, graded only from real final scores/boxscores (otherwise “result not loaded”, never guessed), with record, ROI at $5 flat, CLV per $5, by-sport breakdown, and calibration buckets (model % vs actual hit %, warning under 30 graded picks). The proof log lives on this device only — a static site cannot grade picks server-side for other visitors. CLV now shows on every ticket (“closing price not loaded” when missing). Quarter Kelly is capped at 2% of bankroll everywhere, including flat-stake fallbacks. Plus v8 — LAST-MEETING SCORE on every Over/Under card: one visible line with the date, final score with full team names, total, and whether it went Over/Under today's posted total, plus the last 3 meetings and their Over/Under count vs today's total in the collapsed “More research” arrow (score objects unwrapped, 0-0 placeholders dropped, teams keyed by sport so scores are never swapped between opponents; if the last meeting did not load it says “Last meeting not loaded”, never a fake score). Plus v7 SAVE-PROGRESS: tab, date, filters, Simple Mode / dollars-units, stake, Combo Builder legs, confirmed players, Over/Under calculator, open explainers and scroll position are saved on this device and restored where you left off (stale legs from a past day / started games are removed and said plainly; Clear saved progress is in Settings). FanDuel prices are shown next to Kalshi/DraftKings only where ESPN actually lists a FanDuel price — otherwise “price not loaded — research only”, never invented. CLV in the Ticket Log now shows dollars per $5 leg. Plus v6: Over/Under calculator + clear rate + good-time verdict, collapsible explainers (tap ▸ to expand), ODDS AUDIT: player props show Kalshi cents only, never DraftKings odds; no verified price = research only, injury lists roster-verified (sport|id keying), any-book combo builder, top-20 Safe Props. If this line is missing, your browser is showing an old cached copy: in Brave, use the menu → Reload, or clear this site's data.</p></details>
   <div class="datebar" role="group" aria-label="Date">
     <button class="chip on" id="dToday" type="button">Today</button>
     <button class="chip" id="dTomorrow" type="button">Tomorrow</button>
@@ -146,13 +266,13 @@ textarea{width:100%;background:var(--card2);color:var(--text);border:1px solid v
     <details class="explainer"><summary>▸ How this page works — Research first</summary><p class="muted">Start here. Flow: <b>Research</b> (Safe Player Props first, then Over/Unders, then Most Recommended, Best Guesses, and the full Scanner) → <b>Build</b> → <b>Expected</b> → <b>Tickets</b> → <b>Tail</b>. Every leg below comes from a real feed or a real ESPN total. Nothing is invented to fill a gap. Leans are ranked by research only — never by who the favorite is.</p></details>
     <div class="feedbar" id="feedStatus">Loading feeds…</div>
     <h2>Home <span class="tag">— dashboard, like the private lab</span></h2>
-    <div id="homeDash"><p class="muted">Loading your dashboard…</p></div>
+    <div id="homeDash"><div class="skel" aria-hidden="true"><div class="ln w60"></div><div class="ln w80"></div><div class="ln w40"></div></div><p class="loadnote">Loading your dashboard…</p></div>
     <div id="installBox"></div>
 
     <!-- Safe Player Props — FIRST in Research, above Over/Unders -->
     <h2>Safe Player Props <span class="tag">— top 20 safest first, verified hit rate + verified any-book price only</span></h2>
     <details class="explainer"><summary>▸ Safe Player Props — what “safe” means</summary><p class="muted">Prices here are Kalshi cents only — e.g. “Kalshi 90¢” means 90¢ buys $1 if it hits. DraftKings does not list player props, so a player prop never shows DraftKings odds here; a “10+ points” line is the line, not odds, and no “+10” odds exist on this site. Only player props that are safe by the numbers go here: the top 20 safest — a verified price from any book (Kalshi, or DraftKings where ESPN lists one), the player found in ESPN roster / boxscores for his team, and a hit rate of 70% or more in BOTH the last 10 and the last 20 games (at least 5 games in the last 10, at least 10 in the last 20), sorted safest first. The pool is 20, not 10 — but the bar is not lowered to fill it: if fewer than 20 qualify, only those are shown and the page says so plainly. History loads from ESPN boxscores, so safe props appear here as each leg is verified — a leg is never shown here before its history loads. Everything else stays in the Scanner below. No prop here is guaranteed to hit — "safe" means the recent numbers are strong, not that it cannot lose.</p></details>
-    <div id="safeLegs"><p class="muted">Checking last-10 / last-20 history for each leg — safe props appear here once verified…</p></div>
+    <div id="safeLegs"><div class="skel" aria-hidden="true"><div class="ln w60"></div><div class="ln w80"></div><div class="ln w40"></div></div><p class="loadnote">Checking last-10 / last-20 history — safe props appear once verified…</p></div>
     <details id="notSafeBox"><summary id="notSafeSummary">Not safe yet (0)</summary><div id="notSafeList" class="muted">Checking history…</div></details>
 
     <!-- Over / Unders -->
@@ -161,7 +281,7 @@ textarea{width:100%;background:var(--card2);color:var(--text);border:1px solid v
     <div class="filters" id="ouFilters"></div>
     <div class="small muted" id="ouCounts"></div>
     <div class="feedbar" id="ouStatus">Loading totals…</div>
-    <div id="ouList"></div>
+    <div id="ouList"><div class="skel" aria-hidden="true"><div class="ln w60"></div><div class="ln w80"></div><div class="ln w40"></div></div></div>
 
     <!-- v6: Over/Under calculator ("the equator"). Picks a game from
          the live list above, lets you type ANY total, and grades
@@ -183,13 +303,13 @@ textarea{width:100%;background:var(--card2);color:var(--text);border:1px solid v
     <!-- Most Recommended Over / Unders (DraftKings data) -->
     <h2>Most Recommended Over / Unders <span class="tag">— DraftKings odds, ranked by gap</span></h2>
     <details class="explainer"><summary>▸ Most Recommended — how it is ranked</summary><p class="muted">Ranked by the gap between the projection and the DraftKings total — biggest gap first. Shows the DraftKings Over and Under prices, and how many games went Over and Under in the last 10 and last 20. If DraftKings odds are not loaded for a game, it says so plainly — no invented odds, no invented recommendation.</p></details>
-    <div id="recList"><p class="muted">Loading most recommended…</p></div>
+    <div id="recList"><div class="skel" aria-hidden="true"><div class="ln w60"></div><div class="ln w80"></div><div class="ln w40"></div></div></div>
 
 
     <!-- Best guesses: data-ranked, never favorites -->
     <h2>Best Guesses Tonight <span class="tag">— ranked by the data, not by favorites</span></h2>
     <p class="muted">The strongest leans on the board, ranked by projection gap and hit rate. Each one shows why — tap nothing, the numbers are on the card.</p>
-    <div id="bestList"><p class="muted">Loading best guesses…</p></div>
+    <div id="bestList"><div class="skel" aria-hidden="true"><div class="ln w60"></div><div class="ln w80"></div><div class="ln w40"></div></div></div>
     <p class="small muted">No push notifications on a static site — check back at 6:00 PM Denver for lineup locks, and tap Refresh to re-check prices and lineups.</p>
 
 
@@ -197,7 +317,7 @@ textarea{width:100%;background:var(--card2);color:var(--text);border:1px solid v
     <h2>Scanner — All Player Props <span class="tag">— live feed, inside Research; safe props are at the top of this page</span></h2>
     <details class="explainer"><summary>▸ Scanner — what is in here</summary><p class="muted">Every priced leg from the GitHub scan feed (Kalshi prices, plus DraftKings game-total prices where ESPN lists them), including the ones that did not qualify as safe. Safe props are shown first at the top of this page; the rest live here. Model % is shown only where the feed actually carries it — this feed does not, so no model % is shown here rather than an invented one.</p></details>
     <div class="feedbar" id="scanStatus">Loading scan feed…</div>
-    <div id="scanLegs"></div>
+    <div id="scanLegs"><div class="skel" aria-hidden="true"><div class="ln w60"></div><div class="ln w80"></div><div class="ln w40"></div></div></div>
     <h3 id="slateHeading">Today's slate</h3>
     <div id="slateList" class="muted">Loading slate…</div>
 
@@ -209,6 +329,14 @@ textarea{width:100%;background:var(--card2);color:var(--text);border:1px solid v
   <!-- ============ BUILD ============ -->
   <section class="view" id="view-build">
     <h2>Combo Builder</h2>
+    <div class="houserules"><b>🏠 HOUSE RULES — SAFE BUILDS</b>
+      <ul>
+        <li>5–6 legs max</li><li>Props before over/unders</li><li>No 20+ NBA tiers</li>
+        <li>No same-game stacks</li><li>No UFC on safe</li><li>No blowout games</li>
+        <li>Role-player floors &gt; star names</li><li>Cut ~97¢ passengers</li>
+      </ul>
+      <div class="small muted" style="margin-top:7px">Screenshot Kalshi's actual combo price before placing anything. No combo is safe — keep it small.</div>
+    </div>
     <details class="explainer"><summary>▸ Combo Builder — formula and rules</summary><p class="muted">Research first, any book. Legs are picked by the lab's own research — last-10/20 hit rate, projection, gap, lean — not by which book lists them. A leg is buildable if ANY book has a verified price for it: Kalshi for player props, DraftKings (via ESPN) for game totals. If no book has a price yet, the leg stays visible as research only — price not loaded yet, check again closer to game time — it is never hidden just because Kalshi has no price. Formula: NFL + NBA + NHL when available, easy low lines only, no blowouts. NBA lowest points only, NFL passing completions, NHL a frequent scorer to 1+ point. No assists/rebounds legs in a combo.</p></details>
     <details class="explainer"><summary>▸ Kalshi Combos — how they pay</summary><p><b>Kalshi Combos pay $1 if every leg hits and $0 if any leg misses. A filled Combo cannot be cancelled.</b> DraftKings parlays pay out by their American odds instead. Legs on different books cannot be placed as one ticket — a mixed combo is shown as one ticket per book below. Check the actual price on the book you are placing it with before you place it. No combo is safe — keep it small.</p></details>
     <div class="switchrow"><span>Stake</span><span><button class="chip on" id="stake5" type="button">$5</button> <button class="chip" id="stake10" type="button">$10</button></span></div>
@@ -273,13 +401,42 @@ textarea{width:100%;background:var(--card2);color:var(--text);border:1px solid v
     <div id="ticketList"></div>
   </section>
 
+<!-- Lab Coach view — restored from v6. Paste inside <main> in v10,
+     after </section> of #view-tickets and before the TAIL section
+     (v6 order: Tickets, Coach, Tail). No inline event handlers;
+     coach.js wires every control with addEventListener.
+     The groqKey input carries an inline style because v10's CSS
+     styles input[type=text]/[type=number] but not [type=password]
+     (style-src 'unsafe-inline' allows it); drop the style attr if
+     you add input[type=password] to that CSS rule instead. -->
+  <section class="view" id="view-coach">
+    <h2>Lab Coach <span class="tag">— grades your combo, ranks situational picks, never favorites</span></h2>
+    <p class="muted">The Coach grades the legs you have added in Build (or tonight's auto-pick if you have added none) against the house rules: 5–6 legs max on a safe build, no 20+ point NBA tiers, no same-game stacks, no UFC on a safe build, player props ahead of over/unders, and every player's team shown next to their name. It compares the price's break-even % against the legs' real hit rates and flags passenger legs, injury risk, fatigue, home/away splits, small samples, and regression risk. Nothing here is invented — a check that cannot run on loaded data says so.</p>
+    <button class="btn big" id="coachGradeBtn" type="button">Grade my combo</button>
+    <div id="coachOut"><p class="muted">Add legs in Build, then grade them here — or tap Grade with nothing added and the Coach grades tonight's research auto-pick.</p></div>
+    <h3>Coach's picks — by situation, not by favorite</h3>
+    <p class="muted">Ranked on home/away form, fatigue, injury news, price discipline, and sample size. Player props rank ahead of over/unders; totals only fill slots props cannot. One pick per game.</p>
+    <div id="coachPicks"><p class="muted">Picks appear once leg history loads.</p></div>
+    <h3>Ask the Coach</h3>
+    <p class="muted">Optional chat that answers only from this page's loaded snapshot and the house rules. Bring your own free Groq API key — it is saved on this device only and sent only to Groq. No key? Use Copy AI prompt and paste it into any AI chat instead.</p>
+    <label for="groqKey">Groq API key (saved on this device only)</label>
+    <input type="password" id="groqKey" placeholder="gsk_…" autocomplete="off" style="background:var(--card2);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:8px;font:inherit;width:100%">
+    <label for="coachQ">Your question</label>
+    <input type="text" id="coachQ" placeholder="e.g. What do I cut from this combo?">
+    <div style="margin-top:10px"><button class="btn" id="coachAskBtn" type="button">Ask</button>
+    <button class="btn ghost" id="coachCopyBtn" type="button">Copy AI prompt</button></div>
+    <div id="coachChatOut" style="margin-top:10px"></div>
+    <h3>Edge Library <span class="tag">— 9 principles from the betting books, in plain English</span></h3>
+    <div id="edgeLibrary"></div>
+  </section>
+
   <!-- ============ TAIL ============ -->
   <section class="view" id="view-tail">
     <h2>Who to Follow <span class="tag">— Tail</span></h2>
     <details class="explainer"><summary>▸ Who to Follow — tail feed warning</summary><p class="muted">From the daily tail feed. Past results do not guarantee future results; lines move before you can copy top sellers.</p></details>
     <div class="filters" id="tailFilters"></div>
     <div class="feedbar" id="tailStatus">Loading tail feed…</div>
-    <div id="tailList"></div>
+    <div id="tailList"><div class="skel" aria-hidden="true"><div class="ln w60"></div><div class="ln w80"></div><div class="ln w40"></div></div></div>
   </section>
 
   <section>
@@ -289,16 +446,21 @@ textarea{width:100%;background:var(--card2);color:var(--text);border:1px solid v
     <span class="small muted">This lab saves where you were on this device only — tab, date, filters, toggles, Combo Builder legs, confirmed players, calculator and scroll position — and restores it when you reopen. Stale legs from a past day or a game that already started are removed, not shown as live. Clearing saved progress does <b>not</b> delete your Ticket Log.</span>
     <div style="margin-top:10px"><button class="btn" id="clearProgress" type="button">Clear / Reset saved progress</button></div>
     <div class="small muted" id="saveStatus" style="margin-top:8px"></div></div>
-<details class="explainer"><summary>▸ Settings — dollars, Simple Mode, privacy</summary><p class="muted">Dollars are the default. 1 unit = $10. Simple Mode hides RFQ, CLV, no-vig and Net Edge and shows leg, plain-words research, live price, and Add to combo.</p><p class="muted">This site is research, not a bet. It never places a bet for you. Check injuries and lineups first — a DNP leg settles at fair price, it does not cancel the combo.</p><p class="muted">Install as an app: on your phone, open this site, tap Share / menu, then “Add to Home Screen”.</p><p class="muted"><b>Privacy:</b> this site collects nothing, has no trackers, and sends no data anywhere. Your Ticket Log and confirmed players stay on this device only. It loads data only from ESPN scoreboards, Open-Meteo weather, and this site's own feed files.</p></details>
+<details class="explainer"><summary>▸ Settings — dollars, Simple Mode, privacy</summary><p class="muted">Dollars are the default. 1 unit = $10. Simple Mode hides RFQ, CLV, no-vig and Net Edge and shows leg, plain-words research, live price, and Add to combo.</p><p class="muted">This site is research, not a bet. It never places a bet for you. Check injuries and lineups first — a DNP leg settles at fair price, it does not cancel the combo.</p><p class="muted">Install as an app: on your phone, open this site, tap Share / menu, then “Add to Home Screen”.</p><p class="muted"><b>Privacy:</b> this site collects nothing, has no trackers, and sends no data anywhere. Your Ticket Log and confirmed players stay on this device only. It loads data only from ESPN scoreboards, Open-Meteo weather, and this site's own feed files. One exception: if you tap Ask the Coach, your question and a snapshot of tonight's data go to Groq using your own free key (saved only in this browser) — nothing is sent unless you tap Ask.</p></details>
   </section>
 </main>
 
-<nav class="bottomnav" aria-label="Main navigation">
-  <button type="button" class="on" data-view="research"><span class="ic">🔍</span>Research</button>
-  <button type="button" data-view="build"><span class="ic">🧱</span>Build</button>
-  <button type="button" data-view="expected"><span class="ic">⭐</span>Expected</button>
-  <button type="button" data-view="tickets"><span class="ic">🎟️</span>Tickets</button>
-  <button type="button" data-view="tail"><span class="ic">👥</span>Tail</button>
+<div class="scrim" id="menuScrim"></div>
+<nav class="sidenav" id="sideMenu" aria-label="Main menu">
+  <div class="menuhead"><b>Parlay Lab<span class="dot">.</span></b>
+    <button class="menuclose" id="menuClose" type="button" aria-label="Close menu">✕</button></div>
+  <button type="button" class="on" data-view="research"><span class="ic">🔍</span><span>Research<span class="hint">Dashboard · Safe Props · Over/Unders</span></span></button>
+  <button type="button" data-view="build"><span class="ic">🧱</span><span>Build<span class="hint">Combo Builder · house rules</span></span></button>
+  <button type="button" data-view="coach"><span class="ic">🧠</span><span>Coach<span class="hint">Grade my combo · Edge Library · Ask</span></span></button>
+  <button type="button" data-view="expected"><span class="ic">⭐</span><span>Expected<span class="hint">Confirmed players only</span></span></button>
+  <button type="button" data-view="tickets"><span class="ic">🎟️</span><span>Tickets<span class="hint">Live Sweat · Ticket Log · Proof</span></span></button>
+  <button type="button" data-view="tail"><span class="ic">👥</span><span>Tail<span class="hint">Who to follow</span></span></button>
+  <div class="menufoot">Research, not a bet. This site never places a bet for you. Check injuries and lineups first — a DNP leg settles at fair price, it does not cancel the combo.</div>
 </nav>
 
 <script>
@@ -534,9 +696,17 @@ function ageText(iso){
   if(mins<60) return mins+" min ago";
   return Math.floor(mins/60)+"h "+(mins%60)+"m ago";
 }
-async function fetchJSON(rel){
-  const r = await fetch(rel, {cache:"no-store"});
+async function fetchJSON(rel, fresh){
+  // v11: the service worker serves the last loaded feed copy
+  // instantly (marked x-prl-cached) and refreshes in the background,
+  // posting "prl-feed-updated" when the fresh copy differs; the
+  // page then refetches with fresh=true. The generated-at
+  // timestamp shown in the feed bar is always the real one for
+  // the copy on screen — cached prices are never labelled current.
+  const r = await fetch(fresh? rel+"?prl_fresh="+Date.now() : rel);
   if(!r.ok) throw new Error(rel+" returned "+r.status);
+  if(!state.feedFromCache) state.feedFromCache = {};
+  state.feedFromCache[rel] = r.headers.get("x-prl-cached")==="1";
   return r.json();
 }
 /* fetch with a hard timeout — ESPN roster/schedule fetches used to
@@ -552,14 +722,15 @@ async function fetchWithTimeout(url, ms){
   } finally { clearTimeout(t); }
 }
 function coachKey(sportPath, teamId){ return (sportPath||"")+"|"+String(teamId||""); }
-function feedLine(label, iso){
+function feedLine(label, iso, rel){
   // Michael's rule (Dec 9): base the site on the GitHub files we already
   // have — show the timestamp plainly, but NEVER hide the data or block
   // a section just because a feed is over 60 minutes old. The timestamp
   // is information, not a reason to show an empty page.
   const age = ageText(iso);
   const old = iso && (Date.now()-new Date(iso).getTime()) > 60*60000;
-  return {text: label+": generated "+(iso? new Date(iso).toLocaleString("en-US",{timeZone:TZ}) : "unknown")+" ("+age+")"+(old?" — from the GitHub files already uploaded; live ESPN research on this page is loaded fresh.":""), old:false};
+  const cached = rel && state.feedFromCache && state.feedFromCache[rel];
+  return {text: label+": generated "+(iso? new Date(iso).toLocaleString("en-US",{timeZone:TZ}) : "unknown")+" ("+age+")"+(cached?" — showing the last loaded copy while a fresh one loads; prices update in a moment, check this timestamp before placing.":"")+(old?" — from the GitHub files already uploaded; live ESPN research on this page is loaded fresh.":""), old:false};
 }
 function setFeedBar(el, line){
   el.textContent = line.text; el.classList.toggle("warn", !!line.old);
@@ -649,11 +820,11 @@ function applySettingsUI(){
   if(dm) dm.classList.toggle("on", state.dateMode==="tomorrow");
 }
 function showView(view, opts){
-  const valid = ["research","build","expected","tickets","tail"];
+  const valid = ["research","build","coach","expected","tickets","tail"];
   if(!valid.includes(view)) view = "research";
   scrollByView[currentView()] = Math.round(window.scrollY||0);
   state.view = view;
-  document.querySelectorAll(".bottomnav button").forEach(x=>x.classList.toggle("on", x.dataset.view===view));
+  document.querySelectorAll(".sidenav button[data-view]").forEach(x=>x.classList.toggle("on", x.dataset.view===view));
   document.querySelectorAll("main .view").forEach(v=>v.classList.toggle("on", v.id==="view-"+view));
   if(opts && opts.restoreScroll){
     const y = Number(scrollByView[view])||0;
@@ -770,9 +941,18 @@ function resetProgress(){
 }
 
 /* ---------- navigation ---------- */
-document.querySelectorAll(".bottomnav button").forEach(b=>{
-  b.addEventListener("click", ()=>{ showView(b.dataset.view); saveProgress(); if(b.dataset.view==="tickets") renderLiveSweat(); });
+document.querySelectorAll(".sidenav button[data-view]").forEach(b=>{
+  b.addEventListener("click", ()=>{ showView(b.dataset.view); saveProgress(); closeMenu(); if(b.dataset.view==="tickets") renderLiveSweat(); if(b.dataset.view==="tail") ensureTail(); if(b.dataset.view==="coach" && typeof coachRender==="function") coachRender(); });
 });
+/* v12 side menu drawer (replaces bottom nav) */
+function openMenu(){ const m=$("#sideMenu"), sc=$("#menuScrim"); if(m) m.classList.add("open"); if(sc) sc.classList.add("open"); const b=$("#menuBtn"); if(b) b.setAttribute("aria-expanded","true"); }
+function closeMenu(){ const m=$("#sideMenu"), sc=$("#menuScrim"); if(m) m.classList.remove("open"); if(sc) sc.classList.remove("open"); const b=$("#menuBtn"); if(b) b.setAttribute("aria-expanded","false"); }
+(function(){
+  const b=$("#menuBtn"); if(b) b.addEventListener("click", openMenu);
+  const c=$("#menuClose"); if(c) c.addEventListener("click", closeMenu);
+  const sc=$("#menuScrim"); if(sc) sc.addEventListener("click", closeMenu);
+  document.addEventListener("keydown", e=>{ if(e.key==="Escape") closeMenu(); });
+})();
 
 /* ---------- date picker ---------- */
 function setDate(yyyymmdd, label, mode){
@@ -804,20 +984,58 @@ $("#dCustom").addEventListener("change", e=>{ const v=e.target.value.replaceAll(
 $("#dRefresh").addEventListener("click", ()=>loadAll());
 
 /* ---------- repo feeds ---------- */
-async function loadFeeds(){
-  try{ state.scan = await fetchJSON("scan.json"); }
+/* v11 SPEED: scan / totals / tail used to load one after another
+   (scan, then tail, then the ~600 KB totals) and NOTHING rendered
+   until all three finished — Safe Props waited on totals it never
+   uses. Now each feed renders its own sections the moment it
+   lands, all fetches run in parallel, and Tail (only used by the
+   Tail tab) loads on first open / idle instead of blocking paint. */
+async function loadScanFeed(fresh){
+  try{ state.scan = await fetchJSON("scan.json", fresh); }
   catch(e){ state.scan = null; $("#scanStatus").textContent = "Scan feed could not be loaded: "+e.message+". No legs are shown rather than invented ones."; $("#scanStatus").classList.add("warn"); }
-  try{ state.tail = await fetchJSON("tail.json"); }
-  catch(e){ state.tail = null; $("#tailStatus").textContent = "Tail feed could not be loaded: "+e.message+"."; $("#tailStatus").classList.add("warn"); }
-  try{ state.totals = await fetchJSON("totals.json"); }
-  catch(e){ state.totals = null; }
   if(state.scan){
-    const line = feedLine("Scan feed", state.scan.generated_at_utc);
+    const line = feedLine("Scan feed", state.scan.generated_at_utc, "scan.json");
     setFeedBar($("#feedStatus"), line);
     setFeedBar($("#scanStatus"), line);
   }
-  if(state.tail) setFeedBar($("#tailStatus"), feedLine("Tail feed", state.tail.generated_at_utc));
-  renderScan(); renderSafeLegs(); renderTail(); renderBuilder(); renderExpected(); pruneStaleLegs();
+  renderScan(); renderSafeLegs(); renderBuilder(); renderExpected(); pruneStaleLegs();
+}
+async function loadTotalsFeed(fresh){
+  try{ state.totals = await fetchJSON("totals.json", fresh); }
+  catch(e){ state.totals = null; }
+  // If live ESPN already landed, re-render Over/Unders now that the
+  // feed last-10 / H2H / DK prices can attach; if ESPN is still in
+  // flight, loadLiveTotals renders when it lands (totals attach then).
+  if(state.live){ renderOverUnders(); renderSlate(); restoreOuCalc(); }
+  renderBuilder(); renderExpected(); pruneStaleLegs();
+}
+let tailLoadPromise = null;
+function ensureTail(fresh){
+  if(state.tail && !fresh) return Promise.resolve();
+  if(tailLoadPromise && !fresh) return tailLoadPromise;
+  tailLoadPromise = (async ()=>{
+    try{ state.tail = await fetchJSON("tail.json", fresh); }
+    catch(e){ state.tail = null; $("#tailStatus").textContent = "Tail feed could not be loaded: "+e.message+"."; $("#tailStatus").classList.add("warn"); }
+    if(state.tail) setFeedBar($("#tailStatus"), feedLine("Tail feed", state.tail.generated_at_utc, "tail.json"));
+    renderTail();
+  })();
+  return tailLoadPromise;
+}
+async function loadFeeds(){
+  await Promise.allSettled([loadScanFeed(), loadTotalsFeed()]);
+}
+/* v11: service worker refreshed a feed in the background and the
+   fresh copy differs — pull it (fresh= bypasses the SW cache) and
+   re-render only that feed's sections. */
+if("serviceWorker" in navigator){
+  navigator.serviceWorker.addEventListener("message", e=>{
+    const d = e.data || {};
+    if(d.type !== "prl-feed-updated") return;
+    if(d.file === "scan.json") loadScanFeed(true);
+    else if(d.file === "totals.json") loadTotalsFeed(true);
+    else if(d.file === "tail.json"){ tailLoadPromise = null; ensureTail(true); }
+    else if(d.file === "proof.json") loadProofFeed(true);
+  });
 }
 
 /* ---------- live ESPN totals (browser) ---------- */
@@ -876,18 +1094,27 @@ function parseEspnEvent(ev, league, sportPath){
 }
 async function loadLiveTotals(){
   const seq = state.loadSeq;
-  const games=[]; const errs=[];
-  for(const league of LEAGUES){
-    if(!ESPN_URLS[league]) continue; // Tennis / Golf / Table Tennis are handled in loadExtraSports
-    try{
-      const r = await fetch(ESPN_URLS[league]+"?dates="+state.date);
-      if(!r.ok) throw new Error("HTTP "+r.status);
-      const data = await r.json();
-      for(const ev of data.events||[]){ const g=parseEspnEvent(ev, league, SPORT_PATH[league]||("soccer/"+league)); if(g) games.push(g); }
-    }catch(e){ errs.push(league+": "+e.message); }
-  }
+  // v11 SPEED: 11 ESPN scoreboards used to load one after another
+  // (plus tennis/golf after them) — on a phone that was the slowest
+  // part of first paint. All run in parallel now, each with a hard
+  // timeout so one hung league cannot stall the rest; league order
+  // in the combined list is preserved.
+  const leagues = LEAGUES.filter(l=>ESPN_URLS[l]); // Tennis/Golf/Table Tennis: loadExtraSports
+  const [results] = await Promise.all([
+    Promise.all(leagues.map(async league=>{
+      try{
+        const r = await fetchWithTimeout(ESPN_URLS[league]+"?dates="+state.date, 12000);
+        const data = await r.json();
+        const games = [];
+        for(const ev of data.events||[]){ const g=parseEspnEvent(ev, league, SPORT_PATH[league]||("soccer/"+league)); if(g) games.push(g); }
+        return {games, err:null};
+      }catch(e){ return {games:[], err:league+": "+e.message}; }
+    })),
+    loadExtraSports()
+  ]);
+  const games = [], errs = [];
+  for(const r of results){ games.push(...r.games); if(r.err) errs.push(r.err); }
   state.live = games; state.liveError = errs.length? errs.join("; ") : null;
-  await loadExtraSports();
   if(seq !== state.loadSeq) return; // a newer date was picked mid-fetch
   renderOverUnders(); pruneStaleLegs(); restoreOuCalc();
   // Dec 10: refresh just the slate now that live games for the
@@ -902,11 +1129,13 @@ async function loadLiveTotals(){
    leaderboard, no total at all. Table Tennis: no ESPN endpoint (404),
    so nothing is fetched and the section says so plainly. */
 async function loadExtraSports(){
-  const extra=[]; const errs=[];
-  for(const [label, url] of Object.entries(TENNIS_URLS)){
-    try{
-      const r = await fetch(url); if(!r.ok) throw new Error("HTTP "+r.status);
-      const data = await r.json();
+  // v11: ATP + WTA + golf fetched in parallel (was sequential).
+  const [tennisResults, golfResult] = await Promise.all([
+    Promise.all(Object.entries(TENNIS_URLS).map(async ([label, url])=>{
+      const extra=[]; const errs=[];
+      try{
+        const r = await fetchWithTimeout(url, 12000);
+        const data = await r.json();
       for(const ev of data.events||[]){
         for(const grp of ev.groupings||[]){
           for(const comp of grp.competitions||[]){
@@ -936,11 +1165,14 @@ async function loadExtraSports(){
           }
         }
       }
-    }catch(e){ errs.push(label+": "+e.message); }
-  }
-  try{
-    const r = await fetch(GOLF_URL); if(!r.ok) throw new Error("HTTP "+r.status);
-    const data = await r.json();
+      }catch(e){ errs.push(label+": "+e.message); }
+      return {extra, errs};
+    })),
+    (async ()=>{
+      const extra=[]; const errs=[];
+      try{
+        const r = await fetchWithTimeout(GOLF_URL, 12000);
+        const data = await r.json();
     for(const ev of data.events||[]){
       const leaders = ((ev.competitions&&ev.competitions[0]&&ev.competitions[0].competitors)||[])
         .slice(0,5).map(c=>({name:(c.athlete&&c.athlete.displayName)||"", score: typeof c.score==="string"? c.score : (c.score!=null? String(c.score):"")}));
@@ -950,7 +1182,13 @@ async function loadExtraSports(){
         clock:"", period:null, total:null, leaders, buildable:false, last10:null,
         last10_note:"Golf has no over/under total — tournament leaderboard only, no lean, pass."});
     }
-  }catch(e){ errs.push("Golf: "+e.message); }
+      }catch(e){ errs.push("Golf: "+e.message); }
+      return {extra, errs};
+    })()
+  ]);
+  const extra=[], errs=[];
+  for(const r of tennisResults){ extra.push(...r.extra); errs.push(...r.errs); }
+  extra.push(...golfResult.extra); errs.push(...golfResult.errs);
   state.extra = extra; state.extraError = errs.length? errs.join("; ") : null;
 }
 function totalsForDate(){
@@ -1746,7 +1984,13 @@ async function loadMissingCoaches(list){
 /* Last-10, loaded automatically on render for any game that does not
    already carry it from totals.json. No tap needed. Cached per team. */
 async function loadMissingLast10(list){
-  for(const g of list||[]){
+  // v11: 6 concurrent workers (was one game at a time); team
+  // history is cached per team, so shared teams fetch once.
+  const queue = (list||[]).slice();
+  let qi = 0;
+  async function worker(){
+    while(qi < queue.length){
+      const g = queue[qi++];
     if(g.last10 || !g.total || !g.sport_path || !g.home_id || !g.away_id) continue;
     if(g.sport_path.startsWith("soccer/")) continue;
     const slot = document.querySelector(`[data-last10="${CSS.escape(String(g.id))}"]`);
@@ -1775,7 +2019,9 @@ async function loadMissingLast10(list){
       // only if this game is still on screen — simplest safe refresh:
       if(slot) slot.outerHTML = last10Block(g);
     }catch(e){ if(slot) slot.textContent = "ESPN team history could not be loaded ("+e.message+") — no lean, pass."; }
+    }
   }
+  await Promise.all([worker(),worker(),worker(),worker(),worker(),worker()]);
 }
 /* Head-to-head, computed in the browser when the feed did not
    carry it (or carried only legacy pre-v8 meetings whose score
@@ -2194,7 +2440,7 @@ async function playerHistory(leg, game){
       const s = sums[i];
       if(!s || !s.raw) continue;
       const v = extractPlayerStat(s.raw, who.id, sk.match, sk.derived);
-      if(v!=null) vals.push({date: sched[i].date, value:v});
+      if(v!=null) vals.push({date: sched[i].date, value:v, at_home: sched[i].at_home});
       if(vals.length>=20) break;
     }
     out.values = vals;
@@ -2247,7 +2493,7 @@ async function loadPlayerHistory(legs, games){
     leg._hitCount = h20; leg._hitN = v20.length;
     leg._hitCount10 = h10; leg._hitN10 = v10.length;
     leg._historyError = null;
-    leg._history = {h10, n10:v10.length, h20, n20:v20.length, avg, values:h.values.map(x=>x.value), statLabel:h.statLabel, disappoints};
+    leg._history = {h10, n10:v10.length, h20, n20:v20.length, avg, values:h.values.map(x=>x.value), dates:h.values.map(x=>x.date), venues:h.values.map(x=>x.at_home), statLabel:h.statLabel, disappoints};
     renderSafeLegs(); try{ renderBuilder(); }catch(e){}
   }
 }
@@ -2373,7 +2619,7 @@ function renderSafeLegs(){
   if(ns) ns.textContent = "Not safe yet ("+notSafe.length+")";
   const nl = $("#notSafeList");
   if(nl) nl.innerHTML = notSafe.length
-    ? notSafe.map(j=>`<div class="kv"><span>${esc(j.leg.player)} — ${esc(j.leg.line_label||"")}</span><b>${esc(j.reason)}</b></div>`).join("")
+    ? notSafe.map(j=>`<div class="kv"><span>${esc(playerLabel(j.leg))} — ${esc(j.leg.line_label||"")}</span><b>${esc(j.reason)}</b></div>`).join("")
     : "Every priced leg qualified as safe.";
   if(!safe.length){
     box.innerHTML = pending
@@ -2390,7 +2636,7 @@ function renderSafeLegs(){
   box.innerHTML = "<p class='muted'>"+esc(poolNote)+"</p>" + safe.map(({leg:l})=>{
     const h = l._history;
     const worst = Math.min(l._hitRate10, l._hitRate20);
-    return `<div class="card"><div class="row"><div><b>✓ Safe — ${esc(l.player)}</b> — ${esc(l.line_label||"")}<br>
+    return `<div class="card"><div class="row"><div><b>✓ Safe — ${esc(playerLabel(l))}</b> — ${esc(l.line_label||"")}<br>
     <span class="muted small">${esc(l.game||"")} · ${esc(l.league||"")}</span></div>
     <div style="text-align:right"><span class="price">${esc(priceText(l))}</span><br>
     <span class="muted small">${esc(priceSubLabel(l))}</span></div></div>
@@ -2414,7 +2660,7 @@ function renderScan(){
   else if(!legs.length){ $("#scanLegs").innerHTML="<p class='muted'>No priced legs for the scanned date. The feed is empty on purpose — no legs or prices are made up.</p>"; }
   else{
     $("#scanLegs").innerHTML = legs.map(l=>`
-      <div class="card"><div class="row"><div><b>${esc(l.player)}</b> — ${esc(l.line_label||"")}<br>
+      <div class="card"><div class="row"><div><b>${esc(playerLabel(l))}</b> — ${esc(l.line_label||"")}<br>
       <span class="muted small">${esc(l.game||"")} · ${esc(l.league||"")}</span></div>
       <div style="text-align:right"><span class="price">${esc(priceText(l))}</span><br>
       <span class="muted small">${esc(bookPricesForLeg(l).map(p=>p.book+" "+p.label).join(" · ")||"price not loaded — research only")}</span></div></div>
@@ -2579,7 +2825,7 @@ function renderBuilder(){
     const sel = state.selected.has(l.ticker||i);
     const p = anyBookPrice(l);
     const hr = (typeof l._hitRate10==="number")? " · hit "+Math.round(l._hitRate10*100)+"% last 10" : "";
-    return `<div class="card"><div class="row"><div><b>${esc(l.player)}</b> — ${esc(l.line_label||"")}<br><span class="muted small">${esc(l.game||"")} · ${esc(l.league||"")}${hr}</span></div>
+    return `<div class="card"><div class="row"><div><b>${esc(playerLabel(l))}</b> — ${esc(l.line_label||"")}<br><span class="muted small">${esc(l.game||"")} · ${esc(l.league||"")}${hr}</span></div>
     <div style="text-align:right"><span class="price">${esc(priceText(l))}</span><br>
     <span class="muted small">${esc(priceSubLabel(l))}</span><br>
     ${p? `<button type="button" class="chip ${sel?"on":""}" data-leg="${i}">${sel?"Added ✓":"Add to combo"}</button>` : `<span class="muted small">Research only — price not loaded — check again closer to game time</span>`}</div></div></div>`;
@@ -2592,7 +2838,7 @@ function renderBuilder(){
   const unpriced = legs.filter(l=>!anyBookPrice(l));
   $("#unpricedSummary").textContent = "Research only — no price from any book yet ("+unpriced.length+")";
   $("#unpricedList").innerHTML = unpriced.length
-    ? unpriced.map(l=>`<div class="kv"><span>${esc(l.player)} — ${esc(l.line_label||"")}</span><b>${esc(priceReason(l))}</b></div>`).join("")
+    ? unpriced.map(l=>`<div class="kv"><span>${esc(playerLabel(l))} — ${esc(l.line_label||"")}</span><b>${esc(priceReason(l))}</b></div>`).join("")
     : "Every leg in this feed has a verified price from at least one book.";
   // Over/Under total legs added from Research sit in the builder too.
   const totals = state.totalLegs||{};
@@ -2621,7 +2867,7 @@ function renderBuilder(){
     const ps = bookPricesForLeg(l);
     const kal = ps.find(p=>p.book==="Kalshi"), other = ps.find(p=>p.book!=="Kalshi");
     const fd = ps.find(p=>p.book==="FanDuel");
-    return `<div class="kv"><span>${esc(l.player)} — ${esc(l.line_label||"")} (line, not odds)</span><b>${kal? "Kalshi "+kal.label+" (live ask)" : "Kalshi: price not loaded — research only"} · ${fd? "FanDuel "+fd.label : "FanDuel: price not loaded — research only"} · ${other && other.book!=="FanDuel"? other.book+" "+other.label : "DraftKings: no price — DraftKings does not list player props"}</b></div>`;
+    return `<div class="kv"><span>${esc(playerLabel(l))} — ${esc(l.line_label||"")} (line, not odds)</span><b>${kal? "Kalshi "+kal.label+" (live ask)" : "Kalshi: price not loaded — research only"} · ${fd? "FanDuel "+fd.label : "FanDuel: price not loaded — research only"} · ${other && other.book!=="FanDuel"? other.book+" "+other.label : "DraftKings: no price — DraftKings does not list player props"}</b></div>`;
   }).join("");
 }
 function comboMath(){
@@ -2648,7 +2894,7 @@ function buildCombo(outEl){
   const why = whyOnlyExplainer(m.picked);
   const whyLine = l => {
     const hr = l.hitRate!=null? ` — hit rate ${Math.round(l.hitRate*100)}% (last 10)` : " — hit rate not loaded";
-    return esc(l.player)+" "+esc(l.line_label)+" — "+esc(l.price_label)+hr;
+    return esc(playerLabel(l))+" "+esc(l.line_label)+" — "+esc(l.price_label)+hr;
   };
   const payoutHtml = m.byBook.map(g=>`<div class="kv"><span>${esc(g.book)} ${g.legs.length}-leg ticket — ${money(state.stake)} stake</span><b>pays ${money(g.payout)} total (${money(g.payout-state.stake)} profit if it hits)</b></div>`).join("");
   const mixedNote = m.mixed ? `<div class="take">⚠ These legs are on different books, so they cannot be placed as one ticket. Place each book's legs as its own ticket — one on Kalshi, one on DraftKings — or pick legs from one book only.</div>` : "";
@@ -2656,7 +2902,7 @@ function buildCombo(outEl){
   ${payoutHtml}
   ${mixedNote}
   ${warns.length? `<div class="take">${warns.map(esc).join("<br>")}</div>` : `<div class="small muted">No correlation conflict: no legs in this combo fight each other.</div>`}
-  <p class="small"><b>Weakest leg first:</b> ${esc(weakest.player)} ${esc(weakest.line_label)}${weakest.hitRate!=null? " — lowest hit rate, "+Math.round(weakest.hitRate*100)+"% in the last 10":" — hit rate not loaded, treat it as the riskiest leg"}</p>
+  <p class="small"><b>Weakest leg first:</b> ${esc(playerLabel(weakest))} ${esc(weakest.line_label)}${weakest.hitRate!=null? " — lowest hit rate, "+Math.round(weakest.hitRate*100)+"% in the last 10":" — hit rate not loaded, treat it as the riskiest leg"}</p>
   <p>${sorted.map(whyLine).join("<br>")}</p>
   <details><summary>Why only ${why.built} of ${why.total} legs?</summary><div class="small muted">${why.scanNote? esc(why.scanNote)+"<br>":""}${why.lines.length? why.lines.map(esc).join("<br>") : "Every research leg in this feed was built."}</div></details>
   <p class="small muted">${esc(kelly.text)}</p>
@@ -2668,8 +2914,8 @@ function buildCombo(outEl){
   $("#copyCombo").addEventListener("click", ()=>{
     const text = `${m.picked.length}-leg combo — picked by research\n`
       + m.byBook.map(g=>`${g.book}: $${state.stake} to pay $${g.payout.toFixed(2)} total ($${(g.payout-state.stake).toFixed(2)} profit if it hits)`).join("\n")+"\n"
-      + `Weakest leg first: ${weakest.player} ${weakest.line_label}${weakest.hitRate!=null? " — "+Math.round(weakest.hitRate*100)+"% last 10":""}\n`
-      + sorted.map(l=>`- ${l.player} ${l.line_label} (${l.price_label})${l.hitRate!=null? " — hit "+Math.round(l.hitRate*100)+"% last 10":" — hit rate not loaded"}`).join("\n")
+      + `Weakest leg first: ${playerLabel(weakest)} ${weakest.line_label}${weakest.hitRate!=null? " — "+Math.round(weakest.hitRate*100)+"% last 10":""}\n`
+      + sorted.map(l=>`- ${playerLabel(l)} ${l.line_label} (${l.price_label})${l.hitRate!=null? " — hit "+Math.round(l.hitRate*100)+"% last 10":" — hit rate not loaded"}`).join("\n")
       + `\nWhy only ${why.built} of ${why.total} legs?\n` + why.lines.join("\n")
       + (warns.length? "\n"+warns.join("\n") : "") + "\n" + kelly.text;
     (navigator.clipboard? navigator.clipboard.writeText(text) : Promise.reject()).then(()=>alert("Combo copied — paste it anywhere.")).catch(()=>{ prompt("Copy this combo:", text); });
@@ -2707,9 +2953,9 @@ function renderExpected(){
   const conf = legs.filter(l=>state.confirmed.has(l.ticker));
   const unconf = legs.filter(l=>!state.confirmed.has(l.ticker));
   conf.slice(0,3).forEach(l=>{ try{ proofFromExpectedLeg(l); }catch(e){} });
-  $("#expectedList").innerHTML = conf.length? conf.slice(0,3).map(l=>`<div class="card"><b>${esc(l.player)}</b> — ${esc(l.line_label||"")}<br><span class="muted small">${esc(l.game||"")} · Confirmed in lineup ✓ · ${esc(priceText(l))}</span></div>`).join("") : "<p class='muted'>No confirmed players yet. Confirm a player only after you have seen them in the posted lineup.</p>";
+  $("#expectedList").innerHTML = conf.length? conf.slice(0,3).map(l=>`<div class="card"><b>${esc(playerLabel(l))}</b> — ${esc(l.line_label||"")}<br><span class="muted small">${esc(l.game||"")} · Confirmed in lineup ✓ · ${esc(priceText(l))}</span></div>`).join("") : "<p class='muted'>No confirmed players yet. Confirm a player only after you have seen them in the posted lineup.</p>";
   $("#unconfSummary").textContent = "Not confirmed yet ("+unconf.length+")";
-  $("#unconfList").innerHTML = unconf.map(l=>`<div class="card"><b>${esc(l.player)}</b> — ${esc(l.line_label||"")}<br><span class="muted small">${esc(l.game||"")}</span><br><button type="button" class="chip" data-confirm="${esc(l.ticker||"")}">Confirm in lineup</button></div>`).join("");
+  $("#unconfList").innerHTML = unconf.map(l=>`<div class="card"><b>${esc(playerLabel(l))}</b> — ${esc(l.line_label||"")}<br><span class="muted small">${esc(l.game||"")}</span><br><button type="button" class="chip" data-confirm="${esc(l.ticker||"")}">Confirm in lineup</button></div>`).join("");
   document.querySelectorAll("[data-confirm]").forEach(b=>b.addEventListener("click", ()=>{
     state.confirmed.add(b.dataset.confirm);
     lsSet("prl_confirmed", JSON.stringify([...state.confirmed]));
@@ -2727,7 +2973,7 @@ $("#expectedBuildBtn").addEventListener("click", ()=>{
   }).filter(Boolean);
   if(picked.length<2){ out.innerHTML="<p class='muted'>The confirmed players have no verified price from any book yet — research only for now. Check again closer to game time; no payout is invented.</p>"; return; }
   const byBook = payoutByBook(picked);
-  out.innerHTML = `<div class="card"><b>${picked.length}-leg Expected Combo</b>${byBook.map(g=>`<div class="kv"><span>${esc(g.book)} — ${money(state.stake)} stake</span><b>pays ${money(g.payout)} total</b></div>`).join("")}${byBook.length>1? `<div class="take">⚠ Legs on different books cannot be placed as one ticket — place one ticket per book.</div>`:""}<p class="small muted">Estimated from real prices — Kalshi for player props, DraftKings for game totals. Check the actual price on the book you place it with. A filled Kalshi Combo cannot be cancelled.</p><p>${picked.map(l=>esc(l.player)+" "+esc(l.line_label)+" — "+esc(l.price_label)).join("<br>")}</p>${picked.some(l=>l.book==="Kalshi")? `<button type="button" class="chip" id="expCopyKalshi">Copy to Kalshi</button>`:""}</div>`;
+  out.innerHTML = `<div class="card"><b>${picked.length}-leg Expected Combo</b>${byBook.map(g=>`<div class="kv"><span>${esc(g.book)} — ${money(state.stake)} stake</span><b>pays ${money(g.payout)} total</b></div>`).join("")}${byBook.length>1? `<div class="take">⚠ Legs on different books cannot be placed as one ticket — place one ticket per book.</div>`:""}<p class="small muted">Estimated from real prices — Kalshi for player props, DraftKings for game totals. Check the actual price on the book you place it with. A filled Kalshi Combo cannot be cancelled.</p><p>${picked.map(l=>esc(playerLabel(l))+" "+esc(l.line_label)+" — "+esc(l.price_label)).join("<br>")}</p>${picked.some(l=>l.book==="Kalshi")? `<button type="button" class="chip" id="expCopyKalshi">Copy to Kalshi</button>`:""}</div>`;
   const eck=$("#expCopyKalshi");
   if(eck) eck.addEventListener("click", ()=>{
     const kg=byBook.find(g=>g.book==="Kalshi");
@@ -3138,9 +3384,9 @@ function renderInstall(){
 }
 
 /* ---------- v10 parity: public proof.json (GitHub Action) ---------- */
-async function loadProofFeed(){
+async function loadProofFeed(fresh){
   try{
-    const d=await fetchJSON("proof.json");
+    const d=await fetchJSON("proof.json", fresh);
     if(d && Array.isArray(d.picks) && d.picks.length){
       state.publicProof=d.picks; state.publicProofMeta=d;
     } else { state.publicProof=null; state.publicProofMeta=d||null; }
@@ -3229,7 +3475,7 @@ async function renderLiveSweat(){
       let chance=1, allLoaded=true; const rows=[];
       for(const leg of legs){
         const g=sweatMatchGame(leg,games);
-        if(!g){ allLoaded=false; rows.push(`<div class="kv"><span>${esc(leg.player||"Leg")} ${esc(leg.line_label||"")}</span><b>live stat not loaded — game not matched</b></div>`); continue; }
+        if(!g){ allLoaded=false; rows.push(`<div class="kv"><span>${esc(playerLabel(leg)||"Leg")} ${esc(leg.line_label||"")}</span><b>live stat not loaded — game not matched</b></div>`); continue; }
         const score=(g.away_score!=null&&g.home_score!=null)?g.away+" "+g.away_score+" @ "+g.home+" "+g.home_score:g.away+" @ "+g.home;
         const when=isFinalStatus(g.status)?"Final":(/STATUS_SCHEDULED/i.test(g.status||"")?("Starts "+fmtTime(g.date)+" Denver"):(g.status_detail||g.clock||"Live"));
         const elapsed=sweatElapsed(g);
@@ -3237,7 +3483,7 @@ async function renderLiveSweat(){
           const cur=(prlScoreVal(g.home_score)!=null&&prlScoreVal(g.away_score)!=null)?prlScoreVal(g.home_score)+prlScoreVal(g.away_score):null;
           const wc=cur==null?null:prlPaceWinChance(cur,leg.total,elapsed,leg.side);
           if(wc==null) allLoaded=false; else chance*=wc/100;
-          rows.push(`<div class="kv"><span>${esc(leg.player)} ${esc(leg.line_label)}<br><span class="muted small">${esc(score)} · ${esc(when)}</span></span><b>${cur==null?"live stat not loaded":"total so far "+cur+(wc!=null?" · pace "+wc+"%":" · pace not loaded")}</b></div>`);
+          rows.push(`<div class="kv"><span>${esc(playerLabel(leg))} ${esc(leg.line_label)}<br><span class="muted small">${esc(score)} · ${esc(when)}</span></span><b>${cur==null?"live stat not loaded":"total so far "+cur+(wc!=null?" · pace "+wc+"%":" · pace not loaded")}</b></div>`);
         } else {
           const line=lineNumber(leg.line_label)||lineNumber(leg.player);
           const playerName=leg.kind==="imported"?String(leg.player||"").replace(/\d+(?:\.\d+)?\s*\+.*$/,"").trim():(leg.player||"");
@@ -3253,7 +3499,7 @@ async function renderLiveSweat(){
           }
           const wc=(v==null||line==null)?null:prlPaceWinChance(v,line,elapsed,"over");
           if(wc==null) allLoaded=false; else chance*=wc/100;
-          rows.push(`<div class="kv"><span>${esc(leg.player||"Leg")} ${esc(leg.line_label||"")}<br><span class="muted small">${esc(score)} · ${esc(when)}</span></span><b>${v==null?"live stat not loaded":("now "+v+" vs line "+line+(wc!=null?" · pace "+wc+"%":" · pace not loaded"))}</b></div>`);
+          rows.push(`<div class="kv"><span>${esc(playerLabel(leg)||"Leg")} ${esc(leg.line_label||"")}<br><span class="muted small">${esc(score)} · ${esc(when)}</span></span><b>${v==null?"live stat not loaded":("now "+v+" vs line "+line+(wc!=null?" · pace "+wc+"%":" · pace not loaded"))}</b></div>`);
         }
       }
       const winPct=allLoaded?Math.round(chance*100):null;
@@ -3279,13 +3525,18 @@ async function renderLiveSweat(){
 
 /* ---------- boot ---------- */
 async function loadAll(){
-  renderTickets(); renderProof(); renderHome(); loadProofFeed();
-  await loadFeeds();
-  await loadLiveTotals();
+  renderTickets(); renderProof(); renderHome();
+  // v11 SPEED: repo feeds and live ESPN scoreboards load at the
+  // same time (was feeds fully, then ESPN); proof.json (Tickets /
+  // Home tile) and tail.json (Tail tab) defer to idle so they
+  // never compete with Safe Props / Over-Unders for bandwidth.
+  const idle = cb=>{ if(window.requestIdleCallback) requestIdleCallback(cb, {timeout:2500}); else setTimeout(cb, 800); };
+  idle(()=>{ loadProofFeed(); ensureTail(); });
+  await Promise.allSettled([loadFeeds(), loadLiveTotals()]);
   gradeTickets(); gradeProofLog(); renderHome();
   if(state.view==="tickets") renderLiveSweat();
 }
-if("serviceWorker" in navigator){ window.addEventListener("load", ()=>{ navigator.serviceWorker.register("sw.js?v=10").then(r=>{ try{ r.update(); }catch(e){} }).catch(()=>{}); }); }
+if("serviceWorker" in navigator){ window.addEventListener("load", ()=>{ navigator.serviceWorker.register("sw.js?v=12").then(r=>{ try{ r.update(); }catch(e){} }).catch(()=>{}); }); }
 (function(){ const b=$("#ouCalcBtn"); if(b) b.addEventListener("click", ()=>{ runOuCalc(); saveProgress(); });
   const s=$("#ouCalcGame"); if(s) s.addEventListener("change", ()=>{ const inp=$("#ouCalcTotal"); const {games}=totalsForDate(); const g=(games||[]).find(x=>ouGameKey(x)===s.value); if(g && inp && !inp.value) inp.value=g.total; runOuCalc(); saveProgress(); });
   const t=$("#ouCalcTotal"); if(t){ t.addEventListener("change", ()=>{ runOuCalc(); saveProgress(); }); t.addEventListener("input", saveProgressSoon); } })();
@@ -3318,6 +3569,492 @@ else { applySettingsUI(); setDate(denverDate(0), "Today", "today"); }
   if(y>0) window.scrollTo({top:y});
 }, ms));
 setInterval(()=>{ if(document.getElementById("view-research").classList.contains("on")) loadLiveTotals(); }, 90000);
+
+/* ===== v12: Lab Coach + Edge Library + Groq (restored from v6) ===== */
+/* ============================================================
+   Lab Coach + Edge Library + BYOK Groq chat — restored from v6
+   for the v10 site. Paste this whole block into v10's inline
+   <script>, immediately before <\/script> (after every v10
+   function it calls: totalsForDate, lineNumber, esc, $,
+   pickedLegs, autoPickLegs, correlationWarning,
+   kellySuggestion, anyBookPrice, last10Valid, renderBuilder).
+   It self-wires on paste (coachInit() at the end); every DOM
+   lookup is guarded, so it cannot break the page if the Coach
+   view HTML is missing or feeds/state are empty.
+
+   v10 shims added on restore (not in v6):
+   - playerTeam()/playerLabel(): absent in v10. Verbatim v6
+     logic — "Name (Team)", team from the leg or derived from
+     the Kalshi ticker, never guessed.
+   - coachEnrichLeg(): v10 pickedLegs()/autoPickLegs() dropped
+     team/stat/ticker/hitRate20/n10/n20/history that v6 legs
+     carried. Enrichment re-attaches them from the raw scan leg
+     so grading (venue split, B2B, sample size, team label)
+     works without editing v10's leg builders.
+   - coachGames()/coachDateLabel()/coachGroqKey(): guarded
+     access to totalsForDate(), the date label (v10 never sets
+     state.dateLabel), and the Groq key. Key name is unchanged:
+     localStorage "prl_groq_key".
+   CSP: Groq fetch needs https://api.groq.com in connect-src
+   (see INTEGRATION.md) or the browser blocks Ask.
+   ============================================================ */
+function playerTeam(l){
+  if(!l) return "";
+  if(l.team) return l.team;
+  const parts = String(l.ticker||"").split("-");
+  const sides = String(l.game||"").split(" @ ");
+  if(parts.length<3 || sides.length!==2) return "";
+  const m = parts[1].match(/^\d{2}[A-Z]{3}\d{2}([A-Z]{3})([A-Z]{3})$/);
+  if(!m) return "";
+  const code = parts[2].slice(0,3);
+  if(code===m[1]) return sides[0].trim();
+  if(code===m[2]) return sides[1].trim();
+  return "";
+}
+function playerLabel(l){
+  const name = (l && l.player) || "";
+  const team = playerTeam(l);
+  return (team && team!==name) ? name+" ("+team+")" : name;
+}
+function coachGames(){
+  try{
+    const t = (typeof totalsForDate==="function")? totalsForDate() : null;
+    return (t && Array.isArray(t.games))? t.games : [];
+  }catch(e){ return []; }
+}
+function coachDateLabel(){
+  try{
+    if(typeof state!=="undefined" && state.dateLabel) return state.dateLabel;
+    const el = document.querySelector("#dateLabel");
+    if(el && el.textContent.trim()) return el.textContent.trim();
+    if(typeof state!=="undefined" && state.date && typeof fmtDateLabel==="function") return fmtDateLabel(state.date);
+  }catch(e){}
+  return "today";
+}
+function coachGroqKey(){
+  try{
+    const v = (typeof lsGet==="function")? lsGet("prl_groq_key") : localStorage.getItem("prl_groq_key");
+    return (v||"").trim();
+  }catch(e){ return ""; }
+}
+function coachSetGroqKey(v){
+  try{
+    if(typeof lsSet==="function") lsSet("prl_groq_key", v);
+    else localStorage.setItem("prl_groq_key", v);
+  }catch(e){}
+}
+function coachEnrichLeg(l){
+  if(!l || l.kind==="total") return l;
+  if(l.team && l.history && l.n20!=null) return l; // already v6-shaped
+  let raw = null;
+  try{
+    const legs = (typeof state!=="undefined" && state.scan && state.scan.top_legs)||[];
+    raw = legs.find(x=> l.ticker && x.ticker===l.ticker)
+       || legs.find(x=> x.player===l.player && x.line_label===l.line_label)
+       || null;
+  }catch(e){ raw = null; }
+  if(!raw) return l;
+  return Object.assign({}, l, {
+    team: l.team || raw.team || null,
+    stat: l.stat || raw.stat || "",
+    ticker: l.ticker || raw.ticker || null,
+    hitRate20: l.hitRate20!=null? l.hitRate20 : ((typeof raw._hitRate20==="number")? raw._hitRate20 : null),
+    n10: l.n10!=null? l.n10 : (raw._history? raw._history.n10 : null),
+    n20: l.n20!=null? l.n20 : (raw._history? raw._history.n20 : null),
+    history: l.history || raw._history || null,
+  });
+}
+
+/* ---------- Lab Coach (restored in v6, adapted to v5 data) ----------
+   Grades a combo on home/away form, fatigue, injuries, price and
+   sample size — never on favorites or star names. Rules only: it
+   reads the same real feeds as the rest of the lab and invents
+   nothing. Optional chat uses the visitor's OWN free Groq key,
+   saved only in this browser; without a key it hands you a prompt
+   to paste into any free AI chat. */
+function coachGameFor(l){
+  const games = coachGames();
+  if(l.gameId!=null){ const byId = games.find(g=>String(g.id)===String(l.gameId)); if(byId) return byId; }
+  const label = (l.game||"").toLowerCase().trim();
+  if(!label) return null;
+  let g = games.find(x=>((x.away||"")+" @ "+(x.home||"")).toLowerCase()===label);
+  if(g) return g;
+  const lastWord = s=>String(s||"").toLowerCase().split(" ").pop();
+  return games.find(x=>label.includes(lastWord(x.home)) && label.includes(lastWord(x.away))) || null;
+}
+function coachInjuries(g){ return (g && g.summary && g.summary.injuries) || []; }
+function coachPlayerInjured(l, g){
+  const inj = coachInjuries(g);
+  if(!inj.length || !l.player || /match total/i.test(l.player)) return null;
+  const last = String(l.player||"").toLowerCase().split(" ").pop();
+  if(!last) return null;
+  return inj.find(i=>String(i.player||"").toLowerCase().split(" ").pop()===last) || null;
+}
+function coachFatigueNotes(g){
+  const out = [];
+  if(!g) return out;
+  const t = g.travel||{};
+  const side = (name, x)=>{
+    if(!x) return;
+    if(x.fatigued) out.push(name+" look fatigued: "+x.games_last_4_days+" games in the last 4 nights"+(x.rest_days!=null && x.rest_days<=1? ", played yesterday (back-to-back)":"")+(x.road_streak>=2? ", on a "+x.road_streak+"-game road streak":""));
+    else if(x.rested) out.push(name+" are rested ("+(x.rest_days!=null? x.rest_days+" days rest":"light schedule")+")");
+  };
+  side(g.home, t.home); side(g.away, t.away);
+  const r = g.rest||{};
+  if(r.home_rest_days===1 && !(t.home && t.home.fatigued)) out.push(g.home+" played yesterday (back-to-back)");
+  if(r.away_rest_days===1 && !(t.away && t.away.fatigued)) out.push(g.away+" played yesterday (back-to-back)");
+  return out;
+}
+function coachSplitsEdge(g){
+  if(!g || !g.last10 || !g.last10.home || !g.last10.away) return null;
+  const hs = g.last10.home.splits, as = g.last10.away.splits;
+  if(!hs || !as) return null;
+  const hp = (hs.home_w+hs.home_l)? hs.home_w/(hs.home_w+hs.home_l) : null;
+  const ap = (as.away_w+as.away_l)? as.away_w/(as.away_w+as.away_l) : null;
+  if(hp==null || ap==null) return null;
+  return {diff: hp-ap, text: g.home+" are "+hs.home_w+"-"+hs.home_l+" at home (last "+hs.n+"); "+g.away+" are "+as.away_w+"-"+as.away_l+" on the road (last "+as.n+")"};
+}
+function coachPlayerB2B(l){
+  const h = l.history;
+  if(!h || !h.dates || !h.dates.length || !state.date) return false;
+  const last = new Date(h.dates[0]);
+  const sel = new Date(state.date.slice(0,4)+"-"+state.date.slice(4,6)+"-"+state.date.slice(6,8)+"T12:00:00Z");
+  if(isNaN(last) || isNaN(sel)) return false;
+  const diffDays = Math.round((sel - new Date(last.toISOString().slice(0,10)+"T12:00:00Z"))/86400000);
+  return diffDays===1;
+}
+function coachVenueSplit(l, g){
+  const h = l.history;
+  if(!h || !h.venues || !h.values || !g || !l.team) return null;
+  const line = lineNumber(l.line_label);
+  if(line==null) return null;
+  const tonightHome = l.team===g.home ? true : l.team===g.away ? false : null;
+  if(tonightHome==null) return null;
+  let hn=0, hh=0, an=0, ah=0;
+  h.values.forEach((v,i)=>{
+    if(h.venues[i]==null) return;
+    if(h.venues[i]){ hn++; if(v>=line) hh++; } else { an++; if(v>=line) ah++; }
+  });
+  const n = tonightHome? hn : an, hits = tonightHome? hh : ah;
+  if(n<4) return null;
+  return {home: tonightHome, n, hits, rate: hits/n};
+}
+function coachLegNotes(l){
+  const good = [], bad = [], warn = [];
+  const cents = l.price_cents!=null? l.price_cents : (l.decimal? Math.round(100/l.decimal) : null);
+  if(cents!=null){
+    if(cents>=97) bad.push("Passenger price: "+cents+"¢ pays almost nothing and still adds a way to lose. Cut it or swap it.");
+    else if(cents<=92) good.push("Fair price at "+cents+"¢ — not paying the star tax.");
+  }
+  const line = lineNumber(l.line_label);
+  if(l.league==="NBA" && line!=null && line>=20 && /points/i.test(l.stat||l.line_label||""))
+    bad.push("20+ points tier — against your safe-build rule. NBA legs stay at 15+ or lower.");
+  if(/ufc|mma/i.test(l.league||"")) bad.push("UFC/MMA leg — never on a safe build, per your rules. Fun ticket only.");
+  if(l.hitRate==null){ warn.push("Hit rate not loaded — treat this as the riskiest leg until its history loads."); }
+  else{
+    const n = l.n20!=null? l.n20 : l.n10;
+    if(l.hitRate>=0.999 && l.n10!=null && l.n10<=12) warn.push("Perfect run in the last "+l.n10+" — regression warning: a spotless short run usually cools off. Do not size up for it.");
+    else if(l.hitRate>=0.8) good.push("Hits "+Math.round(l.hitRate*100)+"% of the time in the last 10"+(l.hitRate20!=null? " ("+Math.round(l.hitRate20*100)+"% last 20)":"")+".");
+    if(n!=null && n<20) warn.push("Small sample: only "+n+" games behind that hit rate — treat the % as shaky (the books' rule: under 20 is a story, not a stat).");
+    if(l.hitRate<0.6) bad.push("Coin-flip leg: hits only "+Math.round(l.hitRate*100)+"% in its sample. A combo is only as strong as this leg.");
+  }
+  if(coachPlayerB2B(l)) warn.push("Fatigue: "+playerLabel(l)+" played yesterday — back-to-back legs, stars get benched early in blowouts.");
+  const g = coachGameFor(l);
+  if(g){
+    const inj = coachPlayerInjured(l, g);
+    if(inj) bad.push("INJURY: "+playerLabel(l)+" is on the ESPN injury report ("+(inj.status||"questionable")+") — a DNP settles at fair price, it does not cancel the combo. Swap him out.");
+    const others = coachInjuries(g).filter(i=>i!==inj);
+    if(others.length) warn.push("Injuries in this game: "+others.slice(0,3).map(i=>(i.player||"")+(i.team?" ("+i.team+")":"")+" — "+(i.status||"")).join(", ")+". A star sitting can mean more usage for the role players behind him — your kind of edge.");
+    for(const f of coachFatigueNotes(g)) warn.push("Fatigue: "+f+".");
+    const se = coachSplitsEdge(g);
+    if(se && Math.abs(se.diff)>=0.25) (se.diff>0? good : warn).push("Home/away edge: "+se.text+".");
+    const vs = coachVenueSplit(l, g);
+    if(vs){
+      const txt = "Venue split: hits this line "+vs.hits+" of "+vs.n+" "+(vs.home? "at home":"on the road")+" — tonight is "+(vs.home? "a home":"a road")+" game.";
+      if(vs.rate>=0.75) good.push(txt); else if(vs.rate<=0.45) warn.push(txt);
+    }
+  } else if(l.kind!=="total"){
+    warn.push("Game not matched in tonight's totals — injury and fatigue checks could not run for this leg.");
+  }
+  return {good, bad, warn};
+}
+function coachGradeLegs(){
+  let picked = [];
+  try{ picked = (typeof pickedLegs==="function"? pickedLegs() : [])||[]; }catch(e){ picked = []; }
+  picked = picked.map(coachEnrichLeg);
+  if(picked.length>=2) return {legs: picked, auto:false};
+  let ap = [];
+  try{ ap = (typeof autoPickLegs==="function"? autoPickLegs() : [])||[]; }catch(e){ ap = []; }
+  ap = ap.map(coachEnrichLeg);
+  return {legs: ap, auto: ap.length>=2};
+}
+function coachGradeHTML(){
+  const {legs: picked, auto} = coachGradeLegs();
+  if(picked.length<2) return "<p class='muted'>No priced legs to grade yet — add legs in Build once the scan feed loads, or check back closer to game time. Nothing is graded on invented prices.</p>";
+  let warns = []; try{ warns = (typeof correlationWarning==="function"? correlationWarning(picked) : [])||[]; }catch(e){ warns = []; }
+  // House rule: no same-game stacks at all on a safe build.
+  const byGame = {};
+  for(const l of picked){ const k=(l.game||"").toLowerCase().trim(); if(k) (byGame[k]=byGame[k]||[]).push(l); }
+  const stacks = Object.values(byGame).filter(gr=>gr.length>1);
+  let modelP = null;
+  if(picked.every(l=>l.hitRate!=null)) modelP = picked.reduce((a,l)=>a*l.hitRate,1);
+  const impliedP = picked.reduce((a,l)=>a*(l.decimal? 1/l.decimal : 1),1);
+  const stake = (typeof state!=="undefined" && state.stake>0)? state.stake : 5;
+  const payout = impliedP>0? stake/impliedP : stake;
+  let kelly = null; try{ kelly = (typeof kellySuggestion==="function")? kellySuggestion(picked, payout) : null; }catch(e){ kelly = null; }
+  let badCt = 0;
+  const perLeg = picked.map(l=>{
+    const n = coachLegNotes(l); badCt += n.bad.length;
+    const bits = [];
+    if(n.bad.length) bits.push("<span class='lean under'>✗ "+n.bad.map(esc).join("</span><br><span class='lean under'>✗ ")+"</span>");
+    if(n.warn.length) bits.push("<span class='small'>⚠ "+n.warn.map(esc).join("</span><br><span class='small'>⚠ ")+"</span>");
+    if(n.good.length) bits.push("<span class='small muted'>✓ "+n.good.map(esc).join("</span><br><span class='small muted'>✓ ")+"</span>");
+    return "<div class='kv'><span><b>"+esc(playerLabel(l))+"</b> "+esc(l.line_label)+" — "+esc(l.price_label||"")+"<br><span class='small muted'>"+esc(l.game||"")+(l.league? " · "+esc(l.league):"")+"</span>"+(bits.length? "<br>"+bits.join("<br>") : "<br><span class='small muted'>No flags from home/away, fatigue, injuries or price.</span>")+"</span></div>";
+  }).join("");
+  const injured = picked.some(l=>{ const g = coachGameFor(l); return g && coachPlayerInjured(l, g); });
+  const weakest = [...picked].sort((a,b)=>(a.hitRate??1)-(b.hitRate??1))[0];
+  let verdict;
+  if(injured) verdict = "PASS — an injured leg sinks this build";
+  else if(stacks.length) verdict = "SHAKY — same-game stack breaks your house rule";
+  else if(kelly && kelly.stake===0 && modelP!=null) verdict = "PASS — the price eats the edge";
+  else if(warns.length || badCt>=2) verdict = "SHAKY — fix the flags before you build";
+  else if(modelP!=null && modelP>impliedP && badCt===0) verdict = "STRONG — data-backed and the price leaves an edge";
+  else if(modelP!=null && modelP>impliedP) verdict = "PLAYABLE — an edge on price, with a flag to respect";
+  else verdict = "THIN — the price eats the edge; win rate has to beat the break-even below";
+  const vcls = verdict.startsWith("STRONG")? "over" : verdict.startsWith("PASS") || verdict.startsWith("SHAKY")? "under" : "pass";
+  return "<div class='card'><div class='lean "+vcls+"' style='font-size:16px'>Coach grade: "+esc(verdict)+"</div>"
+    + "<p class='small muted'>"+(auto? "Grading tonight's research auto-pick (you have no legs added in Build). " : "Grading the legs you added in Build. ")
+    + picked.length+" legs · $"+stake+" pays $"+payout.toFixed(2)+" total if it hits. Weakest leg: <b>"+esc(playerLabel(weakest))+" "+esc(weakest.line_label)+"</b>"+(weakest.hitRate!=null? " ("+Math.round(weakest.hitRate*100)+"% last 10)":" (hit rate not loaded)")+".</p>"
+    + (stacks.length? "<div class='take'>⚠ Same-game stack: "+stacks.map(gr=>gr.map(l=>esc(playerLabel(l))).join(" + ")+" ("+esc(gr[0].game)+")").join("; ")+". Your rule is no same-game stacks — one blowout or slow pace sinks both.</div>" : "")
+    + (warns.length? "<div class='take'>"+warns.map(esc).join("<br>")+"</div>" : "")
+    + (modelP!=null? "<div class='kv'><span>Break-even (from the prices)</span><b>"+Math.round(impliedP*100)+"%</b></div><div class='kv'><span>Your hit rates say</span><b>"+Math.round(modelP*100)+"%</b></div><div class='small muted'>"+(modelP>impliedP? "Your number beats the break-even — that gap is the whole game (Wong: your % must beat the price's %, not just feel good)." : "The prices demand more than your hit rates give. That is a negative-edge build as priced.")+"</div>" : "<div class='small muted'>Break-even from prices: "+Math.round(impliedP*100)+"%. The hit-rate side needs a hit rate on every leg — they load on the leg cards in Research.</div>")
+    + perLeg
+    + (kelly? "<p class='small muted'>"+esc(kelly.text)+"</p>" : "")
+    + "</div>";
+}
+function coachCandidates(){
+  const out = [];
+  const usedGames = new Set();
+  let _picked=[]; try{ _picked=(typeof pickedLegs==="function"? pickedLegs():[])||[]; }catch(e){ _picked=[]; }
+  for(const l of _picked){ const k=(l.game||"").toLowerCase().trim(); if(k) usedGames.add(k); }
+  for(const l of (state.scan && state.scan.top_legs)||[]){
+    if(state.selected && typeof state.selected.has==="function" && state.selected.has(l.ticker)) continue;
+    if(/ufc|mma/i.test(l.league||"")) continue;
+    let p = null; try{ p = (typeof anyBookPrice==="function")? anyBookPrice(l) : null; }catch(e){ p = null; }
+    if(!p) continue; // unpriced = research only, never a pick
+    const fake = {kind: p.book==="Kalshi"?"kalshi":"dk", book:p.book, player:l.player, team:l.team||null, stat:l.stat||"", line:l.line,
+      ticker:l.ticker||"", line_label:l.line_label, game:l.game||"", league:l.league||"",
+      price_cents: p.book==="Kalshi"? l.kalshi_yes_ask_cents : null,
+      price_american: p.book==="Kalshi"? null : parseInt(p.label,10),
+      price_label: p.book+" "+p.label, decimal:p.decimal,
+      hitRate:(typeof l._hitRate10==="number")? l._hitRate10 : null,
+      hitRate20:(typeof l._hitRate20==="number")? l._hitRate20 : null,
+      n10: l._history? l._history.n10 : null, n20: l._history? l._history.n20 : null,
+      history: l._history||null, side:"over"};
+    const g = coachGameFor(fake);
+    if(g && coachPlayerInjured(fake, g)) continue;
+    const isTotal = /match total|total goals/i.test(l.line_label||"") || /match total/i.test(l.player||"");
+    let score = 50; const reasons = [];
+    if(fake.hitRate==null){ score -= 8; reasons.push("hit rate not loaded yet"); }
+    else score += Math.round((fake.hitRate-0.55)*80);
+    if(fake.n20!=null){ if(fake.n20>=20){ score += 5; reasons.push("full 20-game sample"); } else if(fake.n20<10){ score -= 6; reasons.push("small sample ("+fake.n20+" games)"); } }
+    const cents = fake.price_cents!=null? fake.price_cents : Math.round(100/p.decimal);
+    if(cents<=90){ score += 6; reasons.push("fair price "+cents+"¢"); }
+    else if(cents>=98){ score -= 10; reasons.push("passenger price "+cents+"¢"); }
+    const line = lineNumber(l.line_label);
+    if(l.league==="NBA" && line!=null && line>=20 && /points/i.test(l.stat||l.line_label||"")){ score -= 14; reasons.push("20+ tier — docked by your safe-build rule"); }
+    if(coachPlayerB2B(fake)){ score -= 4; reasons.push("played yesterday (back-to-back)"); }
+    if(g){
+      const fat = coachFatigueNotes(g);
+      if(fat.some(f=>/fatigued|back-to-back/.test(f))){ score -= 4; reasons.push("fatigue in this game"); }
+      const se = coachSplitsEdge(g);
+      if(se && Math.abs(se.diff)>=0.3) reasons.push("home/away split: "+se.text);
+      const vs = coachVenueSplit(fake, g);
+      if(vs && vs.rate>=0.75){ score += 4; reasons.push("venue split "+vs.hits+" of "+vs.n+" "+(vs.home?"at home":"on the road")); }
+    }
+    if(fake.hitRate!=null) reasons.unshift("hits "+Math.round(fake.hitRate*100)+"% last 10"+(fake.hitRate20!=null? ", "+Math.round(fake.hitRate20*100)+"% last 20":""));
+    out.push({type: isTotal? "total":"scan", ticker:l.ticker, score, reasons,
+      label: playerLabel(l)+" "+l.line_label, game:l.game||"", priceTxt: p.book+" "+p.label, league:l.league||""});
+  }
+  for(const g of coachGames()){
+    if(!g || !g.buildable || g.total==null || !g.last10 || (typeof last10Valid==="function" && !last10Valid(g.last10))) continue;
+    const L = g.last10, n10 = L.combined_n10 || 20;
+    for(const side of ["over","under"]){
+      const dk = (g.dk||{})[side]||{}; const price = dk.close && dk.close.odds;
+      if(price==null) continue;
+      const rate = side==="over"? L.combined_over/n10 : (L.combined_under!=null? L.combined_under/n10 : null);
+      let score = 50; const reasons = [];
+      if(rate==null){ score -= 8; reasons.push("no last-10 rate"); }
+      else score += Math.round((rate-0.55)*80);
+      if(L.gap!=null){ if(Math.abs(L.gap)>=5){ score += 8; reasons.push("projection gap "+(L.gap>=0?"+":"")+L.gap+" pts"); } else if(Math.abs(L.gap)>=3){ score += 4; reasons.push("projection gap "+(L.gap>=0?"+":"")+L.gap); } }
+      const se = coachSplitsEdge(g);
+      if(se && Math.abs(se.diff)>=0.3) reasons.push("home/away split: "+se.text);
+      const fat = coachFatigueNotes(g);
+      if(fat.length) reasons.push(fat[0]);
+      if(rate!=null) reasons.unshift(Math.round(rate*100)+"% "+side+" in the last "+n10);
+      out.push({type:"total", gameId:g.id, side, total:g.total, price, score, reasons,
+        label:(side==="over"?"Over ":"Under ")+g.total+" — "+g.away+" @ "+g.home,
+        game:g.away+" @ "+g.home, priceTxt:"DraftKings "+price, league:g.league||""});
+    }
+  }
+  // Player props ahead of over/unders when available (Mike's rule):
+  // props ranked by situation first, totals only fill the slots
+  // props cannot. No props priced -> totals fill all.
+  out.sort((a,b)=> a.type!==b.type ? (a.type==="scan"? -1 : 1) : b.score-a.score);
+  const picks = [];
+  for(const c of out){
+    const k = (c.game||"").toLowerCase().trim();
+    if(k && usedGames.has(k)) continue;
+    if(k) usedGames.add(k);
+    picks.push(c);
+    if(picks.length>=3) break;
+  }
+  return picks;
+}
+function renderCoachPicks(){
+  const pk = $("#coachPicks"); if(!pk) return;
+  try{
+    const picks = coachCandidates();
+    if(!picks.length){
+      pk.innerHTML = "<div class='card'><b>Coach's picks</b><p class='muted'>No buildable legs to rank right now — the scan feed or totals have not loaded a priced, buildable leg yet. Nothing is invented to fill this spot.</p></div>";
+      return;
+    }
+    pk.innerHTML = "<div class='card'><b>Coach's picks — ranked by situation, not favorites</b>"
+      + picks.map((p,i)=>"<div class='kv'><span><b>#"+(i+1)+" "+esc(p.label)+"</b><br><span class='small muted'>"+esc(p.game||"")+" · "+(p.type==="scan"? "Player prop" : "Over/Under")+" · "+esc(p.priceTxt||"")+" · why: "+esc(p.reasons.slice(0,3).join("; ")||"cleanest price/sample on the board")+"</span></span></div>").join("")
+      + "<p><button type='button' class='chip' id='coachUseBtn'>Use these picks in Build (replaces current picks)</button></p>"
+      + "<p class='small muted'>Player props rank ahead of over/unders when available; totals only fill the slots props cannot. Within each, ranked on hit rate with sample size, price discipline, home/away splits, fatigue and injuries. Star names and favorite status count for nothing here.</p></div>";
+    const ub = $("#coachUseBtn"); if(ub) ub.addEventListener("click", coachUsePicks);
+  }catch(e){ pk.innerHTML = "<p class='muted'>Coach's picks could not load ("+esc(e.message)+").</p>"; }
+}
+function coachUsePicks(){
+  const picks = coachCandidates();
+  if(!picks.length) return;
+  state.selected = new Set();
+  if(state.selectedTotals===undefined) state.selectedTotals = new Set(); else state.selectedTotals.clear();
+  for(const p of picks){
+    if(p.type==="scan" && p.ticker){ state.selected.add(p.ticker); }
+    else if(p.type==="total" && p.gameId!=null){
+      const key = "total:"+p.gameId+":"+p.side;
+      state.totalLegs = state.totalLegs||{};
+      state.totalLegs[key] = {gameId:p.gameId, side:p.side, total:p.total, price:p.price, game:p.game, league:p.league, book:"DraftKings"};
+      state.selectedTotals.add(key);
+    }
+  }
+  try{ if(typeof renderBuilder==="function") renderBuilder(); }catch(e){}
+  const out = $("#coachOut"); if(out) out.innerHTML = coachGradeHTML();
+  alert("Coach's picks loaded into Build — check the Builder tab, then grade here.");
+}
+function coachSnapshot(){
+  const lines = [];
+  lines.push("Parlay Research Lab — data snapshot, "+coachDateLabel()+" (America/Denver). Stake: $"+((typeof state!=="undefined" && state.stake>0)? state.stake : 5)+".");
+  const {legs: picked, auto} = coachGradeLegs();
+  lines.push(picked.length? (auto? "Tonight's research auto-pick (no legs added yet):" : "My current picks:") : "No legs picked yet.");
+  for(const l of picked){
+    const n = coachLegNotes(l);
+    lines.push("- "+playerLabel(l)+" "+l.line_label+" ("+(l.game||"")+", "+(l.league||"")+") — "+(l.price_label||"no price")+(l.hitRate!=null? ", hit rate "+Math.round(l.hitRate*100)+"% (last 10)"+(l.hitRate20!=null? ", "+Math.round(l.hitRate20*100)+"% (last 20)":"") : ", hit rate not loaded")+(n.bad.length? " FLAGS: "+n.bad.join(" "):"")+(n.warn.length? " NOTES: "+n.warn.join(" "):""));
+  }
+  let cw = []; try{ cw = (typeof correlationWarning==="function"? correlationWarning(picked) : [])||[]; }catch(e){ cw = []; }
+  if(cw.length) lines.push("Correlation: "+cw.join(" "));
+  const picks = coachCandidates();
+  if(picks.length) lines.push("Coach's situational picks: "+picks.map(p=>p.label+" ("+(p.game||"")+", "+(p.type==="scan"?"player prop":"over/under")+") — "+p.reasons.slice(0,2).join("; ")).join(" | "));
+  const games = coachGames();
+  lines.push("Tonight's games (up to 14):");
+  for(const g of games.slice(0,14)){
+    const se = coachSplitsEdge(g);
+    const inj = coachInjuries(g);
+    lines.push("- "+g.away+" @ "+g.home+" ("+(g.league||"")+") — total "+(g.total!=null? g.total : "none posted")+(se? "; home/away: "+se.text : "; home/away splits not loaded")+(coachFatigueNotes(g).length? "; fatigue: "+coachFatigueNotes(g).join("; ") : "")+(inj.length? "; injuries: "+inj.slice(0,4).map(i=>(i.player||"")+(i.team?" ("+i.team+")":"")+" "+(i.status||"")).join(", ") : ""));
+  }
+  lines.push("House rules: safe builds 5-6 legs max (Builder caps at 3); player props ahead of over/unders when available; no same-game stacks; no 20+ NBA points tiers on safe builds; no UFC on safe builds; prefer role-player floors and usage spikes over star names; steer away from blowout games; a DNP settles at fair price and does not cancel a combo; team name next to every player.");
+  return lines.join("\n");
+}
+const COACH_SYSTEM = "You are the Lab Coach inside Parlay Research Lab. Answer like a sharp, honest betting coach using ONLY the data snapshot provided — never invent prices, stats, injuries or records, and say plainly when data is missing. Player props come ahead of over/under totals when available. Rank and judge by home/away form, fatigue, injuries, price discipline and sample size — never by favorites or star names. Enforce the house rules in the snapshot. Keep answers short, plain-dollar, and end with one clear recommendation: build it, trim it, or pass.";
+let coachHistory = [];
+function coachRenderChat(){
+  const log = $("#coachChatOut"); if(!log) return;
+  log.innerHTML = coachHistory.map(m=>"<div class='kv'><span><b>"+(m.role==="user"? "You" : "Coach")+":</b> "+esc(m.content).replaceAll("\n","<br>")+"</span></div>").join("");
+}
+async function coachAsk(){
+  const inp = $("#coachQ"); const q = (inp && inp.value || "").trim();
+  if(!q) return;
+  coachHistory.push({role:"user", content:q});
+  if(inp) inp.value = "";
+  coachRenderChat();
+  const key = (coachGroqKey()||"").trim();
+  if(!key){
+    coachHistory.push({role:"assistant", content:"No free AI key is set on this device yet, so I can't chat live. Two free options: (1) tap \"Copy AI prompt\" and paste it into any free AI chat — it carries tonight's real data with it; or (2) paste a free Groq key above (groq.com, free tier, no subscription), and I'll answer right here. The built-in grade and picks above need no key at all."});
+    coachRenderChat(); return;
+  }
+  coachHistory.push({role:"assistant", content:"Thinking…"});
+  coachRenderChat();
+  try{
+    const msgs = [{role:"system", content:COACH_SYSTEM+"\n\nDATA SNAPSHOT:\n"+coachSnapshot()}]
+      .concat(coachHistory.slice(0,-2).slice(-6))
+      .concat([{role:"user", content:q}]);
+    const r = await fetch("https://api.groq.com/openai/v1/chat/completions", {method:"POST", headers:{"Content-Type":"application/json", "Authorization":"Bearer "+key}, body: JSON.stringify({model:"openai/gpt-oss-120b", messages:msgs, temperature:0.4})});
+    const d = await r.json();
+    if(!r.ok) throw new Error((d && d.error && d.error.message) || ("Groq returned "+r.status));
+    const txt = d.choices && d.choices[0] && d.choices[0].message && d.choices[0].message.content;
+    coachHistory[coachHistory.length-1] = {role:"assistant", content: txt || "The AI answered with nothing readable — try again."};
+  }catch(e){
+    coachHistory[coachHistory.length-1] = {role:"assistant", content:"The free AI call failed: "+e.message+". Check the key, or use Copy AI prompt instead — it works in any free AI chat."};
+  }
+  coachRenderChat();
+}
+function coachCopyPrompt(){
+  const text = COACH_SYSTEM+"\n\n"+coachSnapshot()+"\n\nMy question: grade my picks (or the Coach's picks if I have none), tell me the weakest leg and why, and give me one build / trim / pass call. Use only this data.";
+  const done = ()=>{ const b = $("#coachCopyBtn"); if(b){ const old = b.textContent; b.textContent = "Copied ✓ — paste it into any free AI chat"; setTimeout(()=>{ b.textContent = old; }, 2600); } };
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(done).catch(()=>{ prompt("Copy this prompt:", text); }); }
+  else prompt("Copy this prompt:", text);
+}
+/* Edge Library — principles only, no book text. */
+const EDGE_LIBRARY = [
+  ["1. Closing line value (CLV)", "The closing price is the market's best guess. Consistently getting a better price than the close is the real skill signal — one night's win or loss is not. <i>In this lab:</i> enter the closing price % on each ticket in the Ticket Log and judge your tickets by CLV, not just the result."],
+  ["2. No-vig fair price", "Every price has the juice baked in. Fair price = the price with the vig stripped out. Pay above fair and the math is against you before the game starts. <i>In this lab:</i> the Coach docks 97¢+ \"passenger\" legs that pay almost nothing."],
+  ["3. Your % must beat the break-even %", "A combo's prices imply a win probability. Your hit rates have to beat that number, not just feel good. <i>In this lab:</i> every Coach grade shows break-even vs your hit rates side by side."],
+  ["4. Sample size honesty", "Ten games is a story, not a stat. Honest numbers shrink a hot small sample toward the player's season baseline. <i>In this lab:</i> under 20 games, the Coach calls the hit rate shaky."],
+  ["5. Regression to the mean", "A player at 10-for-10 is usually due to cool off, not \"locked in.\" Books price the streak; sharp bettors fade the price, not the player. <i>In this lab:</i> perfect short runs get a regression warning, not a bigger stake."],
+  ["6. Home/away is real — and partly schedule", "Home edge exists, but raw splits flatter teams that hosted weak opponents. <i>In this lab:</i> the Coach checks each player's home/road venue split and the teams' home/away form — use them as a lean, never a lock."],
+  ["7. Fractional Kelly staking", "Full Kelly sizing is a rollercoaster; most pros bet a quarter of it or less, and flat small units when the edge is unclear. <i>In this lab:</i> quarter Kelly capped at 2% of bankroll, and a daily loss limit that locks the Builder."],
+  ["8. Correlation multiplies risk", "Legs from the same game do not fail independently — one blowout, one slow pace, one injury can sink all of them at once. <i>In this lab:</i> same-game stacks and fighting legs are flagged by the Coach and in the Builder."],
+  ["9. Grade decisions, not results", "A good price that lost is a better bet than a bad price that won. Score your process (price, CLV, rules followed) separately from the scoreboard. <i>In this lab:</i> the Coach grades the build before the game, not after it."],
+];
+function renderEdgeLibrary(){
+  const box = $("#edgeLibrary"); if(!box) return;
+  box.innerHTML = "<p class='small muted'>From the books Reddit's sharp communities recommend most: <i>The Logic of Sports Betting</i> (Miller &amp; Davidow), <i>Sharp Sports Betting</i> (Wong), <i>Weighing the Odds in Sports Betting</i> (King Yao), <i>Squares and Sharps, Suckers and Sharks</i> (Buchdahl), <i>Trading Bases</i> (Peta). Principles only — no book text, and each rule says where this lab already uses it.</p>"
+    + EDGE_LIBRARY.map(c=>"<div class='card'><b>"+esc(c[0])+"</b><br><span class='small muted'>"+c[1]+"</span></div>").join("");
+}
+function coachRender(){
+  try{
+    const out = $("#coachOut"); if(out) out.innerHTML = coachGradeHTML();
+    renderCoachPicks();
+    renderEdgeLibrary();
+  }catch(e){ const out = $("#coachOut"); if(out) out.innerHTML = "<p class='muted'>Coach could not load ("+esc(e.message)+").</p>"; }
+}
+function coachInit(){
+  if(coachInit.done) return; coachInit.done = true;
+  const grade = $("#coachGradeBtn");
+  if(grade) grade.addEventListener("click", coachRender);
+  const ask = $("#coachAskBtn"); if(ask) ask.addEventListener("click", coachAsk);
+  const cp = $("#coachCopyBtn"); if(cp) cp.addEventListener("click", coachCopyPrompt);
+  const keyInp = $("#groqKey");
+  if(keyInp){
+    if(coachGroqKey()) keyInp.placeholder = "Key saved on this device — paste a new one to replace it";
+    keyInp.addEventListener("change", ()=>{
+      const v = keyInp.value.trim();
+      if(v){ coachSetGroqKey(v); keyInp.value=""; keyInp.placeholder = "Key saved on this device — paste a new one to replace it"; }
+    });
+  }
+  const q = $("#coachQ"); if(q) q.addEventListener("keydown", e=>{ if(e.key==="Enter"){ e.preventDefault(); coachAsk(); } });
+  // Refresh grade/picks each time the Coach tab is opened (feeds and
+  // Build picks change while the tab sits hidden). v10's own nav
+  // handler still does the view switch; this only re-renders.
+  document.querySelectorAll('.sidenav button[data-view="coach"]').forEach(b=>{
+    b.addEventListener("click", ()=>{ setTimeout(coachRender, 0); });
+  });
+  renderEdgeLibrary();
+}
+coachInit();
+
 </script>
 </body>
 </html>

@@ -1,21 +1,27 @@
-/* Parlay Research Lab service worker.
-   Dec 10 fix: the old worker (cache "prl-v1", cache-first for the
-   app shell) kept serving an old index.html with the NaN bug long
-   after the fix was uploaded — Brave never fetched the new build.
-   It also cached live ESPN scoreboard responses, so old totals
-   (e.g. Bulls @ Magic 221.5) stayed on screen after the line moved.
-   New rules:
-   - Cache name bumped to "prl-v10" (v10 parity pack (dashboard, Live Sweat, slip import, public proof.json); was prl-v9 in v9) so every old cache is deleted
-     on activate.
-   - index.html (and "/") is NETWORK-FIRST: always try the network,
-     update the cache, fall back to cache only when offline.
-   - Feed JSON is never cached (prices/totals must be fresh or
-     missing, never a stale copy presented as current).
-   - Cross-origin requests (ESPN scoreboards, Open-Meteo) are never
-     cached — the worker lets them go straight to the network.
-   - Only same-origin manifest.json / icon.svg stay cache-first. */
-const CACHE = "prl-v10";
+/* Parlay Research Lab service worker — v12 SPEED.
+
+   History: the old worker (cache "prl-v1", cache-first app shell)
+   kept serving an old index.html long after a fix was uploaded,
+   and cached live ESPN responses so old totals stayed on screen.
+   v10 rules kept: index.html NETWORK-FIRST (cache only offline),
+   cross-origin (ESPN, Open-Meteo) never cached, manifest/icon
+   cache-first.
+
+   v12 change — feed JSON stale-while-revalidate, done honestly:
+   - scan/tail/totals/proof.json: serve the last loaded copy
+     instantly, marked with header "x-prl-cached: 1" so the page
+     shows its real generated-at timestamp plus a "showing the
+     last loaded copy while a fresh one loads" note. Cached
+     prices are never presented as current.
+   - The fresh copy is always fetched in the background; if it
+     differs from the cached copy, the worker posts
+     {type:"prl-feed-updated", file} and the page refetches that
+     feed with ?prl_fresh=… (network-first here) and re-renders.
+   - First visit (no cache) is a plain network fetch, then cached.
+   - Offline: last copy serves with its honest timestamp. */
+const CACHE = "prl-v12";
 const SHELL = ["./", "index.html", "manifest.json", "icon.svg"]; // offline shell
+const FEEDS = ["scan.json", "tail.json", "totals.json", "proof.json"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE).then((c) => Promise.allSettled(SHELL.map((u) => c.add(u)))));
@@ -31,12 +37,75 @@ self.addEventListener("activate", (event) => {
   self.clients.claim();
 });
 
+function feedName(url) {
+  for (const f of FEEDS) if (url.pathname.endsWith("/" + f) || url.pathname.endsWith(f)) return f;
+  return null;
+}
+
+async function notifyFeedUpdated(file) {
+  const clients = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
+  for (const c of clients) c.postMessage({ type: "prl-feed-updated", file });
+}
+
 self.addEventListener("fetch", (event) => {
   const url = new URL(event.request.url);
-  // Never cache feeds, and never cache other sites' data.
-  if (url.pathname.endsWith(".json")) return;
-  if (url.origin !== self.location.origin) return;
   if (event.request.method !== "GET") return;
+  // Never cache other sites' data (ESPN scoreboards, Open-Meteo).
+  if (url.origin !== self.location.origin) return;
+
+  const feed = feedName(url);
+  if (feed) {
+    const cacheKey = new URL(url.origin + url.pathname); // strip ?prl_fresh
+    const wantsFresh = url.searchParams.has("prl_fresh");
+    event.respondWith((async () => {
+      const cache = await caches.open(CACHE);
+      const cached = wantsFresh ? null : await cache.match(cacheKey);
+      const network = fetch(event.request).then(async (resp) => {
+        if (resp.ok) {
+          const freshText = await resp.clone().text();
+          let changed = true;
+          if (cached) {
+            try { changed = (await cached.clone().text()) !== freshText; } catch (e) {}
+          }
+          await cache.put(cacheKey, new Response(freshText, {
+            status: resp.status,
+            headers: { "Content-Type": resp.headers.get("Content-Type") || "application/json" }
+          }));
+          if (cached && changed) notifyFeedUpdated(feed);
+        }
+        return resp;
+      });
+      if (cached) {
+        // Serve last copy now (honestly marked), refresh behind it.
+        event.waitUntil(network.catch(() => {}));
+        const body = await cached.clone().text();
+        return new Response(body, {
+          status: cached.status,
+          headers: {
+            "Content-Type": cached.headers.get("Content-Type") || "application/json",
+            "x-prl-cached": "1"
+          }
+        });
+      }
+      // Network-first (first visit or ?prl_fresh): if the network
+      // fails but a copy exists, serve it marked cached rather
+      // than erroring the section out.
+      return network.catch(async (e) => {
+        const fallback = await cache.match(cacheKey);
+        if (!fallback) throw e;
+        return new Response(await fallback.clone().text(), {
+          status: fallback.status,
+          headers: {
+            "Content-Type": fallback.headers.get("Content-Type") || "application/json",
+            "x-prl-cached": "1"
+          }
+        });
+      });
+    })());
+    return;
+  }
+  if (url.pathname.endsWith(".json")) return; // other JSON: plain network
+
   // App shell HTML: network first, cache only as an offline fallback.
   const isHtml = url.pathname === "/" || url.pathname.endsWith("/index.html") || url.pathname.endsWith("index.html");
   if (isHtml) {
