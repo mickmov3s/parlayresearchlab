@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* Parlay Research Lab tests (v13).
+/* Parlay Research Lab tests (v14).
    Run: node tests/run-tests.js
    Fails (exit 1) if any known bug class can render:
    - ESPN score object {"value":103} not unwrapped (-> NaN)
@@ -93,11 +93,12 @@ check("proof stats record and P&L", st.won === 1 && st.lost === 1 && eq(st.pnl, 
 check("proof CLV average per $5", st.clvN === 2 && eq(st.clvAvg, 0.125));
 
 // 9. stamp / cache / CLV-on-every-ticket wiring
-check("v13 stamp present", html.includes("Site build 2026-12-12 v13"));
+check("v14 stamp present", html.includes("Site build 2026-12-12 v14"));
+check("v13 build notes kept", html.includes("v13 — FINISH AUDIT"));
 check("v12/v11 build notes kept", html.includes("v12 — UI REDO") && html.includes("v11 — SPEED"));
 check("closing-price-not-loaded text present", html.includes("closing price not loaded"));
 const sw = fs.readFileSync(path.join(__dirname, "..", "docs", "sw.js"), "utf8");
-check("service worker cache is prl-v13", sw.includes('"prl-v13"'));
+check("service worker cache is prl-v14", sw.includes('"prl-v14"'));
 check("offline shell precaches index", sw.includes('"index.html"'));
 
 // 10. v10 parity pure logic: dashboard stats, recap, calendar
@@ -186,7 +187,143 @@ check("scan runs mornings (14 UTC) with concurrency+rebase",
   scanYml.includes("*/15 14-23,0-5") && scanYml.includes("concurrency:") && scanYml.includes("git pull --rebase"));
 const handoff = fs.readFileSync(path.join(__dirname, "..", "AGENT-HANDOFF.md"), "utf8");
 check("AGENT-HANDOFF never-drop checklist present",
-  handoff.includes("Lab Coach") && handoff.includes("Live Sweat") && handoff.includes("Current version: v13"));
+  handoff.includes("Lab Coach") && handoff.includes("Live Sweat") && handoff.includes("Current version: v14"));
 
-console.log("\n" + pass + " passed, " + fail + " failed");
-process.exit(fail ? 1 : 0);
+
+// 14. v14 Worker price server (pure helpers + mocked fetch/cache)
+check("PRICE_API_BASE deployed worker + CSP", html.includes('const PRICE_API_BASE = "https://parlaylab-api.mickmov3s.workers.dev";') && html.includes("connect-src") && html.includes("https://parlaylab-api.mickmov3s.workers.dev;"));
+check("site tries worker then falls back to scan.json",
+  html.includes('"/api/scan"') && html.includes("validScanShape") &&
+  html.includes("Live price server not loaded — showing the GitHub scan.json fallback"));
+check("worker label shows age, stale labelled", html.includes("Live price server: generated") && html.includes("showing the last good copy"));
+const workerSrc = fs.readFileSync(path.join(__dirname, "..", "worker", "index.js"), "utf8");
+check("worker has no secrets/keys", !/api[_-]?key|secret|password|bearer/i.test(workerSrc.replace(/no secrets|no API keys|keyless/gi, "")));
+const wctx = { console, URL, URLSearchParams, Request, Response, Headers, Intl, Date, Math, JSON, Map, Set, Promise };
+vm.createContext(wctx);
+vm.runInContext(
+  workerSrc.replace("export default", "const __default =").replace(/^export /gm, "") +
+  "\n;this.__api={handleRequest,validateTickers,validateEspnPath,corsOrigin,parseGameCodes,priceCents,classifySoccerLeg,buildScan,buildPrices};",
+  wctx);
+const W = wctx.__api;
+check("worker classification kinds", W.classifySoccerLeg("total") === "game_total" &&
+  W.classifySoccerLeg("game") === "game_winner" && W.classifySoccerLeg("goalscorer") === "player");
+check("worker game codes parse", JSON.stringify(W.parseGameCodes("KXNBAPTS-26DEC12ATLPOR")) === '["ATL","POR"]');
+check("worker price cents yes-ask first, missing null",
+  W.priceCents({ yes_ask_dollars: "0.93", last_price_dollars: "0.90" })[0] === 93 &&
+  W.priceCents({})[0] === null && W.priceCents({ yes_ask_dollars: "0" })[0] === null);
+check("ticker validation ok/max/charset",
+  W.validateTickers("KXNBAPTS-26DEC12ATLPOR-PORJMORANT1-10").tickers.length === 1 &&
+  !!W.validateTickers(Array(51).fill("KXA-1").join(",")).error &&
+  !!W.validateTickers("bad ticker!").error && !!W.validateTickers("").error);
+const espnOk = W.validateEspnPath("apis/site/v2/sports/basketball/nba/scoreboard", new URLSearchParams("dates=20261212"));
+check("espn allowlist scoreboard ok", !!espnOk.url && espnOk.url.startsWith("https://site.api.espn.com/") && espnOk.cacheSeconds === 30);
+check("espn allowlist rejects open proxy paths",
+  !!W.validateEspnPath("apis/site/v2/sports/basketball/nba/teams", new URLSearchParams()).error &&
+  !!W.validateEspnPath("../../etc/passwd", new URLSearchParams()).error &&
+  !!W.validateEspnPath("https://evil.example/x", new URLSearchParams()).error &&
+  !!W.validateEspnPath("apis/site/v2/sports/basketball/nba/scoreboard", new URLSearchParams("dates=evil")).error &&
+  !!W.validateEspnPath("apis/site/v2/sports/basketball/nba/summary", new URLSearchParams()).error);
+check("espn roster path ok 60s",
+  W.validateEspnPath("apis/site/v2/sports/basketball/nba/teams/17/roster", new URLSearchParams()).cacheSeconds === 60);
+check("CORS only github.io + localhost",
+  W.corsOrigin("https://mickmov3s.github.io") === "https://mickmov3s.github.io" &&
+  W.corsOrigin("http://localhost:8000") === "http://localhost:8000" &&
+  W.corsOrigin("https://evil.example") === null && W.corsOrigin(null) === null);
+
+// Mocked upstream: ESPN boards + Kalshi series -> scan shape
+function mockFetchFactory(failKalshi) {
+  return async (url) => {
+    const u = String(url);
+    const json = (obj) => new Response(JSON.stringify(obj), { headers: { "Content-Type": "application/json" } });
+    if (u.includes("site.api.espn.com")) {
+      if (u.includes("basketball/nba")) return json({ events: [{
+        date: "2026-12-13T03:00:00Z", status: { type: { name: "STATUS_SCHEDULED" } },
+        competitions: [{ competitors: [
+          { homeAway: "home", team: { displayName: "Portland Trail Blazers", abbreviation: "POR" } },
+          { homeAway: "away", team: { displayName: "Atlanta Hawks", abbreviation: "ATL" } },
+        ] }],
+      }] });
+      if (u.includes("soccer/eng.1")) return json({ events: [{
+        date: "2026-12-12T17:30:00Z", status: { type: { name: "STATUS_SCHEDULED" } },
+        competitions: [{ competitors: [
+          { homeAway: "home", team: { displayName: "Arsenal", abbreviation: "ARS" } },
+          { homeAway: "away", team: { displayName: "Chelsea", abbreviation: "CHE" } },
+        ] }],
+      }] });
+      return json({ events: [] });
+    }
+    if (u.includes("kalshi.com")) {
+      if (failKalshi) return new Response("err", { status: 502 });
+      if (u.includes("series_ticker=KXNBAPTS")) return json({ markets: [
+        { status: "active", event_ticker: "KXNBAPTS-26DEC12ATLPOR", ticker: "KXNBAPTS-26DEC12ATLPOR-PORJMORANT1-10",
+          title: "Ja Morant: 10+ points", floor_strike: 9.5, yes_ask_dollars: "0.93" },
+        { status: "active", event_ticker: "KXNBAPTS-26DEC12ATLPOR", ticker: "KXNBAPTS-26DEC12ATLPOR-PORJMORANT1-15",
+          title: "Ja Morant: 15+ points", floor_strike: 14.5, yes_ask_dollars: "0.80" },
+        { status: "active", event_ticker: "KXNBAPTS-26DEC12XXXYYY", ticker: "KXNBAPTS-26DEC12XXXYYY-ZZZ-10",
+          title: "Wrong Game: 10+ points", floor_strike: 9.5, yes_ask_dollars: "0.90" },
+      ] });
+      if (u.includes("series_ticker=KXEPLTOTAL")) return json({ markets: [
+        { status: "active", event_ticker: "KXEPLTOTAL-26DEC12ARSCHE", ticker: "KXEPLTOTAL-26DEC12ARSCHE-3",
+          title: "Over 2.5 goals", floor_strike: 2.5, yes_ask_dollars: "0.55" },
+      ] });
+      if (u.includes("tickers=")) return json({ markets: [
+        { status: "active", ticker: "KXNBAPTS-26DEC12ATLPOR-PORJMORANT1-10", yes_ask_dollars: "0.93" },
+      ] });
+      return json({ markets: [] });
+    }
+    return new Response("nf", { status: 404 });
+  };
+}
+function mockCache() {
+  const store = new Map();
+  return {
+    store,
+    async match(req) { const r = store.get(req.url); return r ? r.clone() : undefined; },
+    async put(req, res) { store.set(req.url, res.clone()); },
+  };
+}
+(async () => {
+  const cache = mockCache();
+  const req = () => new Request("https://parlaylab-api.example.workers.dev/api/scan",
+    { headers: { Origin: "https://mickmov3s.github.io" } });
+  const r1 = await W.handleRequest(req(), { fetch: mockFetchFactory(false), cache });
+  const scan = await r1.json();
+  check("worker scan shape matches scan.json keys",
+    !!scan.generated_at_utc && scan.source === "cloudflare-worker" && scan.stale === false &&
+    Array.isArray(scan.games) && Array.isArray(scan.top_legs) && !!scan.kalshi && !!scan.player_team_check);
+  const ja = scan.top_legs.find(l => l.player === "Ja Morant");
+  check("worker scan lowest line kept, priced, player kind",
+    !!ja && ja.line === 10 && ja.kalshi_yes_ask_cents === 93 && ja.kind === "player" &&
+    ja.game === "Atlanta Hawks @ Portland Trail Blazers" && ja.team_verified === false);
+  check("worker scan wrong-game market excluded", !scan.top_legs.some(l => l.player === "Wrong Game"));
+  const tot = scan.top_legs.find(l => l.player === "Match total");
+  check("worker soccer total is game_total kind", !!tot && tot.kind === "game_total" && tot.line === 2.5);
+  check("worker CORS header for site origin",
+    r1.headers.get("Access-Control-Allow-Origin") === "https://mickmov3s.github.io");
+  // stale-if-error: clear fresh entry only, upstream now fails
+  for (const k of [...cache.store.keys()]) if (!k.includes("__prl_stale")) cache.store.delete(k);
+  const r2 = await W.handleRequest(req(), { fetch: mockFetchFactory(true), cache });
+  const staleScan = await r2.json();
+  check("worker stale-if-error serves last good labelled stale",
+    r2.status === 200 && staleScan.stale === true && staleScan.generated_at_utc === scan.generated_at_utc);
+  // prices: missing ticker = null, never invented
+  const rp = await W.handleRequest(
+    new Request("https://parlaylab-api.example.workers.dev/api/prices?tickers=KXNBAPTS-26DEC12ATLPOR-PORJMORANT1-10,KXMISSING-26DEC12ATLPOR-X-10"),
+    { fetch: mockFetchFactory(false), cache: mockCache() });
+  const prices = await rp.json();
+  check("worker prices live + missing null",
+    prices.prices["KXNBAPTS-26DEC12ATLPOR-PORJMORANT1-10"].kalshi_yes_ask_cents === 93 &&
+    prices.prices["KXMISSING-26DEC12ATLPOR-X-10"] === null);
+  const rBad = await W.handleRequest(
+    new Request("https://parlaylab-api.example.workers.dev/api/espn?path=" + encodeURIComponent("https://evil.example/x")),
+    { fetch: mockFetchFactory(false), cache: mockCache() });
+  check("worker espn proxy reject 400", rBad.status === 400);
+  const rHealth = await W.handleRequest(
+    new Request("https://parlaylab-api.example.workers.dev/health"),
+    { fetch: mockFetchFactory(false), cache: mockCache() });
+  const health = await rHealth.json();
+  check("worker health", health.ok === true && health.version === "v14" && !!health.time);
+
+  console.log("\\n" + pass + " passed, " + fail + " failed");
+  process.exit(fail ? 1 : 0);
+})().catch((e) => { console.error("FAIL: worker async tests crashed: " + (e && e.stack || e)); process.exit(1); });
