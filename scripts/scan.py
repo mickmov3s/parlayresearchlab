@@ -478,6 +478,10 @@ def make_leg(player, league, stat, line, line_label, game, market, cents,
         "team_verified": team_verified,
         "ticker": market.get("ticker"),
         "kalshi_yes_ask_cents": cents,
+        # v16: full threshold ladder for this player/stat/game
+        # [{line, cents, ticker}] so the site can estimate the
+        # sportsbook-style main line (50% crossing). Filled by caller.
+        "ladder": [],
         "price_source": source,
         "note": (
             "Priced from the live Kalshi public markets endpoint; "
@@ -495,6 +499,7 @@ def pick_soccer_legs(soccer_game_map):
     Over 2.5 goals, then match winner. Returns (ranked legs, stats).
     """
     goalscorers = {}  # (player, game) -> leg, best ask wins
+    goal_ladders = {}  # (player, game) -> {line: {line,cents,ticker}}
     totals = {}       # game -> leg (only Over 2.5)
     winners = {}      # (team, game) -> leg, best ask wins
     stats = {}
@@ -530,9 +535,13 @@ def pick_soccer_legs(soccer_game_map):
                     line = int(float(floor) + 0.5)
                 except (TypeError, ValueError):
                     continue
+                player = title.split(":")[0].strip() or "Unknown player"
+                if line >= 1:
+                    goal_ladders.setdefault((player, game), {})[line] = {
+                        "line": line, "cents": cents,
+                        "ticker": market.get("ticker")}
                 if line != 1:
                     continue
-                player = title.split(":")[0].strip() or "Unknown player"
                 priced += 1
                 leg = make_leg(
                     player, competition, "goals", 1, "1+ goals",
@@ -592,6 +601,9 @@ def pick_soccer_legs(soccer_game_map):
             f"today's games, {priced} priced in range"
         )
 
+    for key, leg in goalscorers.items():
+        leg["ladder"] = [goal_ladders[key][k]
+                         for k in sorted(goal_ladders.get(key, {}))][:12]
     ranked_goals = sorted(
         goalscorers.values(),
         key=lambda leg: (-leg["kalshi_yes_ask_cents"], leg["player"]),
@@ -634,6 +646,7 @@ def pick_top_legs(game_map, soccer_game_map, player_teams=None,
         # One lowest line per player: a player has several lines
         # (e.g. 10/15/20 points); keep only the lowest in range.
         best_by_player = {}
+        ladders = {}  # player -> {line: entry}, all thresholds
         candidates = 0
         priced = 0
         for market in markets:
@@ -650,14 +663,20 @@ def pick_top_legs(game_map, soccer_game_map, player_teams=None,
                 line = int(float(floor) + 0.5)
             except (TypeError, ValueError):
                 continue
-            if not (lo <= line <= hi):
-                continue
             cents, source = price_cents(market)
             if cents is None:
                 continue  # unpriced: skipped, never invented
-            priced += 1
             title = market.get("title") or ""
             player = title.split(":")[0].strip() or "Unknown player"
+            # v16 ladder: every priced threshold, even above the
+            # safe formula range — that is where the book main line is.
+            if 1 <= line <= 60 and cents < 99:
+                ladders.setdefault(player, {})[line] = {
+                    "line": line, "cents": cents,
+                    "ticker": market.get("ticker")}
+            if not (lo <= line <= hi):
+                continue
+            priced += 1
             # Roster check (Dec 10): the game comes from the
             # player's verified ESPN team, not from Kalshi's event
             # code alone. A verified player whose team is not
@@ -687,6 +706,9 @@ def pick_top_legs(game_map, soccer_game_map, player_teams=None,
                 and cents > prev["kalshi_yes_ask_cents"]
             ):
                 best_by_player[player] = leg
+        for player, leg in best_by_player.items():
+            leg["ladder"] = [ladders[player][k]
+                             for k in sorted(ladders.get(player, {}))][:16]
         ranked = sorted(
             best_by_player.values(),
             key=lambda leg: (
