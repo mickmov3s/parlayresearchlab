@@ -54,6 +54,16 @@ showing old or fake numbers.
     15-minute feed) with a scan.json fallback. `PRICE_API_BASE`
     in `docs/index.html` points at it. Redeploy/rollback steps:
     `worker/README.md`. Rollback is clearing that one line.
+  - **UI revamp (v17):** sticky combo slip bar (legs, stake,
+    payout/profit in plain dollars; tap to expand for remove,
+    clear, copy-to-Kalshi, copy-for-DraftKings main lines, save
+    ticket), sticky search filtering Research cards by player/
+    team/game with result count, sticky sport chips, denser cards
+    with big tap targets, “starts in 42m” countdowns ticking every
+    minute with LIVE/Final badges and started games greyed,
+    skeleton loading, price flashes (green cheaper / red pricier),
+    and an Install app button (iPhone: Share → Add to Home
+    Screen) with PNG app icons.
   - **Color code + book-style lines (v16):** totals and player-prop
     game-by-game chips are green (Over/hit), red (Under/missed),
     blue (exactly on the line). Nobody bets a 10+ safe alt at a

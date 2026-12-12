@@ -4,7 +4,7 @@ Two Muse agents work on this repo (Michael's two phones). This file is
 how we stop overwriting each other. **Read it before every commit,
 update the changelog after every commit.**
 
-- **Current version: v16** (2026-12-12, color code green/red/blue + book-style main lines from Kalshi ladder; v15 highlighted scores; v14 price server DEPLOYED — Worker must be redeployed for v16 ladder)
+- **Current version: v17** (2026-12-12, UI revamp: sticky slip/search/countdowns/flashes/install; v16 color code + book-style lines, Worker v16 live; v15 highlighted scores; v14 price server DEPLOYED)
 - Live site: https://mickmov3s.github.io/parlayresearchlab/
 - Repo: https://github.com/mickmov3s/parlayresearchlab (branch `main`, Pages from `/docs`)
 
@@ -54,6 +54,7 @@ touches one, port it and say so in the changelog.
 - Odds Compare (best price first, 5¢+ flags), Quarter Kelly capped at 2%, Monte Carlo
 - Dashboard home: morning recap, P&L/ROI tiles, 14-day profit calendar, open tickets
 - Installable PWA: manifest + service worker (network-first HTML, feeds stale-while-revalidate with honest timestamps)
+- v17 UI: sticky combo slip bar+drawer (legs/stake/payout plain $, remove/clear/copy Kalshi/copy DK main/save; hidden 0 legs + Builder view), sticky search filtering Research cards with count/no-results + sticky sport chips, countdown badges ticking each minute (LIVE/Final, started greyed), skeleton placeholders + Refreshing state, Kalshi price flash green cheaper/red pricier, Install app header/settings button (beforeinstallprompt, iOS Add-to-Home-Screen fallback), PNG 192/512 icons
 
 ## Data rules — never break these
 
@@ -148,6 +149,27 @@ Add a test for every bug fix. Tests must fail on NaN rendering,
 fake 0-of-10, invented prices, and stale version stamps.
 
 ## Changelog
+
+- **v17 — 2026-12-12 UI revamp** (on v16, Michael chose UI first,
+  Phase 2 after): sticky combo slip bar bottom (safe-area, legs/
+  stake/payout-profit plain $, expand drawer remove/clear/copy-to-
+  Kalshi/copy-for-DraftKings-main-lines/save ticket/open Builder;
+  hidden at 0 legs and in Builder view; live on add/remove/stake/
+  view change; mixed books = stake per book, labelled). Sticky
+  search under top bar filters Safe/OU/Recommended/Best/Scanner
+  cards by player/team/game (all-words match, clear button, result
+  count, honest no-results, re-applies after re-renders via
+  MutationObserver); sport chips sticky too. Denser cards, 40px+
+  tap targets, research collapsed. Countdown badges on OU/rec/
+  best/prop cards ticking each minute, LIVE/Final, started greyed
+  (Builder prune unchanged). Skeleton placeholders on date change,
+  Refresh button Refreshing/disabled state, Kalshi price flash
+  green cheaper/red pricier with old→new title after refresh.
+  Install app header + Settings button (beforeinstallprompt
+  captured, iOS Share→Add-to-Home-Screen fallback), manifest PNG
+  192/512 icons + apple-touch-icon, SW shell precaches icons.
+  Helpers prlSearchMatch/prlCountdownText/prlSlipTotals/
+  prlPriceFlashClass tested. No data/proof/price logic changed.
 
 - **v16 — 2026-12-12 color code + book-style lines** (on v15):
   totals chips blue push (was grey); player props last-10/20
