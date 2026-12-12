@@ -768,7 +768,7 @@ def main():
         for series, s in series_stats.items()
         if s.get("error")
     ]
-    live = total_fetched > 0 and not errors
+    live = len(legs) > 0  # partial series failure still has real prices; note names failed series
     kalshi = {
         "live_available": live,
         "last_tried_utc": now,
