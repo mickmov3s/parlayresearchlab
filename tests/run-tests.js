@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* Parlay Research Lab tests (v16).
+/* Parlay Research Lab tests (v17).
    Run: node tests/run-tests.js
    Fails (exit 1) if any known bug class can render:
    - ESPN score object {"value":103} not unwrapped (-> NaN)
@@ -93,14 +93,15 @@ check("proof stats record and P&L", st.won === 1 && st.lost === 1 && eq(st.pnl, 
 check("proof CLV average per $5", st.clvN === 2 && eq(st.clvAvg, 0.125));
 
 // 9. stamp / cache / CLV-on-every-ticket wiring
-check("v16 stamp present", html.includes("Site build 2026-12-12 v16"));
+check("v17 stamp present", html.includes("Site build 2026-12-12 v17"));
+check("v16 build notes kept", html.includes("v16 — COLOR CODE + BOOK-STYLE LINES"));
 check("v15 build notes kept", html.includes("v15 — LAST 10/20 SCORES HIGHLIGHTED"));
 check("v14 build notes kept", html.includes("v14 — PRICE SERVER LIVE"));
 check("v13 build notes kept", html.includes("v13 — FINISH AUDIT"));
 check("v12/v11 build notes kept", html.includes("v12 — UI REDO") && html.includes("v11 — SPEED"));
 check("closing-price-not-loaded text present", html.includes("closing price not loaded"));
 const sw = fs.readFileSync(path.join(__dirname, "..", "docs", "sw.js"), "utf8");
-check("service worker cache is prl-v16", sw.includes('"prl-v16"'));
+check("service worker cache is prl-v17", sw.includes('"prl-v17"') && html.includes("sw.js?v=17"));
 check("offline shell precaches index", sw.includes('"index.html"'));
 
 // 10. v10 parity pure logic: dashboard stats, recap, calendar
@@ -189,7 +190,7 @@ check("scan runs mornings (14 UTC) with concurrency+rebase",
   scanYml.includes("*/15 14-23,0-5") && scanYml.includes("concurrency:") && scanYml.includes("git pull --rebase"));
 const handoff = fs.readFileSync(path.join(__dirname, "..", "AGENT-HANDOFF.md"), "utf8");
 check("AGENT-HANDOFF never-drop checklist present",
-  handoff.includes("Lab Coach") && handoff.includes("Live Sweat") && handoff.includes("Current version: v16"));
+  handoff.includes("Lab Coach") && handoff.includes("Live Sweat") && handoff.includes("Current version: v17"));
 
 
 // 13b. v15 highlighted last-10/20 totals + math projection
@@ -256,6 +257,45 @@ check("book line labelled estimate not DK quote + copy DK main wording",
 const scanPy=fs.readFileSync(path.join(__dirname,"..","scripts","scan.py"),"utf8");
 check("scan+worker carry ladder", scanPy.includes('"ladder"') && scanPy.includes("goal_ladders") &&
   fs.readFileSync(path.join(__dirname,"..","worker","index.js"),"utf8").includes("leg.ladder"));
+
+// 16. v17 UI revamp: search, countdown, slip totals, flash, install/skeleton wiring
+check("search match all words, case-insensitive, empty=true",
+  ctx.prlSearchMatch("Ja Morant Portland Trail Blazers","ja portland")===true &&
+  ctx.prlSearchMatch("Ja Morant Portland","ja lakers")===false &&
+  ctx.prlSearchMatch("anything","")===true && ctx.prlSearchMatch("","x")===false);
+const _now=Date.parse("2026-12-12T17:00:00Z");
+check("countdown formats 42m / 2h 5m / days / live / final / bad date",
+  ctx.prlCountdownText("2026-12-12T17:42:00Z",_now,"STATUS_SCHEDULED")==="starts in 42m" &&
+  ctx.prlCountdownText("2026-12-12T19:05:00Z",_now,"STATUS_SCHEDULED")==="starts in 2h 5m" &&
+  ctx.prlCountdownText("2026-12-14T18:00:00Z",_now,"STATUS_SCHEDULED")==="starts in 2d 1h" &&
+  ctx.prlCountdownText("2026-12-12T16:00:00Z",_now,"STATUS_IN_PROGRESS")==="LIVE" &&
+  ctx.prlCountdownText("2026-12-12T16:00:00Z",_now,"STATUS_FINAL")==="Final" &&
+  ctx.prlCountdownText("nope",_now,"STATUS_SCHEDULED")==="");
+const slipTotA=ctx.prlSlipTotals([{book:"Kalshi",decimal:100/90},{book:"Kalshi",decimal:100/80}],5);
+check("slip totals single book payout/profit plain $",
+  slipTotA.count===2 && slipTotA.books===1 && eq(slipTotA.payout,5/(0.9*0.8)) && eq(slipTotA.profit,5/(0.9*0.8)-5));
+const slipTotB=ctx.prlSlipTotals([{book:"Kalshi",decimal:2},{book:"DraftKings",decimal:1.91},{book:"Kalshi",decimal:NaN}],5);
+check("slip totals mixed books = stake per book, bad leg dropped",
+  slipTotB.count===2 && slipTotB.books===2 && eq(slipTotB.payout,10+5*1.91) && eq(slipTotB.profit,10+5*1.91-10));
+check("slip empty = null payout, never invented",
+  ctx.prlSlipTotals([],5).payout===null && ctx.prlSlipTotals(null,5).count===0);
+check("price flash cheaper green / pricier red / same none",
+  ctx.prlPriceFlashClass(90,88)==="flash-down" && ctx.prlPriceFlashClass(88,90)==="flash-up" &&
+  ctx.prlPriceFlashClass(90,90)==="" && ctx.prlPriceFlashClass(null,90)==="");
+check("v17 UI wiring: slip bar/drawer, search, countdown ticker, skeleton, install",
+  html.includes('id="slipBar"') && html.includes('id="slipDrawer"') && html.includes("renderSlip") &&
+  html.includes('id="cardSearch"') && html.includes("applyCardSearch") && html.includes("searchNoResults") &&
+  html.includes("data-countdown") && html.includes("skeletonCards") &&
+  html.includes('id="installHeaderBtn"') && html.includes("beforeinstallprompt") &&
+  html.includes("Add to Home Screen") && html.includes("icon-192.png"));
+const manifest=JSON.parse(fs.readFileSync(path.join(__dirname,"..","docs","manifest.json"),"utf8"));
+check("manifest standalone + PNG 192/512 icons exist",
+  manifest.display==="standalone" &&
+  manifest.icons.some(i=>i.sizes==="192x192"&&i.type==="image/png") &&
+  manifest.icons.some(i=>i.sizes==="512x512"&&i.type==="image/png") &&
+  fs.existsSync(path.join(__dirname,"..","docs","icon-192.png")) &&
+  fs.existsSync(path.join(__dirname,"..","docs","icon-512.png")));
+
 
 // 14. v14 Worker price server (pure helpers + mocked fetch/cache)
 check("PRICE_API_BASE deployed worker + CSP", html.includes('const PRICE_API_BASE = "https://parlaylab-api.mickmov3s.workers.dev";') && html.includes("connect-src") && html.includes("https://parlaylab-api.mickmov3s.workers.dev;"));
