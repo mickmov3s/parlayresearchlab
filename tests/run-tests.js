@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* Parlay Research Lab v10 tests.
+/* Parlay Research Lab tests (v13).
    Run: node tests/run-tests.js
    Fails (exit 1) if any known bug class can render:
    - ESPN score object {"value":103} not unwrapped (-> NaN)
@@ -62,7 +62,7 @@ check("no price = price not loaded", ctx.prlPriceText(null) === "price not loade
 check("invalid decimal = price not loaded", ctx.prlPriceText({ book: "Kalshi", label: "90¢", decimal: NaN }) === "price not loaded — research only");
 check("verified price renders", ctx.prlPriceText({ book: "Kalshi", label: "90¢", decimal: 100 / 90 }) === "Kalshi 90¢");
 check("proof picks require a verified decimal price", /if\(!Number\.isFinite\(p\.decimal\) \|\| p\.decimal<=1\) return false;/.test(html));
-check("proof picks require an upcoming game", /new Date\(p\.gameDate\)\.getTime\(\) <= Date\.now\(\)/.test(html));
+check("proof picks require an upcoming game", /_gt <= Date\.now\(\)/.test(html) && /!Number\.isFinite\(_gt\)/.test(html));
 check("proof duplicates are not double-counted", html.includes("never double-count"));
 
 // 6. Quarter Kelly capped at 2% of bankroll
@@ -92,11 +92,12 @@ const st = ctx.prlProofStats([
 check("proof stats record and P&L", st.won === 1 && st.lost === 1 && eq(st.pnl, 0) && eq(st.roi, 0));
 check("proof CLV average per $5", st.clvN === 2 && eq(st.clvAvg, 0.125));
 
-// 9. v10 stamp / cache / CLV-on-every-ticket wiring
-check("v10 stamp present", html.includes("Site build 2026-12-11 v10"));
+// 9. stamp / cache / CLV-on-every-ticket wiring
+check("v13 stamp present", html.includes("Site build 2026-12-12 v13"));
+check("v12/v11 build notes kept", html.includes("v12 — UI REDO") && html.includes("v11 — SPEED"));
 check("closing-price-not-loaded text present", html.includes("closing price not loaded"));
 const sw = fs.readFileSync(path.join(__dirname, "..", "docs", "sw.js"), "utf8");
-check("service worker cache is prl-v10", sw.includes('"prl-v10"'));
+check("service worker cache is prl-v13", sw.includes('"prl-v13"'));
 check("offline shell precaches index", sw.includes('"index.html"'));
 
 // 10. v10 parity pure logic: dashboard stats, recap, calendar
@@ -144,6 +145,48 @@ check("proof.json public source labelled", html.includes("PUBLIC proof log (proo
 check("on-device proof fallback labelled", html.includes("on-device log (this browser only)"));
 check("install prompt wired", html.includes("beforeinstallprompt") && html.includes("Install app"));
 check("dashboard home present", html.includes("Morning recap") && html.includes("Profit calendar"));
+
+// 14. v13 finish audit: classification, gap, guards, proof dedupe
+check("match total is game total, not player prop",
+  ctx.prlIsGameTotalLeg({player:"Match total", line_label:"Over 2.5 goals"}) === true &&
+  ctx.prlIsPlayerPropLeg({player:"Match total", line_label:"Over 2.5 goals"}) === false);
+check("kind game_total classified even with player name",
+  ctx.prlIsPlayerPropLeg({kind:"game_total", player:"Over 2.5", line_label:"Over 2.5 goals"}) === false);
+check("real player prop classified",
+  ctx.prlIsPlayerPropLeg({kind:"player", player:"LeBron James", line_label:"10+ points"}) === true);
+check("game winner is not a player prop",
+  ctx.prlIsPlayerPropLeg({kind:"game_winner", player:"Arsenal", line_label:"to win"}) === false);
+check("gap recomputed vs displayed total (56.5 vs 38.5 = +18, not +20)", eq(ctx.prlGap(56.5, 38.5), 18));
+check("gap Atlanta example (216.2 vs 225.5 = -9.3)", eq(ctx.prlGap(216.2, 225.5), -9.3));
+check("gap missing inputs = null, never NaN", ctx.prlGap(null, 38.5) === null && ctx.prlGap(56.5, NaN) === null);
+check("lean follows recomputed gap", ctx.prlLeanForGap(18).lean === "Over" && ctx.prlLeanForGap(-9.3).lean === "Under" && ctx.prlLeanForGap(1).lean === "Pass");
+check("combined rate missing n = null, never defaults to 20", ctx.prlCombinedRate(15, null) === null && ctx.prlCombinedRate(15, 0) === null);
+check("combined rate real count", eq(ctx.prlCombinedRate(15, 20), 0.75));
+check("combined rate hits>n rejected", ctx.prlCombinedRate(21, 20) === null);
+check("money NaN = not loaded", ctx.prlMoneyText(NaN, true) === "not loaded" && ctx.prlMoneyText(undefined, true) === "not loaded");
+check("money dollars/units", ctx.prlMoneyText(12.5, true) === "$12.50" && ctx.prlMoneyText(12.5, false) === "1.25u");
+check("age invalid timestamp = time unknown, never NaNh", ctx.prlAgeText("not-a-date") === "time unknown" && !/NaN/.test(ctx.prlAgeText("")));
+check("age future timestamp flagged", /future/.test(ctx.prlAgeText(new Date(Date.now()+3600000).toISOString())));
+check("positive money guard rejects negative/NaN", ctx.prlPositiveMoney("-50", 100) === 100 && ctx.prlPositiveMoney("abc", 20) === 20 && ctx.prlPositiveMoney("250", 100) === 250);
+const mk1 = ctx.prlProofMarketKey({kind:"total", gameId:"g1", side:"under", total:175.5});
+const mk2 = ctx.prlProofMarketKey({kind:"total", gameId:"g1", side:"under", total:173.5});
+check("proof adjacent lines = same market key", mk1 === mk2);
+check("proof opposite side differs", mk1 !== ctx.prlProofMarketKey({kind:"total", gameId:"g1", side:"over", total:175.5}));
+check("calculator label uses actual count (21, not Last 20)", ctx.prlCalcWindowLabel(21, "Last 20") === "Last 21");
+check("no combined_n10||20 default left in page", !/combined_n10\s*\|\|\s*20/.test(html));
+check("safe history retry wired", html.includes("retryPlayerHistory") && html.includes("history will retry"));
+check("simple mode body class wired", html.includes('classList.toggle("simple"') && html.includes("body.simple .adv"));
+check("proof 36h window wired", html.includes("36*3600000"));
+check("agent handoff referenced in build notes", html.includes("AGENT-HANDOFF.md"));
+const proofPy = fs.readFileSync(path.join(__dirname, "..", "scripts", "proof.py"), "utf8");
+check("proof.py excludes match totals + requires model", proofPy.includes("match total") && proofPy.includes("Require loaded history/model"));
+check("proof.py allow_nan=False", proofPy.includes("allow_nan=False"));
+const scanYml = fs.readFileSync(path.join(__dirname, "..", ".github", "workflows", "scan.yml"), "utf8");
+check("scan runs mornings (14 UTC) with concurrency+rebase",
+  scanYml.includes("*/15 14-23,0-5") && scanYml.includes("concurrency:") && scanYml.includes("git pull --rebase"));
+const handoff = fs.readFileSync(path.join(__dirname, "..", "AGENT-HANDOFF.md"), "utf8");
+check("AGENT-HANDOFF never-drop checklist present",
+  handoff.includes("Lab Coach") && handoff.includes("Live Sweat") && handoff.includes("Current version: v13"));
 
 console.log("\n" + pass + " passed, " + fail + " failed");
 process.exit(fail ? 1 : 0);
