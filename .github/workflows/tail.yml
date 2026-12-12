@@ -2,22 +2,30 @@ name: Parlay Lab daily tail feed
 
 on:
   schedule:
-    # Daily at 14:00 UTC = 7:00 AM MST.
+    # Daily 14:00 UTC = 7:00am MST (8:00am MDT). Cron is UTC.
     - cron: "0 14 * * *"
   workflow_dispatch:
 
 permissions:
   contents: write
 
+# v13: one run at a time per feed. Totals takes ~14 min on a
+# 15-min cron; overlapping runs raced each other's push and
+# failed non-fast-forward. Queue, never cancel a feed mid-write.
+concurrency:
+  group: parlay-tail
+  cancel-in-progress: false
+
 jobs:
   tail:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Run tail feed
+      - name: Run Parlay Lab daily tail feed
         run: python3 scripts/tail.py
       - name: Commit tail.json if changed
         run: |
@@ -25,4 +33,5 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add docs/tail.json
           git diff --cached --quiet || git commit -m "Update daily tail feed"
+          git pull --rebase origin main
           git push

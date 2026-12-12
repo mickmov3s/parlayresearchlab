@@ -2,15 +2,19 @@ name: Parlay Lab public proof log
 
 on:
   schedule:
-    # Every 30 minutes, offset 5 min after the scan/totals feeds so
-    # proof.py records from fresh feeds. 16:05-07:35 UTC covers US
-    # game hours plus late grading (cron is UTC; Denver shifts with DST).
-    - cron: "5,35 16-23,0-7 * * *"
+    # Every 30 minutes, offset 5 min after scan/totals so proof.py
+    # records from fresh feeds. 14:05-07:35 UTC = 7:05am-12:35am
+    # MST (8:05am-1:35am MDT) covers mornings plus late grading.
+    # Cron is UTC; Denver shifts an hour with daylight saving.
+    - cron: "5,35 14-23,0-7 * * *"
   workflow_dispatch:
 
 permissions:
   contents: write
 
+# v13: one run at a time per feed. Totals takes ~14 min on a
+# 15-min cron; overlapping runs raced each other's push and
+# failed non-fast-forward. Queue, never cancel a feed mid-write.
 concurrency:
   group: parlay-proof
   cancel-in-progress: false
@@ -18,12 +22,13 @@ concurrency:
 jobs:
   proof:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Record and grade public proof picks
+      - name: Run Parlay Lab public proof log
         run: python3 scripts/proof.py
       - name: Commit proof.json if changed
         run: |
@@ -31,4 +36,5 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add docs/proof.json
           git diff --cached --quiet || git commit -m "Update public proof log"
+          git pull --rebase origin main
           git push

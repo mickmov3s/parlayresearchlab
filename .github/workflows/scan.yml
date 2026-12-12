@@ -2,23 +2,34 @@ name: Parlay Lab public scan
 
 on:
   schedule:
-    # Every 15 minutes during US game hours (16:00-05:59 UTC = 9am-10:59pm MST / 10am-11:59pm MDT).
-    # Cron is UTC, so the Denver window shifts an hour with daylight saving.
-    - cron: "*/15 16-23,0-5 * * *"
+    # Every 15 minutes 14:00-05:59 UTC = 7:00am-10:59pm MST
+    # (8:00am-11:59pm MDT). v13: mornings included — the old
+    # 16:00 UTC start left no scan before 9am Mountain, so the
+    # site showed last night's prices all morning. Cron is UTC,
+    # so the Denver window shifts an hour with daylight saving.
+    - cron: "*/15 14-23,0-5 * * *"
   workflow_dispatch:
 
 permissions:
   contents: write
 
+# v13: one run at a time per feed. Totals takes ~14 min on a
+# 15-min cron; overlapping runs raced each other's push and
+# failed non-fast-forward. Queue, never cancel a feed mid-write.
+concurrency:
+  group: parlay-scan
+  cancel-in-progress: false
+
 jobs:
   scan:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Run public scan
+      - name: Run Parlay Lab public scan
         run: python3 scripts/scan.py
       - name: Commit scan.json if changed
         run: |
@@ -26,4 +37,5 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add docs/scan.json
           git diff --cached --quiet || git commit -m "Update public scan feed"
+          git pull --rebase origin main
           git push
