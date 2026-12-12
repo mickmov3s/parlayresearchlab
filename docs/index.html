@@ -150,6 +150,7 @@ select,input[type=text],input[type=number]{background:var(--card2);color:var(--t
 textarea{width:100%;background:var(--card2);color:var(--text);border:1px solid var(--line);
   border-radius:12px;padding:12px;font:inherit}
 label{display:block;font-size:13px;color:var(--muted);margin:10px 0 4px;font-weight:600}
+body.simple .adv{display:none!important}
 .switchrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}
 .filters{display:flex;gap:7px;overflow-x:auto;padding:5px 0 9px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 .filters::-webkit-scrollbar{display:none}
@@ -244,8 +245,8 @@ details.explainer.card-more{margin-top:10px}
     </div>
     <span class="livepill"><i></i>LIVE</span>
   </div>
-  <details class="buildline"><summary>Site build 2026-12-12 v12 — UI REDO: Pikkit-style cards, side menu (no bottom bar), Lab Coach + Edge Library + Ask-the-Coach restored. Tap for full build notes.</summary>
-  <p>Site build 2026-12-12 v12 — UI REDO (Pikkit-style dark cards, side-menu drawer replacing the bottom nav, big tap targets, skeleton loading, house rules shown in Builder, every player shown as Name (Team)) plus RESTORED Lab Coach tab (combo grading, situational picks, Edge Library, Ask-the-Coach with your own free Groq key or copy-prompt — both dropped after v6, back now). Plus Site build 2026-12-11 v11 — SPEED: feeds and ESPN scoreboards load in parallel and each section renders as soon as its own data lands (Safe Props no longer wait on the big totals file or on 11 scoreboards loading one after another); on repeat visits the last loaded feed copy paints instantly with its real generated-at timestamp shown above while a fresh copy loads in the background and replaces it — cached prices are never shown as current, check the timestamp; Tail and proof load when needed instead of blocking first paint. Plus v10 PARITY PACK, GitHub site made to feel like the private lab: dashboard home with morning recap, P&amp;L/ROI tiles, profit calendar and open tickets; Live Sweat in Tickets (live ESPN scores + each open leg's running stat, refreshing about every 30 seconds, pace win chance, fair cash-out and hedge math on this device — “live stat not loaded” when a stat cannot load, never faked); slip import by pasting text with a confirm step before saving; Copy-to-Kalshi on combos; install-as-app prompt; and a public proof log read from proof.json when the GitHub Action has committed one, falling back to the on-device log labelled as such. Scan/totals feeds now refresh every 15 minutes in US game hours. Plus v9 PROOF-FIRST: every Safe Prop / Most Recommended / Expected Combo leg shown as recommended is recorded once in the Proof Log (Tickets tab) at pick time with its verified price and model %, graded only from real final scores/boxscores (otherwise “result not loaded”, never guessed), with record, ROI at $5 flat, CLV per $5, by-sport breakdown, and calibration buckets (model % vs actual hit %, warning under 30 graded picks). The proof log lives on this device only — a static site cannot grade picks server-side for other visitors. CLV now shows on every ticket (“closing price not loaded” when missing). Quarter Kelly is capped at 2% of bankroll everywhere, including flat-stake fallbacks. Plus v8 — LAST-MEETING SCORE on every Over/Under card: one visible line with the date, final score with full team names, total, and whether it went Over/Under today's posted total, plus the last 3 meetings and their Over/Under count vs today's total in the collapsed “More research” arrow (score objects unwrapped, 0-0 placeholders dropped, teams keyed by sport so scores are never swapped between opponents; if the last meeting did not load it says “Last meeting not loaded”, never a fake score). Plus v7 SAVE-PROGRESS: tab, date, filters, Simple Mode / dollars-units, stake, Combo Builder legs, confirmed players, Over/Under calculator, open explainers and scroll position are saved on this device and restored where you left off (stale legs from a past day / started games are removed and said plainly; Clear saved progress is in Settings). FanDuel prices are shown next to Kalshi/DraftKings only where ESPN actually lists a FanDuel price — otherwise “price not loaded — research only”, never invented. CLV in the Ticket Log now shows dollars per $5 leg. Plus v6: Over/Under calculator + clear rate + good-time verdict, collapsible explainers (tap ▸ to expand), ODDS AUDIT: player props show Kalshi cents only, never DraftKings odds; no verified price = research only, injury lists roster-verified (sport|id keying), any-book combo builder, top-20 Safe Props. If this line is missing, your browser is showing an old cached copy: in Brave, use the menu → Reload, or clear this site's data.</p></details>
+  <details class="buildline"><summary>Site build 2026-12-12 v13 — FINISH AUDIT: Safe Props history retry, morning scans, proof dedupe, gap math fixed. Tap for full build notes.</summary>
+  <p>Site build 2026-12-12 v13 — FINISH AUDIT on top of v12: Safe Props no longer empty from a load race (scan landing before today's games cached "No game found" forever — history now retries when games land, both teams must match, soccer game totals are classified as game totals everywhere, never player props); scan/totals feeds run from 7am Mountain so mornings are not last night's prices, workflows queue instead of racing pushes; proof log dedupes same game+market+side at adjacent lines, records only the next 36 hours, scan legs need a loaded model, CLV only after start from the same book; projection gap recomputed against the displayed total everywhere; calculator labels actual games count; Simple Mode really hides advanced detail; NaN guards on feed age/money/P&amp;L; missing combined count never defaults to 20; 3-leg cap is 3 total including restore; daily loss limit on Denver day. AGENT-HANDOFF.md added so both agents check the live stamp and never drop features. Plus Site build 2026-12-12 v12 — UI REDO (Pikkit-style dark cards, side-menu drawer replacing the bottom nav, big tap targets, skeleton loading, house rules shown in Builder, every player shown as Name (Team)) plus RESTORED Lab Coach tab (combo grading, situational picks, Edge Library, Ask-the-Coach with your own free Groq key or copy-prompt — both dropped after v6, back now). Plus Site build 2026-12-11 v11 — SPEED: feeds and ESPN scoreboards load in parallel and each section renders as soon as its own data lands (Safe Props no longer wait on the big totals file or on 11 scoreboards loading one after another); on repeat visits the last loaded feed copy paints instantly with its real generated-at timestamp shown above while a fresh copy loads in the background and replaces it — cached prices are never shown as current, check the timestamp; Tail and proof load when needed instead of blocking first paint. Plus v10 PARITY PACK, GitHub site made to feel like the private lab: dashboard home with morning recap, P&amp;L/ROI tiles, profit calendar and open tickets; Live Sweat in Tickets (live ESPN scores + each open leg's running stat, refreshing about every 30 seconds, pace win chance, fair cash-out and hedge math on this device — “live stat not loaded” when a stat cannot load, never faked); slip import by pasting text with a confirm step before saving; Copy-to-Kalshi on combos; install-as-app prompt; and a public proof log read from proof.json when the GitHub Action has committed one, falling back to the on-device log labelled as such. Scan/totals feeds now refresh every 15 minutes in US game hours. Plus v9 PROOF-FIRST: every Safe Prop / Most Recommended / Expected Combo leg shown as recommended is recorded once in the Proof Log (Tickets tab) at pick time with its verified price and model %, graded only from real final scores/boxscores (otherwise “result not loaded”, never guessed), with record, ROI at $5 flat, CLV per $5, by-sport breakdown, and calibration buckets (model % vs actual hit %, warning under 30 graded picks). The proof log lives on this device only — a static site cannot grade picks server-side for other visitors. CLV now shows on every ticket (“closing price not loaded” when missing). Quarter Kelly is capped at 2% of bankroll everywhere, including flat-stake fallbacks. Plus v8 — LAST-MEETING SCORE on every Over/Under card: one visible line with the date, final score with full team names, total, and whether it went Over/Under today's posted total, plus the last 3 meetings and their Over/Under count vs today's total in the collapsed “More research” arrow (score objects unwrapped, 0-0 placeholders dropped, teams keyed by sport so scores are never swapped between opponents; if the last meeting did not load it says “Last meeting not loaded”, never a fake score). Plus v7 SAVE-PROGRESS: tab, date, filters, Simple Mode / dollars-units, stake, Combo Builder legs, confirmed players, Over/Under calculator, open explainers and scroll position are saved on this device and restored where you left off (stale legs from a past day / started games are removed and said plainly; Clear saved progress is in Settings). FanDuel prices are shown next to Kalshi/DraftKings only where ESPN actually lists a FanDuel price — otherwise “price not loaded — research only”, never invented. CLV in the Ticket Log now shows dollars per $5 leg. Plus v6: Over/Under calculator + clear rate + good-time verdict, collapsible explainers (tap ▸ to expand), ODDS AUDIT: player props show Kalshi cents only, never DraftKings odds; no verified price = research only, injury lists roster-verified (sport|id keying), any-book combo builder, top-20 Safe Props. If this line is missing, your browser is showing an old cached copy: in Brave, use the menu → Reload, or clear this site's data.</p></details>
   <div class="datebar" role="group" aria-label="Date">
     <button class="chip on" id="dToday" type="button">Today</button>
     <button class="chip" id="dTomorrow" type="button">Tomorrow</button>
@@ -352,7 +353,7 @@ details.explainer.card-more{margin-top:10px}
     <div id="comboOut"></div>
     <h3>Odds Compare</h3>
     <details class="explainer"><summary>▸ Odds Compare — which prices are real</summary><p class="muted">Real prices per book, side by side. Kalshi for player props; DraftKings and FanDuel (via ESPN) for game totals where ESPN actually lists them. A book is shown as “price not loaded — research only” unless a real price was loaded — never invented. DraftKings/FanDuel player props are not in the ESPN feed, so a player prop will honestly show no DraftKings/FanDuel price.</p></details>
-    <div id="oddsCompare"></div>
+    <div id="oddsCompare" class="adv"></div>
   </section>
 
   <!-- ============ EXPECTED ============ -->
@@ -383,7 +384,7 @@ details.explainer.card-more{margin-top:10px}
     <label for="lossLimit">Daily loss limit ($, saved on this device)</label><input type="number" id="lossLimit" min="0" step="1" style="max-width:160px" value="20">
     <div class="small muted">When today's lost stakes hit this limit, the Build button locks until tomorrow — cool down, do not chase.</div>
     <div class="small muted" id="lossTodayOut"></div></div>
-    <div class="feedbar" id="clvSummary">Closing line value: no graded tickets yet.</div>
+    <div class="feedbar adv" id="clvSummary">Closing line value: no graded tickets yet.</div>
     <h3>Proof Log — every recommended pick, graded honestly</h3>
     <div class="feedbar" id="proofSource">Proof source: on-device log (this browser only).</div>
     <details class="explainer"><summary>▸ Proof Log — how it works, and its limit</summary><p class="muted">Safe Props, Most Recommended Over/Unders, and Expected Combo legs are recorded once, before their games start, at the verified price and model % shown at pick time. Duplicates for the same leg/day are not double-counted and picks are never edited after recording. Grading uses real final scores and boxscores only — if a result cannot be loaded it says “result not loaded”, never a guessed win or loss. ROI is at $5 flat per pick. <b>Limit:</b> this is a static site, so the proof log lives on this device/browser only; other visitors have their own log and no server grades picks for everyone.</p></details>
@@ -633,6 +634,63 @@ function prlKalshiCopyText(legs, stake, payout){
   lines.push("Kalshi Combos pay $1 if every leg hits / $0 if any leg misses. A filled Combo cannot be cancelled. Check the actual price in Kalshi before placing.");
   return lines.join("\n");
 }
+
+/* v13 pure helpers (tested): leg classification, gap math, guards. */
+function prlIsGameTotalLeg(l){
+  if(!l) return false;
+  if(l.kind==="game_total"||l.kind==="total") return true;
+  const player=String(l.player||""), label=String(l.line_label||l.lineLabel||""), stat=String(l.stat||"");
+  return /match total/i.test(player) || /match total|total goals/i.test(label) || /match total/i.test(stat);
+}
+function prlIsPlayerPropLeg(l){
+  return !!(l && l.player && l.kind!=="game_winner" && !prlIsGameTotalLeg(l) && !/^(match total|tie)$/i.test(String(l.player).trim()));
+}
+function prlGap(projection, total){
+  if(!Number.isFinite(projection)||!Number.isFinite(total)) return null;
+  return Math.round((projection-total)*10)/10; // single source: displayed total
+}
+function prlLeanForGap(gap){
+  if(!Number.isFinite(gap)) return {lean:"Pass", lean_label:"Pass — no lean"};
+  if(gap>=5) return {lean:"Over", lean_label:"Over — safer lean"};
+  if(gap>=3) return {lean:"Over", lean_label:"Over lean"};
+  if(gap<=-5) return {lean:"Under", lean_label:"Under — safer lean"};
+  if(gap<=-3) return {lean:"Under", lean_label:"Under lean"};
+  return {lean:"Pass", lean_label:"Pass — no lean"};
+}
+function prlCombinedRate(hits, n){
+  // Missing games-loaded count must never default to 20 / invent a rate.
+  if(!Number.isFinite(hits)||!Number.isFinite(n)||n<=0||hits<0||hits>n) return null;
+  return hits/n;
+}
+function prlMoneyText(n, dollars){
+  const v=Number(n);
+  if(!Number.isFinite(v)) return "not loaded";
+  return dollars===false ? (v/10).toFixed(2)+"u" : "$"+v.toFixed(2);
+}
+function prlAgeText(iso, nowMs){
+  if(!iso) return "time unknown";
+  const t=new Date(iso).getTime(), now=Number.isFinite(nowMs)?nowMs:Date.now();
+  if(!Number.isFinite(t)) return "time unknown";
+  const mins=Math.round((now-t)/60000);
+  if(mins<0) return "timestamp in the future — check the feed time";
+  if(mins<1) return "just now";
+  if(mins<60) return mins+" min ago";
+  return Math.floor(mins/60)+"h "+(mins%60)+"m ago";
+}
+function prlPositiveMoney(raw, fallback){
+  const v=parseFloat(raw);
+  return (Number.isFinite(v)&&v>0)? v : fallback;
+}
+function prlProofMarketKey(p){
+  // Same game + market + side = same pick, whatever adjacent line or
+  // source recorded it first. Player legs key on player+line label.
+  if(!p) return "";
+  if(p.kind==="total") return "total|"+String(p.gameId||p.game||"").toLowerCase()+"|"+String(p.side||"").toLowerCase();
+  return "player|"+String(p.player||p.leg||"").toLowerCase()+"|"+String(p.lineLabel||"").toLowerCase()+"|"+String(p.gameId||p.game||"").toLowerCase();
+}
+function prlCalcWindowLabel(n, fallback){
+  return Number.isFinite(n)&&n>0 ? "Last "+n : fallback;
+}
 /* PRL-CORE-END */
 let tailFilter = "All";
 const state = {
@@ -689,13 +747,7 @@ function slateHeadingText(yyyymmdd){
   if(yyyymmdd===denverDate(1)) return "Tomorrow's slate";
   return fmtDateLabel(yyyymmdd)+" slate";
 }
-function ageText(iso){
-  if(!iso) return "time unknown";
-  const mins = Math.max(0, Math.round((Date.now()-new Date(iso).getTime())/60000));
-  if(mins<1) return "just now";
-  if(mins<60) return mins+" min ago";
-  return Math.floor(mins/60)+"h "+(mins%60)+"m ago";
-}
+function ageText(iso){ return prlAgeText(iso); }
 async function fetchJSON(rel, fresh){
   // v11: the service worker serves the last loaded feed copy
   // instantly (marked x-prl-cached) and refreshes in the background,
@@ -728,9 +780,9 @@ function feedLine(label, iso, rel){
   // a section just because a feed is over 60 minutes old. The timestamp
   // is information, not a reason to show an empty page.
   const age = ageText(iso);
-  const old = iso && (Date.now()-new Date(iso).getTime()) > 60*60000;
+  const _ft = iso? new Date(iso).getTime() : NaN; const old = Number.isFinite(_ft) && (Date.now()-_ft) > 60*60000;
   const cached = rel && state.feedFromCache && state.feedFromCache[rel];
-  return {text: label+": generated "+(iso? new Date(iso).toLocaleString("en-US",{timeZone:TZ}) : "unknown")+" ("+age+")"+(cached?" — showing the last loaded copy while a fresh one loads; prices update in a moment, check this timestamp before placing.":"")+(old?" — from the GitHub files already uploaded; live ESPN research on this page is loaded fresh.":""), old:false};
+  return {text: label+": generated "+(Number.isFinite(_ft)? new Date(iso).toLocaleString("en-US",{timeZone:TZ}) : "time not loaded")+" ("+age+")"+(cached?" — showing the last loaded copy while a fresh one loads; prices update in a moment, check this timestamp before placing.":"")+(old?" — from the GitHub files already uploaded; live ESPN research on this page is loaded fresh.":""), old:false};
 }
 function setFeedBar(el, line){
   el.textContent = line.text; el.classList.toggle("warn", !!line.old);
@@ -808,6 +860,7 @@ function showRestoredNote(){
   const b=$("#restoredDismiss"); if(b) b.addEventListener("click", ()=>{ el.hidden=true; });
 }
 function applySettingsUI(){
+  document.body.classList.toggle("simple", !!state.simple);
   const st=$("#simpleToggle"); if(st){ st.textContent = state.simple? "On":"Off"; st.classList.toggle("on", !!state.simple); }
   const s5=$("#stake5"), s10=$("#stake10");
   if(s5) s5.classList.toggle("on", state.stake===5);
@@ -900,7 +953,7 @@ function restoreProgress(){
     lsSet("prl_confirmed", "[]");
   } else {
     state.selected = new Set(sel.slice(0,3));
-    state.selectedTotals = new Set(selT.slice(0,3));
+    state.selectedTotals = new Set(selT.slice(0, Math.max(0, 3-state.selected.size))); // 3 legs TOTAL, not 3+3
     state.totalLegs = (sv.totalLegs && typeof sv.totalLegs==="object" && !Array.isArray(sv.totalLegs)) ? sv.totalLegs : {};
     if(conf.length) state.confirmed = new Set(conf);
   }
@@ -1007,7 +1060,7 @@ async function loadTotalsFeed(fresh){
   // feed last-10 / H2H / DK prices can attach; if ESPN is still in
   // flight, loadLiveTotals renders when it lands (totals attach then).
   if(state.live){ renderOverUnders(); renderSlate(); restoreOuCalc(); }
-  renderBuilder(); renderExpected(); pruneStaleLegs();
+  renderBuilder(); renderExpected(); pruneStaleLegs(); retryPlayerHistory();
 }
 let tailLoadPromise = null;
 function ensureTail(fresh){
@@ -1116,7 +1169,7 @@ async function loadLiveTotals(){
   for(const r of results){ games.push(...r.games); if(r.err) errs.push(r.err); }
   state.live = games; state.liveError = errs.length? errs.join("; ") : null;
   if(seq !== state.loadSeq) return; // a newer date was picked mid-fetch
-  renderOverUnders(); pruneStaleLegs(); restoreOuCalc();
+  renderOverUnders(); pruneStaleLegs(); restoreOuCalc(); retryPlayerHistory();
   // Dec 10: refresh just the slate now that live games for the
   // selected date have loaded — renderScan() in loadFeeds only had
   // the feed fallback. Only the slate is re-rendered here, not the
@@ -1269,6 +1322,16 @@ function paceText(g){
   return "So far "+soFar+" pts · pace ~"+pace+" vs total "+g.total+".";
 }
 function isRealNum(v){ return typeof v==="number" && Number.isFinite(v); }
+function displayGap(g){
+  // v13 single source: gap = projection - DISPLAYED total, recomputed
+  // at render. The feed gap was computed against the feed's total;
+  // when live ESPN moved the line, cards showed e.g. projection 56.5
+  // vs total 38.5 with gap +20 (really +18). Lean follows the same gap.
+  const L=g&&g.last10;
+  const gap=(L&&isRealNum(L.projection)&&isRealNum(g.total))? prlGap(L.projection,g.total) : (L&&isRealNum(L.gap)?L.gap:null);
+  const lean=prlLeanForGap(gap);
+  return {gap, lean:lean.lean, lean_label:lean.lean_label};
+}
 function last10Valid(L){
   if(!L || !L.home || !L.away) return false;
   const nums = [L.home.ppg, L.home.opp, L.home.last10_avg, L.away.ppg, L.away.opp, L.away.last10_avg, L.projection, L.gap, L.combined_over, L.combined_last10_avg];
@@ -1310,8 +1373,9 @@ function last10Block(g){
   // as "—" here, and the final /NaN/ test below is the last line
   // of defence: the literal text "NaN" must never reach the screen.
   const num = v => isRealNum(v) ? v : "—";
-  const leanCls = L.lean==="Over"?"over":L.lean==="Under"?"under":"pass";
-  const _n10 = L.combined_n10 || ((h.games||h.last10_totals.length)+(a.games||a.last10_totals.length)) || 20;
+  const _dg=displayGap(g), _gap=_dg.gap, _lean=_dg.lean, _leanLabel=_dg.lean_label;
+  const leanCls = _lean==="Over"?"over":_lean==="Under"?"under":"pass";
+  const _n10 = L.combined_n10 || ((h.games||h.last10_totals.length)+(a.games||a.last10_totals.length));
   // Dec 10: when the last-20 window holds the same games as the
   // last-10 window (short histories — combined_n20 == combined_n10),
   // the "Last 20" half repeats the "Last 10" half word for word
@@ -1326,22 +1390,22 @@ function last10Block(g){
   const _over20 = _show20 ? " · Last "+_n20+": "+(L.combined_over20!=null ? L.combined_over20+" of "+_n20 : "not loaded") : "";
   const overPct = _n10>0 ? Math.round((L.combined_over/_n10)*100) : 0;
   const underPct = _n10>0 ? Math.round(((L.combined_under!=null?L.combined_under:(_n10-L.combined_over))/_n10)*100) : 0;
-  const clearRate = L.lean==="Over" ? overPct : L.lean==="Under" ? underPct : Math.max(overPct, underPct);
+  const clearRate = _lean==="Over" ? overPct : _lean==="Under" ? underPct : Math.max(overPct, underPct);
   // v6 plain-words verdict: only a 3+ point gap is a good time to bet
   // this total (5+ = safer). Under 3 points it is a Pass, no lean.
-  const gapTxt = isRealNum(L.gap) ? (L.gap>=0?"+":"")+L.gap : "—";
-  const verdict = L.lean==="Over" && L.gap>=5 ? `Good time to bet Over — gap ${gapTxt} points, ${overPct}% of the last ${_n10} cleared Over at this line.`
-    : L.lean==="Over" ? `Lean Over — gap ${gapTxt} points, ${overPct}% cleared Over. Worth a small look, not a strong bet.`
-    : L.lean==="Under" && L.gap<=-5 ? `Good time to bet Under — gap ${gapTxt} points, ${underPct}% of the last ${_n10} cleared Under at this line.`
-    : L.lean==="Under" ? `Lean Under — gap ${gapTxt} points, ${underPct}% cleared Under. Worth a small look, not a strong bet.`
+  const gapTxt = isRealNum(_gap) ? (_gap>=0?"+":"")+_gap : "—";
+  const verdict = _lean==="Over" && _gap>=5 ? `Good time to bet Over — gap ${gapTxt} points, ${overPct}% of the last ${_n10} cleared Over at this line.`
+    : _lean==="Over" ? `Lean Over — gap ${gapTxt} points, ${overPct}% cleared Over. Worth a small look, not a strong bet.`
+    : _lean==="Under" && _gap<=-5 ? `Good time to bet Under — gap ${gapTxt} points, ${underPct}% of the last ${_n10} cleared Under at this line.`
+    : _lean==="Under" ? `Lean Under — gap ${gapTxt} points, ${underPct}% cleared Under. Worth a small look, not a strong bet.`
     : `Not a good time to bet this total — gap ${gapTxt} points is under 3, so Pass / no lean.`;
   const last20Line = _show20
     ? `Last ${_n20}: ${L.combined_over20!=null? L.combined_over20+" of "+_n20+" Over":"Over not loaded"} · ${L.combined_under20!=null? L.combined_under20+" of "+_n20+" Under":"Under not loaded"}`
     : (L.combined_n20!=null ? "Last 20 — same games as Last 10 in this feed, so shown once, not repeated."
       : "Last 20 — not loaded in this live check; Last 10 only.");
-  const barCls = L.lean==="Over"?"":L.lean==="Under"?"under":"pass";
+  const barCls = _lean==="Over"?"":_lean==="Under"?"under":"pass";
   // Gap bar: -10..+10 clamped, filled out from the centre line.
-  const gc = isRealNum(L.gap) ? Math.max(-10, Math.min(10, L.gap)) : 0;
+  const gc = isRealNum(_gap) ? Math.max(-10, Math.min(10, _gap)) : 0;
   const gapStyle = gc>=0
     ? `left:50%;width:${(gc/10)*50}%;`
     : `right:50%;width:${(-gc/10)*50}%;`;
@@ -1352,8 +1416,8 @@ function last10Block(g){
       <div class="statcard"><div class="lab">Combined last-10 avg total</div><div class="val">${num(L.combined_last10_avg)}</div><div class="sub2">${L.combined_over} of ${L.combined_n10||((h.games||h.last10_totals.length)+(a.games||a.last10_totals.length))} went Over ${g.total}</div>
         <div class="bar"><div class="barfill ${barCls}" style="width:${overPct}%"></div></div>
         <div class="sub2">${overPct}% Over at this line</div></div>
-      <div class="statcard"><div class="lab">Projection vs total ${g.total}</div><div class="val">${num(L.projection)}</div><div class="sub2">gap ${isRealNum(L.gap)? (L.gap>=0?"+":"")+L.gap : "—"} pts</div>
-        <div class="gapbar"><div class="mid"></div><div class="fill${L.gap<0?" neg":""}" style="${gapStyle}"></div></div>
+      <div class="statcard"><div class="lab">Projection vs total ${g.total}</div><div class="val">${num(L.projection)}</div><div class="sub2">gap ${isRealNum(_gap)? (_gap>=0?"+":"")+_gap : "—"} pts</div>
+        <div class="gapbar"><div class="mid"></div><div class="fill${_gap<0?" neg":""}" style="${gapStyle}"></div></div>
         <div class="sub2">−10 &nbsp;·&nbsp; 0 &nbsp;·&nbsp; +10</div></div>
     </div>
     <div class="kv"><span>${esc(g.away)} — last ${a.games||a.last10_totals.length} totals</span><b>${a.last10_totals.join(", ")}</b></div>
@@ -1363,7 +1427,7 @@ function last10Block(g){
     <div class="kv"><span>Clear rate — last ${_n10} (Over / Under)</span><b>${overPct}% Over · ${underPct}% Under</b></div>
     <div class="kv"><span>Last 20 — Over / Under at this line</span><b>${esc(last20Line)}</b></div>
     ${g.dk && g.dk.under && g.dk.under.close && g.dk.under.close.odds!=null? `<div class="kv"><span>Under leg — DraftKings price</span><b>Under ${g.total} at ${g.dk.under.close.odds} (American odds)</b></div>` : `<div class="small muted">Under price: DraftKings Under odds not loaded for this game.</div>`}
-    <div class="lean ${leanCls}">${esc(L.lean_label)} — gap ${isRealNum(L.gap)? (L.gap>=0?"+":"")+L.gap : "—"} points. Lean only at 3+, safer at 5+.</div>
+    <div class="lean ${leanCls}">${esc(_leanLabel)} — gap ${isRealNum(_gap)? (_gap>=0?"+":"")+_gap : "—"} points. Lean only at 3+, safer at 5+.</div>
     <div class="lean ${leanCls}">${esc(verdict)}</div>
     <div class="small muted">Equator for this game: ${num(L.projection)} — the total where the gap is 0. A total above the equator leans Under, below it leans Over, by the gap.</div>
   </div>`;
@@ -1752,7 +1816,7 @@ function runOuCalc(){
     <div class="kv"><span>Gap — projection minus your total</span><b>${gap>=0?"+":""}${gap} pts</b></div>
     <div class="kv"><span>Equator — the total where the gap is 0</span><b>${proj}</b></div>
     <div class="kv"><span>Last ${n10} — Over / Under your total</span><b>${over10} of ${n10} Over (${overPct}%) · ${under10} of ${n10} Under (${underPct}%)</b></div>
-    <div class="kv"><span>Last 20 — Over / Under your total</span><b>${distinct20 ? over20+" of "+n20+" Over · "+under20+" of "+n20+" Under" : "Same games as Last 10 in this feed, so shown once."}</b></div>
+    <div class="kv"><span>${prlCalcWindowLabel(distinct20?n20:null,"Last 20")} — Over / Under your total</span><b>${distinct20 ? over20+" of "+n20+" Over · "+under20+" of "+n20+" Under" : "Same games as Last "+n10+" in this feed, so shown once."}</b></div>
     <div class="lean ${v.cls}">${esc(v.text)}</div>
     <div class="small muted">Hit % here is the share of the combined last-10 (and last-20) game totals that went Over / Under your total — real game totals from ESPN, not a model probability. A total exactly equal to a past game total counts as not Over.</div>`;
 }
@@ -2200,33 +2264,33 @@ async function teamHistory(sportPath, teamId){
 /* ---------- Best Guesses + Most Recommended Over/Unders ---------- */
 function bestGuessCards(){
   const {games} = totalsForDate();
-  const withLean = games.filter(g=>g.last10 && isRealNum(g.last10.gap) && g.total!=null);
-  withLean.sort((a,b)=> Math.abs(b.last10.gap)-Math.abs(a.last10.gap));
+  const withLean = games.filter(g=>g.last10 && displayGap(g).gap!=null && g.total!=null);
+  withLean.sort((a,b)=> Math.abs(displayGap(b).gap)-Math.abs(displayGap(a).gap));
   const top = withLean.slice(0,3);
   if(!top.length){ $("#bestList").innerHTML = "<p class='muted'>No leans with a real projection gap for this date yet.</p>"; return; }
   $("#bestList").innerHTML = top.map((g,i)=>{
-    const L=g.last10;
+    const L=g.last10, _dg=displayGap(g);
     return `<div class="card"><b>#${i+1} Best guess — ${esc(g.away)} @ ${esc(g.home)}</b> · ${esc(g.league)} · ${fmtTime(g.date)} Denver<br>
-    <span class="lean ${L.lean==="Over"?"over":L.lean==="Under"?"under":"pass"}">${esc(L.lean_label)}</span> — total ${g.total}, projection ${L.projection}, gap ${L.gap>=0?"+":""}${L.gap} pts.<br>
-    <span class="small muted">Why: ${L.combined_over} of ${L.combined_n10||20} went Over in the last 10 per team; ${L.combined_under!=null? L.combined_under+" of "+(L.combined_n10||20)+" went Under":""}; ${lastMeetingText(g)? "Last meeting: "+esc(lastMeetingText(g)) : (g.h2h_note && /No recent meeting/i.test(g.h2h_note))? "Last meeting not loaded — no recent meeting found." : g._h2hFailed? "Last meeting not loaded" : "last meeting loading…"}</span><br>
-    <button type="button" class="chip" data-add-total="${esc(g.id)}" data-side="${L.lean==="Under"?"under":"over"}">Add ${L.lean==="Under"?"Under":"Over"} ${g.total} to combo</button></div>`;
+    <span class="lean ${_dg.lean==="Over"?"over":_dg.lean==="Under"?"under":"pass"}">${esc(_dg.lean_label)}</span> — total ${g.total}, projection ${L.projection}, gap ${_dg.gap>=0?"+":""}${_dg.gap} pts.<br>
+    <span class="small muted">Why: ${L.combined_n10? L.combined_over+" of "+L.combined_n10+" went Over in the last 10 per team" : "Over count not loaded"}; ${L.combined_under!=null&&L.combined_n10? L.combined_under+" of "+L.combined_n10+" went Under":""}; ${lastMeetingText(g)? "Last meeting: "+esc(lastMeetingText(g)) : (g.h2h_note && /No recent meeting/i.test(g.h2h_note))? "Last meeting not loaded — no recent meeting found." : g._h2hFailed? "Last meeting not loaded" : "last meeting loading…"}</span><br>
+    <button type="button" class="chip" data-add-total="${esc(g.id)}" data-side="${_dg.lean==="Under"?"under":"over"}">Add ${_dg.lean==="Under"?"Under":"Over"} ${g.total} to combo</button></div>`;
   }).join("");
   document.querySelectorAll("[data-add-total]").forEach(b=>b.addEventListener("click", ()=>addTotalLeg(b.dataset.addTotal, b.dataset.side)));
 }
 function renderRecommended(){
   const {games} = totalsForDate();
-  const withLean = games.filter(g=>g.last10 && isRealNum(g.last10.gap) && g.total!=null && g.dk);
-  withLean.sort((a,b)=> Math.abs(b.last10.gap)-Math.abs(a.last10.gap));
+  const withLean = games.filter(g=>g.last10 && displayGap(g).gap!=null && g.total!=null && g.dk);
+  withLean.sort((a,b)=> Math.abs(displayGap(b).gap)-Math.abs(displayGap(a).gap));
   const top = withLean.slice(0,8);
   top.forEach(g=>{ try{ proofFromRecommended(g); }catch(e){} });
   if(!top.length){ $("#recList").innerHTML = "<p class='muted'>No DraftKings totals with a real projection gap for this date. If DraftKings odds did not load, that is stated on each game card — no recommendation is invented.</p>"; return; }
   $("#recList").innerHTML = top.map((g,i)=>{
-    const L=g.last10, dk=g.dk||{};
+    const L=g.last10, dk=g.dk||{}, _dg=displayGap(g);
     // Dec 10: same duplicate-sample guard as last10Block — when
     // combined_n20 == combined_n10 the Last-20 half repeats the
     // Last-10 half word for word, so it is only shown when it is a
     // different, real sample size.
-    const _n10r = L.combined_n10||20, _n20r = L.combined_n20;
+    const _n10r = L.combined_n10, _n20r = L.combined_n20;
     const _show20r = isRealNum(_n20r) && _n20r !== _n10r;
     const _rec20 = _show20r ? ` — Last ${_n20r}: ${L.combined_over20!=null? L.combined_over20+" of "+_n20r+" Over · "+L.combined_under20+" of "+_n20r+" Under":"not loaded"}` : "";
     const oC=(dk.over||{}).close||{}, uC=(dk.under||{}).close||{};
@@ -2234,9 +2298,9 @@ function renderRecommended(){
       ? `DraftKings Over ${oC.odds!=null?oC.odds:"—"} · Under ${uC.odds!=null?uC.odds:"—"}`
       : "DraftKings odds not loaded for this game — no price invented.";
     return `<div class="card"><b>#${i+1} ${esc(g.away)} @ ${esc(g.home)}</b> · ${esc(g.league)} · ${fmtTime(g.date)} Denver<br>
-    <span class="lean ${L.lean==="Over"?"over":L.lean==="Under"?"under":"pass"}">${esc(L.lean_label)}</span> — total ${g.total} · projection ${L.projection} · gap ${L.gap>=0?"+":""}${L.gap}${dk.steam? ' · <span class="lean over">STEAM</span>':""}<br>
+    <span class="lean ${_dg.lean==="Over"?"over":_dg.lean==="Under"?"under":"pass"}">${esc(_dg.lean_label)}</span> — total ${g.total} · projection ${L.projection} · gap ${_dg.gap>=0?"+":""}${_dg.gap}${dk.steam? ' · <span class="lean over">STEAM</span>':""}<br>
     <span class="small muted">${esc(dkLine)}</span><br>
-    <span class="small muted">Last ${L.combined_n10||20}: ${L.combined_over} of ${L.combined_n10||20} Over · ${L.combined_under!=null? L.combined_under+" of "+(L.combined_n10||20)+" Under":"Under count not loaded"}${_rec20}</span><br>
+    <span class="small muted">${L.combined_n10? "Last "+L.combined_n10+": "+L.combined_over+" of "+L.combined_n10+" Over · "+(L.combined_under!=null? L.combined_under+" of "+L.combined_n10+" Under":"Under count not loaded") : "Last-10 count not loaded"}${_rec20}</span><br>
     <span class="small muted">${lastMeetingText(g)? "Last meeting: "+esc(lastMeetingText(g)) : "Last meeting not loaded."}</span><br>
     <button type="button" class="chip" data-add-total="${esc(g.id)}" data-side="over">Add Over ${g.total}</button>
     <button type="button" class="chip" data-add-total="${esc(g.id)}" data-side="under">Add Under ${g.total}</button></div>`;
@@ -2415,7 +2479,14 @@ async function playerHistory(leg, game){
   const out = {values:[], error:null};
   state.playerCache[key] = out;
   try{
-    if(!game || !game.sport_path){ out.error = "No game found for this leg — player history not loaded."; return out; }
+    if(!game || !game.sport_path){
+      // v13: transient — scan feed often lands before totals/live
+      // games (v11 parallel load). Never cache this; retry when
+      // games arrive instead of "No game found" forever.
+      delete state.playerCache[key];
+      out.error = "No game found for this leg yet — games still loading, history will retry.";
+      out.pending = true; return out;
+    }
     let who = await resolvePlayerId(leg.player, game.sport_path, game.home_id, game.away_id);
     if(!who){
       // Roster miss is not the end: the player may have been traded
@@ -2450,11 +2521,15 @@ async function playerHistory(leg, game){
 }
 async function loadPlayerHistory(legs, games){
   for(const leg of legs||[]){
+    if(!prlIsPlayerPropLeg(leg)) continue; // game totals have no player history
+    if(leg._history || leg._historyLoading) continue;
     const slot = document.querySelector(`[data-player="${CSS.escape(String(leg.ticker||leg.player))}"]`);
     if(!slot) continue;
     const line = lineNumber(leg.line_label);
-    let game = (games||[]).find(g=> (leg.game||"") && g.home && g.away && (leg.game.toLowerCase().includes(g.home.toLowerCase()) || leg.game.toLowerCase().includes(g.away.toLowerCase())));
-    if(!game) game = (games||[]).find(g=> (leg.game||"") && g.home && g.away && (leg.game.toLowerCase().includes(g.home.toLowerCase().split(" ").pop()) || leg.game.toLowerCase().includes(g.away.toLowerCase().split(" ").pop())));
+    // Both teams must match — one-team matching attached legs to the
+    // wrong game when a team appeared in another matchup.
+    let game = (games||[]).find(g=> (leg.game||"") && g.home && g.away && leg.game.toLowerCase().includes(g.home.toLowerCase()) && leg.game.toLowerCase().includes(g.away.toLowerCase()));
+    if(!game) game = (games||[]).find(g=> (leg.game||"") && g.home && g.away && leg.game.toLowerCase().includes(g.home.toLowerCase().split(" ").pop()) && leg.game.toLowerCase().includes(g.away.toLowerCase().split(" ").pop()));
     if(!game){
       // Last resort: the leg's league alone is enough to run the
       // roster/boxscore lookup — the player is resolved by name,
@@ -2465,8 +2540,17 @@ async function loadPlayerHistory(legs, games){
         if(any) game = any;
       }
     }
+    leg._historyLoading = true;
     const h = await playerHistory(leg, game);
+    leg._historyLoading = false;
     const q = encodeURIComponent(leg.player+" last 10 games "+(statKeyFor(leg.line_label).label)+" stats");
+    if(h.pending){
+      leg._historyError = null; leg._historyPending = true;
+      slot.innerHTML = `<div class="small muted">Games still loading — last-10 / last-20 history will load when today's slate lands.</div>`;
+      renderSafeLegs();
+      continue;
+    }
+    leg._historyPending = false;
     if(h.error || !h.values.length){
       leg._historyError = h.error||"Player history not loaded.";
       leg._history = null;
@@ -2498,6 +2582,17 @@ async function loadPlayerHistory(legs, games){
   }
 }
 
+function retryPlayerHistory(){
+  // v13: scan renders before totals/live on a cold load; when games
+  // land, legs left pending (or with the old no-game error) retry.
+  const legs=(state.scan&&state.scan.top_legs)||[];
+  const need=legs.filter(l=>prlIsPlayerPropLeg(l) && !l._history && !l._historyLoading &&
+    (l._historyPending || !l._historyError || /No game found/i.test(l._historyError||"")));
+  if(!need.length) return;
+  const games=(state.live||[]).concat((state.totals&&state.totals.games)||[]);
+  if(!games.length) return;
+  loadPlayerHistory(need, games);
+}
 /* ---------- Any-book prices ----------
    A leg is buildable if ANY book has a verified price — never Kalshi
    alone. Honest split, from what the feeds actually carry:
@@ -2537,7 +2632,7 @@ function bookPricesForLeg(l){
   const out = [];
   if(l && isValidKalshiCents(l.kalshi_yes_ask_cents))
     out.push({book:"Kalshi", label:l.kalshi_yes_ask_cents+"¢", decimal:100/l.kalshi_yes_ask_cents});
-  const isTotal = /match total|total goals/i.test((l&&l.line_label)||"") || /match total/i.test((l&&l.player)||"");
+  const isTotal = prlIsGameTotalLeg(l);
   if(isTotal){
     const g = matchGameForLeg(l);
     const side = /^over/i.test(l.line_label||"") ? "over" : /^under/i.test(l.line_label||"") ? "under" : null;
@@ -2570,7 +2665,7 @@ function priceSubLabel(l){
   return "Verified "+p.book+" price from the ESPN feed.";
 }
 function priceReason(l){
-  const isTotal = /match total|total goals/i.test((l&&l.line_label)||"") || /match total/i.test((l&&l.player)||"");
+  const isTotal = prlIsGameTotalLeg(l);
   if(isTotal) return "No price from any book yet — Kalshi did not list this game total, and DraftKings in the ESPN feed has no price for it yet. Check again closer to game time.";
   return "price not loaded — research only. Kalshi is the only player-prop price source in this site's feeds and it has no price for this leg; DraftKings and FanDuel player props are not in the ESPN feed at all, so no FanDuel price is invented. No payout, no combo price, not buildable — research is still shown on the leg card.";
 }
@@ -2588,10 +2683,10 @@ function priceReason(l){
    updates the first matching slot, so a duplicate would go stale). */
 function isSafeLeg(l){
   if(!l || !l.player) return {safe:false, reason:"No player on this leg."};
-  if(/match total|total goals/i.test(l.line_label||"") || /match total/i.test(l.player||"")) return {safe:false, reason:"Not a player prop — this is a game total."};
+  if(prlIsGameTotalLeg(l)) return {safe:false, reason:"Not a player prop — this is a game total.", gameTotal:true};
   if(!anyBookPrice(l)) return {safe:false, reason: priceReason(l)};
   if(l._historyError) return {safe:false, reason:l._historyError};
-  if(!l._history) return {safe:false, reason:"History still loading — not verified yet.", pending:true};
+  if(l._historyPending || !l._history) return {safe:false, reason:"History still loading — not verified yet.", pending:true};
   const h = l._history;
   if(h.n10<5 || h.n20<10) return {safe:false, reason:"Not enough games loaded ("+h.n10+" in last 10, "+h.n20+" in last 20) to call it safe."};
   if(l._hitRate10==null || l._hitRate20==null) return {safe:false, reason:"Hit rate did not load."};
@@ -2614,13 +2709,15 @@ function renderSafeLegs(){
   });
   // Top 20 pool: show the 20 safest, never pad with unsafe legs.
   const safe = safeAll.slice(0, 20);
-  const notSafe = judged.filter(j=>!j.safe);
+  const notSafe = judged.filter(j=>!j.safe && !j.gameTotal);
+  const gameTotals = judged.filter(j=>j.gameTotal).length;
   const ns = $("#notSafeSummary");
   if(ns) ns.textContent = "Not safe yet ("+notSafe.length+")";
   const nl = $("#notSafeList");
-  if(nl) nl.innerHTML = notSafe.length
+  if(nl) nl.innerHTML = (notSafe.length
     ? notSafe.map(j=>`<div class="kv"><span>${esc(playerLabel(j.leg))} — ${esc(j.leg.line_label||"")}</span><b>${esc(j.reason)}</b></div>`).join("")
-    : "Every priced leg qualified as safe.";
+    : "Every priced player prop qualified as safe.")
+    + (gameTotals? `<div class="small muted">${gameTotals} soccer game-total leg(s) are in the Scanner/Builder as game totals — not player props, so they are not judged here.</div>` : "");
   if(!safe.length){
     box.innerHTML = pending
       ? "<p class='muted'>Checking last-10 / last-20 history for each leg — safe props appear here once verified…</p>"
@@ -2665,7 +2762,9 @@ function renderScan(){
       <div style="text-align:right"><span class="price">${esc(priceText(l))}</span><br>
       <span class="muted small">${esc(bookPricesForLeg(l).map(p=>p.book+" "+p.label).join(" · ")||"price not loaded — research only")}</span></div></div>
       <div class="small muted">Line: ${esc(l.line_label||"")} — the line is not odds. ${esc(priceSubLabel(l))} Model %: not in the scan feed — not shown, not invented.</div>
-      <div class="small muted" data-player="${esc(l.ticker||l.player)}">Loading last-10 / last-20 history from ESPN boxscores…</div>
+      ${prlIsGameTotalLeg(l)
+        ? `<div class="small muted">Game total — not a player prop. See the Over/Unders board for this game's last-10 / last-20 totals.</div>`
+        : `<div class="small muted" data-player="${esc(l.ticker||l.player)}">Loading last-10 / last-20 history from ESPN boxscores…</div>`}
       ${(()=>{ const gm = (state.totals&&state.totals.games||[]).find(t=> t.home && t.away && (l.game||"").toLowerCase().includes(t.home.toLowerCase().split(" ").pop()) && (l.game||"").toLowerCase().includes(t.away.toLowerCase().split(" ").pop()));
         return gm && lastMeetingText(gm) ? `<div class="small"><b>Last meeting:</b> ${esc(lastMeetingText(gm))}</div>` : ""; })()}</div>`).join("");
     const games = (state.live||[]).concat((state.totals&&state.totals.games)||[]);
@@ -2688,16 +2787,17 @@ function renderSlate(){
 }
 
 /* ---------- Builder ---------- */
-function money(n){ return state.dollars? "$"+Number(n).toFixed(2) : (Number(n)/10).toFixed(2)+"u"; }
+function money(n){ return prlMoneyText(n, state.dollars); }
+function bankrollAmt(){ return prlPositiveMoney(localStorage.getItem("prl_bankroll"), 100); }
 function americanToDecimal(odds){
   if(!isValidAmericanOdds(odds)) return null;
   return odds>0 ? 1 + odds/100 : 1 + 100/Math.abs(odds);
 }
-function lossLimit(){ return parseFloat(localStorage.getItem("prl_loss_limit")||"20")||20; }
+function lossLimit(){ return prlPositiveMoney(localStorage.getItem("prl_loss_limit"), 20); }
 function todayKey(){ return new Date().toLocaleDateString("en-CA",{timeZone:TZ}); }
 function todayLost(){
   const today = todayKey();
-  return state.tickets.filter(t=>t.result==="lost" && (t.when||"").slice(0,10)===today)
+  return state.tickets.filter(t=>t.result==="lost" && t.when && prlDayKeyDenver(t.when)===today)
     .reduce((s,t)=>s+(+t.stake||0),0);
 }
 function pickedLegs(){
@@ -2723,8 +2823,7 @@ function pickedLegs(){
     const t = totals[k];
     const g = ((state.totals&&state.totals.games)||[]).find(x=>String(x.id)===String(t.gameId));
     const L = g && g.last10;
-    const n10 = (L && L.combined_n10) || 20;
-    const rate = L? (t.side==="over"? L.combined_over/n10 : (L.combined_under!=null? L.combined_under/n10 : null)) : null;
+    const rate = L? prlCombinedRate(t.side==="over"? L.combined_over : L.combined_under, L.combined_n10) : null;
     out.push({kind:"total", book:t.book||"DraftKings", player:t.game, line_label:(t.side==="over"?"Over ":"Under ")+t.total,
       game:t.game, league:t.league||"", price_american:t.price,
       price_label:(t.book||"DraftKings")+" "+t.price,
@@ -2752,15 +2851,14 @@ function autoPickLegs(){
   // DraftKings totals with a real lean are research legs too.
   for(const g of totalsForDate().games||[]){
     if(!g.last10 || g.total==null || !g.dk) continue;
-    const L = g.last10; if(L.lean==="Pass") continue;
-    const side = L.lean==="Under" ? "under" : "over";
+    const L = g.last10, _dg=displayGap(g); if(_dg.lean==="Pass") continue;
+    const side = _dg.lean==="Under" ? "under" : "over";
     const odds = ((g.dk[side]||{}).close||{}).odds;
     if(odds==null) continue;
-    const n10 = L.combined_n10 || 20;
     cand.push({kind:"total", book:"DraftKings", player:g.away+" @ "+g.home, line_label:(side==="over"?"Over ":"Under ")+g.total,
       game:g.away+" @ "+g.home, league:g.league||"", price_american: odds, price_label:"DraftKings "+odds,
       decimal: americanToDecimal(odds),
-      hitRate: side==="over" ? L.combined_over/n10 : (L.combined_under!=null? L.combined_under/n10 : null),
+      hitRate: prlCombinedRate(side==="over" ? L.combined_over : L.combined_under, L.combined_n10),
       hitRate20: null, gameKey:"total:"+g.id, side, gameId:g.id, total:g.total});
   }
   cand.sort((a,b)=> (b.hitRate??-1)-(a.hitRate??-1) || (b.hitRate20??-1)-(a.hitRate20??-1));
@@ -2804,7 +2902,7 @@ function correlationWarning(picked){
   return warns;
 }
 function kellySuggestion(picked, payout){
-  const bankroll = parseFloat(localStorage.getItem("prl_bankroll")||"100")||100;
+  const bankroll = bankrollAmt();
   if(picked.some(l=>l.hitRate==null)){
     const flat=Math.min(5, 0.02*bankroll);
     return {text:"Quarter Kelly: needs a hit rate for every leg — player history loads automatically on leg cards, and total legs use their last-10 Over/Under rate. Until then, use a flat stake capped at 2% of bankroll: $"+flat.toFixed(2)+".", stake:flat};
@@ -2821,7 +2919,8 @@ function renderBuilder(){
   const legs = (state.scan && state.scan.top_legs)||[];
   const box = $("#builderLegs");
   if(!legs.length){ box.innerHTML="<p class='muted'>No priced legs in the scan feed right now, so nothing is buildable here.</p>"; $("#unpricedSummary").textContent="Not buildable — no verified price (0)"; return; }
-  box.innerHTML = legs.map((l,i)=>{
+  const legCard = (l)=>{
+    const i = legs.indexOf(l);
     const sel = state.selected.has(l.ticker||i);
     const p = anyBookPrice(l);
     const hr = (typeof l._hitRate10==="number")? " · hit "+Math.round(l._hitRate10*100)+"% last 10" : "";
@@ -2829,10 +2928,15 @@ function renderBuilder(){
     <div style="text-align:right"><span class="price">${esc(priceText(l))}</span><br>
     <span class="muted small">${esc(priceSubLabel(l))}</span><br>
     ${p? `<button type="button" class="chip ${sel?"on":""}" data-leg="${i}">${sel?"Added ✓":"Add to combo"}</button>` : `<span class="muted small">Research only — price not loaded — check again closer to game time</span>`}</div></div></div>`;
-  }).join("");
+  };
+  const playerLegs = legs.filter(l=>prlIsPlayerPropLeg(l));
+  const totalLegsScan = legs.filter(l=>prlIsGameTotalLeg(l));
+  box.innerHTML =
+    (playerLegs.length? `<h3>Player props</h3>`+playerLegs.map(legCard).join("") : "")
+    + (totalLegsScan.length? `<h3>Game totals (not player props)</h3>`+totalLegsScan.map(legCard).join("") : "");
   box.querySelectorAll("[data-leg]").forEach(b=>b.addEventListener("click", ()=>{
     const l = legs[+b.dataset.leg]; const key = l.ticker||+b.dataset.leg;
-    if(state.selected.has(key)) state.selected.delete(key); else { if(state.selected.size>=3){ alert("3 legs max."); return; } state.selected.add(key); }
+    if(state.selected.has(key)) state.selected.delete(key); else { if(state.selected.size + (state.selectedTotals?state.selectedTotals.size:0) >=3){ alert("3 legs max."); return; } state.selected.add(key); }
     renderBuilder();
   }));
   const unpriced = legs.filter(l=>!anyBookPrice(l));
@@ -2889,7 +2993,7 @@ function buildCombo(outEl){
   const weakest = sorted[0];
   const warns = correlationWarning(m.picked);
   const kelly = m.mixed
-    ? {text:"Quarter Kelly is per ticket when legs are on different books — use a flat stake per ticket capped at 2% of bankroll: $"+Math.min(5,0.02*(parseFloat(localStorage.getItem("prl_bankroll")||"100")||100)).toFixed(2)+" (one Kalshi ticket, one DraftKings ticket) until each ticket's legs are graded.", stake:Math.min(5,0.02*(parseFloat(localStorage.getItem("prl_bankroll")||"100")||100))}
+    ? {text:"Quarter Kelly is per ticket when legs are on different books — use a flat stake per ticket capped at 2% of bankroll: $"+Math.min(5,0.02*(bankrollAmt())).toFixed(2)+" (one Kalshi ticket, one DraftKings ticket) until each ticket's legs are graded.", stake:Math.min(5,0.02*(bankrollAmt()))}
     : kellySuggestion(m.picked, m.payout || m.byBook[0].payout);
   const why = whyOnlyExplainer(m.picked);
   const whyLine = l => {
@@ -2943,13 +3047,13 @@ $("#bankroll").addEventListener("change", e=>{ localStorage.setItem("prl_bankrol
 $("#lossLimit").addEventListener("change", e=>{ localStorage.setItem("prl_loss_limit", e.target.value||"20"); renderTickets(); renderBuilder(); });
 $("#stake5").addEventListener("click", ()=>{ state.stake=5; $("#stake5").classList.add("on"); $("#stake10").classList.remove("on"); });
 $("#stake10").addEventListener("click", ()=>{ state.stake=10; $("#stake10").classList.add("on"); $("#stake5").classList.remove("on"); });
-$("#simpleToggle").addEventListener("click", e=>{ state.simple=!state.simple; e.target.textContent=state.simple?"On":"Off"; e.target.classList.toggle("on", state.simple); });
+$("#simpleToggle").addEventListener("click", ()=>{ state.simple=!state.simple; applySettingsUI(); saveProgressSoon(); });
 $("#dispDollars").addEventListener("click", ()=>{ state.dollars=true; $("#dispDollars").classList.add("on"); $("#dispUnits").classList.remove("on"); });
 $("#dispUnits").addEventListener("click", ()=>{ state.dollars=false; $("#dispUnits").classList.add("on"); $("#dispDollars").classList.remove("on"); });
 
 /* ---------- Expected ---------- */
 function renderExpected(){
-  const legs = (state.scan && state.scan.top_legs)||[];
+  const legs = ((state.scan && state.scan.top_legs)||[]).filter(l=>prlIsPlayerPropLeg(l));
   const conf = legs.filter(l=>state.confirmed.has(l.ticker));
   const unconf = legs.filter(l=>!state.confirmed.has(l.ticker));
   conf.slice(0,3).forEach(l=>{ try{ proofFromExpectedLeg(l); }catch(e){} });
@@ -2963,7 +3067,7 @@ function renderExpected(){
   }));
 }
 $("#expectedBuildBtn").addEventListener("click", ()=>{
-  const legs = (state.scan && state.scan.top_legs)||[];
+  const legs = ((state.scan && state.scan.top_legs)||[]).filter(l=>prlIsPlayerPropLeg(l));
   const conf = legs.filter(l=>state.confirmed.has(l.ticker)).slice(0,3);
   const out = $("#expectedOut");
   if(conf.length<2){ out.innerHTML="<p class='muted'>Need at least 2 confirmed players to build. Unconfirmed players are never built.</p>"; return; }
@@ -3011,11 +3115,17 @@ function recordProofPick(p){
   // Only upcoming games with a verified loaded price are recorded.
   // No price / already started / duplicate = not recorded, plainly.
   if(!p || !p.legKey || !p.gameDate) return false;
-  if(new Date(p.gameDate).getTime() <= Date.now()) return false;
+  const _gt = new Date(p.gameDate).getTime();
+  if(!Number.isFinite(_gt) || _gt <= Date.now()) return false; // invalid date never records
+  if(_gt > Date.now() + 36*3600000) return false; // only next ~36h; later games record when closer
   if(!Number.isFinite(p.decimal) || p.decimal<=1) return false;
   const day = proofDayKey(p.gameDate);
   const key = day+"|"+p.source+"|"+p.legKey;
   if(state.proof.some(x=>x.key===key)) return false; // never double-count
+  // Same game+market+side at an adjacent line (or another source)
+  // is the same pick — keep the first recorded, never both.
+  const mk = prlProofMarketKey(p);
+  if(mk && state.proof.some(x=>x.day===day && prlProofMarketKey(x)===mk)) return false;
   state.proof.unshift({
     key, day, source:p.source, sport:p.sport||"Sport not loaded",
     leg:p.leg, game:p.game||"", gameId:p.gameId||null, sportPath:p.sportPath||null,
@@ -3043,8 +3153,9 @@ function proofFromSafeLeg(l){
     legKey:(l.ticker||l.player+"|"+l.line_label)});
 }
 function proofFromRecommended(g){
-  const L=g.last10; if(!L || L.lean==="Pass" || !isUpcomingGame(g)) return;
-  const side = L.lean==="Under" ? "under" : "over";
+  const L=g.last10; if(!L || !isUpcomingGame(g)) return;
+  const _dg=displayGap(g); if(_dg.lean==="Pass") return;
+  const side = _dg.lean==="Under" ? "under" : "over";
   const books = (g.book_prices&&g.book_prices.length)? g.book_prices
     : (g.dk? [{provider:g.odds_provider||g.dk.provider||"DraftKings", over:g.dk.over, under:g.dk.under}] : []);
   let best=null;
@@ -3054,16 +3165,16 @@ function proofFromRecommended(g){
       best={odds, book:String(b.provider||"DraftKings").replace(/draft\s*kings/i,"DraftKings").replace(/fan\s*duel/i,"FanDuel")};
   }
   if(!best) return; // no verified price — research only, not a proof pick
-  const n=L.combined_n10||20;
+  const n=L.combined_n10;
   const hits = side==="over"? L.combined_over : L.combined_under;
   recordProofPick({source:"Most Recommended", sport:g.league,
     leg:(side==="over"?"Over ":"Under ")+g.total+" — "+g.away+" @ "+g.home,
     game:g.away+" @ "+g.home, gameId:g.id, sportPath:g.sport_path, kind:"total",
     side, total:g.total, gameDate:g.date,
-    modelPct:(Number.isFinite(hits)&&n>0? 100*hits/n : null),
+    modelPct:(()=>{ const r=prlCombinedRate(hits,n); return r==null?null:100*r; })(),
     priceLabel:best.book+" "+best.odds, book:best.book,
     decimal:americanToDecimal(best.odds), priceAmerican:best.odds,
-    legKey:"total:"+g.id+":"+side+":"+g.total});
+    legKey:"total:"+g.id+":"+side}); // no line in key: adjacent-line duplicate
 }
 function proofFromExpectedLeg(l){
   const g = matchGameForLeg(l); const p = anyBookPrice(l);
@@ -3092,7 +3203,8 @@ function closingForTotal(g, side, book){
   if(!g||!side) return null;
   const books=(g.book_prices&&g.book_prices.length)?g.book_prices
     :(g.dk?[{provider:g.odds_provider||g.dk.provider||"DraftKings",over:g.dk.over,under:g.dk.under}]:[]);
-  const mine=books.find(b=>String(b.provider||"").replace(/\s+/g,"").toLowerCase()===String(book||"").replace(/\s+/g,"").toLowerCase())||books[0];
+  const mine=books.find(b=>String(b.provider||"").replace(/\s+/g,"").toLowerCase()===String(book||"").replace(/\s+/g,"").toLowerCase());
+  if(!mine) return null; // another book's close is not this book's close
   const odds=mine?((mine[side]||{}).close||{}).odds:null;
   return isValidAmericanOdds(odds)?{odds,book:String(mine.provider||book||"DraftKings")}:null;
 }
@@ -3106,7 +3218,8 @@ async function gradeProofLog(){
       const g=findProofGame(p);
       if(!g) continue;
       // Closing price / CLV for total legs (Kalshi close is not in any feed).
-      if(p.kind==="total" && p.clvPer5==null){
+      const _started = g.status && !/STATUS_SCHEDULED/i.test(g.status);
+      if(_started && p.kind==="total" && p.clvPer5==null){
         const c=closingForTotal(g,p.side,p.book);
         if(c && Number.isFinite(p.priceAmerican)){
           p.closingLabel=c.book+" "+c.odds;
@@ -3196,7 +3309,7 @@ function renderTickets(){
   renderProof(); try{ renderHome(); }catch(e){}
   const t = state.tickets;
   const won = t.filter(x=>x.result==="won"), lost = t.filter(x=>x.result==="lost");
-  const pnl = t.reduce((s,x)=> s + (x.result==="won"? (x.payout-x.stake) : x.result==="lost"? -x.stake : 0), 0);
+  const pnl = t.reduce((s,x)=> s + (x.result==="won"? ((+x.payout||0)-(+x.stake||0)) : x.result==="lost"? -(+x.stake||0) : 0), 0);
   $("#ticketSummary").textContent = t.length? `${t.length} ticket(s) · ${won.length} won · ${lost.length} lost · P&L ${pnl>=0?"+":"−"}$${Math.abs(pnl).toFixed(2)}` : "No tickets yet.";
   $("#ticketList").innerHTML = t.map((x,i)=>`<div class="card"><div class="row"><div><b>${esc(x.desc)}</b><br><span class="muted small">Stake ${money(x.stake)} · Pays ${money(x.payout)} if it hits · ${esc(x.result||"open")}</span>${x.gradedNote? `<br><span class="small muted">${esc(x.gradedNote)}</span>`:""}<br><span class="small muted">${esc(ticketClvText(x))}</span></div>
   <div><button type="button" class="chip" data-win="${i}">Won</button> <button type="button" class="chip" data-lose="${i}">Lost</button></div></div></div>`).join("");
@@ -3215,7 +3328,7 @@ function renderTickets(){
       // (DraftKings/FanDuel in book_prices), else the DraftKings close.
       let close = null;
       const books = (g.book_prices&&g.book_prices.length)? g.book_prices : (g.dk? [{provider:g.odds_provider||g.dk.provider||"DraftKings", over:g.dk.over, under:g.dk.under}] : []);
-      const mine = books.find(b=>String(b.provider||"").replace(/\s+/g,"").toLowerCase()===String(leg.book||"DraftKings").replace(/\s+/g,"").toLowerCase()) || books[0];
+      const mine = books.find(b=>String(b.provider||"").replace(/\s+/g,"").toLowerCase()===String(leg.book||"DraftKings").replace(/\s+/g,"").toLowerCase());
       if(mine) close = ((mine[leg.side]||{}).close||{}).odds;
       if(!isValidAmericanOdds(close)) continue;
       // priceAtAdd was saved as text ("DraftKings -108"); parse the
@@ -3247,8 +3360,8 @@ function renderTickets(){
   const days = [];
   for(let d=13; d>=0; d--){ const dt = new Date(Date.now()-d*86400000); days.push(dt.toLocaleDateString("en-CA",{timeZone:TZ})); }
   $("#resultsCal").innerHTML = days.map(day=>{
-    const dt = t.filter(x=>(x.when||"").slice(0,10)===day);
-    const dp = dt.reduce((s,x)=> s + (x.result==="won"? (x.payout-x.stake) : x.result==="lost"? -x.stake : 0), 0);
+    const dt = t.filter(x=>x.when && prlDayKeyDenver(x.when)===day);
+    const dp = dt.reduce((s,x)=> s + (x.result==="won"? ((+x.payout||0)-(+x.stake||0)) : x.result==="lost"? -(+x.stake||0) : 0), 0);
     const dw = dt.filter(x=>x.result==="won").length, dl = dt.filter(x=>x.result==="lost").length;
     let overW=0, underW=0;
     for(const x of dt){ for(const leg of x.legs||[]){ if(leg.kind==="total" && leg._graded==="won"){ if(leg.side==="over") overW++; else underW++; } } }
@@ -3536,7 +3649,7 @@ async function loadAll(){
   gradeTickets(); gradeProofLog(); renderHome();
   if(state.view==="tickets") renderLiveSweat();
 }
-if("serviceWorker" in navigator){ window.addEventListener("load", ()=>{ navigator.serviceWorker.register("sw.js?v=12").then(r=>{ try{ r.update(); }catch(e){} }).catch(()=>{}); }); }
+if("serviceWorker" in navigator){ window.addEventListener("load", ()=>{ navigator.serviceWorker.register("sw.js?v=13").then(r=>{ try{ r.update(); }catch(e){} }).catch(()=>{}); }); }
 (function(){ const b=$("#ouCalcBtn"); if(b) b.addEventListener("click", ()=>{ runOuCalc(); saveProgress(); });
   const s=$("#ouCalcGame"); if(s) s.addEventListener("change", ()=>{ const inp=$("#ouCalcTotal"); const {games}=totalsForDate(); const g=(games||[]).find(x=>ouGameKey(x)===s.value); if(g && inp && !inp.value) inp.value=g.total; runOuCalc(); saveProgress(); });
   const t=$("#ouCalcTotal"); if(t){ t.addEventListener("change", ()=>{ runOuCalc(); saveProgress(); }); t.addEventListener("input", saveProgressSoon); } })();
@@ -3853,7 +3966,7 @@ function coachCandidates(){
       history: l._history||null, side:"over"};
     const g = coachGameFor(fake);
     if(g && coachPlayerInjured(fake, g)) continue;
-    const isTotal = /match total|total goals/i.test(l.line_label||"") || /match total/i.test(l.player||"");
+    const isTotal = prlIsGameTotalLeg(l);
     let score = 50; const reasons = [];
     if(fake.hitRate==null){ score -= 8; reasons.push("hit rate not loaded yet"); }
     else score += Math.round((fake.hitRate-0.55)*80);
@@ -3878,15 +3991,15 @@ function coachCandidates(){
   }
   for(const g of coachGames()){
     if(!g || !g.buildable || g.total==null || !g.last10 || (typeof last10Valid==="function" && !last10Valid(g.last10))) continue;
-    const L = g.last10, n10 = L.combined_n10 || 20;
+    const L = g.last10, n10 = L.combined_n10, _gap = displayGap(g).gap;
     for(const side of ["over","under"]){
       const dk = (g.dk||{})[side]||{}; const price = dk.close && dk.close.odds;
       if(price==null) continue;
-      const rate = side==="over"? L.combined_over/n10 : (L.combined_under!=null? L.combined_under/n10 : null);
+      const rate = prlCombinedRate(side==="over"? L.combined_over : L.combined_under, n10);
       let score = 50; const reasons = [];
       if(rate==null){ score -= 8; reasons.push("no last-10 rate"); }
       else score += Math.round((rate-0.55)*80);
-      if(L.gap!=null){ if(Math.abs(L.gap)>=5){ score += 8; reasons.push("projection gap "+(L.gap>=0?"+":"")+L.gap+" pts"); } else if(Math.abs(L.gap)>=3){ score += 4; reasons.push("projection gap "+(L.gap>=0?"+":"")+L.gap); } }
+      if(_gap!=null){ if(Math.abs(_gap)>=5){ score += 8; reasons.push("projection gap "+(_gap>=0?"+":"")+_gap+" pts"); } else if(Math.abs(_gap)>=3){ score += 4; reasons.push("projection gap "+(_gap>=0?"+":"")+_gap); } }
       const se = coachSplitsEdge(g);
       if(se && Math.abs(se.diff)>=0.3) reasons.push("home/away split: "+se.text);
       const fat = coachFatigueNotes(g);

@@ -1,4 +1,4 @@
-/* Parlay Research Lab service worker — v12 SPEED.
+/* Parlay Research Lab service worker — v13 (cache bump; v12 SPEED rules kept).
 
    History: the old worker (cache "prl-v1", cache-first app shell)
    kept serving an old index.html long after a fix was uploaded,
@@ -19,7 +19,7 @@
      feed with ?prl_fresh=… (network-first here) and re-renders.
    - First visit (no cache) is a plain network fetch, then cached.
    - Offline: last copy serves with its honest timestamp. */
-const CACHE = "prl-v12";
+const CACHE = "prl-v13";
 const SHELL = ["./", "index.html", "manifest.json", "icon.svg"]; // offline shell
 const FEEDS = ["scan.json", "tail.json", "totals.json", "proof.json"];
 
