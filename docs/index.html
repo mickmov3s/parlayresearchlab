@@ -15,7 +15,7 @@
      scripts, no trackers. The inline script/style this single-file page
      uses needs 'unsafe-inline' — there is no eval and no external
      script, so that is the honest minimum for this design. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https://site.api.espn.com https://api.open-meteo.com https://geocoding-api.open-meteo.com https://mickmov3s.github.io https://api.groq.com https://parlaylab-api.mickmov3s.workers.dev; img-src 'self' data: https://a.espncdn.com; font-src 'self'; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https://site.api.espn.com https://api.open-meteo.com https://geocoding-api.open-meteo.com https://mickmov3s.github.io https://api.groq.com https://parlaylab-api.mickmov3s.workers.dev https://*.supabase.co; img-src 'self' data: https://a.espncdn.com; font-src 'self'; object-src 'none'; base-uri 'self'">
 <meta name="referrer" content="no-referrer">
 <title>Parlay Research Lab — Research</title>
 <link rel="preconnect" href="https://site.api.espn.com" crossorigin>
@@ -302,10 +302,11 @@ body.has-slip main{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
       <div class="sub">Research-first · plain dollars · $10 = 1 unit · no invented prices</div>
     </div>
     <button type="button" class="chip small" id="installHeaderBtn" hidden>Install app</button>
+    <button type="button" class="chip small" id="accountHeaderBtn">Account</button>
     <span class="livepill"><i></i>LIVE</span>
   </div>
-  <details class="buildline"><summary>Site build 2026-12-12 v17.1 — NULL-TOTAL FIX: no posted total = research only, never “Over null”. Tap for full build notes.</summary>
-  <p>Site build 2026-12-12 v17.1 — NULL-TOTAL FIX: games with no posted total (e.g. UCF @ Indiana) now say “No posted total — research only” everywhere — totals history and math projection still show, but no Over/Under counts, gap, lean, or add buttons against a missing line (disabled with the reason), and null/undefined/NaN can never render as a line. Plus Site build 2026-12-12 v17 — UI REVAMP: sticky combo slip bar at the bottom whenever legs are added (legs, stake, payout/profit in plain dollars, tap to expand for remove/clear/copy-to-Kalshi/copy-for-DraftKings-main-lines/save ticket; hidden with 0 legs and in the full Builder view); search box sticky under the top bar filtering Safe Props / Over-Unders / Most Recommended / Best Guesses / Scanner cards by player, team or game with a result count and honest no-results, sport filter chips sticky too; cleaner denser cards with 40px+ tap targets, research collapsed; “starts in 42m” countdowns ticking every minute (Mountain Time), LIVE badge in progress, started games greyed and pruned from the Builder as before; skeleton placeholders while feeds load, Refresh button shows Refreshing, Kalshi prices flash green when cheaper / red when pricier after a refresh; Install app button in the header when the browser offers it, iPhone Add-to-Home-Screen instructions otherwise, PNG app icons. Plus Site build 2026-12-12 v16 — COLOR CODE + BOOK-STYLE LINES: totals and player-prop game-by-game chips are green (Over/hit), red (Under/missed), blue (exactly on the line/push, still a hit on X+ props), with legends on cards. Player props now carry the full Kalshi ladder (scan feed + price server): each card shows safe alt vs estimated book-style main line (ladder 50% crossing, nearest .5, labelled estimate — not a DraftKings quote; DK/FanDuel props are not in the ESPN feed) vs high alt, Kalshi cents with American-odds equivalents, Builder/Safe/Expected badges, and Copy for DraftKings uses main-line wording. Real book totals (DraftKings/FanDuel via ESPN) shown first with Kalshi difference flagged. Plus Site build 2026-12-12 v15 — LAST 10/20 SCORES HIGHLIGHTED + MATH PROJECTION: Over/Under cards (all sports incl. soccer, College, Most Recommended, Best Guesses) highlight each team's last-10 and last-20 game totals green when Over today's posted total, red when Under, blue push; tap “Last 10 / Last 20 scores” for game-by-game date, opponent (full name), final score and total chip per team with Last 10 | Last 20 toggle, avg/median/% Over summaries — lazy-loaded from ESPN team schedules on open, cached by Denver day, “History not loaded” plainly on failure, never invented. “Projection math — math, not favorites” shows every input: scoring/allowed averages, expected score = (own scored + opponent allowed) ÷ 2 per team, projection = sum, gap vs posted total, lean rule, home/away splits and last-meeting total as context; no favorite or odds enters the projection, price stays separate, missing inputs = projection not loaded. Plus Site build 2026-12-12 v14 — PRICE SERVER LIVE (Phase 1): free Cloudflare Worker at parlaylab-api.mickmov3s.workers.dev (live Kalshi scan/prices + allowlisted ESPN cache, no keys, CORS locked to this site). The site tries the Worker first (4s timeout, shape+timestamp validated, age shown, stale copies labelled) and falls back to scan.json on any failure — never fake live. ESPN fetches stay direct in v14 (Live Sweat freshness + v13 retry logic); the Worker ESPN endpoint is ready for a later switch. AGENT-HANDOFF.md updated. Plus Site build 2026-12-12 v13 — FINISH AUDIT on top of v12: Safe Props no longer empty from a load race (scan landing before today's games cached "No game found" forever — history now retries when games land, both teams must match, soccer game totals are classified as game totals everywhere, never player props); scan/totals feeds run from 7am Mountain so mornings are not last night's prices, workflows queue instead of racing pushes; proof log dedupes same game+market+side at adjacent lines, records only the next 36 hours, scan legs need a loaded model, CLV only after start from the same book; projection gap recomputed against the displayed total everywhere; calculator labels actual games count; Simple Mode really hides advanced detail; NaN guards on feed age/money/P&amp;L; missing combined count never defaults to 20; 3-leg cap is 3 total including restore; daily loss limit on Denver day. AGENT-HANDOFF.md added so both agents check the live stamp and never drop features. Plus Site build 2026-12-12 v12 — UI REDO (Pikkit-style dark cards, side-menu drawer replacing the bottom nav, big tap targets, skeleton loading, house rules shown in Builder, every player shown as Name (Team)) plus RESTORED Lab Coach tab (combo grading, situational picks, Edge Library, Ask-the-Coach with your own free Groq key or copy-prompt — both dropped after v6, back now). Plus Site build 2026-12-11 v11 — SPEED: feeds and ESPN scoreboards load in parallel and each section renders as soon as its own data lands (Safe Props no longer wait on the big totals file or on 11 scoreboards loading one after another); on repeat visits the last loaded feed copy paints instantly with its real generated-at timestamp shown above while a fresh copy loads in the background and replaces it — cached prices are never shown as current, check the timestamp; Tail and proof load when needed instead of blocking first paint. Plus v10 PARITY PACK, GitHub site made to feel like the private lab: dashboard home with morning recap, P&amp;L/ROI tiles, profit calendar and open tickets; Live Sweat in Tickets (live ESPN scores + each open leg's running stat, refreshing about every 30 seconds, pace win chance, fair cash-out and hedge math on this device — “live stat not loaded” when a stat cannot load, never faked); slip import by pasting text with a confirm step before saving; Copy-to-Kalshi on combos; install-as-app prompt; and a public proof log read from proof.json when the GitHub Action has committed one, falling back to the on-device log labelled as such. Scan/totals feeds now refresh every 15 minutes in US game hours. Plus v9 PROOF-FIRST: every Safe Prop / Most Recommended / Expected Combo leg shown as recommended is recorded once in the Proof Log (Tickets tab) at pick time with its verified price and model %, graded only from real final scores/boxscores (otherwise “result not loaded”, never guessed), with record, ROI at $5 flat, CLV per $5, by-sport breakdown, and calibration buckets (model % vs actual hit %, warning under 30 graded picks). The proof log lives on this device only — a static site cannot grade picks server-side for other visitors. CLV now shows on every ticket (“closing price not loaded” when missing). Quarter Kelly is capped at 2% of bankroll everywhere, including flat-stake fallbacks. Plus v8 — LAST-MEETING SCORE on every Over/Under card: one visible line with the date, final score with full team names, total, and whether it went Over/Under today's posted total, plus the last 3 meetings and their Over/Under count vs today's total in the collapsed “More research” arrow (score objects unwrapped, 0-0 placeholders dropped, teams keyed by sport so scores are never swapped between opponents; if the last meeting did not load it says “Last meeting not loaded”, never a fake score). Plus v7 SAVE-PROGRESS: tab, date, filters, Simple Mode / dollars-units, stake, Combo Builder legs, confirmed players, Over/Under calculator, open explainers and scroll position are saved on this device and restored where you left off (stale legs from a past day / started games are removed and said plainly; Clear saved progress is in Settings). FanDuel prices are shown next to Kalshi/DraftKings only where ESPN actually lists a FanDuel price — otherwise “price not loaded — research only”, never invented. CLV in the Ticket Log now shows dollars per $5 leg. Plus v6: Over/Under calculator + clear rate + good-time verdict, collapsible explainers (tap ▸ to expand), ODDS AUDIT: player props show Kalshi cents only, never DraftKings odds; no verified price = research only, injury lists roster-verified (sport|id keying), any-book combo builder, top-20 Safe Props. If this line is missing, your browser is showing an old cached copy: in Brave, use the menu → Reload, or clear this site's data.</p></details>
+  <details class="buildline"><summary>Site build 2026-12-12 v18 — PHASE 2 SCAFFOLD: accounts/sync/push ready to plug in (not set up yet — everything still on-device). Tap for full build notes.</summary>
+  <p>Site build 2026-12-12 v18 — PHASE 2 SCAFFOLD (accounts/sync/push, ready to plug in): Supabase schema + setup guide in supabase/ (profiles, tickets, bankroll settings, tail picks, push subscriptions, Row Level Security owner-only, public read only for public tail picks); site has email magic-link sign-in, ticket/bankroll/settings sync (merge by id, last-write-wins, offline queue) and Web Push subscribe wired but DISABLED until Michael creates the free Supabase project and the public Project URL + anon key are filled in — until then Settings → Account says “Accounts not set up yet” and everything works on-device exactly as before. The anon key is public-safe with RLS; the service_role master key must never go in this site or repo. Plus Site build 2026-12-12 v17.1 — NULL-TOTAL FIX: games with no posted total (e.g. UCF @ Indiana) now say “No posted total — research only” everywhere — totals history and math projection still show, but no Over/Under counts, gap, lean, or add buttons against a missing line (disabled with the reason), and null/undefined/NaN can never render as a line. Plus Site build 2026-12-12 v17 — UI REVAMP: sticky combo slip bar at the bottom whenever legs are added (legs, stake, payout/profit in plain dollars, tap to expand for remove/clear/copy-to-Kalshi/copy-for-DraftKings-main-lines/save ticket; hidden with 0 legs and in the full Builder view); search box sticky under the top bar filtering Safe Props / Over-Unders / Most Recommended / Best Guesses / Scanner cards by player, team or game with a result count and honest no-results, sport filter chips sticky too; cleaner denser cards with 40px+ tap targets, research collapsed; “starts in 42m” countdowns ticking every minute (Mountain Time), LIVE badge in progress, started games greyed and pruned from the Builder as before; skeleton placeholders while feeds load, Refresh button shows Refreshing, Kalshi prices flash green when cheaper / red when pricier after a refresh; Install app button in the header when the browser offers it, iPhone Add-to-Home-Screen instructions otherwise, PNG app icons. Plus Site build 2026-12-12 v16 — COLOR CODE + BOOK-STYLE LINES: totals and player-prop game-by-game chips are green (Over/hit), red (Under/missed), blue (exactly on the line/push, still a hit on X+ props), with legends on cards. Player props now carry the full Kalshi ladder (scan feed + price server): each card shows safe alt vs estimated book-style main line (ladder 50% crossing, nearest .5, labelled estimate — not a DraftKings quote; DK/FanDuel props are not in the ESPN feed) vs high alt, Kalshi cents with American-odds equivalents, Builder/Safe/Expected badges, and Copy for DraftKings uses main-line wording. Real book totals (DraftKings/FanDuel via ESPN) shown first with Kalshi difference flagged. Plus Site build 2026-12-12 v15 — LAST 10/20 SCORES HIGHLIGHTED + MATH PROJECTION: Over/Under cards (all sports incl. soccer, College, Most Recommended, Best Guesses) highlight each team's last-10 and last-20 game totals green when Over today's posted total, red when Under, blue push; tap “Last 10 / Last 20 scores” for game-by-game date, opponent (full name), final score and total chip per team with Last 10 | Last 20 toggle, avg/median/% Over summaries — lazy-loaded from ESPN team schedules on open, cached by Denver day, “History not loaded” plainly on failure, never invented. “Projection math — math, not favorites” shows every input: scoring/allowed averages, expected score = (own scored + opponent allowed) ÷ 2 per team, projection = sum, gap vs posted total, lean rule, home/away splits and last-meeting total as context; no favorite or odds enters the projection, price stays separate, missing inputs = projection not loaded. Plus Site build 2026-12-12 v14 — PRICE SERVER LIVE (Phase 1): free Cloudflare Worker at parlaylab-api.mickmov3s.workers.dev (live Kalshi scan/prices + allowlisted ESPN cache, no keys, CORS locked to this site). The site tries the Worker first (4s timeout, shape+timestamp validated, age shown, stale copies labelled) and falls back to scan.json on any failure — never fake live. ESPN fetches stay direct in v14 (Live Sweat freshness + v13 retry logic); the Worker ESPN endpoint is ready for a later switch. AGENT-HANDOFF.md updated. Plus Site build 2026-12-12 v13 — FINISH AUDIT on top of v12: Safe Props no longer empty from a load race (scan landing before today's games cached "No game found" forever — history now retries when games land, both teams must match, soccer game totals are classified as game totals everywhere, never player props); scan/totals feeds run from 7am Mountain so mornings are not last night's prices, workflows queue instead of racing pushes; proof log dedupes same game+market+side at adjacent lines, records only the next 36 hours, scan legs need a loaded model, CLV only after start from the same book; projection gap recomputed against the displayed total everywhere; calculator labels actual games count; Simple Mode really hides advanced detail; NaN guards on feed age/money/P&amp;L; missing combined count never defaults to 20; 3-leg cap is 3 total including restore; daily loss limit on Denver day. AGENT-HANDOFF.md added so both agents check the live stamp and never drop features. Plus Site build 2026-12-12 v12 — UI REDO (Pikkit-style dark cards, side-menu drawer replacing the bottom nav, big tap targets, skeleton loading, house rules shown in Builder, every player shown as Name (Team)) plus RESTORED Lab Coach tab (combo grading, situational picks, Edge Library, Ask-the-Coach with your own free Groq key or copy-prompt — both dropped after v6, back now). Plus Site build 2026-12-11 v11 — SPEED: feeds and ESPN scoreboards load in parallel and each section renders as soon as its own data lands (Safe Props no longer wait on the big totals file or on 11 scoreboards loading one after another); on repeat visits the last loaded feed copy paints instantly with its real generated-at timestamp shown above while a fresh copy loads in the background and replaces it — cached prices are never shown as current, check the timestamp; Tail and proof load when needed instead of blocking first paint. Plus v10 PARITY PACK, GitHub site made to feel like the private lab: dashboard home with morning recap, P&amp;L/ROI tiles, profit calendar and open tickets; Live Sweat in Tickets (live ESPN scores + each open leg's running stat, refreshing about every 30 seconds, pace win chance, fair cash-out and hedge math on this device — “live stat not loaded” when a stat cannot load, never faked); slip import by pasting text with a confirm step before saving; Copy-to-Kalshi on combos; install-as-app prompt; and a public proof log read from proof.json when the GitHub Action has committed one, falling back to the on-device log labelled as such. Scan/totals feeds now refresh every 15 minutes in US game hours. Plus v9 PROOF-FIRST: every Safe Prop / Most Recommended / Expected Combo leg shown as recommended is recorded once in the Proof Log (Tickets tab) at pick time with its verified price and model %, graded only from real final scores/boxscores (otherwise “result not loaded”, never guessed), with record, ROI at $5 flat, CLV per $5, by-sport breakdown, and calibration buckets (model % vs actual hit %, warning under 30 graded picks). The proof log lives on this device only — a static site cannot grade picks server-side for other visitors. CLV now shows on every ticket (“closing price not loaded” when missing). Quarter Kelly is capped at 2% of bankroll everywhere, including flat-stake fallbacks. Plus v8 — LAST-MEETING SCORE on every Over/Under card: one visible line with the date, final score with full team names, total, and whether it went Over/Under today's posted total, plus the last 3 meetings and their Over/Under count vs today's total in the collapsed “More research” arrow (score objects unwrapped, 0-0 placeholders dropped, teams keyed by sport so scores are never swapped between opponents; if the last meeting did not load it says “Last meeting not loaded”, never a fake score). Plus v7 SAVE-PROGRESS: tab, date, filters, Simple Mode / dollars-units, stake, Combo Builder legs, confirmed players, Over/Under calculator, open explainers and scroll position are saved on this device and restored where you left off (stale legs from a past day / started games are removed and said plainly; Clear saved progress is in Settings). FanDuel prices are shown next to Kalshi/DraftKings only where ESPN actually lists a FanDuel price — otherwise “price not loaded — research only”, never invented. CLV in the Ticket Log now shows dollars per $5 leg. Plus v6: Over/Under calculator + clear rate + good-time verdict, collapsible explainers (tap ▸ to expand), ODDS AUDIT: player props show Kalshi cents only, never DraftKings odds; no verified price = research only, injury lists roster-verified (sport|id keying), any-book combo builder, top-20 Safe Props. If this line is missing, your browser is showing an old cached copy: in Brave, use the menu → Reload, or clear this site's data.</p></details>
   <div class="datebar" role="group" aria-label="Date">
     <button class="chip on" id="dToday" type="button">Today</button>
     <button class="chip" id="dTomorrow" type="button">Tomorrow</button>
@@ -510,12 +511,13 @@ body.has-slip main{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
   <section>
     <h2>Settings</h2>
     <div id="installBoxSettings"></div>
+    <div class="card" id="accountBox"><b>Account — sync across devices</b><div id="accountBody" style="margin-top:8px"><span class="small muted">Accounts not set up yet.</span></div></div>
     <div class="switchrow"><span>Display</span><span><button class="chip on" id="dispDollars" type="button">$ Dollars</button> <button class="chip" id="dispUnits" type="button">Units</button></span></div>
     <div class="card"><b>Saved progress</b><br>
     <span class="small muted">This lab saves where you were on this device only — tab, date, filters, toggles, Combo Builder legs, confirmed players, calculator and scroll position — and restores it when you reopen. Stale legs from a past day or a game that already started are removed, not shown as live. Clearing saved progress does <b>not</b> delete your Ticket Log.</span>
     <div style="margin-top:10px"><button class="btn" id="clearProgress" type="button">Clear / Reset saved progress</button></div>
     <div class="small muted" id="saveStatus" style="margin-top:8px"></div></div>
-<details class="explainer"><summary>▸ Settings — dollars, Simple Mode, privacy</summary><p class="muted">Dollars are the default. 1 unit = $10. Simple Mode hides RFQ, CLV, no-vig and Net Edge and shows leg, plain-words research, live price, and Add to combo.</p><p class="muted">This site is research, not a bet. It never places a bet for you. Check injuries and lineups first — a DNP leg settles at fair price, it does not cancel the combo.</p><p class="muted">Install as an app: on your phone, open this site, tap Share / menu, then “Add to Home Screen”.</p><p class="muted"><b>Privacy:</b> this site collects nothing, has no trackers, and sends no data anywhere. Your Ticket Log and confirmed players stay on this device only. It loads data only from ESPN scoreboards, Open-Meteo weather, and this site's own feed files. One exception: if you tap Ask the Coach, your question and a snapshot of tonight's data go to Groq using your own free key (saved only in this browser) — nothing is sent unless you tap Ask.</p></details>
+<details class="explainer"><summary>▸ Settings — dollars, Simple Mode, privacy</summary><p class="muted">Dollars are the default. 1 unit = $10. Simple Mode hides RFQ, CLV, no-vig and Net Edge and shows leg, plain-words research, live price, and Add to combo.</p><p class="muted">This site is research, not a bet. It never places a bet for you. Check injuries and lineups first — a DNP leg settles at fair price, it does not cancel the combo.</p><p class="muted">Install as an app: on your phone, open this site, tap Share / menu, then “Add to Home Screen”.</p><p class="muted"><b>Privacy:</b> no trackers. Signed out (or before accounts are set up), your Ticket Log and confirmed players stay on this device only and nothing is uploaded. If you sign in under Account, your tickets/bankroll/settings sync to your own Supabase project so your devices match. It loads data only from ESPN scoreboards, Open-Meteo weather, and this site's own feed files. One exception: if you tap Ask the Coach, your question and a snapshot of tonight's data go to Groq using your own free key (saved only in this browser) — nothing is sent unless you tap Ask.</p></details>
   </section>
 </main>
 
@@ -913,6 +915,33 @@ function prlPriceFlashClass(oldCents, newCents){
   if(!Number.isFinite(oldCents)||!Number.isFinite(newCents)||oldCents===newCents) return "";
   return newCents<oldCents ? "flash-down" : "flash-up"; // cheaper = green, pricier = red
 }
+
+/* v18 Phase 2 sync helpers (pure, tested). Merge by id,
+   last-write-wins on updated_at; missing/invalid timestamps lose
+   to valid ones; ties keep local. Never invents rows. */
+function prlSyncConfigured(url, anonKey){
+  return typeof url==="string" && /^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(url.trim().replace(/\/+$/,""))
+      && typeof anonKey==="string" && anonKey.trim().length>=20;
+}
+function prlSyncTs(x){ const t=Date.parse(x&&x.updated_at); return Number.isFinite(t)?t:-Infinity; }
+function prlMergeById(local, remote){
+  const byId=new Map();
+  for(const item of [...(Array.isArray(remote)?remote:[]), ...(Array.isArray(local)?local:[])]){
+    if(!item || item.id==null || item.id==="") continue;
+    const id=String(item.id), cur=byId.get(id);
+    if(!cur || prlSyncTs(item)>=prlSyncTs(cur)) byId.set(id,item);
+  }
+  return [...byId.values()].sort((a,b)=>prlSyncTs(b)-prlSyncTs(a));
+}
+function prlMergeSettings(local, remote){
+  const l=local&&typeof local==="object"?local:{}, r=remote&&typeof remote==="object"?remote:{};
+  return prlSyncTs(r)>prlSyncTs(l) ? {...l,...r} : {...r,...l};
+}
+function prlUrlB64ToBytes(b64){
+  const pad="=".repeat((4-(String(b64||"").length%4))%4);
+  const raw=atob(String(b64||"").replace(/-/g,"+").replace(/_/g,"/")+pad);
+  return Uint8Array.from(raw, c=>c.charCodeAt(0));
+}
 /* PRL-CORE-END */
 let tailFilter = "All";
 const state = {
@@ -937,6 +966,15 @@ const LEAGUES = ["NBA","NHL","NFL","College Basketball","College Football","UEFA
    slash) AND add that origin to the CSP connect-src in <head>, then
    re-upload this file only. Rollback = set back to "". */
 const PRICE_API_BASE = "https://parlaylab-api.mickmov3s.workers.dev";
+/* v18 Phase 2 (Supabase accounts/sync/push) — ready to plug in.
+   Empty = accounts disabled, everything on-device exactly as v17.1.
+   Fill BOTH from Supabase Project Settings -> API after running
+   supabase/schema.sql (see supabase/README.md). The anon key is
+   public-safe ONLY because Row Level Security is on. The
+   service_role master key must NEVER be put here or in this repo. */
+const SUPABASE_URL = "";
+const SUPABASE_ANON_KEY = "";
+const VAPID_PUBLIC_KEY = ""; // Web Push public key; empty = push disabled (labelled)
 const ESPN_URLS = {
   "NBA":"https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard",
   "NHL":"https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/scoreboard",
@@ -3551,8 +3589,8 @@ function buildCombo(outEl){
   });
 }
 $("#buildBtn").addEventListener("click", ()=>buildCombo($("#comboOut")));
-$("#bankroll").addEventListener("change", e=>{ localStorage.setItem("prl_bankroll", e.target.value||"100"); });
-$("#lossLimit").addEventListener("change", e=>{ localStorage.setItem("prl_loss_limit", e.target.value||"20"); renderTickets(); renderBuilder(); });
+$("#bankroll").addEventListener("change", e=>{ localStorage.setItem("prl_bankroll", e.target.value||"100"); if(typeof queueSync==="function") queueSync("settings"); });
+$("#lossLimit").addEventListener("change", e=>{ localStorage.setItem("prl_loss_limit", e.target.value||"20"); renderTickets(); renderBuilder(); if(typeof queueSync==="function") queueSync("settings"); });
 $("#stake5").addEventListener("click", ()=>{ state.stake=5; $("#stake5").classList.add("on"); $("#stake10").classList.remove("on"); try{ renderSlip(); }catch(e){} });
 $("#stake10").addEventListener("click", ()=>{ state.stake=10; $("#stake10").classList.add("on"); $("#stake5").classList.remove("on"); try{ renderSlip(); }catch(e){} });
 $("#simpleToggle").addEventListener("click", ()=>{ state.simple=!state.simple; applySettingsUI(); saveProgressSoon(); });
@@ -3880,7 +3918,11 @@ function renderTickets(){
   gradeTickets();
   document.querySelectorAll("[data-lose]").forEach(b=>b.addEventListener("click", ()=>{ state.tickets[+b.dataset.lose].result="lost"; saveTickets(); }));
 }
-function saveTickets(){ lsSet("prl_tickets", JSON.stringify(state.tickets)); renderTickets(); saveProgressSoon(); }
+function saveTickets(){
+  for(const t of state.tickets){ if(t && !t.id) t.id="t"+Date.now().toString(36)+Math.random().toString(36).slice(2,8); if(t) t.updated_at=new Date().toISOString(); }
+  lsSet("prl_tickets", JSON.stringify(state.tickets)); renderTickets(); saveProgressSoon();
+  if(typeof queueSync==="function") queueSync("tickets");
+}
 /* Self-grading Ticket Log: for tickets saved from the builder, the
    site checks final scores itself. Total legs are graded against
    the final total in the totals/live feed. Player legs are graded
@@ -4333,7 +4375,7 @@ async function loadAll(){
   if(state.view==="tickets") renderLiveSweat();
   } finally { const rb2=$("#dRefresh"); if(rb2){ rb2.disabled=false; rb2.textContent="Refresh"; } try{ applyCardSearch(); renderSlip(); }catch(e){} }
 }
-if("serviceWorker" in navigator){ window.addEventListener("load", ()=>{ navigator.serviceWorker.register("sw.js?v=17.1").then(r=>{ try{ r.update(); }catch(e){} }).catch(()=>{}); }); }
+if("serviceWorker" in navigator){ window.addEventListener("load", ()=>{ navigator.serviceWorker.register("sw.js?v=18").then(r=>{ try{ r.update(); }catch(e){} }).catch(()=>{}); }); }
 (function(){ const b=$("#ouCalcBtn"); if(b) b.addEventListener("click", ()=>{ runOuCalc(); saveProgress(); });
   const s=$("#ouCalcGame"); if(s) s.addEventListener("change", ()=>{ const inp=$("#ouCalcTotal"); const {games}=totalsForDate(); const g=(games||[]).find(x=>ouGameKey(x)===s.value); if(g && inp && !inp.value) inp.value=g.total; runOuCalc(); saveProgress(); });
   const t=$("#ouCalcTotal"); if(t){ t.addEventListener("change", ()=>{ runOuCalc(); saveProgress(); }); t.addEventListener("input", saveProgressSoon); } })();
@@ -4851,6 +4893,152 @@ function coachInit(){
   renderEdgeLibrary();
 }
 coachInit();
+
+
+/* ============ v18 Phase 2: Supabase accounts/sync/push ============
+   Fetch-based GoTrue + PostgREST client (no SDK). Completely inert
+   while SUPABASE_URL/SUPABASE_ANON_KEY are empty: Account section
+   says "Accounts not set up yet", nothing is fetched or uploaded,
+   local behavior is exactly v17.1. Anon key + user JWT only; RLS
+   enforces owner-only rows. */
+const prlSyncOn = () => prlSyncConfigured(SUPABASE_URL, SUPABASE_ANON_KEY);
+let prlSession = safeParseJSON(lsGet("prl_session") || "null", null);
+let prlSyncBusy = false;
+function prlAuthHeaders(extra){
+  return Object.assign({"apikey":SUPABASE_ANON_KEY, "Content-Type":"application/json",
+    "Authorization":"Bearer "+((prlSession&&prlSession.access_token)||SUPABASE_ANON_KEY)}, extra||{});
+}
+async function prlRest(path, opts){
+  const r = await fetch(SUPABASE_URL.replace(/\/+$/,"")+path, Object.assign({headers:prlAuthHeaders((opts||{}).headers)}, opts||{}));
+  if(!r.ok) throw new Error("Sync request failed ("+r.status+")");
+  const txt = await r.text(); return txt ? JSON.parse(txt) : null;
+}
+function renderAccount(msg){
+  const body=$("#accountBody"), btn=$("#accountHeaderBtn"); if(!body) return;
+  if(!prlSyncOn()){
+    body.innerHTML='<span class="small muted">Accounts not set up yet — tickets, bankroll and settings stay on this device only, exactly as now. Setup steps are in <b>supabase/README.md</b> in the repo (free Supabase project, run schema.sql, send Muse the Project URL + anon key).</span>';
+    if(btn) btn.textContent="Account";
+    return;
+  }
+  if(prlSession && prlSession.user){
+    const email=(prlSession.user&&prlSession.user.email)||"signed in";
+    if(btn) btn.textContent="✓ Account";
+    body.innerHTML='<span class="small">Signed in as <b>'+esc(email)+'</b>. Tickets, bankroll and settings sync across your devices.</span>'
+      +(msg?'<div class="small muted" style="margin-top:6px">'+esc(msg)+'</div>':"")
+      +'<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">'
+      +'<button class="btn" id="syncNowBtn" type="button">Sync now</button>'
+      +'<button class="btn" id="pushBtn" type="button">'+(VAPID_PUBLIC_KEY?"Turn on push alerts":"Push alerts — not set up yet")+'</button>'
+      +'<button class="chip" id="signOutBtn" type="button">Sign out</button></div>'
+      +(VAPID_PUBLIC_KEY?"":'<div class="small muted" style="margin-top:6px">Push sending needs a VAPID key pair on a server first — subscribe stays disabled until then, nothing is faked.</div>');
+    const sn=$("#syncNowBtn"); if(sn) sn.addEventListener("click", ()=>syncNow(true));
+    const so=$("#signOutBtn"); if(so) so.addEventListener("click", prlSignOut);
+    const pb=$("#pushBtn"); if(pb) pb.addEventListener("click", prlPushSubscribe);
+  } else {
+    if(btn) btn.textContent="Sign in";
+    body.innerHTML='<span class="small muted">Sign in with an email magic link — no password. Your tickets, bankroll and settings then sync across phone/PC. Signed out, everything stays on this device.</span>'
+      +(msg?'<div class="small muted" style="margin-top:6px">'+esc(msg)+'</div>':"")
+      +'<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><input type="email" id="magicEmail" placeholder="you@email.com" autocomplete="email" style="flex:1;min-width:180px">'
+      +'<button class="btn" id="magicBtn" type="button">Email me a sign-in link</button></div>';
+    const mb=$("#magicBtn"); if(mb) mb.addEventListener("click", prlMagicLink);
+  }
+}
+async function prlMagicLink(){
+  const inp=$("#magicEmail"), email=inp?inp.value.trim():"";
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ renderAccount("Enter a real email first."); return; }
+  try{
+    await prlRest("/auth/v1/otp", {method:"POST", body:JSON.stringify({email, create_user:true,
+      options:{email_redirect_to: location.origin+location.pathname}})});
+    renderAccount("Check your email — tap the sign-in link and you'll come back here signed in.");
+  }catch(e){ renderAccount("Could not send the link ("+e.message+"). Try again."); }
+}
+async function prlSignOut(){
+  try{ await prlRest("/auth/v1/logout", {method:"POST", body:"{}"}); }catch(e){}
+  prlSession=null; lsRemove("prl_session"); renderAccount("Signed out. This device keeps its local copy.");
+}
+async function prlRefreshSession(){
+  if(!prlSyncOn() || !prlSession || !prlSession.refresh_token) return false;
+  if(prlSession.expires_at && Date.now()/1000 < prlSession.expires_at-60) return true;
+  try{
+    const d=await prlRest("/auth/v1/token?grant_type=refresh_token", {method:"POST",
+      body:JSON.stringify({refresh_token:prlSession.refresh_token})});
+    if(d && d.access_token){ prlSession=d; lsSet("prl_session", JSON.stringify(d)); return true; }
+  }catch(e){}
+  prlSession=null; lsRemove("prl_session"); return false;
+}
+function prlCaptureSessionFromHash(){
+  if(!prlSyncOn() || !location.hash.includes("access_token=")) return;
+  const q=new URLSearchParams(location.hash.slice(1));
+  if(q.get("access_token")){
+    prlSession={access_token:q.get("access_token"), refresh_token:q.get("refresh_token"),
+      expires_at:Math.floor(Date.now()/1000)+(+q.get("expires_in")||3600)};
+    lsSet("prl_session", JSON.stringify(prlSession));
+    history.replaceState(null,"",location.pathname+location.search);
+    prlRest("/auth/v1/user").then(u=>{ if(u){ prlSession.user=u; lsSet("prl_session",JSON.stringify(prlSession)); renderAccount("Signed in — syncing…"); syncNow(true); } }).catch(()=>{});
+  }
+}
+function queueSync(kind){
+  if(!prlSyncOn() || !prlSession) return;
+  const q=safeParseJSON(lsGet("prl_sync_queue")||"[]",[]);
+  if(!q.includes(kind)) q.push(kind);
+  lsSet("prl_sync_queue", JSON.stringify(q));
+  if(navigator.onLine) syncNow(false);
+}
+async function syncNow(manual){
+  if(!prlSyncOn() || !prlSession || prlSyncBusy) return;
+  prlSyncBusy=true;
+  try{
+    if(!(await prlRefreshSession())){ renderAccount("Session expired — sign in again."); return; }
+    const uid=prlSession.user&&prlSession.user.id; if(!uid) return;
+    // Pull remote, merge by id (last-write-wins), push merged back.
+    const rows=await prlRest("/rest/v1/tickets?select=client_id,data,updated_at&user_id=eq."+uid);
+    const remote=(rows||[]).map(r=>Object.assign({}, r.data, {id:r.client_id, updated_at:r.updated_at}));
+    const merged=prlMergeById(state.tickets, remote);
+    state.tickets=merged; lsSet("prl_tickets", JSON.stringify(merged)); renderTickets();
+    if(merged.length) await prlRest("/rest/v1/tickets?on_conflict=user_id,client_id", {method:"POST",
+      headers:{"Prefer":"resolution=merge-duplicates"},
+      body:JSON.stringify(merged.map(t=>({user_id:uid, client_id:String(t.id), data:t, updated_at:t.updated_at||new Date().toISOString()})))});
+    const srows=await prlRest("/rest/v1/bankroll_settings?select=*&user_id=eq."+uid);
+    const localSet={bankroll:bankrollAmt(), loss_limit:lossLimit(), simple:state.simple, dollars:state.dollars,
+      updated_at:lsGet("prl_settings_updated_at")||new Date(0).toISOString()};
+    const r0=(srows||[])[0];
+    const remoteSet=r0?Object.assign({}, r0.settings||{}, {bankroll:+r0.bankroll, loss_limit:+r0.loss_limit, updated_at:r0.updated_at}):{};
+    const win=prlMergeSettings(localSet, remoteSet);
+    if(Number.isFinite(+win.bankroll)) lsSet("prl_bankroll", String(win.bankroll));
+    if(Number.isFinite(+win.loss_limit)) lsSet("prl_loss_limit", String(win.loss_limit));
+    lsSet("prl_settings_updated_at", win.updated_at||new Date().toISOString());
+    await prlRest("/rest/v1/bankroll_settings?on_conflict=user_id", {method:"POST",
+      headers:{"Prefer":"resolution=merge-duplicates"},
+      body:JSON.stringify([{user_id:uid, bankroll:bankrollAmt(), loss_limit:lossLimit(),
+        settings:{simple:state.simple, dollars:state.dollars}, updated_at:new Date().toISOString()}])});
+    lsRemove("prl_sync_queue");
+    renderAccount("Synced "+new Date().toLocaleTimeString("en-US",{timeZone:TZ,hour:"numeric",minute:"2-digit"})+" Mountain.");
+  }catch(e){
+    if(manual) renderAccount("Sync failed ("+e.message+") — changes stay queued on this device and retry when online.");
+  } finally { prlSyncBusy=false; }
+}
+async function prlPushSubscribe(){
+  if(!VAPID_PUBLIC_KEY){ renderAccount("Push alerts are not set up yet — a VAPID key pair on a server comes first."); return; }
+  if(!("serviceWorker" in navigator) || !("PushManager" in window)){ renderAccount("This browser does not support Web Push."); return; }
+  try{
+    const perm=await Notification.requestPermission();
+    if(perm!=="granted"){ renderAccount("Notifications were not allowed — push stays off."); return; }
+    const reg=await navigator.serviceWorker.ready;
+    const sub=await reg.pushManager.subscribe({userVisibleOnly:true, applicationServerKey:prlUrlB64ToBytes(VAPID_PUBLIC_KEY)});
+    const uid=prlSession&&prlSession.user&&prlSession.user.id;
+    if(uid) await prlRest("/rest/v1/push_subscriptions?on_conflict=user_id,endpoint", {method:"POST",
+      headers:{"Prefer":"resolution=merge-duplicates"},
+      body:JSON.stringify([{user_id:uid, endpoint:sub.endpoint, subscription:sub.toJSON()}])});
+    renderAccount("Push alerts on for this device.");
+  }catch(e){ renderAccount("Push subscribe failed ("+e.message+")."); }
+}
+(function accountInit(){
+  const btn=$("#accountHeaderBtn");
+  if(btn) btn.addEventListener("click", ()=>{ const box=$("#accountBox"); if(box) box.scrollIntoView({behavior:"smooth", block:"center"}); });
+  window.addEventListener("online", ()=>syncNow(false));
+  prlCaptureSessionFromHash();
+  renderAccount();
+  if(prlSyncOn() && prlSession) syncNow(false);
+})();
 
 </script>
 </body>

@@ -19,7 +19,7 @@
      feed with ?prl_fresh=… (network-first here) and re-renders.
    - First visit (no cache) is a plain network fetch, then cached.
    - Offline: last copy serves with its honest timestamp. */
-const CACHE = "prl-v17.1";
+const CACHE = "prl-v18";
 const SHELL = ["./", "index.html", "manifest.json", "icon.svg", "icon-192.png", "icon-512.png"]; // offline shell
 const FEEDS = ["scan.json", "tail.json", "totals.json", "proof.json"];
 
@@ -129,4 +129,28 @@ self.addEventListener("fetch", (event) => {
         })
     )
   );
+});
+
+/* v18 Phase 2 Web Push: inert until a server sends pushes with the
+   VAPID private key (never in this repo). Payload JSON
+   {title, body, url}; anything unparsable shows a plain fallback,
+   never invented pick content. */
+self.addEventListener("push", (event) => {
+  let data = {};
+  try { data = event.data ? event.data.json() : {}; } catch (e) { data = {}; }
+  const title = data.title || "Parlay Research Lab";
+  event.waitUntil(self.registration.showNotification(title, {
+    body: data.body || "Open the lab for the latest research.",
+    icon: "icon-192.png",
+    badge: "icon-192.png",
+    data: { url: data.url || "./" }
+  }));
+});
+self.addEventListener("notificationclick", (event) => {
+  event.notification.close();
+  const url = (event.notification.data && event.notification.data.url) || "./";
+  event.waitUntil(clients.matchAll({ type: "window", includeUncontrolled: true }).then((list) => {
+    for (const c of list) if ("focus" in c) { c.navigate(url).catch(() => {}); return c.focus(); }
+    return clients.openWindow(url);
+  }));
 });
