@@ -105,10 +105,11 @@ create policy push_subscriptions_owner on public.push_subscriptions
 -- New Supabase projects do not auto-expose SQL-created tables to the Data
 -- API: without these grants PostgREST returns PGRST205 (table not in schema
 -- cache). RLS above still decides which rows each role can touch.
-grant select, insert, update, delete on public.profiles to authenticated;
-grant select, insert, update, delete on public.tickets to authenticated;
-grant select, insert, update, delete on public.bankroll_settings to authenticated;
-grant select, insert, update, delete on public.tail_picks to authenticated;
+grant usage on schema public to anon, authenticated;
+grant select, insert, update, delete on public.profiles to anon, authenticated;
+grant select, insert, update, delete on public.tickets to anon, authenticated;
+grant select, insert, update, delete on public.bankroll_settings to anon, authenticated;
+grant select, insert, update, delete on public.tail_picks to anon, authenticated;
 grant select on public.tail_picks to anon;
-grant select, insert, update, delete on public.push_subscriptions to authenticated;
+grant select, insert, update, delete on public.push_subscriptions to anon, authenticated;
 notify pgrst, 'reload schema';
