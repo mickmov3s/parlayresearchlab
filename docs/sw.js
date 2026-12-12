@@ -5,7 +5,7 @@
    It also cached live ESPN scoreboard responses, so old totals
    (e.g. Bulls @ Magic 221.5) stayed on screen after the line moved.
    New rules:
-   - Cache name bumped to "prl-v9" (v9 proof-first Proof Log + calibration; was prl-v8 in v8) so every old cache is deleted
+   - Cache name bumped to "prl-v10" (v10 parity pack (dashboard, Live Sweat, slip import, public proof.json); was prl-v9 in v9) so every old cache is deleted
      on activate.
    - index.html (and "/") is NETWORK-FIRST: always try the network,
      update the cache, fall back to cache only when offline.
@@ -14,11 +14,11 @@
    - Cross-origin requests (ESPN scoreboards, Open-Meteo) are never
      cached — the worker lets them go straight to the network.
    - Only same-origin manifest.json / icon.svg stay cache-first. */
-const CACHE = "prl-v9";
-const SHELL = ["manifest.json", "icon.svg"];
+const CACHE = "prl-v10";
+const SHELL = ["./", "index.html", "manifest.json", "icon.svg"]; // offline shell
 
 self.addEventListener("install", (event) => {
-  event.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).catch(() => {}));
+  event.waitUntil(caches.open(CACHE).then((c) => Promise.allSettled(SHELL.map((u) => c.add(u)))));
   self.skipWaiting();
 });
 
