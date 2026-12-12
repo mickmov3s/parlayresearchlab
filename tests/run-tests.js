@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* Parlay Research Lab v9 tests.
+/* Parlay Research Lab v10 tests.
    Run: node tests/run-tests.js
    Fails (exit 1) if any known bug class can render:
    - ESPN score object {"value":103} not unwrapped (-> NaN)
@@ -92,11 +92,58 @@ const st = ctx.prlProofStats([
 check("proof stats record and P&L", st.won === 1 && st.lost === 1 && eq(st.pnl, 0) && eq(st.roi, 0));
 check("proof CLV average per $5", st.clvN === 2 && eq(st.clvAvg, 0.125));
 
-// 9. v9 stamp / cache / CLV-on-every-ticket wiring
-check("v9 stamp present", html.includes("Site build 2026-12-11 v9"));
+// 9. v10 stamp / cache / CLV-on-every-ticket wiring
+check("v10 stamp present", html.includes("Site build 2026-12-11 v10"));
 check("closing-price-not-loaded text present", html.includes("closing price not loaded"));
 const sw = fs.readFileSync(path.join(__dirname, "..", "docs", "sw.js"), "utf8");
-check("service worker cache is prl-v9", sw.includes('"prl-v9"'));
+check("service worker cache is prl-v10", sw.includes('"prl-v10"'));
+check("offline shell precaches index", sw.includes('"index.html"'));
+
+// 10. v10 parity pure logic: dashboard stats, recap, calendar
+const tickets = [
+  { desc: "a", stake: 5, payout: 15, result: "won", when: "2026-12-10T20:00:00Z" },
+  { desc: "b", stake: 5, payout: 12, result: "lost", when: "2026-12-10T21:00:00Z" },
+  { desc: "c", stake: 10, payout: 25, result: "open", when: "2026-12-11T18:00:00Z" },
+];
+const ts = ctx.prlTicketStats(tickets);
+check("ticket stats P&L/ROI/open", ts.won === 1 && ts.lost === 1 && ts.open === 1 && eq(ts.pnl, 5) && eq(ts.roi, 50) && eq(ts.openStake, 10));
+check("ticket stats empty = ROI not loaded (null)", ctx.prlTicketStats([]).roi === null);
+const byDay = ctx.prlProfitByDay(tickets);
+check("profit by Denver day", byDay["2026-12-10"] && eq(byDay["2026-12-10"].pnl, 5));
+const recap = ctx.prlMorningRecap(tickets, [{ day: "2026-12-10", result: "won" }], "2026-12-11", "2026-12-10");
+check("morning recap plain words", /Yesterday: 1W/.test(recap) && /Proof picks yesterday: 1W/.test(recap) && /1 open ticket/.test(recap));
+
+// 11. Slip import parsing (confirm step is UI; parser never invents)
+const slip = ctx.prlParseSlip("3-leg combo\n- Kevin Durant 15+ points\n- Macklin Celebrini 1+ points\n- Over 220.5 total points\nStake $5.00\nPayout $15.88");
+check("slip parses 3 legs", slip.legs.length === 3);
+check("slip parses stake/payout", eq(slip.stake, 5) && eq(slip.payout, 15.88));
+const slip2 = ctx.prlParseSlip("- Some Player 10+ points");
+check("slip missing stake/payout = null, not invented", slip2.stake === null && slip2.payout === null && slip2.legs.length === 1);
+check("empty slip parses empty", ctx.prlParseSlip("").legs.length === 0);
+check("slip import requires confirm before saving", html.includes("Confirm — save ticket"));
+
+// 12. Live Sweat pace / cash-out / hedge math
+check("already-hit leg = 100%", ctx.prlPaceWinChance(16, 15, 0.5) === 100);
+check("final and short = 0%", ctx.prlPaceWinChance(10, 15, 1) === 0);
+check("missing stat = null (live stat not loaded)", ctx.prlPaceWinChance(null, 15, 0.5) === null && ctx.prlPaceWinChance(10, 15, null) === null);
+const pace = ctx.prlPaceWinChance(12, 15, 0.5);
+check("on-pace leg is likely but never certain", pace > 50 && pace < 100);
+check("under pace respects side", ctx.prlPaceWinChance(100, 220.5, 0.5, "under") > 50);
+check("fair cash-out = payout x chance", eq(ctx.prlFairCashOut(20, 50), 10) && ctx.prlFairCashOut(20, null) === null);
+check("hedge stake equalises return", eq(ctx.prlHedgeStake(19.09, 1.909), 10) && ctx.prlHedgeStake(20, 1) === null);
+check("live stat not loaded text present", html.includes("live stat not loaded"));
+
+// 13. Copy-to-Kalshi + public proof fallback labelling
+const kt = ctx.prlKalshiCopyText([
+  { book: "Kalshi", player: "A Player", line_label: "15+ points", price_label: "Kalshi 80¢", game: "New York Knicks @ Boston Celtics" },
+  { book: "DraftKings", player: "X @ Y", line_label: "Over 220.5", price_label: "DraftKings -110" },
+], 5, 9.5);
+check("copy-to-Kalshi keeps Kalshi legs only", kt.includes("A Player") && !kt.includes("Over 220.5") && /cannot be cancelled/.test(kt));
+check("copy-to-Kalshi empty without Kalshi legs", ctx.prlKalshiCopyText([{ book: "DraftKings" }], 5, 9) === "");
+check("proof.json public source labelled", html.includes("PUBLIC proof log (proof.json"));
+check("on-device proof fallback labelled", html.includes("on-device log (this browser only)"));
+check("install prompt wired", html.includes("beforeinstallprompt") && html.includes("Install app"));
+check("dashboard home present", html.includes("Morning recap") && html.includes("Profit calendar"));
 
 console.log("\n" + pass + " passed, " + fail + " failed");
 process.exit(fail ? 1 : 0);
