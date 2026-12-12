@@ -1,10 +1,10 @@
 {
-  "generated_at_utc": "2026-12-12T21:11:40.502376+00:00",
+  "generated_at_utc": "2026-12-12T22:22:24.968654+00:00",
   "live_available": true,
   "kalshi": {
     "live_available": true,
-    "last_tried_utc": "2026-12-12T21:11:40.502376+00:00",
-    "open_markets_returned": 1651,
+    "last_tried_utc": "2026-12-12T22:22:24.968654+00:00",
+    "open_markets_returned": 1427,
     "series_fetched": [
       "KXNBAPTS",
       "KXNHLPTS",
@@ -30,21 +30,21 @@
     ],
     "series_stats": {
       "KXNBAPTS": {
-        "markets_fetched": 397,
-        "for_todays_games": 210,
+        "markets_fetched": 399,
+        "for_todays_games": 212,
         "priced_in_formula_range": 153,
         "distinct_players": 59,
         "error": null
       },
       "KXNHLPTS": {
-        "markets_fetched": 472,
-        "for_todays_games": 392,
-        "priced_in_formula_range": 169,
-        "distinct_players": 169,
+        "markets_fetched": 479,
+        "for_todays_games": 399,
+        "priced_in_formula_range": 173,
+        "distinct_players": 173,
         "error": null
       },
       "KXNFLPASSCOMP": {
-        "markets_fetched": 81,
+        "markets_fetched": 84,
         "for_todays_games": 0,
         "priced_in_formula_range": 0,
         "distinct_players": 0,
@@ -93,42 +93,42 @@
         "error": null
       },
       "KXLALIGAGOAL": {
-        "markets_fetched": 32,
+        "markets_fetched": 0,
         "for_todays_games": 0,
         "priced_in_formula_range": 0,
         "distinct_players": 0,
         "error": null
       },
       "KXLALIGATOTAL": {
-        "markets_fetched": 62,
+        "markets_fetched": 54,
         "for_todays_games": 0,
         "priced_in_formula_range": 0,
         "distinct_players": null,
         "error": null
       },
       "KXLALIGAGAME": {
-        "markets_fetched": 48,
+        "markets_fetched": 45,
         "for_todays_games": 0,
         "priced_in_formula_range": 0,
         "distinct_players": null,
         "error": null
       },
       "KXSERIEAGOAL": {
-        "markets_fetched": 26,
+        "markets_fetched": 0,
         "for_todays_games": 0,
         "priced_in_formula_range": 0,
         "distinct_players": 0,
         "error": null
       },
       "KXSERIEATOTAL": {
-        "markets_fetched": 72,
+        "markets_fetched": 66,
         "for_todays_games": 0,
         "priced_in_formula_range": 0,
         "distinct_players": null,
         "error": null
       },
       "KXSERIEAGAME": {
-        "markets_fetched": 51,
+        "markets_fetched": 48,
         "for_todays_games": 0,
         "priced_in_formula_range": 0,
         "distinct_players": null,
@@ -156,21 +156,21 @@
         "error": null
       },
       "KXLIGUE1GOAL": {
-        "markets_fetched": 121,
+        "markets_fetched": 0,
         "for_todays_games": 0,
         "priced_in_formula_range": 0,
         "distinct_players": 0,
         "error": null
       },
       "KXLIGUE1TOTAL": {
-        "markets_fetched": 43,
+        "markets_fetched": 18,
         "for_todays_games": 0,
         "priced_in_formula_range": 0,
         "distinct_players": null,
         "error": null
       },
       "KXLIGUE1GAME": {
-        "markets_fetched": 21,
+        "markets_fetched": 9,
         "for_todays_games": 0,
         "priced_in_formula_range": 0,
         "distinct_players": null,
@@ -180,7 +180,7 @@
     "note": "Kalshi responded. Prices are real yes-ask (or last-price fallback) values from the public markets endpoint, filtered to the formula series."
   },
   "player_team_check": {
-    "verified": 319,
+    "verified": 323,
     "unverified_kept": 3,
     "dropped_wrong_game": 0
   },
@@ -190,7 +190,7 @@
       "league": "NBA",
       "home": "Memphis Grizzlies",
       "away": "Milwaukee Bucks",
-      "status": "STATUS_SCHEDULED"
+      "status": "STATUS_IN_PROGRESS"
     },
     {
       "date": "2026-12-13T00:00Z",
@@ -260,14 +260,14 @@
       "league": "NHL",
       "home": "Tampa Bay Lightning",
       "away": "Pittsburgh Penguins",
-      "status": "STATUS_IN_PROGRESS"
+      "status": "STATUS_END_PERIOD"
     },
     {
       "date": "2026-12-12T20:30Z",
       "league": "NHL",
       "home": "Minnesota Wild",
       "away": "Winnipeg Jets",
-      "status": "STATUS_IN_PROGRESS"
+      "status": "STATUS_END_PERIOD"
     },
     {
       "date": "2026-12-13T00:00Z",
@@ -386,7 +386,7 @@
       "league": "La Liga",
       "home": "Real Betis",
       "away": "Racing Santander",
-      "status": "STATUS_SECOND_HALF"
+      "status": "STATUS_FULL_TIME"
     },
     {
       "date": "2026-12-12T14:00Z",
@@ -407,7 +407,7 @@
       "league": "Serie A",
       "home": "Como",
       "away": "Bologna",
-      "status": "STATUS_SECOND_HALF"
+      "status": "STATUS_FULL_TIME"
     },
     {
       "date": "2026-12-12T14:30Z",
@@ -456,63 +456,68 @@
       "league": "Ligue 1",
       "home": "Angers",
       "away": "Strasbourg",
-      "status": "STATUS_SECOND_HALF"
+      "status": "STATUS_FULL_TIME"
     },
     {
       "date": "2026-12-12T19:45Z",
       "league": "Ligue 1",
       "home": "Brest",
       "away": "Troyes",
-      "status": "STATUS_SECOND_HALF"
+      "status": "STATUS_FULL_TIME"
     },
     {
       "date": "2026-12-12T19:45Z",
       "league": "Ligue 1",
       "home": "Le Havre AC",
       "away": "Le Mans",
-      "status": "STATUS_SECOND_HALF"
+      "status": "STATUS_FULL_TIME"
     },
     {
       "date": "2026-12-12T19:45Z",
       "league": "Ligue 1",
       "home": "Nice",
       "away": "Lens",
-      "status": "STATUS_SECOND_HALF"
+      "status": "STATUS_FULL_TIME"
     }
   ],
   "top_legs": [
     {
       "kind": "player",
-      "player": "Ayo Dosunmu",
+      "player": "Cam Spencer",
       "league": "NBA",
       "stat": "points",
       "line": 10,
       "line_label": "10+ points",
-      "game": "Minnesota Timberwolves @ Phoenix Suns",
-      "team": "Minnesota Timberwolves",
+      "game": "Milwaukee Bucks @ Memphis Grizzlies",
+      "team": "Memphis Grizzlies",
       "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC12MINPHX-MINADOSUNMU13-10",
-      "kalshi_yes_ask_cents": 92,
+      "ticker": "KXNBAPTS-26DEC12MILMEM-MEMCSPENCER24-10",
+      "kalshi_yes_ask_cents": 98,
       "ladder": [
         {
           "line": 10,
-          "cents": 92,
-          "ticker": "KXNBAPTS-26DEC12MINPHX-MINADOSUNMU13-10"
+          "cents": 98,
+          "ticker": "KXNBAPTS-26DEC12MILMEM-MEMCSPENCER24-10"
         },
         {
           "line": 15,
-          "cents": 73,
-          "ticker": "KXNBAPTS-26DEC12MINPHX-MINADOSUNMU13-15"
+          "cents": 92,
+          "ticker": "KXNBAPTS-26DEC12MILMEM-MEMCSPENCER24-15"
         },
         {
           "line": 20,
-          "cents": 46,
-          "ticker": "KXNBAPTS-26DEC12MINPHX-MINADOSUNMU13-20"
+          "cents": 63,
+          "ticker": "KXNBAPTS-26DEC12MILMEM-MEMCSPENCER24-20"
         },
         {
           "line": 25,
-          "cents": 23,
-          "ticker": "KXNBAPTS-26DEC12MINPHX-MINADOSUNMU13-25"
+          "cents": 33,
+          "ticker": "KXNBAPTS-26DEC12MILMEM-MEMCSPENCER24-25"
+        },
+        {
+          "line": 30,
+          "cents": 22,
+          "ticker": "KXNBAPTS-26DEC12MILMEM-MEMCSPENCER24-30"
         }
       ],
       "price_source": "yes_ask",
@@ -520,7 +525,7 @@
     },
     {
       "kind": "player",
-      "player": "Bobby Brink",
+      "player": "Blake Coleman",
       "league": "NHL",
       "stat": "points",
       "line": 1,
@@ -528,13 +533,13 @@
       "game": "Winnipeg Jets @ Minnesota Wild",
       "team": "Minnesota Wild",
       "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC12WPGMIN-MINBBRINK10-1",
+      "ticker": "KXNHLPTS-26DEC12WPGMIN-MINBCOLEMAN20-1",
       "kalshi_yes_ask_cents": 100,
       "ladder": [
         {
           "line": 2,
-          "cents": 90,
-          "ticker": "KXNHLPTS-26DEC12WPGMIN-MINBBRINK10-2"
+          "cents": 27,
+          "ticker": "KXNHLPTS-26DEC12WPGMIN-MINBCOLEMAN20-2"
         }
       ],
       "price_source": "yes_ask",
@@ -584,26 +589,21 @@
     },
     {
       "kind": "player",
-      "player": "Kyle Connor",
+      "player": "Bobby Brink",
       "league": "NHL",
       "stat": "points",
       "line": 1,
       "line_label": "1+ points",
       "game": "Winnipeg Jets @ Minnesota Wild",
-      "team": "Winnipeg Jets",
+      "team": "Minnesota Wild",
       "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC12WPGMIN-WPGKCONNOR81-1",
+      "ticker": "KXNHLPTS-26DEC12WPGMIN-MINBBRINK10-1",
       "kalshi_yes_ask_cents": 100,
       "ladder": [
         {
           "line": 2,
-          "cents": 69,
-          "ticker": "KXNHLPTS-26DEC12WPGMIN-WPGKCONNOR81-2"
-        },
-        {
-          "line": 3,
-          "cents": 31,
-          "ticker": "KXNHLPTS-26DEC12WPGMIN-WPGKCONNOR81-3"
+          "cents": 22,
+          "ticker": "KXNHLPTS-26DEC12WPGMIN-MINBBRINK10-2"
         }
       ],
       "price_source": "yes_ask",
@@ -611,36 +611,41 @@
     },
     {
       "kind": "player",
-      "player": "Cedric Coward",
+      "player": "Ayo Dosunmu",
       "league": "NBA",
       "stat": "points",
       "line": 10,
       "line_label": "10+ points",
-      "game": "Milwaukee Bucks @ Memphis Grizzlies",
-      "team": "Memphis Grizzlies",
+      "game": "Minnesota Timberwolves @ Phoenix Suns",
+      "team": "Minnesota Timberwolves",
       "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC12MILMEM-MEMCCOWARD23-10",
-      "kalshi_yes_ask_cents": 90,
+      "ticker": "KXNBAPTS-26DEC12MINPHX-MINADOSUNMU13-10",
+      "kalshi_yes_ask_cents": 91,
       "ladder": [
         {
           "line": 10,
-          "cents": 90,
-          "ticker": "KXNBAPTS-26DEC12MILMEM-MEMCCOWARD23-10"
+          "cents": 91,
+          "ticker": "KXNBAPTS-26DEC12MINPHX-MINADOSUNMU13-10"
         },
         {
           "line": 15,
-          "cents": 70,
-          "ticker": "KXNBAPTS-26DEC12MILMEM-MEMCCOWARD23-15"
+          "cents": 74,
+          "ticker": "KXNBAPTS-26DEC12MINPHX-MINADOSUNMU13-15"
         },
         {
           "line": 20,
-          "cents": 42,
-          "ticker": "KXNBAPTS-26DEC12MILMEM-MEMCCOWARD23-20"
+          "cents": 46,
+          "ticker": "KXNBAPTS-26DEC12MINPHX-MINADOSUNMU13-20"
         },
         {
           "line": 25,
-          "cents": 19,
-          "ticker": "KXNBAPTS-26DEC12MILMEM-MEMCCOWARD23-25"
+          "cents": 23,
+          "ticker": "KXNBAPTS-26DEC12MINPHX-MINADOSUNMU13-25"
+        },
+        {
+          "line": 30,
+          "cents": 11,
+          "ticker": "KXNBAPTS-26DEC12MINPHX-MINADOSUNMU13-30"
         }
       ],
       "price_source": "yes_ask",
@@ -648,26 +653,26 @@
     },
     {
       "kind": "player",
-      "player": "Mark Scheifele",
+      "player": "Joel Eriksson Ek",
       "league": "NHL",
       "stat": "points",
       "line": 1,
       "line_label": "1+ points",
       "game": "Winnipeg Jets @ Minnesota Wild",
-      "team": "Winnipeg Jets",
+      "team": "Minnesota Wild",
       "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC12WPGMIN-WPGMSCHEIFELE55-1",
+      "ticker": "KXNHLPTS-26DEC12WPGMIN-MINJERIKSSONEK14-1",
       "kalshi_yes_ask_cents": 100,
       "ladder": [
         {
           "line": 2,
-          "cents": 68,
-          "ticker": "KXNHLPTS-26DEC12WPGMIN-WPGMSCHEIFELE55-2"
+          "cents": 33,
+          "ticker": "KXNHLPTS-26DEC12WPGMIN-MINJERIKSSONEK14-2"
         },
         {
           "line": 3,
-          "cents": 31,
-          "ticker": "KXNHLPTS-26DEC12WPGMIN-WPGMSCHEIFELE55-3"
+          "cents": 6,
+          "ticker": "KXNHLPTS-26DEC12WPGMIN-MINJERIKSSONEK14-3"
         }
       ],
       "price_source": "yes_ask",
@@ -693,7 +698,7 @@
         },
         {
           "line": 15,
-          "cents": 65,
+          "cents": 66,
           "ticker": "KXNBAPTS-26DEC12MINPHX-MINJMCDANIELS3-15"
         },
         {
@@ -703,7 +708,7 @@
         },
         {
           "line": 25,
-          "cents": 17,
+          "cents": 16,
           "ticker": "KXNBAPTS-26DEC12MINPHX-MINJMCDANIELS3-25"
         }
       ],
@@ -712,21 +717,26 @@
     },
     {
       "kind": "player",
-      "player": "Max Shabanov",
+      "player": "Kyle Connor",
       "league": "NHL",
       "stat": "points",
       "line": 1,
       "line_label": "1+ points",
       "game": "Winnipeg Jets @ Minnesota Wild",
-      "team": null,
-      "team_verified": false,
-      "ticker": "KXNHLPTS-26DEC12WPGMIN-MINMSHABANOV49-1",
+      "team": "Winnipeg Jets",
+      "team_verified": true,
+      "ticker": "KXNHLPTS-26DEC12WPGMIN-WPGKCONNOR81-1",
       "kalshi_yes_ask_cents": 100,
       "ladder": [
         {
           "line": 2,
-          "cents": 84,
-          "ticker": "KXNHLPTS-26DEC12WPGMIN-MINMSHABANOV49-2"
+          "cents": 36,
+          "ticker": "KXNHLPTS-26DEC12WPGMIN-WPGKCONNOR81-2"
+        },
+        {
+          "line": 3,
+          "cents": 7,
+          "ticker": "KXNHLPTS-26DEC12WPGMIN-WPGKCONNOR81-3"
         }
       ],
       "price_source": "yes_ask",
@@ -762,7 +772,7 @@
         },
         {
           "line": 25,
-          "cents": 16,
+          "cents": 15,
           "ticker": "KXNBAPTS-26DEC12ORLPHI-PHILJAMES23-25"
         }
       ],
@@ -771,26 +781,26 @@
     },
     {
       "kind": "player",
-      "player": "Quinn Hughes",
+      "player": "Mark Scheifele",
       "league": "NHL",
       "stat": "points",
       "line": 1,
       "line_label": "1+ points",
       "game": "Winnipeg Jets @ Minnesota Wild",
-      "team": "Minnesota Wild",
+      "team": "Winnipeg Jets",
       "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC12WPGMIN-MINQHUGHES43-1",
+      "ticker": "KXNHLPTS-26DEC12WPGMIN-WPGMSCHEIFELE55-1",
       "kalshi_yes_ask_cents": 100,
       "ladder": [
         {
           "line": 2,
-          "cents": 91,
-          "ticker": "KXNHLPTS-26DEC12WPGMIN-MINQHUGHES43-2"
+          "cents": 33,
+          "ticker": "KXNHLPTS-26DEC12WPGMIN-WPGMSCHEIFELE55-2"
         },
         {
           "line": 3,
-          "cents": 92,
-          "ticker": "KXNHLPTS-26DEC12WPGMIN-MINQHUGHES43-3"
+          "cents": 8,
+          "ticker": "KXNHLPTS-26DEC12WPGMIN-WPGMSCHEIFELE55-3"
         }
       ],
       "price_source": "yes_ask",
@@ -807,11 +817,11 @@
       "team": "Orlando Magic",
       "team_verified": true,
       "ticker": "KXNBAPTS-26DEC12ORLPHI-ORLDBANE3-10",
-      "kalshi_yes_ask_cents": 89,
+      "kalshi_yes_ask_cents": 88,
       "ladder": [
         {
           "line": 10,
-          "cents": 89,
+          "cents": 88,
           "ticker": "KXNBAPTS-26DEC12ORLPHI-ORLDBANE3-10"
         },
         {
@@ -835,95 +845,21 @@
     },
     {
       "kind": "player",
-      "player": "Blake Coleman",
+      "player": "Max Shabanov",
       "league": "NHL",
       "stat": "points",
       "line": 1,
       "line_label": "1+ points",
       "game": "Winnipeg Jets @ Minnesota Wild",
-      "team": "Minnesota Wild",
-      "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC12WPGMIN-MINBCOLEMAN20-1",
-      "kalshi_yes_ask_cents": 98,
+      "team": null,
+      "team_verified": false,
+      "ticker": "KXNHLPTS-26DEC12WPGMIN-MINMSHABANOV49-1",
+      "kalshi_yes_ask_cents": 100,
       "ladder": [
-        {
-          "line": 1,
-          "cents": 98,
-          "ticker": "KXNHLPTS-26DEC12WPGMIN-MINBCOLEMAN20-1"
-        },
         {
           "line": 2,
-          "cents": 90,
-          "ticker": "KXNHLPTS-26DEC12WPGMIN-MINBCOLEMAN20-2"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Cam Spencer",
-      "league": "NBA",
-      "stat": "points",
-      "line": 10,
-      "line_label": "10+ points",
-      "game": "Milwaukee Bucks @ Memphis Grizzlies",
-      "team": "Memphis Grizzlies",
-      "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC12MILMEM-MEMCSPENCER24-10",
-      "kalshi_yes_ask_cents": 87,
-      "ladder": [
-        {
-          "line": 10,
-          "cents": 87,
-          "ticker": "KXNBAPTS-26DEC12MILMEM-MEMCSPENCER24-10"
-        },
-        {
-          "line": 15,
-          "cents": 63,
-          "ticker": "KXNBAPTS-26DEC12MILMEM-MEMCSPENCER24-15"
-        },
-        {
-          "line": 20,
-          "cents": 35,
-          "ticker": "KXNBAPTS-26DEC12MILMEM-MEMCSPENCER24-20"
-        },
-        {
-          "line": 25,
-          "cents": 15,
-          "ticker": "KXNBAPTS-26DEC12MILMEM-MEMCSPENCER24-25"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Joel Eriksson Ek",
-      "league": "NHL",
-      "stat": "points",
-      "line": 1,
-      "line_label": "1+ points",
-      "game": "Winnipeg Jets @ Minnesota Wild",
-      "team": "Minnesota Wild",
-      "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC12WPGMIN-MINJERIKSSONEK14-1",
-      "kalshi_yes_ask_cents": 97,
-      "ladder": [
-        {
-          "line": 1,
-          "cents": 97,
-          "ticker": "KXNHLPTS-26DEC12WPGMIN-MINJERIKSSONEK14-1"
-        },
-        {
-          "line": 2,
-          "cents": 91,
-          "ticker": "KXNHLPTS-26DEC12WPGMIN-MINJERIKSSONEK14-2"
-        },
-        {
-          "line": 3,
-          "cents": 90,
-          "ticker": "KXNHLPTS-26DEC12WPGMIN-MINJERIKSSONEK14-3"
+          "cents": 84,
+          "ticker": "KXNHLPTS-26DEC12WPGMIN-MINMSHABANOV49-2"
         }
       ],
       "price_source": "yes_ask",
@@ -968,7 +904,7 @@
     },
     {
       "kind": "player",
-      "player": "Matt Boldy",
+      "player": "Quinn Hughes",
       "league": "NHL",
       "stat": "points",
       "line": 1,
@@ -976,23 +912,92 @@
       "game": "Winnipeg Jets @ Minnesota Wild",
       "team": "Minnesota Wild",
       "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC12WPGMIN-MINMBOLDY12-1",
-      "kalshi_yes_ask_cents": 95,
+      "ticker": "KXNHLPTS-26DEC12WPGMIN-MINQHUGHES43-1",
+      "kalshi_yes_ask_cents": 100,
       "ladder": [
         {
-          "line": 1,
-          "cents": 95,
-          "ticker": "KXNHLPTS-26DEC12WPGMIN-MINMBOLDY12-1"
-        },
-        {
           "line": 2,
-          "cents": 92,
-          "ticker": "KXNHLPTS-26DEC12WPGMIN-MINMBOLDY12-2"
+          "cents": 40,
+          "ticker": "KXNHLPTS-26DEC12WPGMIN-MINQHUGHES43-2"
         },
         {
           "line": 3,
-          "cents": 91,
-          "ticker": "KXNHLPTS-26DEC12WPGMIN-MINMBOLDY12-3"
+          "cents": 12,
+          "ticker": "KXNHLPTS-26DEC12WPGMIN-MINQHUGHES43-3"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Jaime Jaquez Jr.",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "Milwaukee Bucks @ Memphis Grizzlies",
+      "team": "Milwaukee Bucks",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-26DEC12MILMEM-MILJJAQUEZ24-10",
+      "kalshi_yes_ask_cents": 86,
+      "ladder": [
+        {
+          "line": 10,
+          "cents": 86,
+          "ticker": "KXNBAPTS-26DEC12MILMEM-MILJJAQUEZ24-10"
+        },
+        {
+          "line": 15,
+          "cents": 47,
+          "ticker": "KXNBAPTS-26DEC12MILMEM-MILJJAQUEZ24-15"
+        },
+        {
+          "line": 20,
+          "cents": 21,
+          "ticker": "KXNBAPTS-26DEC12MILMEM-MILJJAQUEZ24-20"
+        },
+        {
+          "line": 25,
+          "cents": 8,
+          "ticker": "KXNBAPTS-26DEC12MILMEM-MILJJAQUEZ24-25"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Connor McDavid",
+      "league": "NHL",
+      "stat": "points",
+      "line": 1,
+      "line_label": "1+ points",
+      "game": "Edmonton Oilers @ Ottawa Senators",
+      "team": "Edmonton Oilers",
+      "team_verified": true,
+      "ticker": "KXNHLPTS-26DEC12EDMOTT-EDMCMCDAVID97-1",
+      "kalshi_yes_ask_cents": 79,
+      "ladder": [
+        {
+          "line": 1,
+          "cents": 79,
+          "ticker": "KXNHLPTS-26DEC12EDMOTT-EDMCMCDAVID97-1"
+        },
+        {
+          "line": 2,
+          "cents": 46,
+          "ticker": "KXNHLPTS-26DEC12EDMOTT-EDMCMCDAVID97-2"
+        },
+        {
+          "line": 3,
+          "cents": 20,
+          "ticker": "KXNHLPTS-26DEC12EDMOTT-EDMCMCDAVID97-3"
+        },
+        {
+          "line": 4,
+          "cents": 8,
+          "ticker": "KXNHLPTS-26DEC12EDMOTT-EDMCMCDAVID97-4"
         }
       ],
       "price_source": "yes_ask",
@@ -1037,26 +1042,36 @@
     },
     {
       "kind": "player",
-      "player": "Brock Faber",
+      "player": "Jack Eichel",
       "league": "NHL",
       "stat": "points",
       "line": 1,
       "line_label": "1+ points",
-      "game": "Winnipeg Jets @ Minnesota Wild",
-      "team": "Minnesota Wild",
+      "game": "Vegas Golden Knights @ Toronto Maple Leafs",
+      "team": "Vegas Golden Knights",
       "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC12WPGMIN-MINBFABER7-1",
-      "kalshi_yes_ask_cents": 92,
+      "ticker": "KXNHLPTS-26DEC12VGKTOR-VGKJEICHEL9-1",
+      "kalshi_yes_ask_cents": 72,
       "ladder": [
         {
           "line": 1,
-          "cents": 92,
-          "ticker": "KXNHLPTS-26DEC12WPGMIN-MINBFABER7-1"
+          "cents": 72,
+          "ticker": "KXNHLPTS-26DEC12VGKTOR-VGKJEICHEL9-1"
         },
         {
           "line": 2,
-          "cents": 91,
-          "ticker": "KXNHLPTS-26DEC12WPGMIN-MINBFABER7-2"
+          "cents": 38,
+          "ticker": "KXNHLPTS-26DEC12VGKTOR-VGKJEICHEL9-2"
+        },
+        {
+          "line": 3,
+          "cents": 14,
+          "ticker": "KXNHLPTS-26DEC12VGKTOR-VGKJEICHEL9-3"
+        },
+        {
+          "line": 4,
+          "cents": 5,
+          "ticker": "KXNHLPTS-26DEC12VGKTOR-VGKJEICHEL9-4"
         }
       ],
       "price_source": "yes_ask",
@@ -1087,7 +1102,7 @@
         },
         {
           "line": 20,
-          "cents": 34,
+          "cents": 35,
           "ticker": "KXNBAPTS-26DEC12MINPHX-MINBHYLANDPG-20"
         },
         {
@@ -1101,26 +1116,36 @@
     },
     {
       "kind": "player",
-      "player": "Dawson Mercer",
+      "player": "Leon Draisaitl",
       "league": "NHL",
       "stat": "points",
       "line": 1,
       "line_label": "1+ points",
-      "game": "Winnipeg Jets @ Minnesota Wild",
-      "team": "Winnipeg Jets",
+      "game": "Edmonton Oilers @ Ottawa Senators",
+      "team": "Edmonton Oilers",
       "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC12WPGMIN-WPGDMERCER91-1",
-      "kalshi_yes_ask_cents": 92,
+      "ticker": "KXNHLPTS-26DEC12EDMOTT-EDMLDRAISAITL29-1",
+      "kalshi_yes_ask_cents": 72,
       "ladder": [
         {
           "line": 1,
-          "cents": 92,
-          "ticker": "KXNHLPTS-26DEC12WPGMIN-WPGDMERCER91-1"
+          "cents": 72,
+          "ticker": "KXNHLPTS-26DEC12EDMOTT-EDMLDRAISAITL29-1"
         },
         {
           "line": 2,
-          "cents": 90,
-          "ticker": "KXNHLPTS-26DEC12WPGMIN-WPGDMERCER91-2"
+          "cents": 39,
+          "ticker": "KXNHLPTS-26DEC12EDMOTT-EDMLDRAISAITL29-2"
+        },
+        {
+          "line": 3,
+          "cents": 17,
+          "ticker": "KXNHLPTS-26DEC12EDMOTT-EDMLDRAISAITL29-3"
+        },
+        {
+          "line": 4,
+          "cents": 6,
+          "ticker": "KXNHLPTS-26DEC12EDMOTT-EDMLDRAISAITL29-4"
         }
       ],
       "price_source": "yes_ask",
