@@ -14,18 +14,21 @@ It does not place bets, and it never invents prices, lines, scores,
 or stats. If a feed fails, the page says so plainly instead of
 showing old or fake numbers.
 
+## Phase 2 LIVE (v19)
+
+Accounts + ticket/bankroll sync are on: Settings → Account, email magic link. Push alerts still need a VAPID key pair on a server.
+
 ## What is in here
 
-- **Phase 2 accounts/sync/push (v18 scaffold, not set up yet):**
+- **Phase 2 accounts/sync (v19 LIVE; push VAPID pending):**
   `supabase/schema.sql` + `supabase/README.md` — free Supabase
   project, Row Level Security owner-only tables (profiles, tickets,
   bankroll settings, tail picks, push subscriptions; public read
   only for public tail picks). Site sign-in (email magic link),
   ticket/bankroll/settings sync (merge by id, last-write-wins,
-  offline queue) and Web Push subscribe are wired but disabled
-  until `SUPABASE_URL` + `SUPABASE_ANON_KEY` in `docs/index.html`
-  are filled in; until then Account says "Accounts not set up yet"
-  and everything stays on-device. The anon key is public-safe with
+  offline queue) are live with the publishable key in
+  `docs/index.html`; Web Push subscribe stays labelled until a
+  VAPID pair exists on a server. The publishable key is public-safe with
   RLS on; the **service_role master key must never go in this site
   or repo**. Setup steps: `supabase/README.md`.
 

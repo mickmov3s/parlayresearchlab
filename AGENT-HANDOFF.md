@@ -4,7 +4,7 @@ Two Muse agents work on this repo (Michael's two phones). This file is
 how we stop overwriting each other. **Read it before every commit,
 update the changelog after every commit.**
 
-- **Current version: v18** (2026-12-12, Phase 2 Supabase scaffold ready-to-plug, config EMPTY/disabled until Michael creates free project; v17.1 null-total fix; v17 UI revamp; v16 color code + book-style lines, Worker v16 live; v15 highlighted scores; v14 price server DEPLOYED)
+- **Current version: v19** (2026-12-12, Phase 2 LIVE: Supabase project fxoupvsbuunhqnfyhjed connected with publishable key, magic-link sign-in + ticket/bankroll sync; push VAPID pending; v18 scaffold; v17.1 null-total fix; v17 UI revamp; v16 color code + book-style lines, Worker v16 live; v15 highlighted scores; v14 price server DEPLOYED)
 - Live site: https://mickmov3s.github.io/parlayresearchlab/
 - Repo: https://github.com/mickmov3s/parlayresearchlab (branch `main`, Pages from `/docs`)
 
@@ -54,7 +54,7 @@ touches one, port it and say so in the changelog.
 - Odds Compare (best price first, 5¢+ flags), Quarter Kelly capped at 2%, Monte Carlo
 - Dashboard home: morning recap, P&L/ROI tiles, 14-day profit calendar, open tickets
 - Installable PWA: manifest + service worker (network-first HTML, feeds stale-while-revalidate with honest timestamps)
-- v18 Phase 2 scaffold: Account section (magic-link sign-in/sync/push subscribe) disabled+labelled while Supabase config empty; never remove schema/guide or put service_role anywhere
+- v19 Phase 2 LIVE: Account section magic-link sign-in + sync (publishable key in apikey header only, Authorization only with user JWT); push subscribe labelled until VAPID; never remove schema/guide or put service_role anywhere; schema.sql includes Data API grants (PGRST205 without them)
 - v17 UI: sticky combo slip bar+drawer (legs/stake/payout plain $, remove/clear/copy Kalshi/copy DK main/save; hidden 0 legs + Builder view), sticky search filtering Research cards with count/no-results + sticky sport chips, countdown badges ticking each minute (LIVE/Final, started greyed), skeleton placeholders + Refreshing state, Kalshi price flash green cheaper/red pricier, Install app header/settings button (beforeinstallprompt, iOS Add-to-Home-Screen fallback), PNG 192/512 icons
 
 ## Data rules — never break these
@@ -166,6 +166,7 @@ fake 0-of-10, invented prices, and stale version stamps.
 
 ## Changelog
 
+- **v19 — 2026-12-12 Phase 2 LIVE** (Michael created Supabase project, ran schema, set Auth URLs, authorized setup at work): config filled (publishable key replaces legacy anon, public-safe RLS), headers adapted apikey-only + user JWT, schema grants added. Verified: auth health 200, profiles REST 200; tickets/bankroll/tail/push returned PGRST205 before grants re-run — parent must re-run updated schema.sql in SQL Editor and re-verify tables 200 before claiming sync works end-to-end. Push still VAPID pending.
 - **v18 — 2026-12-12 Phase 2 scaffold** (on v17.1, Michael chose
   UI first then Phase 2; UI done): supabase/schema.sql (5 tables,
   RLS owner-only, public tail read, indexes, idempotent) +
