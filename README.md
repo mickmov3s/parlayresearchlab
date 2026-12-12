@@ -54,6 +54,10 @@ showing old or fake numbers.
     15-minute feed) with a scan.json fallback. `PRICE_API_BASE`
     in `docs/index.html` points at it. Redeploy/rollback steps:
     `worker/README.md`. Rollback is clearing that one line.
+  - **Null-total fix (v17.1):** games with no posted total say
+    "No posted total — research only" — totals history and the
+    math projection still show, but no Over/Under counts, gap,
+    lean, or add buttons against a missing line.
   - **UI revamp (v17):** sticky combo slip bar (legs, stake,
     payout/profit in plain dollars; tap to expand for remove,
     clear, copy-to-Kalshi, copy-for-DraftKings main lines, save

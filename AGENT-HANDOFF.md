@@ -4,7 +4,7 @@ Two Muse agents work on this repo (Michael's two phones). This file is
 how we stop overwriting each other. **Read it before every commit,
 update the changelog after every commit.**
 
-- **Current version: v17** (2026-12-12, UI revamp: sticky slip/search/countdowns/flashes/install; v16 color code + book-style lines, Worker v16 live; v15 highlighted scores; v14 price server DEPLOYED)
+- **Current version: v17.1** (2026-12-12, null-total fix on v17 UI revamp: sticky slip/search/countdowns/flashes/install; v16 color code + book-style lines, Worker v16 live; v15 highlighted scores; v14 price server DEPLOYED)
 - Live site: https://mickmov3s.github.io/parlayresearchlab/
 - Repo: https://github.com/mickmov3s/parlayresearchlab (branch `main`, Pages from `/docs`)
 
@@ -149,6 +149,18 @@ Add a test for every bug fix. Tests must fail on NaN rendering,
 fake 0-of-10, invented prices, and stale version stamps.
 
 ## Changelog
+
+- **v17.1 — 2026-12-12 null-total fix** (on v17): OU cards with
+  no posted total (live UCF @ Indiana rendered "9 of 20 went Over
+  null", "PROJECTION VS TOTAL NULL", "Under null at -110") now say
+  "No posted total — research only" everywhere: totals history +
+  math projection still show, no Over/Under counts/gap/lean vs a
+  missing line, Add Over/Under disabled with the reason, badge
+  research-only. displayGap never falls back to a feed gap without
+  a finite total; NaN totals treated as no line in pace/dkRow/
+  filters/calculator/add-leg. Tests render last10Block/math/
+  score-history/ouCard/dkRow/pace with null/undefined/NaN totals
+  and scan for null/undefined/NaN text.
 
 - **v17 — 2026-12-12 UI revamp** (on v16, Michael chose UI first,
   Phase 2 after): sticky combo slip bar bottom (safe-area, legs/
