@@ -54,9 +54,18 @@ showing old or fake numbers.
     15-minute feed) with a scan.json fallback. `PRICE_API_BASE`
     in `docs/index.html` points at it. Redeploy/rollback steps:
     `worker/README.md`. Rollback is clearing that one line.
+  - **Color code + book-style lines (v16):** totals and player-prop
+    game-by-game chips are green (Over/hit), red (Under/missed),
+    blue (exactly on the line). Nobody bets a 10+ safe alt at a
+    sportsbook, so each prop shows safe alt vs **estimated**
+    book-style main line (Kalshi ladder 50% crossing, nearest .5 —
+    labelled estimate, not a DraftKings quote; DK/FanDuel props
+    are not in the ESPN feed) vs high alt, with American-odds
+    equivalents. Real DraftKings/FanDuel game totals via ESPN are
+    shown first. Copy for DraftKings uses main-line wording.
   - **Last 10 / Last 20 scores (v15):** Over/Under cards highlight
     each team's game totals green (Over today's line) / red (Under)
-    / grey (push); tap “Last 10 / Last 20 scores” for game-by-game
+    / blue (push); tap “Last 10 / Last 20 scores” for game-by-game
     final scores per team (lazy ESPN schedule load, cached by Denver
     day). “Projection math” shows the inputs — expected score =
     (own scoring avg + opponent allowed avg) ÷ 2, summed; no

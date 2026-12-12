@@ -4,7 +4,7 @@ Two Muse agents work on this repo (Michael's two phones). This file is
 how we stop overwriting each other. **Read it before every commit,
 update the changelog after every commit.**
 
-- **Current version: v15** (2026-12-12, last-10/20 highlighted scores + math projection; v14 price server DEPLOYED parlaylab-api.mickmov3s.workers.dev)
+- **Current version: v16** (2026-12-12, color code green/red/blue + book-style main lines from Kalshi ladder; v15 highlighted scores; v14 price server DEPLOYED — Worker must be redeployed for v16 ladder)
 - Live site: https://mickmov3s.github.io/parlayresearchlab/
 - Repo: https://github.com/mickmov3s/parlayresearchlab (branch `main`, Pages from `/docs`)
 
@@ -43,7 +43,7 @@ touches one, port it and say so in the changelog.
 - Proof Log + calibration buckets + CLV (public `proof.json` + on-device fallback, labelled)
 - Safe Player Props: top-20 pool, 70%+ in BOTH last 10 and last 20, honest count, never padded
 - Over/Unders board: all sports one chronological list, last-meeting score, Most Recommended, Best Guesses
-- Last-10/20 highlighted total scores (green Over / red Under / grey push) + game-by-game score lists with Last 10 | Last 20 toggle + projection-math breakdown (inputs shown, no favorite/odds in projection)
+- Last-10/20 highlighted total scores (green Over / red Under / BLUE push) + player-prop game-by-game chips (green hit / red miss / blue exactly at line) + book-style main line estimate from Kalshi ladder (labelled estimate, never a DK quote; real DK/FanDuel totals via ESPN first) + game-by-game score lists with Last 10 | Last 20 toggle + projection-math breakdown (inputs shown, no favorite/odds in projection)
 - Over/Under calculator (equator, clear rate, actual games-count labels)
 - Expected Combos (confirmed players only, 3 legs max)
 - Combo Builder: 3 legs TOTAL max, any-book verified price, research-only unpriced legs
@@ -148,6 +148,22 @@ Add a test for every bug fix. Tests must fail on NaN rendering,
 fake 0-of-10, invented prices, and stale version stamps.
 
 ## Changelog
+
+- **v16 — 2026-12-12 color code + book-style lines** (on v15):
+  totals chips blue push (was grey); player props last-10/20
+  game-by-game chips green hit / red miss / blue exact on Safe,
+  Scanner, Builder, Expected with legends. Scan feed + Worker now
+  carry each player leg's full Kalshi threshold `ladder`
+  [{line,cents,ticker}] (all priced thresholds, cap 16); site
+  estimates sportsbook-style main line from ladder 50% crossing
+  (nearest .5, e.g. 10+ 93c/20+ 68c/25+ 42c -> est. main 23.5),
+  shows safe alt vs main vs high alt, cents + American equivalent,
+  Builder/Safe/Expected badges, Copy for DraftKings uses main-line
+  wording. Estimate labelled NOT a DraftKings quote — DK/FanDuel
+  player props are not in ESPN feed; real book game totals via
+  ESPN shown first with Kalshi diff. Worker redeploy required for
+  ladder in live scan; scan.json gets it next Action run. Helpers
+  prlPropClass/prlCentsToAmerican/prlBookLineFromLadder tested.
 
 - **v15 — 2026-12-12 last-10/20 highlighted scores + math
   projection** (on v14): OU cards highlight each team's last-10
