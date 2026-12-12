@@ -504,7 +504,7 @@ check("schema tables + RLS owner-only + public tail read",
   ["profiles","tickets","bankroll_settings","tail_picks","push_subscriptions"].every(t =>
     schema.includes("create table if not exists public."+t) && schema.includes("alter table public."+t+" enable row level security"))
   && schema.includes("auth.uid() = user_id") && schema.includes("is_public = true")
-  && schema.includes("grant select, insert, update, delete on public.tickets to authenticated")
+  && schema.includes("grant select, insert, update, delete on public.tickets to anon, authenticated")
   && schema.includes("notify pgrst"));
 const guide = fs.readFileSync(path.join(__dirname, "..", "supabase", "README.md"), "utf8");
 check("setup guide has exact Michael steps + key warning",
