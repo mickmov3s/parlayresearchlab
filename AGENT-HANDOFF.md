@@ -4,7 +4,7 @@ Two Muse agents work on this repo (Michael's two phones). This file is
 how we stop overwriting each other. **Read it before every commit,
 update the changelog after every commit.**
 
-- **Current version: v17.1** (2026-12-12, null-total fix on v17 UI revamp: sticky slip/search/countdowns/flashes/install; v16 color code + book-style lines, Worker v16 live; v15 highlighted scores; v14 price server DEPLOYED)
+- **Current version: v18** (2026-12-12, Phase 2 Supabase scaffold ready-to-plug, config EMPTY/disabled until Michael creates free project; v17.1 null-total fix; v17 UI revamp; v16 color code + book-style lines, Worker v16 live; v15 highlighted scores; v14 price server DEPLOYED)
 - Live site: https://mickmov3s.github.io/parlayresearchlab/
 - Repo: https://github.com/mickmov3s/parlayresearchlab (branch `main`, Pages from `/docs`)
 
@@ -54,6 +54,7 @@ touches one, port it and say so in the changelog.
 - Odds Compare (best price first, 5¢+ flags), Quarter Kelly capped at 2%, Monte Carlo
 - Dashboard home: morning recap, P&L/ROI tiles, 14-day profit calendar, open tickets
 - Installable PWA: manifest + service worker (network-first HTML, feeds stale-while-revalidate with honest timestamps)
+- v18 Phase 2 scaffold: Account section (magic-link sign-in/sync/push subscribe) disabled+labelled while Supabase config empty; never remove schema/guide or put service_role anywhere
 - v17 UI: sticky combo slip bar+drawer (legs/stake/payout plain $, remove/clear/copy Kalshi/copy DK main/save; hidden 0 legs + Builder view), sticky search filtering Research cards with count/no-results + sticky sport chips, countdown badges ticking each minute (LIVE/Final, started greyed), skeleton placeholders + Refreshing state, Kalshi price flash green cheaper/red pricier, Install app header/settings button (beforeinstallprompt, iOS Add-to-Home-Screen fallback), PNG 192/512 icons
 
 ## Data rules — never break these
@@ -122,16 +123,31 @@ touches one, port it and say so in the changelog.
   free-plan subrequest budget); the GitHub scan feed still
   roster-verifies. ESPN fetches stay direct in v14 (Live Sweat
   freshness + retry logic); Worker ESPN endpoint is for later.
-- Phase 2 (accounts/sync/push) and Phase 3 (tick WebSocket, paid)
-  are not built. Don't claim them.
+- Phase 2 (accounts/sync/push) SCAFFOLD built v18, NOT live:
+  `supabase/schema.sql` (profiles/tickets/bankroll_settings/
+  tail_picks/push_subscriptions, RLS owner-only, public read only
+  tail_picks is_public) + `supabase/README.md` Michael setup steps.
+  Site: SUPABASE_URL/SUPABASE_ANON_KEY/VAPID_PUBLIC_KEY constants
+  EMPTY = Account says "Accounts not set up yet", zero fetches,
+  v17.1 local behavior. Filled: fetch-based GoTrue magic-link auth,
+  PostgREST sync tickets/bankroll/settings merge-by-id LWW +
+  offline queue (prl_sync_queue), SW push handler + subscribe
+  (disabled/labelled until VAPID public key set; private key only
+  on a server). CSP connect-src includes https://*.supabase.co.
+  Anon key public-safe with RLS; service_role NEVER in site/repo/
+  chat. To go live: Michael creates project, runs schema, adds
+  redirect URL, sends Project URL + anon key; agent fills config,
+  bumps version, uploads, verifies sign-in/sync. Phase 3 (tick
+  WebSocket, paid) not built. Don't claim Phase 2 live until then.
 
 ## Known limits (honest, don't paper over)
 
 - Until the Worker is deployed + configured, Kalshi prices come
   from the GitHub scan feed and can be up to ~15 min old
   (timestamp shown); after, ~30s cache. Not tick-by-tick.
-- No cross-device ticket sync, no push notifications, no live
-  book cash-out offers yet. Those need Phase 2/3.
+- No cross-device ticket sync or push notifications UNTIL Phase 2
+  config is filled (v18 scaffold only); no live book cash-out
+  offers. Those need Phase 2 live / Phase 3.
 - Public proof exists only once the Action commits picks; on-device
   proof is per-browser. Calibration under 30 graded = too small.
 - FanDuel/DraftKings player props are not in the ESPN feed; only
@@ -149,6 +165,20 @@ Add a test for every bug fix. Tests must fail on NaN rendering,
 fake 0-of-10, invented prices, and stale version stamps.
 
 ## Changelog
+
+- **v18 — 2026-12-12 Phase 2 scaffold** (on v17.1, Michael chose
+  UI first then Phase 2; UI done): supabase/schema.sql (5 tables,
+  RLS owner-only, public tail read, indexes, idempotent) +
+  supabase/README.md exact setup steps; site config constants
+  SUPABASE_URL/SUPABASE_ANON_KEY/VAPID_PUBLIC_KEY empty =
+  disabled/labelled, local behavior unchanged; fetch-based
+  GoTrue magic-link + PostgREST sync (tickets merge by id LWW,
+  bankroll/settings, offline queue, online retry), header Account
+  button + Settings Account card, SW push/notificationclick
+  handlers, CSP *.supabase.co, privacy text updated for sign-in.
+  Helpers prlSyncConfigured/prlMergeById/prlMergeSettings tested;
+  no service_role value anywhere (tested). NOT live until Michael
+  creates the free project and sends Project URL + anon key.
 
 - **v17.1 — 2026-12-12 null-total fix** (on v17): OU cards with
   no posted total (live UCF @ Indiana rendered "9 of 20 went Over

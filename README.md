@@ -16,6 +16,19 @@ showing old or fake numbers.
 
 ## What is in here
 
+- **Phase 2 accounts/sync/push (v18 scaffold, not set up yet):**
+  `supabase/schema.sql` + `supabase/README.md` — free Supabase
+  project, Row Level Security owner-only tables (profiles, tickets,
+  bankroll settings, tail picks, push subscriptions; public read
+  only for public tail picks). Site sign-in (email magic link),
+  ticket/bankroll/settings sync (merge by id, last-write-wins,
+  offline queue) and Web Push subscribe are wired but disabled
+  until `SUPABASE_URL` + `SUPABASE_ANON_KEY` in `docs/index.html`
+  are filled in; until then Account says "Accounts not set up yet"
+  and everything stays on-device. The anon key is public-safe with
+  RLS on; the **service_role master key must never go in this site
+  or repo**. Setup steps: `supabase/README.md`.
+
 ### The website / app (`docs/`)
 
 - `docs/index.html` — **the whole site in one file.** Phone-first,
