@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* Parlay Research Lab tests (v15).
+/* Parlay Research Lab tests (v16).
    Run: node tests/run-tests.js
    Fails (exit 1) if any known bug class can render:
    - ESPN score object {"value":103} not unwrapped (-> NaN)
@@ -93,13 +93,14 @@ check("proof stats record and P&L", st.won === 1 && st.lost === 1 && eq(st.pnl, 
 check("proof CLV average per $5", st.clvN === 2 && eq(st.clvAvg, 0.125));
 
 // 9. stamp / cache / CLV-on-every-ticket wiring
-check("v15 stamp present", html.includes("Site build 2026-12-12 v15"));
+check("v16 stamp present", html.includes("Site build 2026-12-12 v16"));
+check("v15 build notes kept", html.includes("v15 — LAST 10/20 SCORES HIGHLIGHTED"));
 check("v14 build notes kept", html.includes("v14 — PRICE SERVER LIVE"));
 check("v13 build notes kept", html.includes("v13 — FINISH AUDIT"));
 check("v12/v11 build notes kept", html.includes("v12 — UI REDO") && html.includes("v11 — SPEED"));
 check("closing-price-not-loaded text present", html.includes("closing price not loaded"));
 const sw = fs.readFileSync(path.join(__dirname, "..", "docs", "sw.js"), "utf8");
-check("service worker cache is prl-v15", sw.includes('"prl-v15"'));
+check("service worker cache is prl-v16", sw.includes('"prl-v16"'));
 check("offline shell precaches index", sw.includes('"index.html"'));
 
 // 10. v10 parity pure logic: dashboard stats, recap, calendar
@@ -188,7 +189,7 @@ check("scan runs mornings (14 UTC) with concurrency+rebase",
   scanYml.includes("*/15 14-23,0-5") && scanYml.includes("concurrency:") && scanYml.includes("git pull --rebase"));
 const handoff = fs.readFileSync(path.join(__dirname, "..", "AGENT-HANDOFF.md"), "utf8");
 check("AGENT-HANDOFF never-drop checklist present",
-  handoff.includes("Lab Coach") && handoff.includes("Live Sweat") && handoff.includes("Current version: v15"));
+  handoff.includes("Lab Coach") && handoff.includes("Live Sweat") && handoff.includes("Current version: v16"));
 
 
 // 13b. v15 highlighted last-10/20 totals + math projection
@@ -225,6 +226,36 @@ check("score history UI wiring (toggle, lazy, not-loaded, math)",
   html.includes("loadScoreHistory") && html.includes("prl_scorehist_v1") &&
   html.includes("Projection math — math, not favorites") &&
   html.includes("totchip over")===false && html.includes(".totchip.over") && html.includes(".totchip.under"));
+
+
+// 15. v16 color code + book-style main line
+check("prop class hit/exact-blue/miss/none",
+  ctx.prlPropClass(25,10)==="hit" && ctx.prlPropClass(10,10)==="exact" &&
+  ctx.prlPropClass(8,10)==="miss" && ctx.prlPropClass(NaN,10)==="none" && ctx.prlPropClass(10,null)==="none");
+check("blue push/exact CSS + legends",
+  html.includes(".totchip.push{background:rgba(64,156,255") && html.includes(".totchip.exact") &&
+  html.includes("blue = push") && html.includes("blue exactly") && html.includes("green hit"));
+check("cents to American equivalent",
+  ctx.prlCentsToAmerican(52)===-108 && ctx.prlCentsToAmerican(50)===100 &&
+  ctx.prlCentsToAmerican(42)===138 && ctx.prlCentsToAmerican(93)===-1329 &&
+  ctx.prlCentsToAmerican(0)===null && ctx.prlCentsToAmerican(100)===null);
+const lad=[{line:10,cents:93},{line:15,cents:82},{line:20,cents:68},{line:25,cents:42},{line:30,cents:22},{line:25,cents:40},{line:99,cents:100}];
+const book=ctx.prlBookLineFromLadder(lad);
+check("ladder main line ~23.5 from 50% crossing, nearest 25+",
+  book && book.mainLine===23.5 && book.cross>23 && book.cross<24 && book.nearest.line===25 &&
+  book.safeAlt.line===10 && book.highAlt.line===30 && book.ladder.length===5);
+check("ladder roles safe/main/high",
+  ctx.prlLadderRole({line:10},book)==="safe" && ctx.prlLadderRole({line:25},book)==="main" &&
+  ctx.prlLadderRole({line:30},book)==="high");
+check("no crossing / thin ladder = null estimate, never invented",
+  ctx.prlBookLineFromLadder([{line:10,cents:93},{line:15,cents:82}])===null &&
+  ctx.prlBookLineFromLadder([{line:10,cents:93}])===null && ctx.prlBookLineFromLadder(null)===null);
+check("book line labelled estimate not DK quote + copy DK main wording",
+  html.includes("not a DraftKings quote") && html.includes("Copy for DraftKings (book main lines)") &&
+  html.includes("est. book main") && html.includes("Safe alt"));
+const scanPy=fs.readFileSync(path.join(__dirname,"..","scripts","scan.py"),"utf8");
+check("scan+worker carry ladder", scanPy.includes('"ladder"') && scanPy.includes("goal_ladders") &&
+  fs.readFileSync(path.join(__dirname,"..","worker","index.js"),"utf8").includes("leg.ladder"));
 
 // 14. v14 Worker price server (pure helpers + mocked fetch/cache)
 check("PRICE_API_BASE deployed worker + CSP", html.includes('const PRICE_API_BASE = "https://parlaylab-api.mickmov3s.workers.dev";') && html.includes("connect-src") && html.includes("https://parlaylab-api.mickmov3s.workers.dev;"));
@@ -358,7 +389,7 @@ function mockCache() {
     new Request("https://parlaylab-api.example.workers.dev/health"),
     { fetch: mockFetchFactory(false), cache: mockCache() });
   const health = await rHealth.json();
-  check("worker health", health.ok === true && health.version === "v14" && !!health.time);
+  check("worker health", health.ok === true && health.version === "v16" && !!health.time);
 
   console.log("\\n" + pass + " passed, " + fail + " failed");
   process.exit(fail ? 1 : 0);
