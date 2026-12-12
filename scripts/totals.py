@@ -1401,7 +1401,7 @@ def main():
         feed["note"] += " Some leagues failed to load: " + "; ".join(errors) + "."
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(json.dumps(feed, indent=2) + "\n", encoding="utf-8")
+    OUT.write_text(json.dumps(feed, indent=2, allow_nan=False) + "\n", encoding="utf-8")
     print(f"Wrote {OUT}: {len(games)} games, {len(with_total)} with totals")
 
 

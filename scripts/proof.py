@@ -14,11 +14,13 @@ verified loaded price, never backfilled, never edited after):
     research leans Over/Under (not Pass), priced at the DraftKings
     close odds ESPN lists in the feed. Model % = combined last-10
     clear rate from the feed.
-  * Scan Top Legs: Kalshi player legs from scan.json with a real
-    yes-ask (1-99c) whose game is still upcoming. The scan feed
-    carries no hit rate, so model % is null ("not loaded") — never
-    invented. These are NOT labelled Safe Props, because safety
-    needs last-10/20 history the feed does not carry.
+  * Scan Top Legs: Kalshi PLAYER legs from scan.json with a real
+    yes-ask (1-99c), an exact upcoming matchup, AND a loaded
+    hit-rate/model in the feed. The scan feed currently carries no
+    hit rate, so scan legs are NOT recorded until it does — a proof
+    pick with no model and no history proves nothing, and soccer
+    "Match total" legs were being recorded as player picks
+    (v13 fix). Game totals are never player picks.
 
 Grading uses real finals only: totals from final scores in
 totals.json (score objects unwrapped, 0-0 placeholders skipped,
@@ -32,10 +34,11 @@ Dedupe key is Denver-day|source|leg, same as the on-device log.
 Recorded fields are immutable; grading only fills result fields.
 """
 import json
+import math
 import os
 import re
 import urllib.request
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -65,22 +68,28 @@ def score_val(raw):
 
 
 def denver_day(iso):
-    try:
-        dt = datetime.fromisoformat(str(iso).replace("Z", "+00:00"))
-        return dt.astimezone(DENVER).strftime("%Y-%m-%d")
-    except Exception:
+    dt = parse_dt(iso)
+    if dt is None:
         return str(iso or "")[:10]
+    return dt.astimezone(DENVER).strftime("%Y-%m-%d")
 
 
 def parse_dt(iso):
     try:
-        return datetime.fromisoformat(str(iso).replace("Z", "+00:00"))
+        dt = datetime.fromisoformat(str(iso).replace("Z", "+00:00"))
     except Exception:
         return None
+    # Naive feed dates are UTC; comparing naive to aware now crashed
+    # the whole writer. Assume UTC instead of crashing.
+    return dt if dt.tzinfo else dt.replace(tzinfo=timezone.utc)
+
+
+def finite_num(v):
+    return isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v)
 
 
 def american_decimal(odds):
-    if not isinstance(odds, (int, float)) or abs(odds) < 100:
+    if not finite_num(odds) or abs(odds) < 100:
         return None
     return 1 + odds / 100 if odds > 0 else 1 + 100 / abs(odds)
 
@@ -96,23 +105,38 @@ def upcoming(game, now):
     return dt is not None and dt > now
 
 
+def market_key(p):
+    """Same game + market + side = same pick at any adjacent line."""
+    if p.get("kind") == "total":
+        return f"total|{str(p.get('gameId') or p.get('game') or '').lower()}|{str(p.get('side') or '').lower()}"
+    return (f"player|{str(p.get('player') or '').lower()}|"
+            f"{str(p.get('lineLabel') or '').lower()}|"
+            f"{str(p.get('gameId') or p.get('game') or '').lower()}")
+
+
 def record(picks, seen, p, now):
     dt = parse_dt(p.get("gameDate"))
     if dt is None or dt <= now:
-        return False  # no backfilling, no started games
-    if not isinstance(p.get("decimal"), (int, float)) or p["decimal"] <= 1:
+        return False  # no backfilling, no started games, no invalid dates
+    if dt > now + timedelta(hours=36):
+        return False  # only next ~36h; later games record when closer
+    if not finite_num(p.get("decimal")) or p["decimal"] <= 1:
         return False  # no verified price — research only
     day = denver_day(p["gameDate"])
     key = f"{day}|{p['source']}|{p['legKey']}"
     if key in seen:
         return False  # never double-count, never edit after recording
+    mk = market_key(p)
+    if any(isinstance(x, dict) and x.get("day") == day and market_key(x) == mk
+           for x in picks):
+        return False  # adjacent-line / other-source duplicate of same pick
     seen.add(key)
     picks.append({
         "key": key, "day": day, "source": p["source"], "sport": p.get("sport") or "Sport not loaded",
         "leg": p["leg"], "game": p.get("game") or "", "gameId": p.get("gameId"),
         "sportPath": p.get("sportPath"), "kind": p["kind"], "side": p.get("side"),
         "total": p.get("total"), "player": p.get("player"), "lineLabel": p.get("lineLabel"),
-        "modelPct": (round(p["modelPct"], 1) if isinstance(p.get("modelPct"), (int, float)) else None),
+        "modelPct": (round(p["modelPct"], 1) if finite_num(p.get("modelPct")) and 0 <= p["modelPct"] <= 100 else None),
         "priceLabel": p["priceLabel"], "book": p["book"], "decimal": p["decimal"],
         "priceAmerican": p.get("priceAmerican"), "priceCents": p.get("priceCents"),
         "gameDate": p["gameDate"], "pickedAt": now.astimezone(timezone.utc).isoformat(),
@@ -136,9 +160,11 @@ def record_from_feeds(picks, seen, scan, totals, now):
         dec = american_decimal(odds)
         if dec is None:
             continue
-        n = last10.get("combined_n10") or 0
+        n = last10.get("combined_n10")
         hits = last10.get("combined_over") if side == "over" else last10.get("combined_under")
-        model = 100 * hits / n if isinstance(hits, (int, float)) and n else None
+        # Missing games-loaded count never defaults / invents a model.
+        model = (100 * hits / n if finite_num(hits) and finite_num(n)
+                 and n > 0 and 0 <= hits <= n else None)
         if record(picks, seen, {
             "source": "Most Recommended", "sport": g.get("league"),
             "leg": f"{lean} {g['total']} — {g.get('away')} @ {g.get('home')}",
@@ -147,17 +173,40 @@ def record_from_feeds(picks, seen, scan, totals, now):
             "total": g.get("total"), "gameDate": g.get("date"), "modelPct": model,
             "priceLabel": f"DraftKings {odds:+d}" if isinstance(odds, int) else f"DraftKings {odds}",
             "book": "DraftKings", "decimal": dec, "priceAmerican": odds,
-            "legKey": f"total:{g.get('id')}:{side}:{g.get('total')}",
+            "legKey": f"total:{g.get('id')}:{side}",  # no line: adjacent-line duplicate
         }, now):
             added += 1
     # Scan Top Legs (Kalshi player legs) matched to an upcoming game.
     by_matchup = {}
     for g in games + ((scan or {}).get("games") or []):
-        if g.get("home") and g.get("away"):
-            by_matchup[f"{g['away']} @ {g['home']}".lower()] = g
+        if not (g.get("home") and g.get("away")):
+            continue
+        k = f"{g['away']} @ {g['home']}".lower()
+        prev = by_matchup.get(k)
+        # Same matchup on two dates: keep the earliest upcoming game,
+        # never let a later date overwrite attribution.
+        if prev is None or (upcoming(g, now) and not upcoming(prev, now)) or (
+                upcoming(g, now) and upcoming(prev, now)
+                and (parse_dt(g.get("date")) or now) < (parse_dt(prev.get("date")) or now)):
+            by_matchup[k] = g
     for leg in (scan or {}).get("top_legs") or []:
+        if not isinstance(leg, dict):
+            continue
+        # Game totals are not player props — never record as player.
+        if (leg.get("kind") in ("game_total", "total")
+                or re.search(r"match total", str(leg.get("player") or ""), re.I)
+                or re.search(r"match total|total goals",
+                             str(leg.get("line_label") or ""), re.I)):
+            continue
         cents = leg.get("kalshi_yes_ask_cents")
-        if not isinstance(cents, (int, float)) or not (1 <= cents <= 99):
+        if not finite_num(cents) or not (1 <= cents <= 99):
+            continue
+        # Require loaded history/model for scan legs; feed carries
+        # none today, so these are excluded until it does.
+        model = leg.get("model_pct", leg.get("modelPct"))
+        if model is None and finite_num(leg.get("hit_rate_10")):
+            model = 100 * leg["hit_rate_10"]
+        if not finite_num(model) or not (0 <= model <= 100):
             continue
         g = by_matchup.get(str(leg.get("game") or "").lower())
         if not g or not upcoming(g, now):
@@ -168,7 +217,7 @@ def record_from_feeds(picks, seen, scan, totals, now):
             "game": leg.get("game") or "", "gameId": g.get("id"),
             "sportPath": g.get("sport_path"), "kind": "player",
             "player": leg.get("player"), "lineLabel": leg.get("line_label"),
-            "gameDate": g.get("date"), "modelPct": None,  # feed carries none
+            "gameDate": g.get("date"), "modelPct": model,
             "priceLabel": f"Kalshi {int(cents)}¢", "book": "Kalshi",
             "decimal": 100 / cents, "priceCents": cents,
             "legKey": leg.get("ticker") or f"{leg.get('player')}|{leg.get('line_label')}",
@@ -223,16 +272,17 @@ def player_stat(summary, player, line_label, sport_path):
                     continue
                 stats = ath.get("stats") or []
                 if derived:
-                    vals = []
-                    for k in derived:
-                        if k not in keys:
-                            return None
-                        vals.append(score_val(stats[keys.index(k)]) if keys.index(k) < len(stats) else None)
-                    return sum(vals) if all(v is not None for v in vals) else None
+                    if all(k in keys and keys.index(k) < len(stats) for k in derived):
+                        vals = [score_val(stats[keys.index(k)]) for k in derived]
+                        if all(v is not None for v in vals):
+                            return sum(vals)
+                    continue  # another block may carry the stat
                 for i, k in enumerate(keys):
                     if match.search(str(k)) and i < len(stats):
-                        return score_val(stats[i])
-                return None
+                        v = score_val(stats[i])
+                        if v is not None:
+                            return v
+                continue
     return None
 
 
@@ -240,6 +290,8 @@ def grade(picks, totals):
     games = (totals or {}).get("games") or []
     graded = 0
     for p in picks:
+        if not isinstance(p, dict):
+            continue
         if p.get("result") in ("won", "lost", "push"):
             continue
         g = None
@@ -269,6 +321,8 @@ def grade(picks, totals):
             hs, as_ = score_val(g.get("home_score")), score_val(g.get("away_score"))
             if hs is None or as_ is None or (hs == 0 and as_ == 0):
                 continue  # result not loaded — never guessed
+            if not finite_num(p.get("total")):
+                continue  # no line recorded — never guessed
             ft = hs + as_
             p["result"] = "push" if ft == p.get("total") else (
                 "won" if (ft > p["total"] if p.get("side") == "over" else ft < p["total"]) else "lost")
@@ -296,6 +350,7 @@ def main():
     picks = existing.get("picks") if isinstance(existing, dict) else []
     if not isinstance(picks, list):
         picks = []
+    picks = [p for p in picks if isinstance(p, dict)]
     seen = {p.get("key") for p in picks if isinstance(p, dict)}
     scan = load_json(DOCS / "scan.json", {})
     totals = load_json(DOCS / "totals.json", {})
@@ -308,11 +363,11 @@ def main():
                  "from scan.json + totals.json. Picks are recorded before game start at "
                  "the feed price, never backfilled, never edited after recording; grading "
                  "uses real finals only, otherwise result not loaded. Scan-leg model % is "
-                 "null because the scan feed carries no hit rate."),
+                 "recorded only with a loaded model; game totals are never player picks."),
         "picks": picks,
     }
     DOCS.mkdir(parents=True, exist_ok=True)
-    (DOCS / "proof.json").write_text(json.dumps(out, indent=1) + "\n")
+    (DOCS / "proof.json").write_text(json.dumps(out, indent=1, allow_nan=False) + "\n")
     print(f"proof.json: {len(picks)} pick(s), {added} added, {graded} newly graded")
 
 

@@ -463,8 +463,11 @@ def price_cents(market):
 
 
 def make_leg(player, league, stat, line, line_label, game, market, cents,
-             source, team=None, team_verified=False):
+             source, team=None, team_verified=False, kind="player"):
     return {
+        # v13: explicit classification — game totals/winners are not
+        # player props, and consumers must not guess from the name.
+        "kind": kind,
         "player": player,
         "league": league,
         "stat": stat,
@@ -554,6 +557,7 @@ def pick_soccer_legs(soccer_game_map):
                 leg = make_leg(
                     "Match total", competition, "match total goals",
                     2.5, "Over 2.5 goals", game, market, cents, source,
+                    kind="game_total",
                 )
                 prev = totals.get(game)
                 if prev is None or cents > prev["kalshi_yes_ask_cents"]:
@@ -568,7 +572,7 @@ def pick_soccer_legs(soccer_game_map):
                 priced += 1
                 leg = make_leg(
                     team, competition, "match winner", 1, "to win",
-                    game, market, cents, source,
+                    game, market, cents, source, kind="game_winner",
                 )
                 key = (team, game)
                 prev = winners.get(key)
@@ -836,7 +840,7 @@ def main():
     }
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(json.dumps(feed, indent=2) + "\n", encoding="utf-8")
+    OUT.write_text(json.dumps(feed, indent=2, allow_nan=False) + "\n", encoding="utf-8")
     print(
         f"Wrote {OUT}: {len(games)} games, "
         f"{total_fetched} Kalshi markets, {len(legs)} top legs, "
