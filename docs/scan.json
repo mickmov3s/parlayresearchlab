@@ -1,10 +1,10 @@
 {
-  "generated_at_utc": "2026-12-12T17:52:08.253964+00:00",
+  "generated_at_utc": "2026-12-12T18:48:52.863415+00:00",
   "live_available": true,
   "kalshi": {
     "live_available": true,
-    "last_tried_utc": "2026-12-12T17:52:08.253964+00:00",
-    "open_markets_returned": 1720,
+    "last_tried_utc": "2026-12-12T18:48:52.863415+00:00",
+    "open_markets_returned": 1687,
     "series_fetched": [
       "KXNBAPTS",
       "KXNHLPTS",
@@ -30,17 +30,17 @@
     ],
     "series_stats": {
       "KXNBAPTS": {
-        "markets_fetched": 393,
+        "markets_fetched": 396,
         "for_todays_games": 209,
         "priced_in_formula_range": 152,
         "distinct_players": 59,
         "error": null
       },
       "KXNHLPTS": {
-        "markets_fetched": 533,
-        "for_todays_games": 413,
-        "priced_in_formula_range": 174,
-        "distinct_players": 174,
+        "markets_fetched": 535,
+        "for_todays_games": 415,
+        "priced_in_formula_range": 176,
+        "distinct_players": 176,
         "error": null
       },
       "KXNFLPASSCOMP": {
@@ -72,14 +72,14 @@
         "error": null
       },
       "KXEPLGOAL": {
-        "markets_fetched": 38,
+        "markets_fetched": 34,
         "for_todays_games": 0,
         "priced_in_formula_range": 0,
         "distinct_players": 0,
         "error": null
       },
       "KXEPLTOTAL": {
-        "markets_fetched": 67,
+        "markets_fetched": 73,
         "for_todays_games": 0,
         "priced_in_formula_range": 0,
         "distinct_players": null,
@@ -93,14 +93,14 @@
         "error": null
       },
       "KXLALIGAGOAL": {
-        "markets_fetched": 33,
+        "markets_fetched": 29,
         "for_todays_games": 0,
         "priced_in_formula_range": 0,
         "distinct_players": 0,
         "error": null
       },
       "KXLALIGATOTAL": {
-        "markets_fetched": 56,
+        "markets_fetched": 63,
         "for_todays_games": 0,
         "priced_in_formula_range": 0,
         "distinct_players": null,
@@ -114,7 +114,7 @@
         "error": null
       },
       "KXSERIEAGOAL": {
-        "markets_fetched": 32,
+        "markets_fetched": 24,
         "for_todays_games": 0,
         "priced_in_formula_range": 0,
         "distinct_players": 0,
@@ -142,7 +142,7 @@
         "error": null
       },
       "KXBUNDESLIGATOTAL": {
-        "markets_fetched": 56,
+        "markets_fetched": 62,
         "for_todays_games": 0,
         "priced_in_formula_range": 0,
         "distinct_players": null,
@@ -156,21 +156,21 @@
         "error": null
       },
       "KXLIGUE1GOAL": {
-        "markets_fetched": 31,
+        "markets_fetched": 0,
         "for_todays_games": 0,
         "priced_in_formula_range": 0,
         "distinct_players": 0,
         "error": null
       },
       "KXLIGUE1TOTAL": {
-        "markets_fetched": 49,
+        "markets_fetched": 42,
         "for_todays_games": 0,
         "priced_in_formula_range": 0,
         "distinct_players": null,
         "error": null
       },
       "KXLIGUE1GAME": {
-        "markets_fetched": 24,
+        "markets_fetched": 21,
         "for_todays_games": 0,
         "priced_in_formula_range": 0,
         "distinct_players": null,
@@ -180,7 +180,7 @@
     "note": "Kalshi responded. Prices are real yes-ask (or last-price fallback) values from the public markets endpoint, filtered to the formula series."
   },
   "player_team_check": {
-    "verified": 323,
+    "verified": 325,
     "unverified_kept": 3,
     "dropped_wrong_game": 0
   },
@@ -246,14 +246,14 @@
       "league": "NHL",
       "home": "Boston Bruins",
       "away": "New Jersey Devils",
-      "status": "STATUS_SCHEDULED"
+      "status": "STATUS_IN_PROGRESS"
     },
     {
       "date": "2026-12-12T18:00Z",
       "league": "NHL",
       "home": "Columbus Blue Jackets",
       "away": "Montreal Canadiens",
-      "status": "STATUS_SCHEDULED"
+      "status": "STATUS_END_PERIOD"
     },
     {
       "date": "2026-12-12T20:30Z",
@@ -358,7 +358,7 @@
       "league": "Premier League",
       "home": "Manchester City",
       "away": "Chelsea",
-      "status": "STATUS_FIRST_HALF"
+      "status": "STATUS_SECOND_HALF"
     },
     {
       "date": "2026-12-12T13:00Z",
@@ -379,7 +379,7 @@
       "league": "La Liga",
       "home": "M\u00e1laga",
       "away": "Barcelona",
-      "status": "STATUS_FIRST_HALF"
+      "status": "STATUS_SECOND_HALF"
     },
     {
       "date": "2026-12-12T20:00Z",
@@ -400,7 +400,7 @@
       "league": "Serie A",
       "home": "Lecce",
       "away": "Sassuolo",
-      "status": "STATUS_HALFTIME"
+      "status": "STATUS_SECOND_HALF"
     },
     {
       "date": "2026-12-12T19:45Z",
@@ -442,14 +442,14 @@
       "league": "Bundesliga",
       "home": "Borussia M\u00f6nchengladbach",
       "away": "Eintracht Frankfurt",
-      "status": "STATUS_FIRST_HALF"
+      "status": "STATUS_SECOND_HALF"
     },
     {
       "date": "2026-12-12T16:15Z",
       "league": "Ligue 1",
       "home": "Paris Saint-Germain",
       "away": "Paris FC",
-      "status": "STATUS_IN_PROGRESS"
+      "status": "STATUS_FULL_TIME"
     },
     {
       "date": "2026-12-12T19:45Z",
@@ -525,36 +525,26 @@
     },
     {
       "kind": "player",
-      "player": "Connor McDavid",
+      "player": "Cole Caufield",
       "league": "NHL",
       "stat": "points",
       "line": 1,
       "line_label": "1+ points",
-      "game": "Edmonton Oilers @ Ottawa Senators",
-      "team": "Edmonton Oilers",
+      "game": "Montreal Canadiens @ Columbus Blue Jackets",
+      "team": "Montreal Canadiens",
       "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC12EDMOTT-EDMCMCDAVID97-1",
-      "kalshi_yes_ask_cents": 78,
+      "ticker": "KXNHLPTS-26DEC12MTLCBJ-MTLCCAUFIELD13-1",
+      "kalshi_yes_ask_cents": 100,
       "ladder": [
         {
-          "line": 1,
-          "cents": 78,
-          "ticker": "KXNHLPTS-26DEC12EDMOTT-EDMCMCDAVID97-1"
-        },
-        {
           "line": 2,
-          "cents": 46,
-          "ticker": "KXNHLPTS-26DEC12EDMOTT-EDMCMCDAVID97-2"
+          "cents": 50,
+          "ticker": "KXNHLPTS-26DEC12MTLCBJ-MTLCCAUFIELD13-2"
         },
         {
           "line": 3,
-          "cents": 20,
-          "ticker": "KXNHLPTS-26DEC12EDMOTT-EDMCMCDAVID97-3"
-        },
-        {
-          "line": 4,
-          "cents": 8,
-          "ticker": "KXNHLPTS-26DEC12EDMOTT-EDMCMCDAVID97-4"
+          "cents": 16,
+          "ticker": "KXNHLPTS-26DEC12MTLCBJ-MTLCCAUFIELD13-3"
         }
       ],
       "price_source": "yes_ask",
@@ -580,17 +570,17 @@
         },
         {
           "line": 15,
-          "cents": 72,
+          "cents": 74,
           "ticker": "KXNBAPTS-26DEC12MINPHX-MINADOSUNMU13-15"
         },
         {
           "line": 20,
-          "cents": 44,
+          "cents": 47,
           "ticker": "KXNBAPTS-26DEC12MINPHX-MINADOSUNMU13-20"
         },
         {
           "line": 25,
-          "cents": 21,
+          "cents": 23,
           "ticker": "KXNBAPTS-26DEC12MINPHX-MINADOSUNMU13-25"
         }
       ],
@@ -599,36 +589,26 @@
     },
     {
       "kind": "player",
-      "player": "Kirill Kaprizov",
+      "player": "Juraj Slafkovsk\u00fd",
       "league": "NHL",
       "stat": "points",
       "line": 1,
       "line_label": "1+ points",
-      "game": "Winnipeg Jets @ Minnesota Wild",
-      "team": "Minnesota Wild",
+      "game": "Montreal Canadiens @ Columbus Blue Jackets",
+      "team": "Montreal Canadiens",
       "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC12WPGMIN-MINKKAPRIZOV97-1",
-      "kalshi_yes_ask_cents": 75,
+      "ticker": "KXNHLPTS-26DEC12MTLCBJ-MTLJSLAFKOVSK20-1",
+      "kalshi_yes_ask_cents": 100,
       "ladder": [
         {
-          "line": 1,
-          "cents": 75,
-          "ticker": "KXNHLPTS-26DEC12WPGMIN-MINKKAPRIZOV97-1"
-        },
-        {
           "line": 2,
-          "cents": 40,
-          "ticker": "KXNHLPTS-26DEC12WPGMIN-MINKKAPRIZOV97-2"
+          "cents": 43,
+          "ticker": "KXNHLPTS-26DEC12MTLCBJ-MTLJSLAFKOVSK20-2"
         },
         {
           "line": 3,
-          "cents": 17,
-          "ticker": "KXNHLPTS-26DEC12WPGMIN-MINKKAPRIZOV97-3"
-        },
-        {
-          "line": 4,
-          "cents": 9,
-          "ticker": "KXNHLPTS-26DEC12WPGMIN-MINKKAPRIZOV97-4"
+          "cents": 13,
+          "ticker": "KXNHLPTS-26DEC12MTLCBJ-MTLJSLAFKOVSK20-3"
         }
       ],
       "price_source": "yes_ask",
@@ -659,7 +639,7 @@
         },
         {
           "line": 20,
-          "cents": 43,
+          "cents": 42,
           "ticker": "KXNBAPTS-26DEC12MILMEM-MEMCCOWARD23-20"
         },
         {
@@ -673,36 +653,21 @@
     },
     {
       "kind": "player",
-      "player": "Leon Draisaitl",
+      "player": "Lane Hutson",
       "league": "NHL",
       "stat": "points",
       "line": 1,
       "line_label": "1+ points",
-      "game": "Edmonton Oilers @ Ottawa Senators",
-      "team": "Edmonton Oilers",
+      "game": "Montreal Canadiens @ Columbus Blue Jackets",
+      "team": "Montreal Canadiens",
       "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC12EDMOTT-EDMLDRAISAITL29-1",
-      "kalshi_yes_ask_cents": 74,
+      "ticker": "KXNHLPTS-26DEC12MTLCBJ-MTLLHUTSON48-1",
+      "kalshi_yes_ask_cents": 100,
       "ladder": [
         {
-          "line": 1,
-          "cents": 74,
-          "ticker": "KXNHLPTS-26DEC12EDMOTT-EDMLDRAISAITL29-1"
-        },
-        {
-          "line": 2,
-          "cents": 41,
-          "ticker": "KXNHLPTS-26DEC12EDMOTT-EDMLDRAISAITL29-2"
-        },
-        {
           "line": 3,
-          "cents": 16,
-          "ticker": "KXNHLPTS-26DEC12EDMOTT-EDMLDRAISAITL29-3"
-        },
-        {
-          "line": 4,
-          "cents": 8,
-          "ticker": "KXNHLPTS-26DEC12EDMOTT-EDMLDRAISAITL29-4"
+          "cents": 46,
+          "ticker": "KXNHLPTS-26DEC12MTLCBJ-MTLLHUTSON48-3"
         }
       ],
       "price_source": "yes_ask",
@@ -728,17 +693,17 @@
         },
         {
           "line": 15,
-          "cents": 67,
+          "cents": 68,
           "ticker": "KXNBAPTS-26DEC12MINPHX-MINJMCDANIELS3-15"
         },
         {
           "line": 20,
-          "cents": 37,
+          "cents": 41,
           "ticker": "KXNBAPTS-26DEC12MINPHX-MINJMCDANIELS3-20"
         },
         {
           "line": 25,
-          "cents": 17,
+          "cents": 19,
           "ticker": "KXNBAPTS-26DEC12MINPHX-MINJMCDANIELS3-25"
         }
       ],
@@ -747,36 +712,26 @@
     },
     {
       "kind": "player",
-      "player": "Jack Eichel",
+      "player": "Matthew Knies",
       "league": "NHL",
       "stat": "points",
       "line": 1,
       "line_label": "1+ points",
-      "game": "Vegas Golden Knights @ Toronto Maple Leafs",
-      "team": "Vegas Golden Knights",
+      "game": "Montreal Canadiens @ Columbus Blue Jackets",
+      "team": "Columbus Blue Jackets",
       "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC12VGKTOR-VGKJEICHEL9-1",
-      "kalshi_yes_ask_cents": 72,
+      "ticker": "KXNHLPTS-26DEC12MTLCBJ-CBJMKNIES23-1",
+      "kalshi_yes_ask_cents": 100,
       "ladder": [
         {
-          "line": 1,
-          "cents": 72,
-          "ticker": "KXNHLPTS-26DEC12VGKTOR-VGKJEICHEL9-1"
-        },
-        {
           "line": 2,
-          "cents": 37,
-          "ticker": "KXNHLPTS-26DEC12VGKTOR-VGKJEICHEL9-2"
+          "cents": 41,
+          "ticker": "KXNHLPTS-26DEC12MTLCBJ-CBJMKNIES23-2"
         },
         {
           "line": 3,
-          "cents": 15,
-          "ticker": "KXNHLPTS-26DEC12VGKTOR-VGKJEICHEL9-3"
-        },
-        {
-          "line": 4,
-          "cents": 6,
-          "ticker": "KXNHLPTS-26DEC12VGKTOR-VGKJEICHEL9-4"
+          "cents": 12,
+          "ticker": "KXNHLPTS-26DEC12MTLCBJ-CBJMKNIES23-3"
         }
       ],
       "price_source": "yes_ask",
@@ -821,36 +776,21 @@
     },
     {
       "kind": "player",
-      "player": "Tage Thompson",
+      "player": "Nick Suzuki",
       "league": "NHL",
       "stat": "points",
       "line": 1,
       "line_label": "1+ points",
-      "game": "Anaheim Ducks @ Buffalo Sabres",
-      "team": "Buffalo Sabres",
+      "game": "Montreal Canadiens @ Columbus Blue Jackets",
+      "team": "Montreal Canadiens",
       "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC12ANABUF-BUFTTHOMPSON72-1",
-      "kalshi_yes_ask_cents": 71,
+      "ticker": "KXNHLPTS-26DEC12MTLCBJ-MTLNSUZUKI14-1",
+      "kalshi_yes_ask_cents": 100,
       "ladder": [
         {
-          "line": 1,
-          "cents": 71,
-          "ticker": "KXNHLPTS-26DEC12ANABUF-BUFTTHOMPSON72-1"
-        },
-        {
-          "line": 2,
-          "cents": 37,
-          "ticker": "KXNHLPTS-26DEC12ANABUF-BUFTTHOMPSON72-2"
-        },
-        {
           "line": 3,
-          "cents": 14,
-          "ticker": "KXNHLPTS-26DEC12ANABUF-BUFTTHOMPSON72-3"
-        },
-        {
-          "line": 4,
-          "cents": 5,
-          "ticker": "KXNHLPTS-26DEC12ANABUF-BUFTTHOMPSON72-4"
+          "cents": 53,
+          "ticker": "KXNHLPTS-26DEC12MTLCBJ-MTLNSUZUKI14-3"
         }
       ],
       "price_source": "yes_ask",
@@ -895,31 +835,36 @@
     },
     {
       "kind": "player",
-      "player": "Matt Boldy",
+      "player": "Connor McDavid",
       "league": "NHL",
       "stat": "points",
       "line": 1,
       "line_label": "1+ points",
-      "game": "Winnipeg Jets @ Minnesota Wild",
-      "team": "Minnesota Wild",
+      "game": "Edmonton Oilers @ Ottawa Senators",
+      "team": "Edmonton Oilers",
       "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC12WPGMIN-MINMBOLDY12-1",
-      "kalshi_yes_ask_cents": 70,
+      "ticker": "KXNHLPTS-26DEC12EDMOTT-EDMCMCDAVID97-1",
+      "kalshi_yes_ask_cents": 79,
       "ladder": [
         {
           "line": 1,
-          "cents": 70,
-          "ticker": "KXNHLPTS-26DEC12WPGMIN-MINMBOLDY12-1"
+          "cents": 79,
+          "ticker": "KXNHLPTS-26DEC12EDMOTT-EDMCMCDAVID97-1"
         },
         {
           "line": 2,
-          "cents": 34,
-          "ticker": "KXNHLPTS-26DEC12WPGMIN-MINMBOLDY12-2"
+          "cents": 46,
+          "ticker": "KXNHLPTS-26DEC12EDMOTT-EDMCMCDAVID97-2"
         },
         {
           "line": 3,
-          "cents": 13,
-          "ticker": "KXNHLPTS-26DEC12WPGMIN-MINMBOLDY12-3"
+          "cents": 20,
+          "ticker": "KXNHLPTS-26DEC12EDMOTT-EDMCMCDAVID97-3"
+        },
+        {
+          "line": 4,
+          "cents": 8,
+          "ticker": "KXNHLPTS-26DEC12EDMOTT-EDMCMCDAVID97-4"
         }
       ],
       "price_source": "yes_ask",
@@ -945,7 +890,7 @@
         },
         {
           "line": 15,
-          "cents": 64,
+          "cents": 63,
           "ticker": "KXNBAPTS-26DEC12MILMEM-MEMCSPENCER24-15"
         },
         {
@@ -955,7 +900,7 @@
         },
         {
           "line": 25,
-          "cents": 15,
+          "cents": 14,
           "ticker": "KXNBAPTS-26DEC12MILMEM-MEMCSPENCER24-25"
         }
       ],
@@ -964,31 +909,36 @@
     },
     {
       "kind": "player",
-      "player": "Quinn Hughes",
+      "player": "Leon Draisaitl",
       "league": "NHL",
       "stat": "points",
       "line": 1,
       "line_label": "1+ points",
-      "game": "Winnipeg Jets @ Minnesota Wild",
-      "team": "Minnesota Wild",
+      "game": "Edmonton Oilers @ Ottawa Senators",
+      "team": "Edmonton Oilers",
       "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC12WPGMIN-MINQHUGHES43-1",
-      "kalshi_yes_ask_cents": 69,
+      "ticker": "KXNHLPTS-26DEC12EDMOTT-EDMLDRAISAITL29-1",
+      "kalshi_yes_ask_cents": 74,
       "ladder": [
         {
           "line": 1,
-          "cents": 69,
-          "ticker": "KXNHLPTS-26DEC12WPGMIN-MINQHUGHES43-1"
+          "cents": 74,
+          "ticker": "KXNHLPTS-26DEC12EDMOTT-EDMLDRAISAITL29-1"
         },
         {
           "line": 2,
-          "cents": 34,
-          "ticker": "KXNHLPTS-26DEC12WPGMIN-MINQHUGHES43-2"
+          "cents": 40,
+          "ticker": "KXNHLPTS-26DEC12EDMOTT-EDMLDRAISAITL29-2"
         },
         {
           "line": 3,
-          "cents": 13,
-          "ticker": "KXNHLPTS-26DEC12WPGMIN-MINQHUGHES43-3"
+          "cents": 16,
+          "ticker": "KXNHLPTS-26DEC12EDMOTT-EDMLDRAISAITL29-3"
+        },
+        {
+          "line": 4,
+          "cents": 6,
+          "ticker": "KXNHLPTS-26DEC12EDMOTT-EDMLDRAISAITL29-4"
         }
       ],
       "price_source": "yes_ask",
@@ -1019,12 +969,12 @@
         },
         {
           "line": 20,
-          "cents": 37,
+          "cents": 38,
           "ticker": "KXNBAPTS-26DEC12MINPHX-PHXDBROOKS3-20"
         },
         {
           "line": 25,
-          "cents": 17,
+          "cents": 18,
           "ticker": "KXNBAPTS-26DEC12MINPHX-PHXDBROOKS3-25"
         }
       ],
@@ -1033,31 +983,36 @@
     },
     {
       "kind": "player",
-      "player": "Mikko Rantanen",
+      "player": "Jack Eichel",
       "league": "NHL",
       "stat": "points",
       "line": 1,
       "line_label": "1+ points",
-      "game": "St. Louis Blues @ Dallas Stars",
-      "team": "Dallas Stars",
+      "game": "Vegas Golden Knights @ Toronto Maple Leafs",
+      "team": "Vegas Golden Knights",
       "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC12STLDAL-DALMRANTANEN96-1",
-      "kalshi_yes_ask_cents": 68,
+      "ticker": "KXNHLPTS-26DEC12VGKTOR-VGKJEICHEL9-1",
+      "kalshi_yes_ask_cents": 72,
       "ladder": [
         {
           "line": 1,
-          "cents": 68,
-          "ticker": "KXNHLPTS-26DEC12STLDAL-DALMRANTANEN96-1"
+          "cents": 72,
+          "ticker": "KXNHLPTS-26DEC12VGKTOR-VGKJEICHEL9-1"
         },
         {
           "line": 2,
-          "cents": 33,
-          "ticker": "KXNHLPTS-26DEC12STLDAL-DALMRANTANEN96-2"
+          "cents": 37,
+          "ticker": "KXNHLPTS-26DEC12VGKTOR-VGKJEICHEL9-2"
         },
         {
           "line": 3,
-          "cents": 13,
-          "ticker": "KXNHLPTS-26DEC12STLDAL-DALMRANTANEN96-3"
+          "cents": 15,
+          "ticker": "KXNHLPTS-26DEC12VGKTOR-VGKJEICHEL9-3"
+        },
+        {
+          "line": 4,
+          "cents": 6,
+          "ticker": "KXNHLPTS-26DEC12VGKTOR-VGKJEICHEL9-4"
         }
       ],
       "price_source": "yes_ask",
@@ -1074,16 +1029,16 @@
       "team": "Minnesota Timberwolves",
       "team_verified": true,
       "ticker": "KXNBAPTS-26DEC12MINPHX-MINJKUMINGA0-10",
-      "kalshi_yes_ask_cents": 82,
+      "kalshi_yes_ask_cents": 83,
       "ladder": [
         {
           "line": 10,
-          "cents": 82,
+          "cents": 83,
           "ticker": "KXNBAPTS-26DEC12MINPHX-MINJKUMINGA0-10"
         },
         {
           "line": 15,
-          "cents": 54,
+          "cents": 56,
           "ticker": "KXNBAPTS-26DEC12MINPHX-MINJKUMINGA0-15"
         },
         {
@@ -1102,31 +1057,36 @@
     },
     {
       "kind": "player",
-      "player": "Filip Forsberg",
+      "player": "Tage Thompson",
       "league": "NHL",
       "stat": "points",
       "line": 1,
       "line_label": "1+ points",
-      "game": "Nashville Predators @ Seattle Kraken",
-      "team": "Nashville Predators",
+      "game": "Anaheim Ducks @ Buffalo Sabres",
+      "team": "Buffalo Sabres",
       "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC12NSHSEA-NSHFFORSBERG9-1",
-      "kalshi_yes_ask_cents": 67,
+      "ticker": "KXNHLPTS-26DEC12ANABUF-BUFTTHOMPSON72-1",
+      "kalshi_yes_ask_cents": 71,
       "ladder": [
         {
           "line": 1,
-          "cents": 67,
-          "ticker": "KXNHLPTS-26DEC12NSHSEA-NSHFFORSBERG9-1"
+          "cents": 71,
+          "ticker": "KXNHLPTS-26DEC12ANABUF-BUFTTHOMPSON72-1"
         },
         {
           "line": 2,
-          "cents": 31,
-          "ticker": "KXNHLPTS-26DEC12NSHSEA-NSHFFORSBERG9-2"
+          "cents": 37,
+          "ticker": "KXNHLPTS-26DEC12ANABUF-BUFTTHOMPSON72-2"
         },
         {
           "line": 3,
-          "cents": 11,
-          "ticker": "KXNHLPTS-26DEC12NSHSEA-NSHFFORSBERG9-3"
+          "cents": 14,
+          "ticker": "KXNHLPTS-26DEC12ANABUF-BUFTTHOMPSON72-3"
+        },
+        {
+          "line": 4,
+          "cents": 5,
+          "ticker": "KXNHLPTS-26DEC12ANABUF-BUFTTHOMPSON72-4"
         }
       ],
       "price_source": "yes_ask",
@@ -1171,31 +1131,31 @@
     },
     {
       "kind": "player",
-      "player": "Mitch Marner",
+      "player": "Matt Boldy",
       "league": "NHL",
       "stat": "points",
       "line": 1,
       "line_label": "1+ points",
-      "game": "Vegas Golden Knights @ Toronto Maple Leafs",
-      "team": "Vegas Golden Knights",
+      "game": "Winnipeg Jets @ Minnesota Wild",
+      "team": "Minnesota Wild",
       "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC12VGKTOR-VGKMMARNER93-1",
-      "kalshi_yes_ask_cents": 67,
+      "ticker": "KXNHLPTS-26DEC12WPGMIN-MINMBOLDY12-1",
+      "kalshi_yes_ask_cents": 70,
       "ladder": [
         {
           "line": 1,
-          "cents": 67,
-          "ticker": "KXNHLPTS-26DEC12VGKTOR-VGKMMARNER93-1"
+          "cents": 70,
+          "ticker": "KXNHLPTS-26DEC12WPGMIN-MINMBOLDY12-1"
         },
         {
           "line": 2,
-          "cents": 31,
-          "ticker": "KXNHLPTS-26DEC12VGKTOR-VGKMMARNER93-2"
+          "cents": 34,
+          "ticker": "KXNHLPTS-26DEC12WPGMIN-MINMBOLDY12-2"
         },
         {
           "line": 3,
-          "cents": 11,
-          "ticker": "KXNHLPTS-26DEC12VGKTOR-VGKMMARNER93-3"
+          "cents": 15,
+          "ticker": "KXNHLPTS-26DEC12WPGMIN-MINMBOLDY12-3"
         }
       ],
       "price_source": "yes_ask",
