@@ -1,10 +1,10 @@
 {
-  "generated_at_utc": "2026-12-12T05:24:29.814995+00:00",
+  "generated_at_utc": "2026-12-12T06:52:44.058622+00:00",
   "live_available": true,
   "kalshi": {
     "live_available": true,
-    "last_tried_utc": "2026-12-12T05:24:29.814995+00:00",
-    "open_markets_returned": 1050,
+    "last_tried_utc": "2026-12-12T06:52:44.058622+00:00",
+    "open_markets_returned": 1007,
     "series_fetched": [
       "KXNBAPTS",
       "KXNHLPTS",
@@ -30,14 +30,14 @@
     ],
     "series_stats": {
       "KXNBAPTS": {
-        "markets_fetched": 371,
-        "for_todays_games": 197,
-        "priced_in_formula_range": 146,
-        "distinct_players": 56,
+        "markets_fetched": 374,
+        "for_todays_games": 200,
+        "priced_in_formula_range": 148,
+        "distinct_players": 57,
         "error": null
       },
       "KXNHLPTS": {
-        "markets_fetched": 46,
+        "markets_fetched": 0,
         "for_todays_games": 0,
         "priced_in_formula_range": 0,
         "distinct_players": 0,
@@ -180,7 +180,7 @@
     "note": "Kalshi responded. Prices are real yes-ask (or last-price fallback) values from the public markets endpoint, filtered to the formula series."
   },
   "player_team_check": {
-    "verified": 146,
+    "verified": 148,
     "unverified_kept": 0,
     "dropped_wrong_game": 0
   },
@@ -491,7 +491,7 @@
       "team": "Portland Trail Blazers",
       "team_verified": true,
       "ticker": "KXNBAPTS-26DEC12ATLPOR-PORJMORANT1-10",
-      "kalshi_yes_ask_cents": 94,
+      "kalshi_yes_ask_cents": 93,
       "price_source": "yes_ask",
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     },
@@ -533,7 +533,7 @@
       "team": null,
       "team_verified": false,
       "ticker": "KXBUNDESLIGATOTAL-26DEC12KOERBL-3",
-      "kalshi_yes_ask_cents": 71,
+      "kalshi_yes_ask_cents": 72,
       "price_source": "yes_ask",
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     },
@@ -566,6 +566,34 @@
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     },
     {
+      "player": "LeBron James",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "Orlando Magic @ Philadelphia 76ers",
+      "team": "Philadelphia 76ers",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-26DEC12ORLPHI-PHILJAMES23-10",
+      "kalshi_yes_ask_cents": 91,
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "player": "Match total",
+      "league": "Ligue 1",
+      "stat": "match total goals",
+      "line": 2.5,
+      "line_label": "Over 2.5 goals",
+      "game": "Paris FC @ Paris Saint-Germain",
+      "team": null,
+      "team_verified": false,
+      "ticker": "KXLIGUE1TOTAL-26DEC12PSGPAR-3",
+      "kalshi_yes_ask_cents": 67,
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
       "player": "Desmond Bane",
       "league": "NBA",
       "stat": "points",
@@ -581,15 +609,15 @@
     },
     {
       "player": "Match total",
-      "league": "Ligue 1",
+      "league": "Premier League",
       "stat": "match total goals",
       "line": 2.5,
       "line_label": "Over 2.5 goals",
-      "game": "Paris FC @ Paris Saint-Germain",
+      "game": "Newcastle United @ Ipswich Town",
       "team": null,
       "team_verified": false,
-      "ticker": "KXLIGUE1TOTAL-26DEC12PSGPAR-3",
-      "kalshi_yes_ask_cents": 66,
+      "ticker": "KXEPLTOTAL-26DEC12IPSNEW-3",
+      "kalshi_yes_ask_cents": 57,
       "price_source": "yes_ask",
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     },
@@ -609,34 +637,6 @@
     },
     {
       "player": "Match total",
-      "league": "Premier League",
-      "stat": "match total goals",
-      "line": 2.5,
-      "line_label": "Over 2.5 goals",
-      "game": "Newcastle United @ Ipswich Town",
-      "team": null,
-      "team_verified": false,
-      "ticker": "KXEPLTOTAL-26DEC12IPSNEW-3",
-      "kalshi_yes_ask_cents": 56,
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "player": "LeBron James",
-      "league": "NBA",
-      "stat": "points",
-      "line": 10,
-      "line_label": "10+ points",
-      "game": "Orlando Magic @ Philadelphia 76ers",
-      "team": "Philadelphia 76ers",
-      "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC12ORLPHI-PHILJAMES23-10",
-      "kalshi_yes_ask_cents": 90,
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "player": "Match total",
       "league": "La Liga",
       "stat": "match total goals",
       "line": 2.5,
@@ -645,7 +645,7 @@
       "team": null,
       "team_verified": false,
       "ticker": "KXLALIGATOTAL-26DEC12LEVALA-3",
-      "kalshi_yes_ask_cents": 55,
+      "kalshi_yes_ask_cents": 54,
       "price_source": "yes_ask",
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     },
@@ -687,7 +687,7 @@
       "team": "Phoenix Suns",
       "team_verified": true,
       "ticker": "KXNBAPTS-26DEC12MINPHX-PHXDBROOKS3-10",
-      "kalshi_yes_ask_cents": 88,
+      "kalshi_yes_ask_cents": 87,
       "price_source": "yes_ask",
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     },
@@ -715,21 +715,7 @@
       "team": "Minnesota Timberwolves",
       "team_verified": true,
       "ticker": "KXNBAPTS-26DEC12MINPHX-MINJKUMINGA0-10",
-      "kalshi_yes_ask_cents": 84,
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "player": "Scoot Henderson",
-      "league": "NBA",
-      "stat": "points",
-      "line": 10,
-      "line_label": "10+ points",
-      "game": "Atlanta Hawks @ Portland Trail Blazers",
-      "team": "Portland Trail Blazers",
-      "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC12ATLPOR-PORSHENDERSON00-10",
-      "kalshi_yes_ask_cents": 82,
+      "kalshi_yes_ask_cents": 83,
       "price_source": "yes_ask",
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     },
@@ -743,6 +729,20 @@
       "team": "Atlanta Hawks",
       "team_verified": true,
       "ticker": "KXNBAPTS-26DEC12ATLPOR-ATLAWIGGINS2-10",
+      "kalshi_yes_ask_cents": 81,
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "player": "Scoot Henderson",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "Atlanta Hawks @ Portland Trail Blazers",
+      "team": "Portland Trail Blazers",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-26DEC12ATLPOR-PORSHENDERSON00-10",
       "kalshi_yes_ask_cents": 81,
       "price_source": "yes_ask",
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
