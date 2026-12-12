@@ -304,8 +304,8 @@ body.has-slip main{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
     <button type="button" class="chip small" id="installHeaderBtn" hidden>Install app</button>
     <span class="livepill"><i></i>LIVE</span>
   </div>
-  <details class="buildline"><summary>Site build 2026-12-12 v17 — UI REVAMP: sticky combo slip, search, countdowns, price flashes, install button. Tap for full build notes.</summary>
-  <p>Site build 2026-12-12 v17 — UI REVAMP: sticky combo slip bar at the bottom whenever legs are added (legs, stake, payout/profit in plain dollars, tap to expand for remove/clear/copy-to-Kalshi/copy-for-DraftKings-main-lines/save ticket; hidden with 0 legs and in the full Builder view); search box sticky under the top bar filtering Safe Props / Over-Unders / Most Recommended / Best Guesses / Scanner cards by player, team or game with a result count and honest no-results, sport filter chips sticky too; cleaner denser cards with 40px+ tap targets, research collapsed; “starts in 42m” countdowns ticking every minute (Mountain Time), LIVE badge in progress, started games greyed and pruned from the Builder as before; skeleton placeholders while feeds load, Refresh button shows Refreshing, Kalshi prices flash green when cheaper / red when pricier after a refresh; Install app button in the header when the browser offers it, iPhone Add-to-Home-Screen instructions otherwise, PNG app icons. Plus Site build 2026-12-12 v16 — COLOR CODE + BOOK-STYLE LINES: totals and player-prop game-by-game chips are green (Over/hit), red (Under/missed), blue (exactly on the line/push, still a hit on X+ props), with legends on cards. Player props now carry the full Kalshi ladder (scan feed + price server): each card shows safe alt vs estimated book-style main line (ladder 50% crossing, nearest .5, labelled estimate — not a DraftKings quote; DK/FanDuel props are not in the ESPN feed) vs high alt, Kalshi cents with American-odds equivalents, Builder/Safe/Expected badges, and Copy for DraftKings uses main-line wording. Real book totals (DraftKings/FanDuel via ESPN) shown first with Kalshi difference flagged. Plus Site build 2026-12-12 v15 — LAST 10/20 SCORES HIGHLIGHTED + MATH PROJECTION: Over/Under cards (all sports incl. soccer, College, Most Recommended, Best Guesses) highlight each team's last-10 and last-20 game totals green when Over today's posted total, red when Under, blue push; tap “Last 10 / Last 20 scores” for game-by-game date, opponent (full name), final score and total chip per team with Last 10 | Last 20 toggle, avg/median/% Over summaries — lazy-loaded from ESPN team schedules on open, cached by Denver day, “History not loaded” plainly on failure, never invented. “Projection math — math, not favorites” shows every input: scoring/allowed averages, expected score = (own scored + opponent allowed) ÷ 2 per team, projection = sum, gap vs posted total, lean rule, home/away splits and last-meeting total as context; no favorite or odds enters the projection, price stays separate, missing inputs = projection not loaded. Plus Site build 2026-12-12 v14 — PRICE SERVER LIVE (Phase 1): free Cloudflare Worker at parlaylab-api.mickmov3s.workers.dev (live Kalshi scan/prices + allowlisted ESPN cache, no keys, CORS locked to this site). The site tries the Worker first (4s timeout, shape+timestamp validated, age shown, stale copies labelled) and falls back to scan.json on any failure — never fake live. ESPN fetches stay direct in v14 (Live Sweat freshness + v13 retry logic); the Worker ESPN endpoint is ready for a later switch. AGENT-HANDOFF.md updated. Plus Site build 2026-12-12 v13 — FINISH AUDIT on top of v12: Safe Props no longer empty from a load race (scan landing before today's games cached "No game found" forever — history now retries when games land, both teams must match, soccer game totals are classified as game totals everywhere, never player props); scan/totals feeds run from 7am Mountain so mornings are not last night's prices, workflows queue instead of racing pushes; proof log dedupes same game+market+side at adjacent lines, records only the next 36 hours, scan legs need a loaded model, CLV only after start from the same book; projection gap recomputed against the displayed total everywhere; calculator labels actual games count; Simple Mode really hides advanced detail; NaN guards on feed age/money/P&amp;L; missing combined count never defaults to 20; 3-leg cap is 3 total including restore; daily loss limit on Denver day. AGENT-HANDOFF.md added so both agents check the live stamp and never drop features. Plus Site build 2026-12-12 v12 — UI REDO (Pikkit-style dark cards, side-menu drawer replacing the bottom nav, big tap targets, skeleton loading, house rules shown in Builder, every player shown as Name (Team)) plus RESTORED Lab Coach tab (combo grading, situational picks, Edge Library, Ask-the-Coach with your own free Groq key or copy-prompt — both dropped after v6, back now). Plus Site build 2026-12-11 v11 — SPEED: feeds and ESPN scoreboards load in parallel and each section renders as soon as its own data lands (Safe Props no longer wait on the big totals file or on 11 scoreboards loading one after another); on repeat visits the last loaded feed copy paints instantly with its real generated-at timestamp shown above while a fresh copy loads in the background and replaces it — cached prices are never shown as current, check the timestamp; Tail and proof load when needed instead of blocking first paint. Plus v10 PARITY PACK, GitHub site made to feel like the private lab: dashboard home with morning recap, P&amp;L/ROI tiles, profit calendar and open tickets; Live Sweat in Tickets (live ESPN scores + each open leg's running stat, refreshing about every 30 seconds, pace win chance, fair cash-out and hedge math on this device — “live stat not loaded” when a stat cannot load, never faked); slip import by pasting text with a confirm step before saving; Copy-to-Kalshi on combos; install-as-app prompt; and a public proof log read from proof.json when the GitHub Action has committed one, falling back to the on-device log labelled as such. Scan/totals feeds now refresh every 15 minutes in US game hours. Plus v9 PROOF-FIRST: every Safe Prop / Most Recommended / Expected Combo leg shown as recommended is recorded once in the Proof Log (Tickets tab) at pick time with its verified price and model %, graded only from real final scores/boxscores (otherwise “result not loaded”, never guessed), with record, ROI at $5 flat, CLV per $5, by-sport breakdown, and calibration buckets (model % vs actual hit %, warning under 30 graded picks). The proof log lives on this device only — a static site cannot grade picks server-side for other visitors. CLV now shows on every ticket (“closing price not loaded” when missing). Quarter Kelly is capped at 2% of bankroll everywhere, including flat-stake fallbacks. Plus v8 — LAST-MEETING SCORE on every Over/Under card: one visible line with the date, final score with full team names, total, and whether it went Over/Under today's posted total, plus the last 3 meetings and their Over/Under count vs today's total in the collapsed “More research” arrow (score objects unwrapped, 0-0 placeholders dropped, teams keyed by sport so scores are never swapped between opponents; if the last meeting did not load it says “Last meeting not loaded”, never a fake score). Plus v7 SAVE-PROGRESS: tab, date, filters, Simple Mode / dollars-units, stake, Combo Builder legs, confirmed players, Over/Under calculator, open explainers and scroll position are saved on this device and restored where you left off (stale legs from a past day / started games are removed and said plainly; Clear saved progress is in Settings). FanDuel prices are shown next to Kalshi/DraftKings only where ESPN actually lists a FanDuel price — otherwise “price not loaded — research only”, never invented. CLV in the Ticket Log now shows dollars per $5 leg. Plus v6: Over/Under calculator + clear rate + good-time verdict, collapsible explainers (tap ▸ to expand), ODDS AUDIT: player props show Kalshi cents only, never DraftKings odds; no verified price = research only, injury lists roster-verified (sport|id keying), any-book combo builder, top-20 Safe Props. If this line is missing, your browser is showing an old cached copy: in Brave, use the menu → Reload, or clear this site's data.</p></details>
+  <details class="buildline"><summary>Site build 2026-12-12 v17.1 — NULL-TOTAL FIX: no posted total = research only, never “Over null”. Tap for full build notes.</summary>
+  <p>Site build 2026-12-12 v17.1 — NULL-TOTAL FIX: games with no posted total (e.g. UCF @ Indiana) now say “No posted total — research only” everywhere — totals history and math projection still show, but no Over/Under counts, gap, lean, or add buttons against a missing line (disabled with the reason), and null/undefined/NaN can never render as a line. Plus Site build 2026-12-12 v17 — UI REVAMP: sticky combo slip bar at the bottom whenever legs are added (legs, stake, payout/profit in plain dollars, tap to expand for remove/clear/copy-to-Kalshi/copy-for-DraftKings-main-lines/save ticket; hidden with 0 legs and in the full Builder view); search box sticky under the top bar filtering Safe Props / Over-Unders / Most Recommended / Best Guesses / Scanner cards by player, team or game with a result count and honest no-results, sport filter chips sticky too; cleaner denser cards with 40px+ tap targets, research collapsed; “starts in 42m” countdowns ticking every minute (Mountain Time), LIVE badge in progress, started games greyed and pruned from the Builder as before; skeleton placeholders while feeds load, Refresh button shows Refreshing, Kalshi prices flash green when cheaper / red when pricier after a refresh; Install app button in the header when the browser offers it, iPhone Add-to-Home-Screen instructions otherwise, PNG app icons. Plus Site build 2026-12-12 v16 — COLOR CODE + BOOK-STYLE LINES: totals and player-prop game-by-game chips are green (Over/hit), red (Under/missed), blue (exactly on the line/push, still a hit on X+ props), with legends on cards. Player props now carry the full Kalshi ladder (scan feed + price server): each card shows safe alt vs estimated book-style main line (ladder 50% crossing, nearest .5, labelled estimate — not a DraftKings quote; DK/FanDuel props are not in the ESPN feed) vs high alt, Kalshi cents with American-odds equivalents, Builder/Safe/Expected badges, and Copy for DraftKings uses main-line wording. Real book totals (DraftKings/FanDuel via ESPN) shown first with Kalshi difference flagged. Plus Site build 2026-12-12 v15 — LAST 10/20 SCORES HIGHLIGHTED + MATH PROJECTION: Over/Under cards (all sports incl. soccer, College, Most Recommended, Best Guesses) highlight each team's last-10 and last-20 game totals green when Over today's posted total, red when Under, blue push; tap “Last 10 / Last 20 scores” for game-by-game date, opponent (full name), final score and total chip per team with Last 10 | Last 20 toggle, avg/median/% Over summaries — lazy-loaded from ESPN team schedules on open, cached by Denver day, “History not loaded” plainly on failure, never invented. “Projection math — math, not favorites” shows every input: scoring/allowed averages, expected score = (own scored + opponent allowed) ÷ 2 per team, projection = sum, gap vs posted total, lean rule, home/away splits and last-meeting total as context; no favorite or odds enters the projection, price stays separate, missing inputs = projection not loaded. Plus Site build 2026-12-12 v14 — PRICE SERVER LIVE (Phase 1): free Cloudflare Worker at parlaylab-api.mickmov3s.workers.dev (live Kalshi scan/prices + allowlisted ESPN cache, no keys, CORS locked to this site). The site tries the Worker first (4s timeout, shape+timestamp validated, age shown, stale copies labelled) and falls back to scan.json on any failure — never fake live. ESPN fetches stay direct in v14 (Live Sweat freshness + v13 retry logic); the Worker ESPN endpoint is ready for a later switch. AGENT-HANDOFF.md updated. Plus Site build 2026-12-12 v13 — FINISH AUDIT on top of v12: Safe Props no longer empty from a load race (scan landing before today's games cached "No game found" forever — history now retries when games land, both teams must match, soccer game totals are classified as game totals everywhere, never player props); scan/totals feeds run from 7am Mountain so mornings are not last night's prices, workflows queue instead of racing pushes; proof log dedupes same game+market+side at adjacent lines, records only the next 36 hours, scan legs need a loaded model, CLV only after start from the same book; projection gap recomputed against the displayed total everywhere; calculator labels actual games count; Simple Mode really hides advanced detail; NaN guards on feed age/money/P&amp;L; missing combined count never defaults to 20; 3-leg cap is 3 total including restore; daily loss limit on Denver day. AGENT-HANDOFF.md added so both agents check the live stamp and never drop features. Plus Site build 2026-12-12 v12 — UI REDO (Pikkit-style dark cards, side-menu drawer replacing the bottom nav, big tap targets, skeleton loading, house rules shown in Builder, every player shown as Name (Team)) plus RESTORED Lab Coach tab (combo grading, situational picks, Edge Library, Ask-the-Coach with your own free Groq key or copy-prompt — both dropped after v6, back now). Plus Site build 2026-12-11 v11 — SPEED: feeds and ESPN scoreboards load in parallel and each section renders as soon as its own data lands (Safe Props no longer wait on the big totals file or on 11 scoreboards loading one after another); on repeat visits the last loaded feed copy paints instantly with its real generated-at timestamp shown above while a fresh copy loads in the background and replaces it — cached prices are never shown as current, check the timestamp; Tail and proof load when needed instead of blocking first paint. Plus v10 PARITY PACK, GitHub site made to feel like the private lab: dashboard home with morning recap, P&amp;L/ROI tiles, profit calendar and open tickets; Live Sweat in Tickets (live ESPN scores + each open leg's running stat, refreshing about every 30 seconds, pace win chance, fair cash-out and hedge math on this device — “live stat not loaded” when a stat cannot load, never faked); slip import by pasting text with a confirm step before saving; Copy-to-Kalshi on combos; install-as-app prompt; and a public proof log read from proof.json when the GitHub Action has committed one, falling back to the on-device log labelled as such. Scan/totals feeds now refresh every 15 minutes in US game hours. Plus v9 PROOF-FIRST: every Safe Prop / Most Recommended / Expected Combo leg shown as recommended is recorded once in the Proof Log (Tickets tab) at pick time with its verified price and model %, graded only from real final scores/boxscores (otherwise “result not loaded”, never guessed), with record, ROI at $5 flat, CLV per $5, by-sport breakdown, and calibration buckets (model % vs actual hit %, warning under 30 graded picks). The proof log lives on this device only — a static site cannot grade picks server-side for other visitors. CLV now shows on every ticket (“closing price not loaded” when missing). Quarter Kelly is capped at 2% of bankroll everywhere, including flat-stake fallbacks. Plus v8 — LAST-MEETING SCORE on every Over/Under card: one visible line with the date, final score with full team names, total, and whether it went Over/Under today's posted total, plus the last 3 meetings and their Over/Under count vs today's total in the collapsed “More research” arrow (score objects unwrapped, 0-0 placeholders dropped, teams keyed by sport so scores are never swapped between opponents; if the last meeting did not load it says “Last meeting not loaded”, never a fake score). Plus v7 SAVE-PROGRESS: tab, date, filters, Simple Mode / dollars-units, stake, Combo Builder legs, confirmed players, Over/Under calculator, open explainers and scroll position are saved on this device and restored where you left off (stale legs from a past day / started games are removed and said plainly; Clear saved progress is in Settings). FanDuel prices are shown next to Kalshi/DraftKings only where ESPN actually lists a FanDuel price — otherwise “price not loaded — research only”, never invented. CLV in the Ticket Log now shows dollars per $5 leg. Plus v6: Over/Under calculator + clear rate + good-time verdict, collapsible explainers (tap ▸ to expand), ODDS AUDIT: player props show Kalshi cents only, never DraftKings odds; no verified price = research only, injury lists roster-verified (sport|id keying), any-book combo builder, top-20 Safe Props. If this line is missing, your browser is showing an old cached copy: in Brave, use the menu → Reload, or clear this site's data.</p></details>
   <div class="datebar" role="group" aria-label="Date">
     <button class="chip on" id="dToday" type="button">Today</button>
     <button class="chip" id="dTomorrow" type="button">Tomorrow</button>
@@ -1573,7 +1573,7 @@ function totalsForDate(){
 const GAME_LEN = {"NBA":48,"College Basketball":40,"NHL":60,"NFL":60,"College Football":60};
 const PERIOD_LEN = {"NBA":12,"College Basketball":20,"NHL":20,"NFL":15,"College Football":15};
 function paceText(g){
-  if(g.total==null || g.home_score==null || g.away_score==null) return "";
+  if(!Number.isFinite(g.total) || g.home_score==null || g.away_score==null) return "";
   const soFar = g.home_score + g.away_score;
   if(!Number.isFinite(soFar)) return "";
   if(g.status==="STATUS_FINAL") return "Final total "+soFar+" — "+(soFar>g.total?"Over":soFar<g.total?"Under":"Push")+" "+g.total+".";
@@ -1595,19 +1595,24 @@ function displayGap(g){
   // when live ESPN moved the line, cards showed e.g. projection 56.5
   // vs total 38.5 with gap +20 (really +18). Lean follows the same gap.
   const L=g&&g.last10;
-  const gap=(L&&isRealNum(L.projection)&&isRealNum(g.total))? prlGap(L.projection,g.total) : (L&&isRealNum(L.gap)?L.gap:null);
+  // v17.1: no posted total = no gap, no lean, research only. Never
+  // fall back to a feed gap computed against a missing line.
+  if(!isRealNum(g&&g.total)) return {gap:null, lean:"Pass", lean_label:"No posted total — research only"};
+  const gap=(L&&isRealNum(L.projection))? prlGap(L.projection,g.total) : null;
   const lean=prlLeanForGap(gap);
   return {gap, lean:lean.lean, lean_label:lean.lean_label};
 }
 function last10Valid(L){
   if(!L || !L.home || !L.away) return false;
-  const nums = [L.home.ppg, L.home.opp, L.home.last10_avg, L.away.ppg, L.away.opp, L.away.last10_avg, L.projection, L.gap, L.combined_over, L.combined_last10_avg];
+  const nums = [L.home.ppg, L.home.opp, L.home.last10_avg, L.away.ppg, L.away.opp, L.away.last10_avg, L.projection, L.combined_last10_avg];
   if(!nums.every(isRealNum)) return false;
   // Dec 10: the Dec 9 guard missed these — a NaN combined average,
   // a 0 combined count (0/0 = NaN for the Over %), or a missing
   // lean label ("undefined" on the card) all slipped through.
   if(!Number.isFinite(L.combined_n10) || L.combined_n10<=0) return false;
   if(L.combined_under!=null && !isRealNum(L.combined_under)) return false;
+  if(L.gap!=null && !isRealNum(L.gap)) return false;
+  if(L.combined_over!=null && !isRealNum(L.combined_over)) return false;
   if(!Array.isArray(L.home.last10_totals) || !L.home.last10_totals.length) return false;
   if(!Array.isArray(L.away.last10_totals) || !L.away.last10_totals.length) return false;
   if(!L.home.last10_totals.every(isRealNum) || !L.away.last10_totals.every(isRealNum)) return false;
@@ -1653,15 +1658,17 @@ function last10Block(g){
   const _show20 = isRealNum(_n20) && _n20 !== _n10;
   const _under10 = L.combined_under!=null ? L.combined_under+" of "+_n10 : "not loaded";
   const _under20 = _show20 ? " · Last "+_n20+": "+(L.combined_under20!=null ? L.combined_under20+" of "+_n20 : "not loaded") : "";
-  const _over10 = L.combined_over+" of "+_n10;
+  const _over10 = isRealNum(L.combined_over)? L.combined_over+" of "+_n10 : "not loaded";
   const _over20 = _show20 ? " · Last "+_n20+": "+(L.combined_over20!=null ? L.combined_over20+" of "+_n20 : "not loaded") : "";
-  const overPct = _n10>0 ? Math.round((L.combined_over/_n10)*100) : 0;
+  const hasLine = isRealNum(g.total);
+  const overPct = hasLine && _n10>0 && isRealNum(L.combined_over) ? Math.round((L.combined_over/_n10)*100) : 0;
   const underPct = _n10>0 ? Math.round(((L.combined_under!=null?L.combined_under:(_n10-L.combined_over))/_n10)*100) : 0;
   const clearRate = _lean==="Over" ? overPct : _lean==="Under" ? underPct : Math.max(overPct, underPct);
   // v6 plain-words verdict: only a 3+ point gap is a good time to bet
   // this total (5+ = safer). Under 3 points it is a Pass, no lean.
   const gapTxt = isRealNum(_gap) ? (_gap>=0?"+":"")+_gap : "—";
-  const verdict = _lean==="Over" && _gap>=5 ? `Good time to bet Over — gap ${gapTxt} points, ${overPct}% of the last ${_n10} cleared Over at this line.`
+  const verdict = !hasLine ? `No posted total — research only. Totals history and the math projection are shown, but there is no line to compare, so no Over/Under lean and no add buttons.`
+    : _lean==="Over" && _gap>=5 ? `Good time to bet Over — gap ${gapTxt} points, ${overPct}% of the last ${_n10} cleared Over at this line.`
     : _lean==="Over" ? `Lean Over — gap ${gapTxt} points, ${overPct}% cleared Over. Worth a small look, not a strong bet.`
     : _lean==="Under" && _gap<=-5 ? `Good time to bet Under — gap ${gapTxt} points, ${underPct}% of the last ${_n10} cleared Under at this line.`
     : _lean==="Under" ? `Lean Under — gap ${gapTxt} points, ${underPct}% cleared Under. Worth a small look, not a strong bet.`
@@ -1680,10 +1687,10 @@ function last10Block(g){
     <div class="statgrid">
       <div class="statcard"><div class="lab">${esc(g.away)} scoring / allowed (last 10)</div><div class="val">${num(a.ppg)} / ${num(a.opp)}</div><div class="sub2">avg total ${num(a.last10_avg)}</div></div>
       <div class="statcard"><div class="lab">${esc(g.home)} scoring / allowed (last 10)</div><div class="val">${num(h.ppg)} / ${num(h.opp)}</div><div class="sub2">avg total ${num(h.last10_avg)}</div></div>
-      <div class="statcard"><div class="lab">Combined last-10 avg total</div><div class="val">${num(L.combined_last10_avg)}</div><div class="sub2">${L.combined_over} of ${L.combined_n10||((h.games||h.last10_totals.length)+(a.games||a.last10_totals.length))} went Over ${g.total}</div>
-        <div class="bar"><div class="barfill ${barCls}" style="width:${overPct}%"></div></div>
-        <div class="sub2">${overPct}% Over at this line</div></div>
-      <div class="statcard"><div class="lab">Projection vs total ${g.total}</div><div class="val">${num(L.projection)}</div><div class="sub2">gap ${isRealNum(_gap)? (_gap>=0?"+":"")+_gap : "—"} pts</div>
+      <div class="statcard"><div class="lab">Combined last-10 avg total</div><div class="val">${num(L.combined_last10_avg)}</div><div class="sub2">${hasLine? (isRealNum(L.combined_over)? L.combined_over+" of "+_n10+" went Over "+g.total : "Over count not loaded") : "last "+_n10+" totals history — no line to compare"}</div>
+        ${hasLine? `<div class="bar"><div class="barfill ${barCls}" style="width:${overPct}%"></div></div>
+        <div class="sub2">${overPct}% Over at this line</div>` : `<div class="sub2">No posted total — research only</div>`}</div>
+      <div class="statcard"><div class="lab">${hasLine? "Projection vs total "+g.total : "Projection (math) — no posted total"}</div><div class="val">${num(L.projection)}</div><div class="sub2">${hasLine? "gap "+(isRealNum(_gap)? (_gap>=0?"+":"")+_gap : "—")+" pts" : "no line to compare"}</div>
         <div class="gapbar"><div class="mid"></div><div class="fill${_gap<0?" neg":""}" style="${gapStyle}"></div></div>
         <div class="sub2">−10 &nbsp;·&nbsp; 0 &nbsp;·&nbsp; +10</div></div>
     </div>
@@ -1691,21 +1698,26 @@ function last10Block(g){
     ${totChipsRow(g.home, h.last10_totals, g.total, "last "+(h.games||h.last10_totals.length)+" totals")}
     ${_show20&&Array.isArray(a.last20_totals)? totChipsRow(g.away, a.last20_totals, g.total, "last "+a.last20_totals.length+" totals") : ""}
     ${_show20&&Array.isArray(h.last20_totals)? totChipsRow(g.home, h.last20_totals, g.total, "last "+h.last20_totals.length+" totals") : ""}
-    <div class="small muted">Green total = went Over ${g.total} · red = Under · blue = push (exactly on the line). Full scores game by game are under “Last 10 / Last 20 scores” below.</div>
+    ${hasLine? `<div class="small muted">Green total = went Over ${g.total} · red = Under · blue = push (exactly on the line). Full scores game by game are under “Last 10 / Last 20 scores” below.</div>
     <div class="kv"><span>Unders — how many went Under this line</span><b>Last ${_n10}: ${_under10}${_under20}</b></div>
     <div class="kv"><span>Overs — how many went Over this line</span><b>Last ${_n10}: ${_over10}${_over20}</b></div>
     <div class="kv"><span>Clear rate — last ${_n10} (Over / Under)</span><b>${overPct}% Over · ${underPct}% Under</b></div>
     <div class="kv"><span>Last 20 — Over / Under at this line</span><b>${esc(last20Line)}</b></div>
     ${g.dk && g.dk.under && g.dk.under.close && g.dk.under.close.odds!=null? `<div class="kv"><span>Under leg — DraftKings price</span><b>Under ${g.total} at ${g.dk.under.close.odds} (American odds)</b></div>` : `<div class="small muted">Under price: DraftKings Under odds not loaded for this game.</div>`}
-    <div class="lean ${leanCls}">${esc(_leanLabel)} — gap ${isRealNum(_gap)? (_gap>=0?"+":"")+_gap : "—"} points. Lean only at 3+, safer at 5+.</div>
+    <div class="lean ${leanCls}">${esc(_leanLabel)} — gap ${isRealNum(_gap)? (_gap>=0?"+":"")+_gap : "—"} points. Lean only at 3+, safer at 5+.</div>`
+    : `<div class="small muted">No posted total — totals history only, no line to compare. Chips are blue because there is no line to grade them against. Full scores game by game are under “Last 10 / Last 20 scores” below.</div>
+    <div class="kv"><span>Over / Under counts</span><b>No posted total — no line to compare</b></div>
+    <div class="small muted">Over/Under prices: no posted total for this game — research only, nothing to add.</div>
+    <div class="lean pass">No posted total — research only. No lean without a line.</div>
+    <div><button type="button" class="chip" disabled title="No posted total">Add Over — no posted total</button> <button type="button" class="chip" disabled title="No posted total">Add Under — no posted total</button></div>`}
     <div class="lean ${leanCls}">${esc(verdict)}</div>
     ${mathBreakdownBlock(g, L)}
-    <div class="small muted">Equator for this game: ${num(L.projection)} — the total where the gap is 0. A total above the equator leans Under, below it leans Over, by the gap.</div>
+    <div class="small muted">Equator for this game: ${num(L.projection)} — the total where the gap is 0.${hasLine? " A total above the equator leans Under, below it leans Over, by the gap." : " No posted total today, so the equator is research only until a line posts."}</div>
   </div>`;
   // Final safety net (Dec 10): no matter how a bad number got in,
   // the literal text "NaN" must never reach the screen. If it did,
   // show the plain not-loaded message instead of a fake lean.
-  if(/NaN/.test(html)) return `<div class="small muted" data-last10="${esc(g.id)}">History not loaded — no lean. Team averages did not load, so no projection and no over/under count are shown.</div>`;
+  if(/NaN|went Over null|total null|total undefined|Under null|Over null/.test(html)) return `<div class="small muted" data-last10="${esc(g.id)}">History not loaded — no lean. Team averages did not load, so no projection and no over/under count are shown.</div>`;
   return html;
   function a_over(x){ return x.away_over; } function h_over(x){ return x.home_over; }
 }
@@ -1771,7 +1783,7 @@ function lastMeetingText(g){
   const m = ms[0];
   const when = new Date(m.date).toLocaleDateString("en-US",{timeZone:TZ,month:"short",day:"numeric",year:"numeric"});
   const vs = m.vs_today_total ? " · "+m.vs_today_total+" today's "+fmtScore(g.total)
-    : (g.total==null ? " · no posted total today to grade it against" : "");
+    : (!Number.isFinite(g.total) ? " · no posted total today to grade it against" : "");
   return when+" — "+m.away_team+" "+fmtScore(m.away_score)+", "+m.home_team+" "+fmtScore(m.home_score)+" · total "+fmtScore(m.total)+vs;
 }
 function lastMeetingLine(g){
@@ -1812,7 +1824,7 @@ function h2hBlock(g){
     const overCt = shown.filter(m=>m.vs_today_total==="Over").length;
     const underCt = shown.filter(m=>m.vs_today_total==="Under").length;
     const pushCt = shown.filter(m=>m.vs_today_total==="Push").length;
-    const ouCount = g.total!=null
+    const ouCount = Number.isFinite(g.total)
       ? `Last ${shown.length} vs today's ${fmtScore(g.total)}: ${overCt} Over · ${underCt} Under${pushCt? " · "+pushCt+" Push":""}`
       : "No posted total today, so no Over/Under count for these meetings.";
     inner = `${H && H.rivalry? `<div class="small muted">${esc(H.rivalry)}</div>`:""}
@@ -1889,7 +1901,7 @@ function mathBreakdownBlock(g, L){
     return bits.length? `<div class="kv"><span>${esc(team)} home/away split (context, last 10)</span><b>${bits.join(" · ")}</b></div>` : "";
   };
   const lm = lastMeetingText(g);
-  return `<details class="explainer"><summary>▸ Projection math — math, not favorites (${m.projection} vs total ${g.total})</summary>
+  return `<details class="explainer"><summary>▸ Projection math — math, not favorites (${m.projection} vs ${isRealNum(g.total)? "total "+g.total : "no posted total"})</summary>
   <div class="mathbox">
     <div class="small muted">No favorite, no odds in this number. Only each team's last-10 scoring and allowed averages. Price is shown separate on the card.</div>
     <div class="kv"><span>${esc(g.away)} scores / allows (last 10 avg)</span><b>${m.awayPpg} / ${m.awayOpp}</b></div>
@@ -1897,8 +1909,10 @@ function mathBreakdownBlock(g, L){
     <div class="kv"><span>Expected ${esc(g.away)} score = (${m.awayPpg} scored + ${m.homeOpp} allowed by ${esc(g.home)}) ÷ 2</span><b>${m.awayExp}</b></div>
     <div class="kv"><span>Expected ${esc(g.home)} score = (${m.homePpg} scored + ${m.awayOpp} allowed by ${esc(g.away)}) ÷ 2</span><b>${m.homeExp}</b></div>
     <div class="kv"><span>Projection = ${m.awayExp} + ${m.homeExp}</span><b>${m.projection}</b></div>
-    <div class="kv"><span>Gap = projection − posted total (${m.projection} − ${g.total})</span><b>${dg.gap!=null?(dg.gap>=0?"+":"")+dg.gap+" pts":"not loaded"}</b></div>
-    <div class="kv"><span>Lean rule</span><b>${esc(dg.lean_label)} — lean only at 3+ pts, safer at 5+</b></div>
+    ${isRealNum(g.total)? `<div class="kv"><span>Gap = projection − posted total (${m.projection} − ${g.total})</span><b>${dg.gap!=null?(dg.gap>=0?"+":"")+dg.gap+" pts":"not loaded"}</b></div>
+    <div class="kv"><span>Lean rule</span><b>${esc(dg.lean_label)} — lean only at 3+ pts, safer at 5+</b></div>`
+    : `<div class="kv"><span>Gap vs posted total</span><b>No posted total — no line to compare</b></div>
+    <div class="kv"><span>Lean rule</span><b>No posted total — research only, no lean</b></div>`}
     ${split(g.away,a,false)}${split(g.home,h,true)}
     <div class="kv"><span>Last meeting total (context)</span><b>${lm?esc(lm):"Last meeting not loaded"}</b></div>
   </div></details>`;
@@ -1915,9 +1929,9 @@ function scoreHistBlock(g){
   if(!g.sport_path||!g.home_id||!g.away_id)
     return `<details class="explainer"><summary>▸ Last 10 / Last 20 scores</summary>
       <div class="scorehist small muted">History not loaded — ESPN team ids did not load for this game, so game-by-game scores cannot be fetched. No scores are invented.</div></details>`;
-  return `<details class="explainer" data-scorehist-details="${esc(key)}"><summary>▸ Last 10 / Last 20 scores — highlighted vs total ${g.total!=null?g.total:"(no posted total)"}</summary>
+  return `<details class="explainer" data-scorehist-details="${esc(key)}"><summary>▸ Last 10 / Last 20 scores — ${isRealNum(g.total)? "highlighted vs total "+g.total : "totals history (no posted total)"}</summary>
     <div class="scorehist" data-scorehist="${esc(key)}">
-      <div class="small muted">Tap to load each team's last 20 final scores from ESPN. Green total = Over ${g.total!=null?g.total:"the line"}, red = Under, blue = push (exactly on the line).</div>
+      <div class="small muted">Tap to load each team's last 20 final scores from ESPN. ${isRealNum(g.total)? "Green total = Over "+g.total+", red = Under, blue = push (exactly on the line)." : "No posted total — chips show totals history in blue, no line to compare."}</div>
     </div></details>`;
 }
 function fmtHistDate(iso){
@@ -1945,7 +1959,7 @@ function renderScoreHist(el, g, data, win){
   el.innerHTML = `<div class="scorewin" role="group" aria-label="Score window">
       <button type="button" class="chip${w===10?" on":""}" data-score-win="10" data-game-key="${esc(gameKey(g))}">Last 10</button>
       <button type="button" class="chip${w===20?" on":""}" data-score-win="20" data-game-key="${esc(gameKey(g))}">Last 20</button></div>
-    <div class="small muted">Most recent first. Score is this team–opponent; chip is the game total vs today's posted total — green Over, red Under, blue exactly on it ${g.total!=null?g.total:"(none posted — blue)"}.</div>
+    <div class="small muted">Most recent first. Score is this team–opponent; ${isRealNum(g.total)? "chip is the game total vs today's posted total "+g.total+" — green Over, red Under, blue exactly on it." : "chip is the game total — no posted total today, so chips are blue with no line to compare."}</div>
     ${scoreHistTeamHtml(g.away, data.away, g.total, w)}
     ${scoreHistTeamHtml(g.home, data.home, g.total, w)}`;
 }
@@ -2030,8 +2044,9 @@ function ouCard(g){
   }
   const started = g.status && g.status!=="STATUS_SCHEDULED";
   const clock = g.clock && g.clock!=="0:00" && g.clock!=="0.0" ? esc(g.clock) : "";
-  const total = g.total!=null ? "Over / Under "+g.total : "No posted total from ESPN";
-  const badge = g.buildable ? '<span class="badge b-green">Buildable</span>' : '<span class="badge b-grey">Not buildable — game started</span>';
+  const total = isRealNum(g.total) ? "Over / Under "+g.total : "No posted total";
+  const badge = !isRealNum(g.total) ? '<span class="badge b-grey">Research only — no posted total</span>'
+    : g.buildable ? '<span class="badge b-green">Buildable</span>' : '<span class="badge b-grey">Not buildable — game started</span>';
   const pace = paceText(g);
   return `<div class="card${started?" live started":""}">
     <div class="row"><div><b>${esc(g.away)} @ ${esc(g.home)}</b>${countdownBadge(g.date,g.status)}<br>
@@ -2135,7 +2150,7 @@ function dkRow(g){
   // flagged as steam. If DraftKings odds are not loaded, say so —
   // never invent a price.
   const dk = g.dk || {};
-  if(!g.total) return "";
+  if(!Number.isFinite(g.total)) return "";
   const over = dk.over||{}, under = dk.under||{};
   const oC = over.close||{}, uC = under.close||{};
   const bookLines = ((g.book_prices&&g.book_prices.length)? g.book_prices : (dk.over||dk.under? [{provider:g.odds_provider||dk.provider||"DraftKings", over:dk.over, under:dk.under}] : []))
@@ -2198,7 +2213,7 @@ function restoreOuCalc(){
 function populateOuCalc(games){
   const sel = $("#ouCalcGame"); if(!sel) return;
   const prev = sel.value || (savedProgress && savedProgress.ouCalc && savedProgress.ouCalc.game) || "";
-  const withHist = (games||[]).filter(g=>g && g.total!=null && g.last10 && last10Valid(g.last10));
+  const withHist = (games||[]).filter(g=>g && Number.isFinite(g.total) && g.last10 && last10Valid(g.last10));
   if(!withHist.length){
     sel.innerHTML = `<option value="">No game with loaded history yet — history is still loading…</option>`;
     return;
@@ -2630,12 +2645,12 @@ async function loadMissingH2H(list){
             today_home_score: todayHome, today_away_score: todayAway,
             total:tot, completed:true,
             winner: todayHome>todayAway? g.home : todayAway>todayHome? g.away : "Tie",
-            vs_today_total: g.total!=null? (tot>g.total?"Over":tot<g.total?"Under":"Push") : null};
+            vs_today_total: Number.isFinite(g.total)? (tot>g.total?"Over":tot<g.total?"Under":"Push") : null};
         });
         const homeWins = last5.filter(m=>m.winner===g.home).length;
         const awayWins = last5.filter(m=>m.winner===g.away).length;
         const avgTotal = Math.round(last5.reduce((s,m)=>s+m.total,0)/last5.length*10)/10;
-        const overCt = g.total!=null? last5.filter(m=>m.vs_today_total==="Over").length : null;
+        const overCt = Number.isFinite(g.total)? last5.filter(m=>m.vs_today_total==="Over").length : null;
         const take = `${g.away} won ${awayWins} of the last ${last5.length}, ${g.home} won ${homeWins}.` +
           (overCt!=null? ` Totals went Over today's line in ${overCt} of ${last5.length} (avg total ${avgTotal} vs today's line ${g.total}).` : "") +
           ` No clear rivalry edge unless a team scores well below its usual average in these meetings — check the averages on the card.`;
@@ -2689,7 +2704,7 @@ async function teamHistory(sportPath, teamId){
 /* ---------- Best Guesses + Most Recommended Over/Unders ---------- */
 function bestGuessCards(){
   const {games} = totalsForDate();
-  const withLean = games.filter(g=>g.last10 && displayGap(g).gap!=null && g.total!=null);
+  const withLean = games.filter(g=>g.last10 && displayGap(g).gap!=null && Number.isFinite(g.total));
   withLean.sort((a,b)=> Math.abs(displayGap(b).gap)-Math.abs(displayGap(a).gap));
   const top = withLean.slice(0,3);
   if(!top.length){ $("#bestList").innerHTML = "<p class='muted'>No leans with a real projection gap for this date yet.</p>"; return; }
@@ -2705,7 +2720,7 @@ function bestGuessCards(){
 }
 function renderRecommended(){
   const {games} = totalsForDate();
-  const withLean = games.filter(g=>g.last10 && displayGap(g).gap!=null && g.total!=null && g.dk);
+  const withLean = games.filter(g=>g.last10 && displayGap(g).gap!=null && Number.isFinite(g.total) && g.dk);
   withLean.sort((a,b)=> Math.abs(displayGap(b).gap)-Math.abs(displayGap(a).gap));
   const top = withLean.slice(0,8);
   top.forEach(g=>{ try{ proofFromRecommended(g); }catch(e){} });
@@ -2740,7 +2755,7 @@ function renderRecommended(){
 function addTotalLeg(gameId, side){
   const {games} = totalsForDate();
   const g = games.find(x=>String(x.id)===String(gameId));
-  if(!g || g.total==null){ alert("That game has no posted total."); return; }
+  if(!g || !Number.isFinite(g.total)){ alert("That game has no posted total — research only."); return; }
   const books = (g.book_prices&&g.book_prices.length)? g.book_prices : (g.dk? [{provider:g.odds_provider||g.dk.provider||"DraftKings", over:g.dk.over, under:g.dk.under}] : []);
   let price=null, bookName="DraftKings";
   for(const b of books){
@@ -3326,7 +3341,7 @@ function autoPickLegs(){
   }
   // DraftKings totals with a real lean are research legs too.
   for(const g of totalsForDate().games||[]){
-    if(!g.last10 || g.total==null || !g.dk) continue;
+    if(!g.last10 || !Number.isFinite(g.total) || !g.dk) continue;
     const L = g.last10, _dg=displayGap(g); if(_dg.lean==="Pass") continue;
     const side = _dg.lean==="Under" ? "under" : "over";
     const odds = ((g.dk[side]||{}).close||{}).odds;
@@ -4318,7 +4333,7 @@ async function loadAll(){
   if(state.view==="tickets") renderLiveSweat();
   } finally { const rb2=$("#dRefresh"); if(rb2){ rb2.disabled=false; rb2.textContent="Refresh"; } try{ applyCardSearch(); renderSlip(); }catch(e){} }
 }
-if("serviceWorker" in navigator){ window.addEventListener("load", ()=>{ navigator.serviceWorker.register("sw.js?v=17").then(r=>{ try{ r.update(); }catch(e){} }).catch(()=>{}); }); }
+if("serviceWorker" in navigator){ window.addEventListener("load", ()=>{ navigator.serviceWorker.register("sw.js?v=17.1").then(r=>{ try{ r.update(); }catch(e){} }).catch(()=>{}); }); }
 (function(){ const b=$("#ouCalcBtn"); if(b) b.addEventListener("click", ()=>{ runOuCalc(); saveProgress(); });
   const s=$("#ouCalcGame"); if(s) s.addEventListener("change", ()=>{ const inp=$("#ouCalcTotal"); const {games}=totalsForDate(); const g=(games||[]).find(x=>ouGameKey(x)===s.value); if(g && inp && !inp.value) inp.value=g.total; runOuCalc(); saveProgress(); });
   const t=$("#ouCalcTotal"); if(t){ t.addEventListener("change", ()=>{ runOuCalc(); saveProgress(); }); t.addEventListener("input", saveProgressSoon); } })();
@@ -4659,7 +4674,7 @@ function coachCandidates(){
       label: playerLabel(l)+" "+l.line_label, game:l.game||"", priceTxt: p.book+" "+p.label, league:l.league||""});
   }
   for(const g of coachGames()){
-    if(!g || !g.buildable || g.total==null || !g.last10 || (typeof last10Valid==="function" && !last10Valid(g.last10))) continue;
+    if(!g || !g.buildable || !Number.isFinite(g.total) || !g.last10 || (typeof last10Valid==="function" && !last10Valid(g.last10))) continue;
     const L = g.last10, n10 = L.combined_n10, _gap = displayGap(g).gap;
     for(const side of ["over","under"]){
       const dk = (g.dk||{})[side]||{}; const price = dk.close && dk.close.odds;
@@ -4744,7 +4759,7 @@ function coachSnapshot(){
   for(const g of games.slice(0,14)){
     const se = coachSplitsEdge(g);
     const inj = coachInjuries(g);
-    lines.push("- "+g.away+" @ "+g.home+" ("+(g.league||"")+") — total "+(g.total!=null? g.total : "none posted")+(se? "; home/away: "+se.text : "; home/away splits not loaded")+(coachFatigueNotes(g).length? "; fatigue: "+coachFatigueNotes(g).join("; ") : "")+(inj.length? "; injuries: "+inj.slice(0,4).map(i=>(i.player||"")+(i.team?" ("+i.team+")":"")+" "+(i.status||"")).join(", ") : ""));
+    lines.push("- "+g.away+" @ "+g.home+" ("+(g.league||"")+") — total "+(Number.isFinite(g.total)? g.total : "none posted")+(se? "; home/away: "+se.text : "; home/away splits not loaded")+(coachFatigueNotes(g).length? "; fatigue: "+coachFatigueNotes(g).join("; ") : "")+(inj.length? "; injuries: "+inj.slice(0,4).map(i=>(i.player||"")+(i.team?" ("+i.team+")":"")+" "+(i.status||"")).join(", ") : ""));
   }
   lines.push("House rules: safe builds 5-6 legs max (Builder caps at 3); player props ahead of over/unders when available; no same-game stacks; no 20+ NBA points tiers on safe builds; no UFC on safe builds; prefer role-player floors and usage spikes over star names; steer away from blowout games; a DNP settles at fair price and does not cancel a combo; team name next to every player.");
   return lines.join("\n");
