@@ -93,7 +93,7 @@ check("proof stats record and P&L", st.won === 1 && st.lost === 1 && eq(st.pnl, 
 check("proof CLV average per $5", st.clvN === 2 && eq(st.clvAvg, 0.125));
 
 // 9. stamp / cache / CLV-on-every-ticket wiring
-check("v18 stamp present + v17.1/v17 notes kept", html.includes("Site build 2026-12-12 v18") && html.includes("v17.1 — NULL-TOTAL FIX") && html.includes("v17 — UI REVAMP"));
+check("v19 stamp present + v18/v17.1/v17 notes kept", html.includes("Site build 2026-12-12 v19") && html.includes("v18 — PHASE 2 SCAFFOLD") && html.includes("v17.1 — NULL-TOTAL FIX") && html.includes("v17 — UI REVAMP"));
 check("v16 build notes kept", html.includes("v16 — COLOR CODE + BOOK-STYLE LINES"));
 check("v15 build notes kept", html.includes("v15 — LAST 10/20 SCORES HIGHLIGHTED"));
 check("v14 build notes kept", html.includes("v14 — PRICE SERVER LIVE"));
@@ -101,7 +101,7 @@ check("v13 build notes kept", html.includes("v13 — FINISH AUDIT"));
 check("v12/v11 build notes kept", html.includes("v12 — UI REDO") && html.includes("v11 — SPEED"));
 check("closing-price-not-loaded text present", html.includes("closing price not loaded"));
 const sw = fs.readFileSync(path.join(__dirname, "..", "docs", "sw.js"), "utf8");
-check("service worker cache is prl-v18", sw.includes('"prl-v18"') && html.includes("sw.js?v=18"));
+check("service worker cache is prl-v19", sw.includes('"prl-v19"') && html.includes("sw.js?v=19"));
 check("offline shell precaches index", sw.includes('"index.html"'));
 
 // 10. v10 parity pure logic: dashboard stats, recap, calendar
@@ -190,7 +190,7 @@ check("scan runs mornings (14 UTC) with concurrency+rebase",
   scanYml.includes("*/15 14-23,0-5") && scanYml.includes("concurrency:") && scanYml.includes("git pull --rebase"));
 const handoff = fs.readFileSync(path.join(__dirname, "..", "AGENT-HANDOFF.md"), "utf8");
 check("AGENT-HANDOFF never-drop checklist present",
-  handoff.includes("Lab Coach") && handoff.includes("Live Sweat") && handoff.includes("Current version: v18"));
+  handoff.includes("Lab Coach") && handoff.includes("Live Sweat") && handoff.includes("Current version: v19"));
 
 
 // 13b. v15 highlighted last-10/20 totals + math projection
@@ -495,14 +495,17 @@ check("sync config empty = disabled, real shape = enabled",
   ctx.prlSyncConfigured("", "")===false && ctx.prlSyncConfigured("https://abc.supabase.co", "")===false
   && ctx.prlSyncConfigured("https://evil.example.com", "x".repeat(30))===false
   && ctx.prlSyncConfigured("https://abcdefgh.supabase.co", "eyJ"+"x".repeat(30))===true);
-check("site ships with empty Supabase config + not-set-up label + CSP",
-  html.includes('const SUPABASE_URL = "";') && html.includes('const SUPABASE_ANON_KEY = "";')
-  && html.includes("Accounts not set up yet") && html.includes("https://*.supabase.co"));
+check("site ships with live Supabase config (publishable key) + CSP + apikey-only auth",
+  html.includes('const SUPABASE_URL = "https://fxoupvsbuunhqnfyhjed.supabase.co";')
+  && html.includes('sb_publishable_') && html.includes("https://*.supabase.co")
+  && html.includes('if(prlSession&&prlSession.access_token) h["Authorization"]'));
 const schema = fs.readFileSync(path.join(__dirname, "..", "supabase", "schema.sql"), "utf8");
 check("schema tables + RLS owner-only + public tail read",
   ["profiles","tickets","bankroll_settings","tail_picks","push_subscriptions"].every(t =>
     schema.includes("create table if not exists public."+t) && schema.includes("alter table public."+t+" enable row level security"))
-  && schema.includes("auth.uid() = user_id") && schema.includes("is_public = true"));
+  && schema.includes("auth.uid() = user_id") && schema.includes("is_public = true")
+  && schema.includes("grant select, insert, update, delete on public.tickets to authenticated")
+  && schema.includes("notify pgrst"));
 const guide = fs.readFileSync(path.join(__dirname, "..", "supabase", "README.md"), "utf8");
 check("setup guide has exact Michael steps + key warning",
   guide.includes("SQL Editor") && guide.includes("anon") && guide.includes("service_role")
