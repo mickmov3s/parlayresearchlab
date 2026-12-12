@@ -100,3 +100,15 @@ create policy tail_picks_public_read on public.tail_picks
 drop policy if exists push_subscriptions_owner on public.push_subscriptions;
 create policy push_subscriptions_owner on public.push_subscriptions
   for all using (auth.uid() = user_id) with check (auth.uid() = user_id);
+
+-- ------------------------------------------------------------------ grants
+-- New Supabase projects do not auto-expose SQL-created tables to the Data
+-- API: without these grants PostgREST returns PGRST205 (table not in schema
+-- cache). RLS above still decides which rows each role can touch.
+grant select, insert, update, delete on public.profiles to authenticated;
+grant select, insert, update, delete on public.tickets to authenticated;
+grant select, insert, update, delete on public.bankroll_settings to authenticated;
+grant select, insert, update, delete on public.tail_picks to authenticated;
+grant select on public.tail_picks to anon;
+grant select, insert, update, delete on public.push_subscriptions to authenticated;
+notify pgrst, 'reload schema';
