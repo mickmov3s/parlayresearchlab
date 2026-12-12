@@ -20,7 +20,7 @@
      GET /api/prices?tickers=A,B,C      (max 50, 15s cache)
      GET /api/espn?path=<allowlisted>   (30-60s cache, no open proxy)
 */
-export const VERSION = "v14";
+export const VERSION = "v16";
 const KALSHI_BASE = "https://api.elections.kalshi.com/trade-api/v2/markets";
 const ESPN_HOST = "site.api.espn.com";
 const ALLOWED_ORIGINS = new Set(["https://mickmov3s.github.io"]);
@@ -88,6 +88,7 @@ export function makeLeg(player, league, stat, line, lineLabel, game, market, cen
     team_verified: false,
     ticker: (market && market.ticker) || null,
     kalshi_yes_ask_cents: cents,
+    ladder: [], // v16 full threshold ladder, filled by buildScan
     price_source: source,
     note: source === "yes_ask"
       ? "Priced from the live Kalshi public markets endpoint; ask in cents."
@@ -261,6 +262,7 @@ export async function buildScan(fetchFn) {
   let totalFetched = 0;
   const errors = [];
   const soccerGoals = new Map(), soccerTotals = new Map(), soccerWinners = new Map();
+  const ladders = new Map(); // player|game -> Map(line -> entry)
 
   seriesResults.forEach((res, i) => {
     const job = seriesJobs[i];
@@ -289,8 +291,15 @@ export async function buildScan(fetchFn) {
         if (cents == null || cents >= 99) continue;
         const floor = parseFloat(market.floor_strike);
         if (job.legType === "goalscorer") {
-          if (!Number.isFinite(floor) || Math.floor(floor + 0.5) !== 1) continue;
+          if (!Number.isFinite(floor)) continue;
+          const gline = Math.floor(floor + 0.5);
           const player = title.split(":")[0].trim() || "Unknown player";
+          if (gline >= 1) {
+            const lk = player + "|" + game;
+            if (!ladders.has(lk)) ladders.set(lk, new Map());
+            ladders.get(lk).set(gline, { line: gline, cents, ticker: market.ticker || null });
+          }
+          if (gline !== 1) continue;
           priced++;
           const leg = makeLeg(player, competition, "goals", 1, "1+ goals", game, market, cents, source, "player");
           const key = player + "|" + game, prev = soccerGoals.get(key);
@@ -317,10 +326,15 @@ export async function buildScan(fetchFn) {
         const floor = parseFloat(market.floor_strike);
         if (!Number.isFinite(floor)) continue;
         const line = Math.floor(floor + 0.5);
-        if (line < job.lo || line > job.hi) continue;
         if (cents == null) continue;
-        priced++;
         const player = title.split(":")[0].trim() || "Unknown player";
+        if (line >= 1 && line <= 60 && cents < 99) {
+          const lk = player + "|" + game;
+          if (!ladders.has(lk)) ladders.set(lk, new Map());
+          ladders.get(lk).set(line, { line, cents, ticker: market.ticker || null });
+        }
+        if (line < job.lo || line > job.hi) continue;
+        priced++;
         const leg = makeLeg(player, job.league, job.stat, line, line + "+ " + job.stat, game, market, cents, source, "player");
         const prev = bestByPlayer.get(player);
         if (!prev || line < prev.line || (line === prev.line && cents > prev.kalshi_yes_ask_cents)) {
@@ -348,6 +362,10 @@ export async function buildScan(fetchFn) {
     ...[...soccerWinners.values()].sort(byAsk),
   ];
 
+  for (const league of Object.keys(perSport)) for (const leg of perSport[league]) {
+    const m = ladders.get(leg.player + "|" + leg.game);
+    if (m) leg.ladder = [...m.values()].sort((a, b) => a.line - b.line).slice(0, 16);
+  }
   // Interleave round-robin, soccer capped at 8 unless only soccer priced.
   const legs = [];
   const order = ["NBA", "NHL", "NFL", "Soccer"];
