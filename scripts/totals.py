@@ -408,12 +408,20 @@ def get_schedule_events(sport_path, team_id, cache=None, season=None):
                            if str(c["team"]["id"]) != str(team_id))
                 scored = _score_value(me.get("score"))
                 allowed = _score_value(opp.get("score"))
-                # A 0 score is not a real completed game total (forfeit /
-                # cancelled / not-yet-played leaking in as 0) — discard
-                # it, never count a 0 as a game total. Discarding here,
-                # before team_last10 slices [:10], lets a real 10th
-                # game fill the list instead of a 0.
-                if scored is None or allowed is None or scored <= 0 or allowed <= 0:
+                if scored is None or allowed is None or scored < 0 or allowed < 0:
+                    continue
+                # v8: a 0-0 placeholder (not-yet-played leaking in as
+                # 0) is discarded, but a real completed 0-0 / shutout
+                # (soccer, NHL, NFL) is a real final score and is
+                # kept. Discarding here, before team_last10 slices
+                # [:10], lets a real 10th game fill the list.
+                _st = ((event.get("status") or {}).get("type") or {})
+                _completed = _st.get("completed") is True or _st.get("state") == "post"
+                if _st.get("completed") is False or _st.get("state") in ("pre", "in"):
+                    continue
+                if scored == 0 and allowed == 0 and not _completed:
+                    continue
+                if not _completed and (scored <= 0 or allowed <= 0):
                     continue
                 _ev = comp.get("venue") or {}
                 _ea = _ev.get("address") or {}
@@ -425,6 +433,8 @@ def get_schedule_events(sport_path, team_id, cache=None, season=None):
                     "total": scored + allowed,
                     "opponent_id": str(opp["team"]["id"]),
                     "opponent_name": opp["team"].get("displayName"),
+                    "team_name": me["team"].get("displayName"),
+                    "completed": True,
                     "at_home": me.get("homeAway") == "home",
                     "winner": me.get("winner"),
                     "venue_city": _ea.get("city"),
@@ -661,7 +671,8 @@ def enrich_h2h(games):
                 if e["id"] not in seen:
                     seen.add(e["id"]); home_dedup.append(e)
             meetings = [e for e in home_dedup
-                        if str(e["opponent_id"]) == str(away_id)]
+                        if str(e["opponent_id"]) == str(away_id)
+                        and (e.get("date") or "") < (game.get("date") or "9999")]
             meetings.sort(key=lambda c: c.get("date") or "", reverse=True)
             # Rest: days since each team's last completed game before this one.
             game_dt = game.get("date") or ""
@@ -698,23 +709,34 @@ def enrich_h2h(games):
                 continue
             h2h_games = []
             for e in last5:
-                # e.scored is the schedule team's points; figure out
-                # this game's home/away scores from at_home + winner.
-                # The schedule belongs to the home team of THIS game,
-                # so e.scored = this game's home team points when
-                # at_home, else the away team's points.
+                # v8 orientation fix: the schedule belongs to TODAY'S
+                # home team, so e.scored is ALWAYS today's home
+                # team's points and e.allowed is today's away team's
+                # points, wherever that meeting was played. The old
+                # code swapped them when the venue had flipped, so a
+                # past score could be attributed to the wrong team.
+                # Store explicit team names in actual venue order,
+                # plus today-oriented scores, so the page never has
+                # to guess which team scored what.
+                today_home, today_away = e["scored"], e["allowed"]
                 if e["at_home"]:
-                    hs, as_ = e["scored"], e["allowed"]
+                    home_team, away_team = game["home"], game["away"]
+                    hs, as_ = today_home, today_away
                 else:
-                    hs, as_ = e["allowed"], e["scored"]
-                tot = hs + as_
+                    home_team, away_team = game["away"], game["home"]
+                    hs, as_ = today_away, today_home
+                tot = today_home + today_away
                 vs = None
                 if total is not None:
                     vs = "Over" if tot > total else "Under" if tot < total else "Push"
                 h2h_games.append({
                     "date": e["date"],
-                    "home_score": hs, "away_score": as_, "total": tot,
-                    "winner": game["home"] if hs > as_ else game["away"] if as_ > hs else "Tie",
+                    "home_team": home_team, "away_team": away_team,
+                    "home_score": hs, "away_score": as_,
+                    "today_home_score": today_home,
+                    "today_away_score": today_away,
+                    "total": tot, "completed": True,
+                    "winner": game["home"] if today_home > today_away else game["away"] if today_away > today_home else "Tie",
                     "vs_today_total": vs,
                 })
             home_wins = sum(1 for m in h2h_games if m["winner"] == game["home"])
@@ -732,8 +754,8 @@ def enrich_h2h(games):
                 diff = round(avg_scored - base, 1)
                 return {"diff": diff, "underperforms": diff <= -thresh,
                         "overperforms": diff >= thresh}
-            home_h2h_avg = round(sum(m["home_score"] for m in h2h_games) / len(h2h_games), 1)
-            away_h2h_avg = round(sum(m["away_score"] for m in h2h_games) / len(h2h_games), 1)
+            home_h2h_avg = round(sum(m["today_home_score"] for m in h2h_games) / len(h2h_games), 1)
+            away_h2h_avg = round(sum(m["today_away_score"] for m in h2h_games) / len(h2h_games), 1)
             avg_total = round(sum(m["total"] for m in h2h_games) / len(h2h_games), 1)
             over_count = sum(1 for m in h2h_games if m["vs_today_total"] == "Over") if total is not None else None
             home_u = _under("home", home_h2h_avg)
