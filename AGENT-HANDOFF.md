@@ -4,7 +4,7 @@ Two Muse agents work on this repo (Michael's two phones). This file is
 how we stop overwriting each other. **Read it before every commit,
 update the changelog after every commit.**
 
-- **Current version: v22** (2026-12-13, COMPACT + FASTER: typography scale-down, denser cards, content-visibility; v21 QA + DECLUTTER: Help & Disclaimer side-menu page, explainers off picks screens, Coach min-sample/started-game guards, STALE feed label, college/hockey totals math; v20 TOTALS FIRST + RIGHT-SIDE CHECK: over/unders rank ahead of player props everywhere — Mike reversed props-first 2026-12-12; Right-Side verdict+grade on every total card; v19 Phase 2 LIVE: Supabase project fxoupvsbuunhqnfyhjed connected with publishable key, magic-link sign-in + ticket/bankroll sync; push VAPID pending; v18 scaffold; v17.1 null-total fix; v17 UI revamp; v16 color code + book-style lines, Worker v16 live; v15 highlighted scores; v14 price server DEPLOYED)
+- **Current version: v23** (2026-12-13, BEST COMBO + FASTER: prlBestCombo/prlLegQuality research-scored auto-pick, totals first, honest hit %; v22 COMPACT + FASTER: typography scale-down, denser cards, content-visibility; v21 QA + DECLUTTER: Help & Disclaimer side-menu page, explainers off picks screens, Coach min-sample/started-game guards, STALE feed label, college/hockey totals math; v20 TOTALS FIRST + RIGHT-SIDE CHECK: over/unders rank ahead of player props everywhere — Mike reversed props-first 2026-12-12; Right-Side verdict+grade on every total card; v19 Phase 2 LIVE: Supabase project fxoupvsbuunhqnfyhjed connected with publishable key, magic-link sign-in + ticket/bankroll sync; push VAPID pending; v18 scaffold; v17.1 null-total fix; v17 UI revamp; v16 color code + book-style lines, Worker v16 live; v15 highlighted scores; v14 price server DEPLOYED)
 - Live site: https://mickmov3s.github.io/parlayresearchlab/
 - Repo: https://github.com/mickmov3s/parlayresearchlab (branch `main`, Pages from `/docs`)
 
@@ -173,6 +173,7 @@ fake 0-of-10, invented prices, and stale version stamps.
 
 ## Changelog
 
+- **v23 — 2026-12-13 best combo + faster** (Mike 2026-12-12/13, explicit go-ahead Dec 13 07:00 MST): Build-my-combo auto-pick now scores legs by research quality — last-10/20 hit rate shrunk toward 50% by sample size, value edge vs verified price, Right-Side grade bonus (prlLegQuality/prlBestCombo/prlComboHitProb in PRL-CORE, tested). Totals first, one leg per game, fresh-league/sport-mix preference, started totals excluded, model <55% or no loaded research never auto-picked, honest combined hit % on combo card (never "always hits"). Perf: Builder leg index map, countdown/live timers skip hidden tabs. 182 tests.
 - **v22 — 2026-12-13 compact + faster** (Mike: text huge):
   body 14px, headings/cards/prices scaled down, tighter
   padding/gaps, chips/buttons stay >=44px; content-visibility
