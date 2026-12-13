@@ -1,10 +1,10 @@
 {
-  "generated_at_utc": "2026-12-13T04:08:36.736884+00:00",
+  "generated_at_utc": "2026-12-13T06:07:24.230501+00:00",
   "live_available": true,
   "kalshi": {
     "live_available": true,
-    "last_tried_utc": "2026-12-13T04:08:36.736884+00:00",
-    "open_markets_returned": 942,
+    "last_tried_utc": "2026-12-13T06:07:24.230501+00:00",
+    "open_markets_returned": 763,
     "series_fetched": [
       "KXNBAPTS",
       "KXNHLPTS",
@@ -30,14 +30,14 @@
     ],
     "series_stats": {
       "KXNBAPTS": {
-        "markets_fetched": 199,
-        "for_todays_games": 0,
-        "priced_in_formula_range": 0,
-        "distinct_players": 0,
+        "markets_fetched": 205,
+        "for_todays_games": 171,
+        "priced_in_formula_range": 126,
+        "distinct_players": 48,
         "error": null
       },
       "KXNHLPTS": {
-        "markets_fetched": 185,
+        "markets_fetched": 0,
         "for_todays_games": 0,
         "priced_in_formula_range": 0,
         "distinct_players": 0,
@@ -180,7 +180,7 @@
     "note": "Kalshi responded. Prices are real yes-ask (or last-price fallback) values from the public markets endpoint, filtered to the formula series."
   },
   "player_team_check": {
-    "verified": 28,
+    "verified": 154,
     "unverified_kept": 0,
     "dropped_wrong_game": 0
   },
@@ -483,6 +483,48 @@
   "top_legs": [
     {
       "kind": "player",
+      "player": "Kevin Durant",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "Houston Rockets @ Chicago Bulls",
+      "team": "Houston Rockets",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-26DEC13HOUCHI-HOUKDURANT7-10",
+      "kalshi_yes_ask_cents": 96,
+      "ladder": [
+        {
+          "line": 10,
+          "cents": 96,
+          "ticker": "KXNBAPTS-26DEC13HOUCHI-HOUKDURANT7-10"
+        },
+        {
+          "line": 15,
+          "cents": 80,
+          "ticker": "KXNBAPTS-26DEC13HOUCHI-HOUKDURANT7-15"
+        },
+        {
+          "line": 20,
+          "cents": 54,
+          "ticker": "KXNBAPTS-26DEC13HOUCHI-HOUKDURANT7-20"
+        },
+        {
+          "line": 25,
+          "cents": 29,
+          "ticker": "KXNBAPTS-26DEC13HOUCHI-HOUKDURANT7-25"
+        },
+        {
+          "line": 30,
+          "cents": 13,
+          "ticker": "KXNBAPTS-26DEC13HOUCHI-HOUKDURANT7-30"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
       "player": "Kyle McCord",
       "league": "NFL",
       "stat": "passing completions",
@@ -492,16 +534,16 @@
       "team": "Miami Dolphins",
       "team_verified": true,
       "ticker": "KXNFLPASSCOMP-26DEC13CHIMIA-MIAKMCCORD14-12",
-      "kalshi_yes_ask_cents": 88,
+      "kalshi_yes_ask_cents": 89,
       "ladder": [
         {
           "line": 12,
-          "cents": 88,
+          "cents": 89,
           "ticker": "KXNFLPASSCOMP-26DEC13CHIMIA-MIAKMCCORD14-12"
         },
         {
           "line": 17,
-          "cents": 57,
+          "cents": 58,
           "ticker": "KXNFLPASSCOMP-26DEC13CHIMIA-MIAKMCCORD14-17"
         },
         {
@@ -526,6 +568,48 @@
       "ticker": "KXLALIGATOTAL-26DEC13RMAOSA-3",
       "kalshi_yes_ask_cents": 77,
       "ladder": [],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Pascal Siakam",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "Detroit Pistons @ Indiana Pacers",
+      "team": "Indiana Pacers",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-26DEC13DETIND-INDPSIAKAM43-10",
+      "kalshi_yes_ask_cents": 96,
+      "ladder": [
+        {
+          "line": 10,
+          "cents": 96,
+          "ticker": "KXNBAPTS-26DEC13DETIND-INDPSIAKAM43-10"
+        },
+        {
+          "line": 15,
+          "cents": 78,
+          "ticker": "KXNBAPTS-26DEC13DETIND-INDPSIAKAM43-15"
+        },
+        {
+          "line": 20,
+          "cents": 53,
+          "ticker": "KXNBAPTS-26DEC13DETIND-INDPSIAKAM43-20"
+        },
+        {
+          "line": 25,
+          "cents": 28,
+          "ticker": "KXNBAPTS-26DEC13DETIND-INDPSIAKAM43-25"
+        },
+        {
+          "line": 30,
+          "cents": 11,
+          "ticker": "KXNBAPTS-26DEC13DETIND-INDPSIAKAM43-30"
+        }
+      ],
       "price_source": "yes_ask",
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     },
@@ -579,6 +663,48 @@
     },
     {
       "kind": "player",
+      "player": "Julius Randle",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "Boston Celtics @ Brooklyn Nets",
+      "team": "Brooklyn Nets",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-26DEC13BOSBKN-BKNJRANDLE30-10",
+      "kalshi_yes_ask_cents": 93,
+      "ladder": [
+        {
+          "line": 10,
+          "cents": 93,
+          "ticker": "KXNBAPTS-26DEC13BOSBKN-BKNJRANDLE30-10"
+        },
+        {
+          "line": 15,
+          "cents": 78,
+          "ticker": "KXNBAPTS-26DEC13BOSBKN-BKNJRANDLE30-15"
+        },
+        {
+          "line": 20,
+          "cents": 53,
+          "ticker": "KXNBAPTS-26DEC13BOSBKN-BKNJRANDLE30-20"
+        },
+        {
+          "line": 25,
+          "cents": 29,
+          "ticker": "KXNBAPTS-26DEC13BOSBKN-BKNJRANDLE30-25"
+        },
+        {
+          "line": 30,
+          "cents": 12,
+          "ticker": "KXNBAPTS-26DEC13BOSBKN-BKNJRANDLE30-30"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
       "player": "Sam Darnold",
       "league": "NFL",
       "stat": "passing completions",
@@ -627,6 +753,43 @@
     },
     {
       "kind": "player",
+      "player": "Ajay Mitchell",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "Toronto Raptors @ Oklahoma City Thunder",
+      "team": "Oklahoma City Thunder",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-26DEC13TOROKC-OKCAMITCHELL25-10",
+      "kalshi_yes_ask_cents": 90,
+      "ladder": [
+        {
+          "line": 10,
+          "cents": 90,
+          "ticker": "KXNBAPTS-26DEC13TOROKC-OKCAMITCHELL25-10"
+        },
+        {
+          "line": 15,
+          "cents": 69,
+          "ticker": "KXNBAPTS-26DEC13TOROKC-OKCAMITCHELL25-15"
+        },
+        {
+          "line": 20,
+          "cents": 39,
+          "ticker": "KXNBAPTS-26DEC13TOROKC-OKCAMITCHELL25-20"
+        },
+        {
+          "line": 25,
+          "cents": 16,
+          "ticker": "KXNBAPTS-26DEC13TOROKC-OKCAMITCHELL25-25"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
       "player": "Shedeur Sanders",
       "league": "NFL",
       "stat": "passing completions",
@@ -636,11 +799,11 @@
       "team": "Cleveland Browns",
       "team_verified": true,
       "ticker": "KXNFLPASSCOMP-26DEC13ATLCLE-CLESSANDERS2-14",
-      "kalshi_yes_ask_cents": 83,
+      "kalshi_yes_ask_cents": 82,
       "ladder": [
         {
           "line": 14,
-          "cents": 83,
+          "cents": 82,
           "ticker": "KXNFLPASSCOMP-26DEC13ATLCLE-CLESSANDERS2-14"
         },
         {
@@ -675,6 +838,43 @@
     },
     {
       "kind": "player",
+      "player": "Paul George",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "Boston Celtics @ Brooklyn Nets",
+      "team": "Boston Celtics",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-26DEC13BOSBKN-BOSPGEORGE13-10",
+      "kalshi_yes_ask_cents": 89,
+      "ladder": [
+        {
+          "line": 10,
+          "cents": 89,
+          "ticker": "KXNBAPTS-26DEC13BOSBKN-BOSPGEORGE13-10"
+        },
+        {
+          "line": 15,
+          "cents": 70,
+          "ticker": "KXNBAPTS-26DEC13BOSBKN-BOSPGEORGE13-15"
+        },
+        {
+          "line": 20,
+          "cents": 43,
+          "ticker": "KXNBAPTS-26DEC13BOSBKN-BOSPGEORGE13-20"
+        },
+        {
+          "line": 25,
+          "cents": 19,
+          "ticker": "KXNBAPTS-26DEC13BOSBKN-BOSPGEORGE13-25"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
       "player": "Caleb Williams",
       "league": "NFL",
       "stat": "passing completions",
@@ -693,7 +893,7 @@
         },
         {
           "line": 20,
-          "cents": 49,
+          "cents": 48,
           "ticker": "KXNFLPASSCOMP-26DEC13CHIMIA-CHICWILLIAMS18-20"
         },
         {
@@ -723,6 +923,43 @@
     },
     {
       "kind": "player",
+      "player": "Isaiah Joe",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "Detroit Pistons @ Indiana Pacers",
+      "team": "Detroit Pistons",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-26DEC13DETIND-DETIJOESF-10",
+      "kalshi_yes_ask_cents": 88,
+      "ladder": [
+        {
+          "line": 10,
+          "cents": 88,
+          "ticker": "KXNBAPTS-26DEC13DETIND-DETIJOESF-10"
+        },
+        {
+          "line": 15,
+          "cents": 66,
+          "ticker": "KXNBAPTS-26DEC13DETIND-DETIJOESF-15"
+        },
+        {
+          "line": 20,
+          "cents": 39,
+          "ticker": "KXNBAPTS-26DEC13DETIND-DETIJOESF-20"
+        },
+        {
+          "line": 25,
+          "cents": 17,
+          "ticker": "KXNBAPTS-26DEC13DETIND-DETIJOESF-25"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
       "player": "Geno Smith",
       "league": "NFL",
       "stat": "passing completions",
@@ -732,11 +969,11 @@
       "team": "New York Jets",
       "team_verified": true,
       "ticker": "KXNFLPASSCOMP-26DEC13DENNYJ-NYJGSMITH7-15",
-      "kalshi_yes_ask_cents": 83,
+      "kalshi_yes_ask_cents": 80,
       "ladder": [
         {
           "line": 15,
-          "cents": 83,
+          "cents": 80,
           "ticker": "KXNFLPASSCOMP-26DEC13DENNYJ-NYJGSMITH7-15"
         },
         {
@@ -764,8 +1001,45 @@
       "team": null,
       "team_verified": false,
       "ticker": "KXEPLTOTAL-26DEC13COVAVL-3",
-      "kalshi_yes_ask_cents": 61,
+      "kalshi_yes_ask_cents": 60,
       "ladder": [],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Amen Thompson",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "Houston Rockets @ Chicago Bulls",
+      "team": "Houston Rockets",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-26DEC13HOUCHI-HOUATHOMPSON1-10",
+      "kalshi_yes_ask_cents": 87,
+      "ladder": [
+        {
+          "line": 10,
+          "cents": 87,
+          "ticker": "KXNBAPTS-26DEC13HOUCHI-HOUATHOMPSON1-10"
+        },
+        {
+          "line": 15,
+          "cents": 61,
+          "ticker": "KXNBAPTS-26DEC13HOUCHI-HOUATHOMPSON1-15"
+        },
+        {
+          "line": 20,
+          "cents": 30,
+          "ticker": "KXNBAPTS-26DEC13HOUCHI-HOUATHOMPSON1-20"
+        },
+        {
+          "line": 25,
+          "cents": 11,
+          "ticker": "KXNBAPTS-26DEC13HOUCHI-HOUATHOMPSON1-25"
+        }
+      ],
       "price_source": "yes_ask",
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     },
@@ -794,206 +1068,14 @@
         },
         {
           "line": 25,
-          "cents": 12,
+          "cents": 11,
           "ticker": "KXNFLPASSCOMP-26DEC13INDPHI-PHIJMILTON10-25"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "game_total",
-      "player": "Match total",
-      "league": "Serie A",
-      "stat": "match total goals",
-      "line": 2.5,
-      "line_label": "Over 2.5 goals",
-      "game": "Fiorentina @ Parma",
-      "team": null,
-      "team_verified": false,
-      "ticker": "KXSERIEATOTAL-26DEC13PARFIO-3",
-      "kalshi_yes_ask_cents": 55,
-      "ladder": [],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Anthony Richardson Sr.",
-      "league": "NFL",
-      "stat": "passing completions",
-      "line": 15,
-      "line_label": "15+ passing completions",
-      "game": "Indianapolis Colts @ Philadelphia Eagles",
-      "team": "Indianapolis Colts",
-      "team_verified": true,
-      "ticker": "KXNFLPASSCOMP-26DEC13INDPHI-INDARICHARDSON5-15",
-      "kalshi_yes_ask_cents": 57,
-      "ladder": [
-        {
-          "line": 10,
-          "cents": 92,
-          "ticker": "KXNFLPASSCOMP-26DEC13INDPHI-INDARICHARDSON5-10"
-        },
-        {
-          "line": 15,
-          "cents": 57,
-          "ticker": "KXNFLPASSCOMP-26DEC13INDPHI-INDARICHARDSON5-15"
-        },
-        {
-          "line": 20,
-          "cents": 21,
-          "ticker": "KXNFLPASSCOMP-26DEC13INDPHI-INDARICHARDSON5-20"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "game_total",
-      "player": "Match total",
-      "league": "Premier League",
-      "stat": "match total goals",
-      "line": 2.5,
-      "line_label": "Over 2.5 goals",
-      "game": "AFC Bournemouth @ Arsenal",
-      "team": null,
-      "team_verified": false,
-      "ticker": "KXEPLTOTAL-26DEC13ARSBOU-3",
-      "kalshi_yes_ask_cents": 54,
-      "ladder": [],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Bo Nix",
-      "league": "NFL",
-      "stat": "passing completions",
-      "line": 16,
-      "line_label": "16+ passing completions",
-      "game": "Denver Broncos @ New York Jets",
-      "team": "Denver Broncos",
-      "team_verified": true,
-      "ticker": "KXNFLPASSCOMP-26DEC13DENNYJ-DENBNIX10-16",
-      "kalshi_yes_ask_cents": 85,
-      "ladder": [
-        {
-          "line": 16,
-          "cents": 85,
-          "ticker": "KXNFLPASSCOMP-26DEC13DENNYJ-DENBNIX10-16"
-        },
-        {
-          "line": 21,
-          "cents": 50,
-          "ticker": "KXNFLPASSCOMP-26DEC13DENNYJ-DENBNIX10-21"
-        },
-        {
-          "line": 26,
-          "cents": 18,
-          "ticker": "KXNFLPASSCOMP-26DEC13DENNYJ-DENBNIX10-26"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Andy Dalton",
-      "league": "NFL",
-      "stat": "passing completions",
-      "line": 16,
-      "line_label": "16+ passing completions",
-      "game": "Atlanta Falcons @ Cleveland Browns",
-      "team": "Atlanta Falcons",
-      "team_verified": true,
-      "ticker": "KXNFLPASSCOMP-26DEC13ATLCLE-ATLADALTON14-16",
-      "kalshi_yes_ask_cents": 54,
-      "ladder": [
-        {
-          "line": 11,
-          "cents": 92,
-          "ticker": "KXNFLPASSCOMP-26DEC13ATLCLE-ATLADALTON14-11"
-        },
-        {
-          "line": 16,
-          "cents": 54,
-          "ticker": "KXNFLPASSCOMP-26DEC13ATLCLE-ATLADALTON14-16"
-        },
-        {
-          "line": 21,
-          "cents": 21,
-          "ticker": "KXNFLPASSCOMP-26DEC13ATLCLE-ATLADALTON14-21"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Cam Ward",
-      "league": "NFL",
-      "stat": "passing completions",
-      "line": 18,
-      "line_label": "18+ passing completions",
-      "game": "Tennessee Titans @ Detroit Lions",
-      "team": "Tennessee Titans",
-      "team_verified": true,
-      "ticker": "KXNFLPASSCOMP-26DEC13TENDET-TENCWARD1-18",
-      "kalshi_yes_ask_cents": 85,
-      "ladder": [
-        {
-          "line": 18,
-          "cents": 85,
-          "ticker": "KXNFLPASSCOMP-26DEC13TENDET-TENCWARD1-18"
-        },
-        {
-          "line": 23,
-          "cents": 53,
-          "ticker": "KXNFLPASSCOMP-26DEC13TENDET-TENCWARD1-23"
-        },
-        {
-          "line": 28,
-          "cents": 22,
-          "ticker": "KXNFLPASSCOMP-26DEC13TENDET-TENCWARD1-28"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Jared Goff",
-      "league": "NFL",
-      "stat": "passing completions",
-      "line": 19,
-      "line_label": "19+ passing completions",
-      "game": "Tennessee Titans @ Detroit Lions",
-      "team": "Detroit Lions",
-      "team_verified": true,
-      "ticker": "KXNFLPASSCOMP-26DEC13TENDET-DETJGOFF16-19",
-      "kalshi_yes_ask_cents": 86,
-      "ladder": [
-        {
-          "line": 19,
-          "cents": 86,
-          "ticker": "KXNFLPASSCOMP-26DEC13TENDET-DETJGOFF16-19"
-        },
-        {
-          "line": 24,
-          "cents": 50,
-          "ticker": "KXNFLPASSCOMP-26DEC13TENDET-DETJGOFF16-24"
-        },
-        {
-          "line": 29,
-          "cents": 17,
-          "ticker": "KXNFLPASSCOMP-26DEC13TENDET-DETJGOFF16-29"
         }
       ],
       "price_source": "yes_ask",
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     }
   ],
-  "top_legs_note": "Top 20 priced legs for today's games, including 8 soccer. Ranked lowest line first within each sport, then highest Kalshi yes-ask; sports interleaved round-robin (NBA, NHL, NFL, Soccer; soccer capped at 8 unless only soccer is priced). NBA points 10-20 only, NHL 1+ point only, NFL passing completions 12-24 only, soccer anytime goalscorer 1+ goals, then match total Over 2.5 goals, then match winner; no assists/rebounds. No soccer team-total series exists on Kalshi, so team totals are not offered. Prices are Kalshi yes-ask in cents.",
+  "top_legs_note": "Top 20 priced legs for today's games, including 6 soccer. Ranked lowest line first within each sport, then highest Kalshi yes-ask; sports interleaved round-robin (NBA, NHL, NFL, Soccer; soccer capped at 8 unless only soccer is priced). NBA points 10-20 only, NHL 1+ point only, NFL passing completions 12-24 only, soccer anytime goalscorer 1+ goals, then match total Over 2.5 goals, then match winner; no assists/rebounds. No soccer team-total series exists on Kalshi, so team totals are not offered. Prices are Kalshi yes-ask in cents.",
   "note": "Public scan feed for Parlay Research Lab. Games come from ESPN scoreboards. Kalshi prices are only included when the public endpoint actually returns them; otherwise live_available is false and no price is shown. Each leg's game is checked against the player's team on ESPN rosters (team_verified=true); a leg whose verified team is not playing today is dropped, never published under the wrong game."
 }
