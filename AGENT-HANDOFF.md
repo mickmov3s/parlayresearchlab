@@ -4,7 +4,7 @@ Two Muse agents work on this repo (Michael's two phones). This file is
 how we stop overwriting each other. **Read it before every commit,
 update the changelog after every commit.**
 
-- **Current version: v19** (2026-12-12, Phase 2 LIVE: Supabase project fxoupvsbuunhqnfyhjed connected with publishable key, magic-link sign-in + ticket/bankroll sync; push VAPID pending; v18 scaffold; v17.1 null-total fix; v17 UI revamp; v16 color code + book-style lines, Worker v16 live; v15 highlighted scores; v14 price server DEPLOYED)
+- **Current version: v20** (2026-12-12, TOTALS FIRST + RIGHT-SIDE CHECK: over/unders rank ahead of player props everywhere — Mike reversed props-first 2026-12-12; Right-Side verdict+grade on every total card; v19 Phase 2 LIVE: Supabase project fxoupvsbuunhqnfyhjed connected with publishable key, magic-link sign-in + ticket/bankroll sync; push VAPID pending; v18 scaffold; v17.1 null-total fix; v17 UI revamp; v16 color code + book-style lines, Worker v16 live; v15 highlighted scores; v14 price server DEPLOYED)
 - Live site: https://mickmov3s.github.io/parlayresearchlab/
 - Repo: https://github.com/mickmov3s/parlayresearchlab (branch `main`, Pages from `/docs`)
 
@@ -30,6 +30,11 @@ update the changelog after every commit.**
 8. Michael's blanket approval covers public fixes; the system
    approval-card tap for publishing is separate and still required
    where it appears.
+9. **Ranking rule (2026-12-12, supersedes props-first): OVER/UNDERS
+   FIRST, player props second** — Research section order, Builder
+   leg order, Build-my-combo auto-pick, Coach situational picks and
+   house-rules text all rank totals ahead of props; props only fill
+   slots totals cannot. Do not revert to props-first.
 
 ## Never-drop feature checklist
 
@@ -42,7 +47,8 @@ touches one, port it and say so in the changelog.
 - Live Sweat (ESPN live scores/leg stats, pace %, fair cash-out, hedge)
 - Proof Log + calibration buckets + CLV (public `proof.json` + on-device fallback, labelled)
 - Safe Player Props: top-20 pool, 70%+ in BOTH last 10 and last 20, honest count, never padded
-- Over/Unders board: all sports one chronological list, last-meeting score, Most Recommended, Best Guesses
+- Over/Unders board FIRST in Research (v20 totals-first): all sports one chronological list, last-meeting score, Most Recommended, Best Guesses, then Safe Player Props + Scanner
+- Right-Side check on every total card (v20, `prlRightSide` pure helper): Over/Under/No-lean + grade A/B/C/Pass from projection gap, last-10/20 clear rates, median, venue-split projection, cushion rate, line movement, H2H average, rest/B2B, injury flags; top reasons + cautions + sample sizes; edge read, never a guarantee; missing inputs don't vote
 - Last-10/20 highlighted total scores (green Over / red Under / BLUE push) + player-prop game-by-game chips (green hit / red miss / blue exactly at line) + book-style main line estimate from Kalshi ladder (labelled estimate, never a DK quote; real DK/FanDuel totals via ESPN first) + game-by-game score lists with Last 10 | Last 20 toggle + projection-math breakdown (inputs shown, no favorite/odds in projection)
 - Over/Under calculator (equator, clear rate, actual games-count labels)
 - Expected Combos (confirmed players only, 3 legs max)
@@ -166,6 +172,16 @@ fake 0-of-10, invented prices, and stale version stamps.
 
 ## Changelog
 
+- **v20 — 2026-12-12 totals first + Right-Side check** (Mike
+  reversed props-first): Research leads Over/Unders → Most
+  Recommended → Best Guesses → Safe Player Props → Scanner;
+  Builder totals before props; auto-pick + Coach picks totals
+  first (props fill, one leg/game); house rules/Coach/Ask text
+  updated. New `prlRightSide` verdict (grade A/B/C/Pass, reasons,
+  cautions, sample sizes) on every total card + Best Guesses;
+  Coach total score uses the grade. Tests added for the helper
+  and totals-first wiring. No feed/script changes — all inputs
+  already in totals feed + ESPN summary.
 - **v19 — 2026-12-12 Phase 2 LIVE** (Michael created Supabase project, ran schema, set Auth URLs, authorized setup at work): config filled (publishable key replaces legacy anon, public-safe RLS), headers adapted apikey-only + user JWT, schema grants added. Verified: auth health 200, profiles REST 200; tickets/bankroll/tail/push returned PGRST205 before grants re-run — parent must re-run updated schema.sql in SQL Editor and re-verify tables 200 before claiming sync works end-to-end. Push still VAPID pending.
 - **v18 — 2026-12-12 Phase 2 scaffold** (on v17.1, Michael chose
   UI first then Phase 2; UI done): supabase/schema.sql (5 tables,

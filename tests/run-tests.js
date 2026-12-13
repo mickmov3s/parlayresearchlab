@@ -93,7 +93,7 @@ check("proof stats record and P&L", st.won === 1 && st.lost === 1 && eq(st.pnl, 
 check("proof CLV average per $5", st.clvN === 2 && eq(st.clvAvg, 0.125));
 
 // 9. stamp / cache / CLV-on-every-ticket wiring
-check("v19 stamp present + v18/v17.1/v17 notes kept", html.includes("Site build 2026-12-12 v19") && html.includes("v18 — PHASE 2 SCAFFOLD") && html.includes("v17.1 — NULL-TOTAL FIX") && html.includes("v17 — UI REVAMP"));
+check("v20 stamp present + v19/v18/v17.1/v17 notes kept", html.includes("Site build 2026-12-12 v20") && html.includes("v19 — PHASE 2 LIVE") && html.includes("Site build 2026-12-12 v19") && html.includes("v18 — PHASE 2 SCAFFOLD") && html.includes("v17.1 — NULL-TOTAL FIX") && html.includes("v17 — UI REVAMP"));
 check("v16 build notes kept", html.includes("v16 — COLOR CODE + BOOK-STYLE LINES"));
 check("v15 build notes kept", html.includes("v15 — LAST 10/20 SCORES HIGHLIGHTED"));
 check("v14 build notes kept", html.includes("v14 — PRICE SERVER LIVE"));
@@ -101,7 +101,7 @@ check("v13 build notes kept", html.includes("v13 — FINISH AUDIT"));
 check("v12/v11 build notes kept", html.includes("v12 — UI REDO") && html.includes("v11 — SPEED"));
 check("closing-price-not-loaded text present", html.includes("closing price not loaded"));
 const sw = fs.readFileSync(path.join(__dirname, "..", "docs", "sw.js"), "utf8");
-check("service worker cache is prl-v19", sw.includes('"prl-v19"') && html.includes("sw.js?v=19"));
+check("service worker cache is prl-v20", sw.includes('"prl-v20"') && html.includes("sw.js?v=20"));
 check("offline shell precaches index", sw.includes('"index.html"'));
 
 // 10. v10 parity pure logic: dashboard stats, recap, calendar
@@ -190,7 +190,7 @@ check("scan runs mornings (14 UTC) with concurrency+rebase",
   scanYml.includes("*/15 14-23,0-5") && scanYml.includes("concurrency:") && scanYml.includes("git pull --rebase"));
 const handoff = fs.readFileSync(path.join(__dirname, "..", "AGENT-HANDOFF.md"), "utf8");
 check("AGENT-HANDOFF never-drop checklist present",
-  handoff.includes("Lab Coach") && handoff.includes("Live Sweat") && handoff.includes("Current version: v19"));
+  handoff.includes("Lab Coach") && handoff.includes("Live Sweat") && handoff.includes("Current version: v20"));
 
 
 // 13b. v15 highlighted last-10/20 totals + math projection
@@ -311,11 +311,11 @@ const rctx = { console, Math, JSON, Date, Intl, Number, String, Array, Object, S
   esc: v=>String(v==null?"":v), TZ:"America/Denver", state:{},
   countdownBadge:()=>"", fmtTime:()=>"10:00 AM",
   lastMeetingLine:()=>"", lastMeetingText:()=>null,
-  h2hBlock:()=>"", travelBlock:()=>"", altitudeBlock:()=>"", sourcesBlock:()=>"", disappointsBlock:()=>"" };
+  scoreVal:v=>(v&&typeof v==="object"?(v.value??v.displayValue??null):v), h2hBlock:()=>"", travelBlock:()=>"", altitudeBlock:()=>"", sourcesBlock:()=>"", disappointsBlock:()=>"" };
 vm.createContext(rctx);
 vm.runInContext(m[0], rctx); // PRL-CORE helpers
 vm.runInContext(["isRealNum","displayGap","last10Valid","last10Block","paceText","totChip","totChipsRow",
-  "mathBreakdownBlock","gameKey","registerGame","scoreHistBlock","dkRow","ouCard"].map(extractFn).join("\n"), rctx);
+  "mathBreakdownBlock","gameKey","registerGame","scoreHistBlock","dkRow","h2hMeetings","rightSideFor","rightSideBlock","ouCard"].map(extractFn).join("\n"), rctx);
 const _team=(ppg,opp)=>({ppg,opp,last10_avg:ppg+opp,games:10,
   last10_totals:[140,150,160,145,155,148,152,149,151,147],
   last20_totals:[140,150,160,145,155,148,152,149,151,147,143,146,154,150,148,152,149,151,147,145]});
@@ -517,6 +517,41 @@ check("push handler + subscribe disabled without VAPID",
   && html.includes('const VAPID_PUBLIC_KEY = "";') && html.includes("Push alerts — not set up yet"));
 check("magic link + offline queue wiring",
   html.includes("/auth/v1/otp") && html.includes("prl_sync_queue") && html.includes("merge-duplicates"));
+
+
+// v20 totals-first + Right-Side check
+check("v20 totals render before Safe Props in Research",
+  html.indexOf('id="ouList"') > -1 && html.indexOf('id="ouList"') < html.indexOf('id="safeLegs"'));
+check("v20 house rules say over/unders before props",
+  html.includes("<li>Over/unders before props</li>") && !html.includes("<li>Props before over/unders</li>"));
+check("v20 Coach picks rank totals ahead of props",
+  html.includes('a.type==="total"? -1 : 1') && html.includes("Over/unders rank ahead of player props"));
+check("v20 Builder lists game totals before player props",
+  html.indexOf("Game totals first") < html.indexOf("Player props — fill after totals"));
+const rsOver = ctx.prlRightSide({ total: 220, projection: 228,
+  totals10: [232,228,240,225,231,218,236,229,227,233,224,230,226,235,221,229,228,232,227,234],
+  totals20: [], venueProjection: 226, lineMove: 1.5, h2hAvg: 231, h2hN: 4,
+  b2bTeams: 0, injuriesOut: 0, injuriesLoaded: true });
+check("right-side strong Over grades A/B with reasons",
+  rsOver.lean === "Over" && (rsOver.grade === "A" || rsOver.grade === "B") && rsOver.reasons.length >= 2);
+const rsPass = ctx.prlRightSide({ total: 220, projection: 220.8,
+  totals10: [221,219,222,218,220,223,217,221,219,222], totals20: [],
+  injuriesLoaded: true });
+check("right-side split signals = No lean Pass", rsPass.lean === "No lean" && rsPass.grade === "Pass");
+const rsNoLine = ctx.prlRightSide({ total: null, projection: 228, totals10: [230,232] });
+check("right-side no posted total = No lean, research only",
+  rsNoLine.lean === "No lean" && /No posted total/.test(rsNoLine.reasons[0]));
+const rsThin = ctx.prlRightSide({ total: 220, projection: 227,
+  totals10: [231,229,233,228,230,232], totals20: [], injuriesLoaded: false });
+check("right-side small sample + missing injuries flagged",
+  rsThin.cautions.some(c => /Small sample/.test(c)) && rsThin.cautions.some(c => /Injury report not loaded/.test(c)));
+const rsUnder = ctx.prlRightSide({ total: 230, projection: 222,
+  totals10: [218,220,215,224,219,221,217,223,216,220,222,218,219,224,217,221,220,218,219,222],
+  totals20: [], lineMove: -1.5, b2bTeams: 2, injuriesOut: 2, injuriesLoaded: true });
+check("right-side Under lean with injury caution",
+  rsUnder.lean === "Under" && rsUnder.cautions.some(c => /Out\/Doubtful/.test(c)));
+check("right-side block wired into total cards",
+  html.includes("rightSideBlock(g)") && html.includes("Right-Side check — which side"));
 
   console.log("\\n" + pass + " passed, " + fail + " failed");
   process.exit(fail ? 1 : 0);

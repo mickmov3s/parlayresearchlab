@@ -305,8 +305,8 @@ body.has-slip main{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
     <button type="button" class="chip small" id="accountHeaderBtn">Account</button>
     <span class="livepill"><i></i>LIVE</span>
   </div>
-  <details class="buildline"><summary>Site build 2026-12-12 v19 — PHASE 2 LIVE: Supabase accounts + ticket/bankroll sync on (magic-link sign-in; push still needs VAPID). Tap for full build notes.</summary>
-  <p>Site build 2026-12-12 v19 — PHASE 2 LIVE: Supabase project connected (publishable key, public-safe with Row Level Security), email magic-link sign-in in Settings → Account, tickets/bankroll/settings sync across devices (merge by id, last-write-wins, offline queue). Push alerts still need a VAPID key pair on a server — labelled not set up yet, nothing faked. Plus Site build 2026-12-12 v18 — PHASE 2 SCAFFOLD (accounts/sync/push, ready to plug in): Supabase schema + setup guide in supabase/ (profiles, tickets, bankroll settings, tail picks, push subscriptions, Row Level Security owner-only, public read only for public tail picks); site has email magic-link sign-in, ticket/bankroll/settings sync (merge by id, last-write-wins, offline queue) and Web Push subscribe wired but DISABLED until Michael creates the free Supabase project and the public Project URL + anon key are filled in — until then Settings → Account says “Accounts not set up yet” and everything works on-device exactly as before. The anon key is public-safe with RLS; the service_role master key must never go in this site or repo. Plus Site build 2026-12-12 v17.1 — NULL-TOTAL FIX: games with no posted total (e.g. UCF @ Indiana) now say “No posted total — research only” everywhere — totals history and math projection still show, but no Over/Under counts, gap, lean, or add buttons against a missing line (disabled with the reason), and null/undefined/NaN can never render as a line. Plus Site build 2026-12-12 v17 — UI REVAMP: sticky combo slip bar at the bottom whenever legs are added (legs, stake, payout/profit in plain dollars, tap to expand for remove/clear/copy-to-Kalshi/copy-for-DraftKings-main-lines/save ticket; hidden with 0 legs and in the full Builder view); search box sticky under the top bar filtering Safe Props / Over-Unders / Most Recommended / Best Guesses / Scanner cards by player, team or game with a result count and honest no-results, sport filter chips sticky too; cleaner denser cards with 40px+ tap targets, research collapsed; “starts in 42m” countdowns ticking every minute (Mountain Time), LIVE badge in progress, started games greyed and pruned from the Builder as before; skeleton placeholders while feeds load, Refresh button shows Refreshing, Kalshi prices flash green when cheaper / red when pricier after a refresh; Install app button in the header when the browser offers it, iPhone Add-to-Home-Screen instructions otherwise, PNG app icons. Plus Site build 2026-12-12 v16 — COLOR CODE + BOOK-STYLE LINES: totals and player-prop game-by-game chips are green (Over/hit), red (Under/missed), blue (exactly on the line/push, still a hit on X+ props), with legends on cards. Player props now carry the full Kalshi ladder (scan feed + price server): each card shows safe alt vs estimated book-style main line (ladder 50% crossing, nearest .5, labelled estimate — not a DraftKings quote; DK/FanDuel props are not in the ESPN feed) vs high alt, Kalshi cents with American-odds equivalents, Builder/Safe/Expected badges, and Copy for DraftKings uses main-line wording. Real book totals (DraftKings/FanDuel via ESPN) shown first with Kalshi difference flagged. Plus Site build 2026-12-12 v15 — LAST 10/20 SCORES HIGHLIGHTED + MATH PROJECTION: Over/Under cards (all sports incl. soccer, College, Most Recommended, Best Guesses) highlight each team's last-10 and last-20 game totals green when Over today's posted total, red when Under, blue push; tap “Last 10 / Last 20 scores” for game-by-game date, opponent (full name), final score and total chip per team with Last 10 | Last 20 toggle, avg/median/% Over summaries — lazy-loaded from ESPN team schedules on open, cached by Denver day, “History not loaded” plainly on failure, never invented. “Projection math — math, not favorites” shows every input: scoring/allowed averages, expected score = (own scored + opponent allowed) ÷ 2 per team, projection = sum, gap vs posted total, lean rule, home/away splits and last-meeting total as context; no favorite or odds enters the projection, price stays separate, missing inputs = projection not loaded. Plus Site build 2026-12-12 v14 — PRICE SERVER LIVE (Phase 1): free Cloudflare Worker at parlaylab-api.mickmov3s.workers.dev (live Kalshi scan/prices + allowlisted ESPN cache, no keys, CORS locked to this site). The site tries the Worker first (4s timeout, shape+timestamp validated, age shown, stale copies labelled) and falls back to scan.json on any failure — never fake live. ESPN fetches stay direct in v14 (Live Sweat freshness + v13 retry logic); the Worker ESPN endpoint is ready for a later switch. AGENT-HANDOFF.md updated. Plus Site build 2026-12-12 v13 — FINISH AUDIT on top of v12: Safe Props no longer empty from a load race (scan landing before today's games cached "No game found" forever — history now retries when games land, both teams must match, soccer game totals are classified as game totals everywhere, never player props); scan/totals feeds run from 7am Mountain so mornings are not last night's prices, workflows queue instead of racing pushes; proof log dedupes same game+market+side at adjacent lines, records only the next 36 hours, scan legs need a loaded model, CLV only after start from the same book; projection gap recomputed against the displayed total everywhere; calculator labels actual games count; Simple Mode really hides advanced detail; NaN guards on feed age/money/P&amp;L; missing combined count never defaults to 20; 3-leg cap is 3 total including restore; daily loss limit on Denver day. AGENT-HANDOFF.md added so both agents check the live stamp and never drop features. Plus Site build 2026-12-12 v12 — UI REDO (Pikkit-style dark cards, side-menu drawer replacing the bottom nav, big tap targets, skeleton loading, house rules shown in Builder, every player shown as Name (Team)) plus RESTORED Lab Coach tab (combo grading, situational picks, Edge Library, Ask-the-Coach with your own free Groq key or copy-prompt — both dropped after v6, back now). Plus Site build 2026-12-11 v11 — SPEED: feeds and ESPN scoreboards load in parallel and each section renders as soon as its own data lands (Safe Props no longer wait on the big totals file or on 11 scoreboards loading one after another); on repeat visits the last loaded feed copy paints instantly with its real generated-at timestamp shown above while a fresh copy loads in the background and replaces it — cached prices are never shown as current, check the timestamp; Tail and proof load when needed instead of blocking first paint. Plus v10 PARITY PACK, GitHub site made to feel like the private lab: dashboard home with morning recap, P&amp;L/ROI tiles, profit calendar and open tickets; Live Sweat in Tickets (live ESPN scores + each open leg's running stat, refreshing about every 30 seconds, pace win chance, fair cash-out and hedge math on this device — “live stat not loaded” when a stat cannot load, never faked); slip import by pasting text with a confirm step before saving; Copy-to-Kalshi on combos; install-as-app prompt; and a public proof log read from proof.json when the GitHub Action has committed one, falling back to the on-device log labelled as such. Scan/totals feeds now refresh every 15 minutes in US game hours. Plus v9 PROOF-FIRST: every Safe Prop / Most Recommended / Expected Combo leg shown as recommended is recorded once in the Proof Log (Tickets tab) at pick time with its verified price and model %, graded only from real final scores/boxscores (otherwise “result not loaded”, never guessed), with record, ROI at $5 flat, CLV per $5, by-sport breakdown, and calibration buckets (model % vs actual hit %, warning under 30 graded picks). The proof log lives on this device only — a static site cannot grade picks server-side for other visitors. CLV now shows on every ticket (“closing price not loaded” when missing). Quarter Kelly is capped at 2% of bankroll everywhere, including flat-stake fallbacks. Plus v8 — LAST-MEETING SCORE on every Over/Under card: one visible line with the date, final score with full team names, total, and whether it went Over/Under today's posted total, plus the last 3 meetings and their Over/Under count vs today's total in the collapsed “More research” arrow (score objects unwrapped, 0-0 placeholders dropped, teams keyed by sport so scores are never swapped between opponents; if the last meeting did not load it says “Last meeting not loaded”, never a fake score). Plus v7 SAVE-PROGRESS: tab, date, filters, Simple Mode / dollars-units, stake, Combo Builder legs, confirmed players, Over/Under calculator, open explainers and scroll position are saved on this device and restored where you left off (stale legs from a past day / started games are removed and said plainly; Clear saved progress is in Settings). FanDuel prices are shown next to Kalshi/DraftKings only where ESPN actually lists a FanDuel price — otherwise “price not loaded — research only”, never invented. CLV in the Ticket Log now shows dollars per $5 leg. Plus v6: Over/Under calculator + clear rate + good-time verdict, collapsible explainers (tap ▸ to expand), ODDS AUDIT: player props show Kalshi cents only, never DraftKings odds; no verified price = research only, injury lists roster-verified (sport|id keying), any-book combo builder, top-20 Safe Props. If this line is missing, your browser is showing an old cached copy: in Brave, use the menu → Reload, or clear this site's data.</p></details>
+  <details class="buildline"><summary>Site build 2026-12-12 v20 — TOTALS FIRST + RIGHT-SIDE CHECK: over/unders rank ahead of player props everywhere (Mike reversed props-first), every total card grades its side. Tap for full build notes.</summary>
+  <p>Site build 2026-12-12 v20 — TOTALS FIRST + RIGHT-SIDE CHECK (Mike, 2026-12-12, reversing his earlier props-first rule): Research now leads with Over/Unders, Most Recommended and Best Guesses, then Safe Player Props and the Scanner; the Builder lists game totals before player props; Build-my-combo auto-pick and Coach situational picks rank totals ahead of props (props fill slots totals cannot, one leg per game, no same-game stacks); house-rules banner, Coach grading text and Ask-the-Coach prompt updated to match. New Right-Side check on every Over/Under card: projection gap vs the line, last-10/20 Over/Under clear rates at this line, median recent total, home/away-split projection, cushion rate (cleared the side by 3+), line movement since open, head-to-head average, back-to-back/rest flags and ESPN injury flags combined into an Over / Under / No-lean verdict with confidence grade A/B/C/Pass, top reasons, cautions and sample sizes — an edge read, never a guarantee, small samples flagged, missing inputs never invented. Coach total picks also score the Right-Side grade. Plus Site build 2026-12-12 v19 — PHASE 2 LIVE: Supabase project connected (publishable key, public-safe with Row Level Security), email magic-link sign-in in Settings → Account, tickets/bankroll/settings sync across devices (merge by id, last-write-wins, offline queue). Push alerts still need a VAPID key pair on a server — labelled not set up yet, nothing faked. Plus Site build 2026-12-12 v18 — PHASE 2 SCAFFOLD (accounts/sync/push, ready to plug in): Supabase schema + setup guide in supabase/ (profiles, tickets, bankroll settings, tail picks, push subscriptions, Row Level Security owner-only, public read only for public tail picks); site has email magic-link sign-in, ticket/bankroll/settings sync (merge by id, last-write-wins, offline queue) and Web Push subscribe wired but DISABLED until Michael creates the free Supabase project and the public Project URL + anon key are filled in — until then Settings → Account says “Accounts not set up yet” and everything works on-device exactly as before. The anon key is public-safe with RLS; the service_role master key must never go in this site or repo. Plus Site build 2026-12-12 v17.1 — NULL-TOTAL FIX: games with no posted total (e.g. UCF @ Indiana) now say “No posted total — research only” everywhere — totals history and math projection still show, but no Over/Under counts, gap, lean, or add buttons against a missing line (disabled with the reason), and null/undefined/NaN can never render as a line. Plus Site build 2026-12-12 v17 — UI REVAMP: sticky combo slip bar at the bottom whenever legs are added (legs, stake, payout/profit in plain dollars, tap to expand for remove/clear/copy-to-Kalshi/copy-for-DraftKings-main-lines/save ticket; hidden with 0 legs and in the full Builder view); search box sticky under the top bar filtering Safe Props / Over-Unders / Most Recommended / Best Guesses / Scanner cards by player, team or game with a result count and honest no-results, sport filter chips sticky too; cleaner denser cards with 40px+ tap targets, research collapsed; “starts in 42m” countdowns ticking every minute (Mountain Time), LIVE badge in progress, started games greyed and pruned from the Builder as before; skeleton placeholders while feeds load, Refresh button shows Refreshing, Kalshi prices flash green when cheaper / red when pricier after a refresh; Install app button in the header when the browser offers it, iPhone Add-to-Home-Screen instructions otherwise, PNG app icons. Plus Site build 2026-12-12 v16 — COLOR CODE + BOOK-STYLE LINES: totals and player-prop game-by-game chips are green (Over/hit), red (Under/missed), blue (exactly on the line/push, still a hit on X+ props), with legends on cards. Player props now carry the full Kalshi ladder (scan feed + price server): each card shows safe alt vs estimated book-style main line (ladder 50% crossing, nearest .5, labelled estimate — not a DraftKings quote; DK/FanDuel props are not in the ESPN feed) vs high alt, Kalshi cents with American-odds equivalents, Builder/Safe/Expected badges, and Copy for DraftKings uses main-line wording. Real book totals (DraftKings/FanDuel via ESPN) shown first with Kalshi difference flagged. Plus Site build 2026-12-12 v15 — LAST 10/20 SCORES HIGHLIGHTED + MATH PROJECTION: Over/Under cards (all sports incl. soccer, College, Most Recommended, Best Guesses) highlight each team's last-10 and last-20 game totals green when Over today's posted total, red when Under, blue push; tap “Last 10 / Last 20 scores” for game-by-game date, opponent (full name), final score and total chip per team with Last 10 | Last 20 toggle, avg/median/% Over summaries — lazy-loaded from ESPN team schedules on open, cached by Denver day, “History not loaded” plainly on failure, never invented. “Projection math — math, not favorites” shows every input: scoring/allowed averages, expected score = (own scored + opponent allowed) ÷ 2 per team, projection = sum, gap vs posted total, lean rule, home/away splits and last-meeting total as context; no favorite or odds enters the projection, price stays separate, missing inputs = projection not loaded. Plus Site build 2026-12-12 v14 — PRICE SERVER LIVE (Phase 1): free Cloudflare Worker at parlaylab-api.mickmov3s.workers.dev (live Kalshi scan/prices + allowlisted ESPN cache, no keys, CORS locked to this site). The site tries the Worker first (4s timeout, shape+timestamp validated, age shown, stale copies labelled) and falls back to scan.json on any failure — never fake live. ESPN fetches stay direct in v14 (Live Sweat freshness + v13 retry logic); the Worker ESPN endpoint is ready for a later switch. AGENT-HANDOFF.md updated. Plus Site build 2026-12-12 v13 — FINISH AUDIT on top of v12: Safe Props no longer empty from a load race (scan landing before today's games cached "No game found" forever — history now retries when games land, both teams must match, soccer game totals are classified as game totals everywhere, never player props); scan/totals feeds run from 7am Mountain so mornings are not last night's prices, workflows queue instead of racing pushes; proof log dedupes same game+market+side at adjacent lines, records only the next 36 hours, scan legs need a loaded model, CLV only after start from the same book; projection gap recomputed against the displayed total everywhere; calculator labels actual games count; Simple Mode really hides advanced detail; NaN guards on feed age/money/P&amp;L; missing combined count never defaults to 20; 3-leg cap is 3 total including restore; daily loss limit on Denver day. AGENT-HANDOFF.md added so both agents check the live stamp and never drop features. Plus Site build 2026-12-12 v12 — UI REDO (Pikkit-style dark cards, side-menu drawer replacing the bottom nav, big tap targets, skeleton loading, house rules shown in Builder, every player shown as Name (Team)) plus RESTORED Lab Coach tab (combo grading, situational picks, Edge Library, Ask-the-Coach with your own free Groq key or copy-prompt — both dropped after v6, back now). Plus Site build 2026-12-11 v11 — SPEED: feeds and ESPN scoreboards load in parallel and each section renders as soon as its own data lands (Safe Props no longer wait on the big totals file or on 11 scoreboards loading one after another); on repeat visits the last loaded feed copy paints instantly with its real generated-at timestamp shown above while a fresh copy loads in the background and replaces it — cached prices are never shown as current, check the timestamp; Tail and proof load when needed instead of blocking first paint. Plus v10 PARITY PACK, GitHub site made to feel like the private lab: dashboard home with morning recap, P&amp;L/ROI tiles, profit calendar and open tickets; Live Sweat in Tickets (live ESPN scores + each open leg's running stat, refreshing about every 30 seconds, pace win chance, fair cash-out and hedge math on this device — “live stat not loaded” when a stat cannot load, never faked); slip import by pasting text with a confirm step before saving; Copy-to-Kalshi on combos; install-as-app prompt; and a public proof log read from proof.json when the GitHub Action has committed one, falling back to the on-device log labelled as such. Scan/totals feeds now refresh every 15 minutes in US game hours. Plus v9 PROOF-FIRST: every Safe Prop / Most Recommended / Expected Combo leg shown as recommended is recorded once in the Proof Log (Tickets tab) at pick time with its verified price and model %, graded only from real final scores/boxscores (otherwise “result not loaded”, never guessed), with record, ROI at $5 flat, CLV per $5, by-sport breakdown, and calibration buckets (model % vs actual hit %, warning under 30 graded picks). The proof log lives on this device only — a static site cannot grade picks server-side for other visitors. CLV now shows on every ticket (“closing price not loaded” when missing). Quarter Kelly is capped at 2% of bankroll everywhere, including flat-stake fallbacks. Plus v8 — LAST-MEETING SCORE on every Over/Under card: one visible line with the date, final score with full team names, total, and whether it went Over/Under today's posted total, plus the last 3 meetings and their Over/Under count vs today's total in the collapsed “More research” arrow (score objects unwrapped, 0-0 placeholders dropped, teams keyed by sport so scores are never swapped between opponents; if the last meeting did not load it says “Last meeting not loaded”, never a fake score). Plus v7 SAVE-PROGRESS: tab, date, filters, Simple Mode / dollars-units, stake, Combo Builder legs, confirmed players, Over/Under calculator, open explainers and scroll position are saved on this device and restored where you left off (stale legs from a past day / started games are removed and said plainly; Clear saved progress is in Settings). FanDuel prices are shown next to Kalshi/DraftKings only where ESPN actually lists a FanDuel price — otherwise “price not loaded — research only”, never invented. CLV in the Ticket Log now shows dollars per $5 leg. Plus v6: Over/Under calculator + clear rate + good-time verdict, collapsible explainers (tap ▸ to expand), ODDS AUDIT: player props show Kalshi cents only, never DraftKings odds; no verified price = research only, injury lists roster-verified (sport|id keying), any-book combo builder, top-20 Safe Props. If this line is missing, your browser is showing an old cached copy: in Brave, use the menu → Reload, or clear this site's data.</p></details>
   <div class="datebar" role="group" aria-label="Date">
     <button class="chip on" id="dToday" type="button">Today</button>
     <button class="chip" id="dTomorrow" type="button">Tomorrow</button>
@@ -323,8 +323,8 @@ body.has-slip main{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
 <main>
   <!-- ============ RESEARCH (main view; Scanner lives inside it) ============ -->
   <section class="view on" id="view-research">
-    <h2>RESEARCH <span class="tag">— the main view. Safe Player Props first, then Over/Unders.</span></h2>
-    <details class="explainer"><summary>▸ How this page works — Research first</summary><p class="muted">Start here. Flow: <b>Research</b> (Safe Player Props first, then Over/Unders, then Most Recommended, Best Guesses, and the full Scanner) → <b>Build</b> → <b>Expected</b> → <b>Tickets</b> → <b>Tail</b>. Every leg below comes from a real feed or a real ESPN total. Nothing is invented to fill a gap. Leans are ranked by research only — never by who the favorite is.</p></details>
+    <h2>RESEARCH <span class="tag">— the main view. Over/Unders first, then Safe Player Props.</span></h2>
+    <details class="explainer"><summary>▸ How this page works — Research first</summary><p class="muted">Start here. Flow: <b>Research</b> (Over/Unders first, then Most Recommended, Best Guesses, Safe Player Props, and the full Scanner) → <b>Build</b> → <b>Expected</b> → <b>Tickets</b> → <b>Tail</b>. Every leg below comes from a real feed or a real ESPN total. Nothing is invented to fill a gap. Leans are ranked by research only — never by who the favorite is.</p></details>
     <div class="feedbar" id="feedStatus">Loading feeds…</div>
     <div class="searchbar" id="searchBar">
       <div class="searchrow">
@@ -338,15 +338,9 @@ body.has-slip main{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
     <div id="homeDash"><div class="skel" aria-hidden="true"><div class="ln w60"></div><div class="ln w80"></div><div class="ln w40"></div></div><p class="loadnote">Loading your dashboard…</p></div>
     <div id="installBox"></div>
 
-    <!-- Safe Player Props — FIRST in Research, above Over/Unders -->
-    <h2>Safe Player Props <span class="tag">— top 20 safest first, verified hit rate + verified any-book price only</span></h2>
-    <details class="explainer"><summary>▸ Safe Player Props — what “safe” means</summary><p class="muted">Prices here are Kalshi cents only — e.g. “Kalshi 90¢” means 90¢ buys $1 if it hits. DraftKings does not list player props, so a player prop never shows DraftKings odds here; a “10+ points” line is the line, not odds, and no “+10” odds exist on this site. Only player props that are safe by the numbers go here: the top 20 safest — a verified price from any book (Kalshi, or DraftKings where ESPN lists one), the player found in ESPN roster / boxscores for his team, and a hit rate of 70% or more in BOTH the last 10 and the last 20 games (at least 5 games in the last 10, at least 10 in the last 20), sorted safest first. The pool is 20, not 10 — but the bar is not lowered to fill it: if fewer than 20 qualify, only those are shown and the page says so plainly. History loads from ESPN boxscores, so safe props appear here as each leg is verified — a leg is never shown here before its history loads. Everything else stays in the Scanner below. No prop here is guaranteed to hit — "safe" means the recent numbers are strong, not that it cannot lose.</p></details>
-    <div id="safeLegs"><div class="skel" aria-hidden="true"><div class="ln w60"></div><div class="ln w80"></div><div class="ln w40"></div></div><p class="loadnote">Checking last-10 / last-20 history — safe props appear once verified…</p></div>
-    <details id="notSafeBox"><summary id="notSafeSummary">Not safe yet (0)</summary><div id="notSafeList" class="muted">Checking history…</div></details>
-
     <!-- Over / Unders -->
     <h2>Over / Unders <span class="tag">live totals for the selected date</span></h2>
-    <details class="explainer"><summary>▸ Over / Unders — how to read a card</summary><p class="muted">Today's games, live, right here — no tap needed. Posted totals from ESPN, live score + clock when a game is in progress, and each team's last-10 game totals highlighted on the card (green = Over this line, red = Under), how many went Over, combined last-10 average, and a math projection (expected scores from scoring/allowed averages — no favorite, no odds; tap “Projection math” for the inputs). Tap “Last 10 / Last 20 scores” for every final score game by game, highlighted the same way. Lean only at a 3+ point gap (5+ = safer lean), otherwise an honest pass. Each card also shows the last time these opponents matched up — date, final score, total, and whether that total went Over or Under today's posted total — with the last 3 meetings inside “More research”. If that score did not load, the card says “Last meeting not loaded” instead of guessing. Live games show the total so far and the pace vs the line. Only games that have not started are buildable for a new combo. Built from the GitHub files already uploaded (scan / tail / totals) plus fresh live ESPN research — a feed being over 60 minutes old never hides this section; its timestamp is shown above.</p></details>
+    <details class="explainer"><summary>▸ Over / Unders — how to read a card</summary><p class="muted">Today's games, live, right here — no tap needed. Posted totals from ESPN, live score + clock when a game is in progress, and each team's last-10 game totals highlighted on the card (green = Over this line, red = Under), how many went Over, combined last-10 average, and a math projection (expected scores from scoring/allowed averages — no favorite, no odds; tap “Projection math” for the inputs). Tap “Last 10 / Last 20 scores” for every final score game by game, highlighted the same way. Lean only at a 3+ point gap (5+ = safer lean), otherwise an honest pass. Each card also carries a Right-Side check (v20): projection gap, last-10/20 clear rates, median total, home/away-split projection, cushion rate, line movement, head-to-head average, rest and injuries combined into an Over / Under / No-lean verdict with a confidence grade and the top reasons — an edge read, never a guarantee. Each card also shows the last time these opponents matched up — date, final score, total, and whether that total went Over or Under today's posted total — with the last 3 meetings inside “More research”. If that score did not load, the card says “Last meeting not loaded” instead of guessing. Live games show the total so far and the pace vs the line. Only games that have not started are buildable for a new combo. Built from the GitHub files already uploaded (scan / tail / totals) plus fresh live ESPN research — a feed being over 60 minutes old never hides this section; its timestamp is shown above.</p></details>
     <div class="filters" id="ouFilters"></div>
     <div class="small muted" id="ouCounts"></div>
     <div class="feedbar" id="ouStatus">Loading totals…</div>
@@ -382,9 +376,15 @@ body.has-slip main{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
     <p class="small muted">No push notifications on a static site — check back at 6:00 PM Denver for lineup locks, and tap Refresh to re-check prices and lineups.</p>
 
 
+    <!-- Safe Player Props — SECOND in Research, after Over/Unders (v20 totals-first, Mike 2026-12-12) -->
+    <h2>Safe Player Props <span class="tag">— top 20 safest first, verified hit rate + verified any-book price only</span></h2>
+    <details class="explainer"><summary>▸ Safe Player Props — what “safe” means</summary><p class="muted">Prices here are Kalshi cents only — e.g. “Kalshi 90¢” means 90¢ buys $1 if it hits. DraftKings does not list player props, so a player prop never shows DraftKings odds here; a “10+ points” line is the line, not odds, and no “+10” odds exist on this site. Only player props that are safe by the numbers go here: the top 20 safest — a verified price from any book (Kalshi, or DraftKings where ESPN lists one), the player found in ESPN roster / boxscores for his team, and a hit rate of 70% or more in BOTH the last 10 and the last 20 games (at least 5 games in the last 10, at least 10 in the last 20), sorted safest first. The pool is 20, not 10 — but the bar is not lowered to fill it: if fewer than 20 qualify, only those are shown and the page says so plainly. History loads from ESPN boxscores, so safe props appear here as each leg is verified — a leg is never shown here before its history loads. Everything else stays in the Scanner below the Over/Unders. No prop here is guaranteed to hit — "safe" means the recent numbers are strong, not that it cannot lose.</p></details>
+    <div id="safeLegs"><div class="skel" aria-hidden="true"><div class="ln w60"></div><div class="ln w80"></div><div class="ln w40"></div></div><p class="loadnote">Checking last-10 / last-20 history — safe props appear once verified…</p></div>
+    <details id="notSafeBox"><summary id="notSafeSummary">Not safe yet (0)</summary><div id="notSafeList" class="muted">Checking history…</div></details>
+
     <!-- Scanner — inside Research -->
-    <h2>Scanner — All Player Props <span class="tag">— live feed, inside Research; safe props are at the top of this page</span></h2>
-    <details class="explainer"><summary>▸ Scanner — what is in here</summary><p class="muted">Every priced leg from the GitHub scan feed (Kalshi prices, plus DraftKings game-total prices where ESPN lists them), including the ones that did not qualify as safe. Safe props are shown first at the top of this page; the rest live here. Model % is shown only where the feed actually carries it — this feed does not, so no model % is shown here rather than an invented one.</p></details>
+    <h2>Scanner — All Player Props <span class="tag">— live feed, inside Research; over/unders are at the top of this page</span></h2>
+    <details class="explainer"><summary>▸ Scanner — what is in here</summary><p class="muted">Every priced leg from the GitHub scan feed (Kalshi prices, plus DraftKings game-total prices where ESPN lists them), including the ones that did not qualify as safe. Over/Unders rank first at the top of this page (v20); safe props sit above this Scanner and the rest live here. Model % is shown only where the feed actually carries it — this feed does not, so no model % is shown here rather than an invented one.</p></details>
     <div class="feedbar" id="scanStatus">Loading scan feed…</div>
     <div id="scanLegs"><div class="skel" aria-hidden="true"><div class="ln w60"></div><div class="ln w80"></div><div class="ln w40"></div></div></div>
     <h3 id="slateHeading">Today's slate</h3>
@@ -400,7 +400,7 @@ body.has-slip main{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
     <h2>Combo Builder</h2>
     <div class="houserules"><b>🏠 HOUSE RULES — SAFE BUILDS</b>
       <ul>
-        <li>5–6 legs max</li><li>Props before over/unders</li><li>No 20+ NBA tiers</li>
+        <li>5–6 legs max</li><li>Over/unders before props</li><li>No 20+ NBA tiers</li>
         <li>No same-game stacks</li><li>No UFC on safe</li><li>No blowout games</li>
         <li>Role-player floors &gt; star names</li><li>Cut ~97¢ passengers</li>
       </ul>
@@ -480,11 +480,11 @@ body.has-slip main{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
      you add input[type=password] to that CSS rule instead. -->
   <section class="view" id="view-coach">
     <h2>Lab Coach <span class="tag">— grades your combo, ranks situational picks, never favorites</span></h2>
-    <p class="muted">The Coach grades the legs you have added in Build (or tonight's auto-pick if you have added none) against the house rules: 5–6 legs max on a safe build, no 20+ point NBA tiers, no same-game stacks, no UFC on a safe build, player props ahead of over/unders, and every player's team shown next to their name. It compares the price's break-even % against the legs' real hit rates and flags passenger legs, injury risk, fatigue, home/away splits, small samples, and regression risk. Nothing here is invented — a check that cannot run on loaded data says so.</p>
+    <p class="muted">The Coach grades the legs you have added in Build (or tonight's auto-pick if you have added none) against the house rules: 5–6 legs max on a safe build, no 20+ point NBA tiers, no same-game stacks, no UFC on a safe build, over/unders ahead of player props, and every player's team shown next to their name. It compares the price's break-even % against the legs' real hit rates and flags passenger legs, injury risk, fatigue, home/away splits, small samples, and regression risk. Nothing here is invented — a check that cannot run on loaded data says so.</p>
     <button class="btn big" id="coachGradeBtn" type="button">Grade my combo</button>
     <div id="coachOut"><p class="muted">Add legs in Build, then grade them here — or tap Grade with nothing added and the Coach grades tonight's research auto-pick.</p></div>
     <h3>Coach's picks — by situation, not by favorite</h3>
-    <p class="muted">Ranked on home/away form, fatigue, injury news, price discipline, and sample size. Player props rank ahead of over/unders; totals only fill slots props cannot. One pick per game.</p>
+    <p class="muted">Ranked on home/away form, fatigue, injury news, price discipline, and sample size. Over/unders rank ahead of player props; props only fill slots totals cannot. One pick per game.</p>
     <div id="coachPicks"><p class="muted">Picks appear once leg history loads.</p></div>
     <h3>Ask the Coach</h3>
     <p class="muted">Optional chat that answers only from this page's loaded snapshot and the house rules. Bring your own free Groq API key — it is saved on this device only and sent only to Groq. No key? Use Copy AI prompt and paste it into any AI chat instead.</p>
@@ -942,6 +942,85 @@ function prlUrlB64ToBytes(b64){
   const raw=atob(String(b64||"").replace(/-/g,"+").replace(/_/g,"/")+pad);
   return Uint8Array.from(raw, c=>c.charCodeAt(0));
 }
+
+/* v20 pure helper (tested): Right-Side check for a game total.
+   Combines ONLY loaded inputs into an Over / Under / No-lean verdict
+   with a confidence grade (A strongest, C weakest, Pass = no lean).
+   It is an edge read from recent samples — never a guarantee, and
+   small samples are flagged instead of dressed up. Missing inputs
+   simply do not vote; nothing is invented to fill a signal. */
+function prlRightSide(inp){
+  const o=inp||{};
+  const fin=v=>Number.isFinite(v);
+  const clean=a=>(Array.isArray(a)?a:[]).filter(fin);
+  const t10=clean(o.totals10), t20=clean(o.totals20);
+  const total=fin(o.total)?o.total:null;
+  const gap=(fin(o.projection)&&total!=null)?Math.round((o.projection-total)*10)/10:null;
+  const stats={gap, n10:t10.length, n20:t20.length,
+    over10:null, under10:null, over20:null, under20:null,
+    median10:null, avg10:null, cushionPct:null, venueGap:null};
+  if(total==null) return {lean:"No lean", grade:"Pass", score:0,
+    reasons:["No posted total — research only, no side to pick."],
+    cautions:[], stats};
+  const rate=(xs,side)=>xs.length? xs.filter(t=>side==="Over"?t>total:t<total).length/xs.length : null;
+  if(t10.length){ stats.over10=Math.round(rate(t10,"Over")*100); stats.under10=Math.round(rate(t10,"Under")*100);
+    const s=[...t10].sort((a,b)=>a-b), m=Math.floor(s.length/2);
+    stats.median10=Math.round((s.length%2?s[m]:(s[m-1]+s[m])/2)*10)/10;
+    stats.avg10=Math.round(t10.reduce((a,b)=>a+b,0)/t10.length*10)/10; }
+  if(t20.length && t20.length!==t10.length){ stats.over20=Math.round(rate(t20,"Over")*100); stats.under20=Math.round(rate(t20,"Under")*100); }
+  if(fin(o.venueProjection)) stats.venueGap=Math.round((o.venueProjection-total)*10)/10;
+  // Candidate side comes from the projection gap first (the lab's
+  // standing lean rule); signals then vote for or against it.
+  let side=null;
+  if(gap!=null && Math.abs(gap)>=1.5) side=gap>0?"Over":"Under";
+  else if(stats.over10!=null && Math.abs(stats.over10-stats.under10)>=20) side=stats.over10>stats.under10?"Over":"Under";
+  if(!side) return {lean:"No lean", grade:"Pass", score:0,
+    reasons:["Projection gap "+(gap==null?"not loaded":(gap>=0?"+":"")+gap+" pts")+" is under the 3-point lean bar and clear rates are split — honest pass."],
+    cautions: t10.length&&t10.length<12?["Small sample: only "+t10.length+" recent game totals loaded."]:[],
+    stats};
+  const opp=side==="Over"?"Under":"Over";
+  let score=0; const reasons=[], cautions=[];
+  const vote=(w,text)=>{ score+=w; if(w>0) reasons.push(text); else if(w<0) cautions.push(text); };
+  if(gap!=null){ const ag=Math.abs(gap);
+    if(ag>=5) vote(3,"Projection gap "+(gap>=0?"+":"")+gap+" pts vs the line (5+ = safer lean bar).");
+    else if(ag>=3) vote(2,"Projection gap "+(gap>=0?"+":"")+gap+" pts vs the line (clears the 3-point lean bar).");
+    else vote(1,"Projection gap "+(gap>=0?"+":"")+gap+" pts — under the 3-point lean bar, weak signal only."); }
+  const r10=side==="Over"?stats.over10:stats.under10;
+  if(r10!=null){ if(r10>=65) vote(2,r10+"% of the last "+t10.length+" game totals went "+side+" at this line.");
+    else if(r10>=55) vote(1,r10+"% of the last "+t10.length+" went "+side+" at this line.");
+    else if(r10<=40) vote(-2,"Only "+r10+"% of the last "+t10.length+" went "+side+" — clear rate fights the lean."); }
+  const r20=side==="Over"?stats.over20:stats.under20;
+  if(r20!=null){ if(r20>=60) vote(1,"Last "+t20.length+": "+r20+"% went "+side+" — bigger sample agrees.");
+    else if(r20<=42) vote(-1,"Last "+t20.length+": only "+r20+"% went "+side+" — bigger sample disagrees."); }
+  if(stats.median10!=null){ const d=Math.round((stats.median10-total)*10)/10;
+    if(Math.abs(d)>=3 && (d>0)===(side==="Over")) vote(1,"Median recent total "+stats.median10+" sits "+(d>=0?"+":"")+d+" vs the line.");
+    else if(Math.abs(d)>=3) vote(-1,"Median recent total "+stats.median10+" sits on the "+opp+" side of the line."); }
+  if(stats.venueGap!=null && Math.abs(stats.venueGap)>=3){
+    if((stats.venueGap>0)===(side==="Over")) vote(1,"Home/away-split projection also lands "+side+" ("+(stats.venueGap>=0?"+":"")+stats.venueGap+" vs line).");
+    else vote(-1,"Home/away-split projection lands "+opp+" — venue form disagrees."); }
+  if(t10.length){ const cush=t10.filter(t=>side==="Over"?t>=total+3:t<=total-3).length;
+    stats.cushionPct=Math.round(cush/t10.length*100);
+    if(stats.cushionPct>=50) vote(1,stats.cushionPct+"% cleared "+side+" by 3+ points — cushion, not just squeaking over.");
+    else if(stats.cushionPct<=25) vote(-1,"Only "+stats.cushionPct+"% cleared "+side+" by 3+ — thin margins."); }
+  if(fin(o.lineMove) && Math.abs(o.lineMove)>=1){
+    if((o.lineMove>0)===(side==="Over")) vote(1,"Line moved "+(o.lineMove>=0?"+":"")+o.lineMove+" since open — market drifting "+side+".");
+    else vote(-1,"Line moved "+(o.lineMove>=0?"+":"")+o.lineMove+" since open — market drifting "+opp+", against this lean."); }
+  if(fin(o.h2hAvg) && fin(o.h2hN) && o.h2hN>=3){ const d=Math.round((o.h2hAvg-total)*10)/10;
+    if(Math.abs(d)>=5 && (d>0)===(side==="Over")) vote(1,"Last "+o.h2hN+" meetings averaged "+o.h2hAvg+" — matchup history lands "+side+".");
+    else if(Math.abs(d)>=5) vote(-1,"Last "+o.h2hN+" meetings averaged "+o.h2hAvg+" — matchup history lands "+opp+"."); }
+  if(fin(o.b2bTeams) && o.b2bTeams>=2 && side==="Under") vote(1,"Both teams on a back-to-back — tired legs usually trim scoring (weak signal).");
+  if(fin(o.b2bTeams) && o.b2bTeams>=1) cautions.push(o.b2bTeams===2?"Both teams played yesterday — fatigue cuts both ways (scoring and defense).":"One team played yesterday (back-to-back) — check legs/lineups near lock.");
+  if(fin(o.injuriesOut) && o.injuriesOut>0) cautions.push(o.injuriesOut+" player(s) listed Out/Doubtful on the ESPN report — verify lineups before placing; impact is not priced into this check.");
+  if(o.injuriesLoaded===false) cautions.push("Injury report not loaded yet for this game — check it before placing.");
+  if(t10.length && t10.length<12) cautions.push("Small sample: only "+t10.length+" recent game totals loaded — treat the grade as soft.");
+  if(!t10.length) cautions.push("No recent game totals loaded — verdict rests on the projection alone.");
+  let grade, lean=side;
+  if(score>=6) grade="A"; else if(score>=4) grade="B"; else if(score>=2) grade="C";
+  else { grade="Pass"; lean="No lean"; }
+  if(grade==="Pass") reasons.unshift("Signals do not stack up for "+side+" (net score "+score+") — honest pass, no forced side.");
+  return {lean, grade, score, reasons:reasons.slice(0,3), cautions:cautions.slice(0,3), stats};
+}
+
 /* PRL-CORE-END */
 let tailFilter = "All";
 const state = {
@@ -2061,6 +2140,60 @@ document.addEventListener("click", e=>{
   if(g&&data&&el) renderScoreHist(el, g, data, parseInt(b.dataset.scoreWin,10));
 });
 
+
+/* v20 Right-Side check — plain-English verdict per total, built only
+   from loaded feed/ESPN inputs (projection gap, clear rates, median,
+   venue-split projection, cushion, line movement, head-to-head,
+   rest, injuries). An edge read with sample sizes — never a promise
+   the side is "right". */
+function rightSideFor(g){
+  const L=g&&g.last10;
+  if(!L || !last10Valid(L) || !isRealNum(g.total)) return null;
+  const h=L.home||{}, a=L.away||{};
+  let venueProjection=null;
+  if(isRealNum(h.home_ppg)&&isRealNum(h.home_opp)&&isRealNum(a.away_ppg)&&isRealNum(a.away_opp))
+    venueProjection=Math.round(((h.home_ppg+a.away_opp)/2+(a.away_ppg+h.home_opp)/2)*10)/10;
+  const ms=h2hMeetings(g);
+  const h2hAvg=ms.length? Math.round(ms.reduce((s,m)=>s+m.total,0)/ms.length*10)/10 : null;
+  const r=g.rest||{}, t=g.travel||{};
+  const restOf=(rd,x)=> rd!=null? rd : (x&&x.rest_days!=null? x.rest_days : null);
+  const hr=restOf(r.home_rest_days,t.home), ar=restOf(r.away_rest_days,t.away);
+  const b2b=(hr!=null&&hr<=1?1:0)+(ar!=null&&ar<=1?1:0);
+  const inj=(g.summary&&g.summary.injuries)||null;
+  const injOut=inj? inj.filter(i=>/out|doubtful/i.test(String(i.status||""))).length : null;
+  return prlRightSide({
+    total:g.total, projection:L.projection,
+    totals10:[...(a.last10_totals||[]),...(h.last10_totals||[])],
+    totals20:[...(a.last20_totals||[]),...(h.last20_totals||[])],
+    venueProjection,
+    lineMove:(g.dk&&isRealNum(g.dk.total_move))?g.dk.total_move:null,
+    h2hAvg, h2hN:ms.length||null,
+    b2bTeams:(hr==null&&ar==null)?null:b2b,
+    injuriesOut:injOut, injuriesLoaded:!!g.summary});
+}
+function rightSideBlock(g){
+  if(g.kind==="tennis"||g.kind==="golf") return "";
+  if(!isRealNum(g.total))
+    return `<div class="h2h"><h4>Right-Side check</h4><div class="small muted">No posted total — no side to pick. Research only until a line posts.</div></div>`;
+  const rs=rightSideFor(g);
+  if(!rs)
+    return `<div class="h2h"><h4>Right-Side check</h4><div class="small muted">History not loaded — no lean. The verdict needs loaded last-10 totals; it is never guessed.</div></div>`;
+  const cls=rs.lean==="Over"?"over":rs.lean==="Under"?"under":"pass";
+  const st=rs.stats;
+  const statBits=[];
+  if(st.gap!=null) statBits.push("gap "+(st.gap>=0?"+":"")+st.gap+" pts");
+  if(st.over10!=null) statBits.push("last "+st.n10+": "+st.over10+"% Over / "+st.under10+"% Under");
+  if(st.over20!=null) statBits.push("last "+st.n20+": "+st.over20+"% Over / "+st.under20+"% Under");
+  if(st.median10!=null) statBits.push("median total "+st.median10);
+  if(st.venueGap!=null) statBits.push("venue-split gap "+(st.venueGap>=0?"+":"")+st.venueGap);
+  if(st.cushionPct!=null && rs.lean!=="No lean") statBits.push(st.cushionPct+"% cleared "+rs.lean+" by 3+");
+  return `<div class="h2h"><h4>Right-Side check — which side, and how strong</h4>
+  <div class="lean ${cls}">${rs.lean==="No lean"?"No lean — pass this total":rs.lean+" "+g.total+" · confidence grade "+rs.grade+" (A strongest, C weakest)"}</div>
+  ${rs.reasons.map(x=>`<div class="kv"><span>Why</span><b>${esc(x)}</b></div>`).join("")}
+  ${rs.cautions.map(x=>`<div class="small muted">⚠ ${esc(x)}</div>`).join("")}
+  <div class="small muted">${esc(statBits.join(" · "))}. Edge read from recent samples — no stat guarantees the right side. Check injuries/lineups near lock.</div></div>`;
+}
+
 function ouCard(g){
   if(g.kind==="tennis"){
     return `<div class="card${g.status==="STATUS_IN_PROGRESS"?" live started":""}">
@@ -2097,6 +2230,7 @@ function ouCard(g){
     ${dkRow(g)}
     ${lastMeetingLine(g)}
     ${last10Block(g)}
+    ${rightSideBlock(g)}
     ${scoreHistBlock(g)}
     <details class="explainer card-more"><summary>▸ More research — head-to-head, travel, altitude, sources</summary>
     ${h2hBlock(g)}
@@ -2749,7 +2883,7 @@ function bestGuessCards(){
   $("#bestList").innerHTML = top.map((g,i)=>{
     const L=g.last10, _dg=displayGap(g);
     return `<div class="card${g.status&&g.status!=="STATUS_SCHEDULED"?" started":""}"><b>#${i+1} Best guess — ${esc(g.away)} @ ${esc(g.home)}</b>${countdownBadge(g.date,g.status)} · ${esc(g.league)} · ${fmtTime(g.date)} Denver<br>
-    <span class="lean ${_dg.lean==="Over"?"over":_dg.lean==="Under"?"under":"pass"}">${esc(_dg.lean_label)}</span> — total ${g.total}, projection ${L.projection}, gap ${_dg.gap>=0?"+":""}${_dg.gap} pts.<br>
+    <span class="lean ${_dg.lean==="Over"?"over":_dg.lean==="Under"?"under":"pass"}">${esc(_dg.lean_label)}</span> — total ${g.total}, projection ${L.projection}, gap ${_dg.gap>=0?"+":""}${_dg.gap} pts.${(()=>{try{const rs=rightSideFor(g);return rs&&rs.lean!=="No lean"?" Right-Side: "+rs.lean+" grade "+rs.grade+".":" Right-Side: no lean — signals split.";}catch(e){return "";}})()}<br>
     <span class="small muted">Why: ${L.combined_n10? L.combined_over+" of "+L.combined_n10+" went Over in the last 10 per team" : "Over count not loaded"}; ${L.combined_under!=null&&L.combined_n10? L.combined_under+" of "+L.combined_n10+" went Under":""}; ${lastMeetingText(g)? "Last meeting: "+esc(lastMeetingText(g)) : (g.h2h_note && /No recent meeting/i.test(g.h2h_note))? "Last meeting not loaded — no recent meeting found." : g._h2hFailed? "Last meeting not loaded" : "last meeting loading…"}</span><br>
     ${totChipsRow(g.away, L.away.last10_totals, g.total, "last 10 totals")}${totChipsRow(g.home, L.home.last10_totals, g.total, "last 10 totals")}
     <button type="button" class="chip" data-add-total="${esc(g.id)}" data-side="${_dg.lean==="Under"?"under":"over"}">Add ${_dg.lean==="Under"?"Under":"Over"} ${g.total} to combo</button></div>`;
@@ -3362,9 +3496,10 @@ function pickedLegs(){
   return out;
 }
 function autoPickLegs(){
-  // Build-my-combo picks by RESEARCH first: highest last-10 hit
-  // rate, then last-20, among legs that have a verified price from
-  // any book. No price = not picked, and it is explained, not hidden.
+  // Build-my-combo picks OVER/UNDERS FIRST (Mike 2026-12-12, reversing
+  // props-first), then player props; within each kind by research:
+  // highest last-10 hit rate, then last-20, among legs with a verified
+  // price from any book. No price = not picked, explained, not hidden.
   const cand = [];
   for(const l of (state.scan && state.scan.top_legs)||[]){
     const p = anyBookPrice(l);
@@ -3390,8 +3525,20 @@ function autoPickLegs(){
       hitRate: prlCombinedRate(side==="over" ? L.combined_over : L.combined_under, L.combined_n10),
       hitRate20: null, gameKey:"total:"+g.id, side, gameId:g.id, total:g.total});
   }
-  cand.sort((a,b)=> (b.hitRate??-1)-(a.hitRate??-1) || (b.hitRate20??-1)-(a.hitRate20??-1));
-  return cand.slice(0,3);
+  // v20 totals-first (Mike 2026-12-12): over/under legs rank ahead of
+  // player props; within each kind, research (hit rate) decides.
+  // One leg per game — no same-game stacks on a safe build.
+  cand.sort((a,b)=> (a.kind==="total"?0:1)-(b.kind==="total"?0:1)
+    || (b.hitRate??-1)-(a.hitRate??-1) || (b.hitRate20??-1)-(a.hitRate20??-1));
+  const pickedAuto=[], usedAutoGames=new Set();
+  for(const c of cand){
+    const k=String(c.game||"").toLowerCase().trim();
+    if(k && usedAutoGames.has(k)) continue;
+    if(k) usedAutoGames.add(k);
+    pickedAuto.push(c);
+    if(pickedAuto.length>=3) break;
+  }
+  return pickedAuto;
 }
 function whyOnlyExplainer(picked){
   // "Why only X of Y legs?" — in any-book terms, never Kalshi-only.
@@ -3463,9 +3610,11 @@ function renderBuilder(){
   };
   const playerLegs = legs.filter(l=>prlIsPlayerPropLeg(l));
   const totalLegsScan = legs.filter(l=>prlIsGameTotalLeg(l));
+  // v20 totals-first (Mike 2026-12-12): game totals lead the Builder,
+  // player props fill after. Selected Over/Under legs append below.
   box.innerHTML =
-    (playerLegs.length? `<h3>Player props</h3>`+playerLegs.map(legCard).join("") : "")
-    + (totalLegsScan.length? `<h3>Game totals (not player props)</h3>`+totalLegsScan.map(legCard).join("") : "");
+    (totalLegsScan.length? `<h3>Game totals first (not player props)</h3>`+totalLegsScan.map(legCard).join("") : "")
+    + (playerLegs.length? `<h3>Player props — fill after totals</h3>`+playerLegs.map(legCard).join("") : "");
   box.querySelectorAll("[data-leg]").forEach(b=>b.addEventListener("click", ()=>{
     const l = legs[+b.dataset.leg]; const key = l.ticker||+b.dataset.leg;
     if(state.selected.has(key)) state.selected.delete(key); else { if(state.selected.size + (state.selectedTotals?state.selectedTotals.size:0) >=3){ alert("3 legs max."); return; } state.selected.add(key); }
@@ -4375,7 +4524,7 @@ async function loadAll(){
   if(state.view==="tickets") renderLiveSweat();
   } finally { const rb2=$("#dRefresh"); if(rb2){ rb2.disabled=false; rb2.textContent="Refresh"; } try{ applyCardSearch(); renderSlip(); }catch(e){} }
 }
-if("serviceWorker" in navigator){ window.addEventListener("load", ()=>{ navigator.serviceWorker.register("sw.js?v=19").then(r=>{ try{ r.update(); }catch(e){} }).catch(()=>{}); }); }
+if("serviceWorker" in navigator){ window.addEventListener("load", ()=>{ navigator.serviceWorker.register("sw.js?v=20").then(r=>{ try{ r.update(); }catch(e){} }).catch(()=>{}); }); }
 (function(){ const b=$("#ouCalcBtn"); if(b) b.addEventListener("click", ()=>{ runOuCalc(); saveProgress(); });
   const s=$("#ouCalcGame"); if(s) s.addEventListener("change", ()=>{ const inp=$("#ouCalcTotal"); const {games}=totalsForDate(); const g=(games||[]).find(x=>ouGameKey(x)===s.value); if(g && inp && !inp.value) inp.value=g.total; runOuCalc(); saveProgress(); });
   const t=$("#ouCalcTotal"); if(t){ t.addEventListener("change", ()=>{ runOuCalc(); saveProgress(); }); t.addEventListener("input", saveProgressSoon); } })();
@@ -4730,16 +4879,20 @@ function coachCandidates(){
       if(se && Math.abs(se.diff)>=0.3) reasons.push("home/away split: "+se.text);
       const fat = coachFatigueNotes(g);
       if(fat.length) reasons.push(fat[0]);
+      try{ const rs=rightSideFor(g); if(rs && rs.lean!=="No lean"){
+        if(rs.lean.toLowerCase()===side){ score += rs.grade==="A"?8:rs.grade==="B"?5:2; reasons.push("Right-Side check: "+rs.lean+" grade "+rs.grade); }
+        else { score -= 6; reasons.push("Right-Side check disagrees ("+rs.lean+" grade "+rs.grade+")"); }
+      } }catch(e){}
       if(rate!=null) reasons.unshift(Math.round(rate*100)+"% "+side+" in the last "+n10);
       out.push({type:"total", gameId:g.id, side, total:g.total, price, score, reasons,
         label:(side==="over"?"Over ":"Under ")+g.total+" — "+g.away+" @ "+g.home,
         game:g.away+" @ "+g.home, priceTxt:"DraftKings "+price, league:g.league||""});
     }
   }
-  // Player props ahead of over/unders when available (Mike's rule):
-  // props ranked by situation first, totals only fill the slots
-  // props cannot. No props priced -> totals fill all.
-  out.sort((a,b)=> a.type!==b.type ? (a.type==="scan"? -1 : 1) : b.score-a.score);
+  // Over/unders ahead of player props when available (Mike's rule,
+  // reversed 2026-12-12): totals ranked by situation first, props
+  // only fill the slots totals cannot. No totals priced -> props fill.
+  out.sort((a,b)=> a.type!==b.type ? (a.type==="total"? -1 : 1) : b.score-a.score);
   const picks = [];
   for(const c of out){
     const k = (c.game||"").toLowerCase().trim();
@@ -4761,7 +4914,7 @@ function renderCoachPicks(){
     pk.innerHTML = "<div class='card'><b>Coach's picks — ranked by situation, not favorites</b>"
       + picks.map((p,i)=>"<div class='kv'><span><b>#"+(i+1)+" "+esc(p.label)+"</b><br><span class='small muted'>"+esc(p.game||"")+" · "+(p.type==="scan"? "Player prop" : "Over/Under")+" · "+esc(p.priceTxt||"")+" · why: "+esc(p.reasons.slice(0,3).join("; ")||"cleanest price/sample on the board")+"</span></span></div>").join("")
       + "<p><button type='button' class='chip' id='coachUseBtn'>Use these picks in Build (replaces current picks)</button></p>"
-      + "<p class='small muted'>Player props rank ahead of over/unders when available; totals only fill the slots props cannot. Within each, ranked on hit rate with sample size, price discipline, home/away splits, fatigue and injuries. Star names and favorite status count for nothing here.</p></div>";
+      + "<p class='small muted'>Over/unders rank ahead of player props when available; props only fill the slots totals cannot. Within each, ranked on hit rate with sample size, price discipline, home/away splits, fatigue and injuries. Star names and favorite status count for nothing here.</p></div>";
     const ub = $("#coachUseBtn"); if(ub) ub.addEventListener("click", coachUsePicks);
   }catch(e){ pk.innerHTML = "<p class='muted'>Coach's picks could not load ("+esc(e.message)+").</p>"; }
 }
@@ -4803,10 +4956,10 @@ function coachSnapshot(){
     const inj = coachInjuries(g);
     lines.push("- "+g.away+" @ "+g.home+" ("+(g.league||"")+") — total "+(Number.isFinite(g.total)? g.total : "none posted")+(se? "; home/away: "+se.text : "; home/away splits not loaded")+(coachFatigueNotes(g).length? "; fatigue: "+coachFatigueNotes(g).join("; ") : "")+(inj.length? "; injuries: "+inj.slice(0,4).map(i=>(i.player||"")+(i.team?" ("+i.team+")":"")+" "+(i.status||"")).join(", ") : ""));
   }
-  lines.push("House rules: safe builds 5-6 legs max (Builder caps at 3); player props ahead of over/unders when available; no same-game stacks; no 20+ NBA points tiers on safe builds; no UFC on safe builds; prefer role-player floors and usage spikes over star names; steer away from blowout games; a DNP settles at fair price and does not cancel a combo; team name next to every player.");
+  lines.push("House rules: safe builds 5-6 legs max (Builder caps at 3); over/unders ahead of player props when available (Mike reversed this 2026-12-12); no same-game stacks; no 20+ NBA points tiers on safe builds; no UFC on safe builds; prefer role-player floors and usage spikes over star names; steer away from blowout games; a DNP settles at fair price and does not cancel a combo; team name next to every player.");
   return lines.join("\n");
 }
-const COACH_SYSTEM = "You are the Lab Coach inside Parlay Research Lab. Answer like a sharp, honest betting coach using ONLY the data snapshot provided — never invent prices, stats, injuries or records, and say plainly when data is missing. Player props come ahead of over/under totals when available. Rank and judge by home/away form, fatigue, injuries, price discipline and sample size — never by favorites or star names. Enforce the house rules in the snapshot. Keep answers short, plain-dollar, and end with one clear recommendation: build it, trim it, or pass.";
+const COACH_SYSTEM = "You are the Lab Coach inside Parlay Research Lab. Answer like a sharp, honest betting coach using ONLY the data snapshot provided — never invent prices, stats, injuries or records, and say plainly when data is missing. Over/under totals come ahead of player props when available (Mike reversed the old props-first rule on 2026-12-12); props fill slots totals cannot. Rank and judge by home/away form, fatigue, injuries, price discipline and sample size — never by favorites or star names. Enforce the house rules in the snapshot. Keep answers short, plain-dollar, and end with one clear recommendation: build it, trim it, or pass.";
 let coachHistory = [];
 function coachRenderChat(){
   const log = $("#coachChatOut"); if(!log) return;
