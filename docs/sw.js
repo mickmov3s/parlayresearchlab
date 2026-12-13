@@ -1,6 +1,6 @@
 /* Parlay Research Lab service worker — v15 (cache bump; v12 SPEED rules kept).
 
-   History: the old worker (cache "prl-v22", cache-first app shell)
+   History: the old worker (cache "prl-v23", cache-first app shell)
    kept serving an old index.html long after a fix was uploaded,
    and cached live ESPN responses so old totals stayed on screen.
    v10 rules kept: index.html NETWORK-FIRST (cache only offline),
