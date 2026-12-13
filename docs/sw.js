@@ -1,6 +1,6 @@
 /* Parlay Research Lab service worker — v15 (cache bump; v12 SPEED rules kept).
 
-   History: the old worker (cache "prl-v1", cache-first app shell)
+   History: the old worker (cache "prl-v21", cache-first app shell)
    kept serving an old index.html long after a fix was uploaded,
    and cached live ESPN responses so old totals stayed on screen.
    v10 rules kept: index.html NETWORK-FIRST (cache only offline),
@@ -19,7 +19,7 @@
      feed with ?prl_fresh=… (network-first here) and re-renders.
    - First visit (no cache) is a plain network fetch, then cached.
    - Offline: last copy serves with its honest timestamp. */
-const CACHE = "prl-v20";
+const CACHE = "prl-v21";
 const SHELL = ["./", "index.html", "manifest.json", "icon.svg", "icon-192.png", "icon-512.png"]; // offline shell
 const FEEDS = ["scan.json", "tail.json", "totals.json", "proof.json"];
 

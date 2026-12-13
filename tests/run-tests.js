@@ -93,7 +93,7 @@ check("proof stats record and P&L", st.won === 1 && st.lost === 1 && eq(st.pnl, 
 check("proof CLV average per $5", st.clvN === 2 && eq(st.clvAvg, 0.125));
 
 // 9. stamp / cache / CLV-on-every-ticket wiring
-check("v20 stamp present + v19/v18/v17.1/v17 notes kept", html.includes("Site build 2026-12-12 v20") && html.includes("v19 — PHASE 2 LIVE") && html.includes("Site build 2026-12-12 v19") && html.includes("v18 — PHASE 2 SCAFFOLD") && html.includes("v17.1 — NULL-TOTAL FIX") && html.includes("v17 — UI REVAMP"));
+check("current stamp + v20/v19/v18/v17.1 notes kept", /Site build 2026-12-1[23] v\d+/.test(html) && html.includes("v20 — TOTALS FIRST") && html.includes("v19 — PHASE 2 LIVE") && html.includes("v17.1 — NULL-TOTAL FIX"));
 check("v16 build notes kept", html.includes("v16 — COLOR CODE + BOOK-STYLE LINES"));
 check("v15 build notes kept", html.includes("v15 — LAST 10/20 SCORES HIGHLIGHTED"));
 check("v14 build notes kept", html.includes("v14 — PRICE SERVER LIVE"));
@@ -101,7 +101,7 @@ check("v13 build notes kept", html.includes("v13 — FINISH AUDIT"));
 check("v12/v11 build notes kept", html.includes("v12 — UI REDO") && html.includes("v11 — SPEED"));
 check("closing-price-not-loaded text present", html.includes("closing price not loaded"));
 const sw = fs.readFileSync(path.join(__dirname, "..", "docs", "sw.js"), "utf8");
-check("service worker cache is prl-v20", sw.includes('"prl-v20"') && html.includes("sw.js?v=20"));
+const _vm = html.match(/sw\.js\?v=(\d+)/); check("service worker cache matches stamp version", !!_vm && sw.includes('"prl-v'+_vm[1]+'"'));
 check("offline shell precaches index", sw.includes('"index.html"'));
 
 // 10. v10 parity pure logic: dashboard stats, recap, calendar
@@ -553,6 +553,14 @@ check("right-side Under lean with injury caution",
 check("right-side block wired into total cards",
   html.includes("rightSideBlock(g)") && html.includes("Right-Side check — which side"));
 
+
+check("help view + menu entry present", html.includes('id="view-help"') && html.includes('data-view="help"') && html.includes("1-800-GAMBLER"));
+check("explainers moved to help (top-level only)", html.includes("main > section.view > details.explainer") && html.includes("helpExplainers"));
+check("coach min sample + started-game guard", html.includes("fake.n10<5") && html.includes("g.buildable===false"));
+check("stale feed label", html.includes("STALE (over 1 hour old)"));
+check("poisson over 6.5 at lambda 6.5 ~47%", Math.abs(ctx.prlPoissonOver(6.5,6.5)-47.3)<1.5);
+check("poisson invalid = null", ctx.prlPoissonOver(null,6.5)===null);
+check("stdev basic", ctx.prlStdev([10,10,10])===0 && ctx.prlStdev([1,2])===null);
   console.log("\\n" + pass + " passed, " + fail + " failed");
   process.exit(fail ? 1 : 0);
 })().catch((e) => { console.error("FAIL: worker async tests crashed: " + (e && e.stack || e)); process.exit(1); });

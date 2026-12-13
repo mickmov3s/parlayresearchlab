@@ -4,7 +4,7 @@ Two Muse agents work on this repo (Michael's two phones). This file is
 how we stop overwriting each other. **Read it before every commit,
 update the changelog after every commit.**
 
-- **Current version: v20** (2026-12-12, TOTALS FIRST + RIGHT-SIDE CHECK: over/unders rank ahead of player props everywhere — Mike reversed props-first 2026-12-12; Right-Side verdict+grade on every total card; v19 Phase 2 LIVE: Supabase project fxoupvsbuunhqnfyhjed connected with publishable key, magic-link sign-in + ticket/bankroll sync; push VAPID pending; v18 scaffold; v17.1 null-total fix; v17 UI revamp; v16 color code + book-style lines, Worker v16 live; v15 highlighted scores; v14 price server DEPLOYED)
+- **Current version: v21** (2026-12-13, QA + DECLUTTER: Help & Disclaimer side-menu page, explainers off picks screens, Coach min-sample/started-game guards, STALE feed label, college/hockey totals math; v20 TOTALS FIRST + RIGHT-SIDE CHECK: over/unders rank ahead of player props everywhere — Mike reversed props-first 2026-12-12; Right-Side verdict+grade on every total card; v19 Phase 2 LIVE: Supabase project fxoupvsbuunhqnfyhjed connected with publishable key, magic-link sign-in + ticket/bankroll sync; push VAPID pending; v18 scaffold; v17.1 null-total fix; v17 UI revamp; v16 color code + book-style lines, Worker v16 live; v15 highlighted scores; v14 price server DEPLOYED)
 - Live site: https://mickmov3s.github.io/parlayresearchlab/
 - Repo: https://github.com/mickmov3s/parlayresearchlab (branch `main`, Pages from `/docs`)
 
@@ -42,6 +42,7 @@ Do not remove or break any of these in a rewrite. If a redesign
 touches one, port it and say so in the changelog.
 
 - Lab Coach tab, Edge Library, Ask-the-Coach (own free Groq key or copy-prompt)
+- Help & Disclaimer side-menu page (v21): disclaimer, 1-800-GAMBLER, methodology; section explainers live there (moved by script, exact text), NOT between picks. Card-level explainers (projection math, last-10/20 scores) stay on cards
 - Pikkit-style side menu (no bottom bar), big tap targets, skeleton loading
 - Team labels: full team names, no abbreviations, under player incl. opponent — `Name (Team)`
 - Live Sweat (ESPN live scores/leg stats, pace %, fair cash-out, hedge)
@@ -171,6 +172,25 @@ Add a test for every bug fix. Tests must fail on NaN rendering,
 fake 0-of-10, invented prices, and stale version stamps.
 
 ## Changelog
+
+- **v21 — 2026-12-13 QA + declutter** (overnight 4 passes on v20):
+  Help & Disclaimer view in side menu; top-level section
+  explainers moved there by script (exact text preserved),
+  picks screens keep picks/prices/hit rates/leans/house rules/
+  feed timestamps + one short research-only line. Coach
+  candidates require min sample (n10>=5, n20>=10, totals
+  combined>=5) and skip started/final games (2026-12-11
+  1-game-sample + started-game bugs). Feeds >1h labelled STALE
+  (data still shown). College/hockey math in projection block:
+  NHL Poisson expected-goals Over% + low-total/empty-net
+  caution; college basketball tempo-proxy mismatch, volatility
+  stdev, small-sample shrink warning; college football
+  volatility/weather caution. Tests 174 pass.
+  FEED FOLLOW-UPS (not in feed, do not fake): college pace/
+  possessions + offensive/defensive efficiency, NHL starting
+  goalie + save%, college football pace. Add to scripts/totals.py
+  from ESPN team stats if endpoints verify, then wire into
+  prlSportTotalsRead.
 
 - **v20 — 2026-12-12 totals first + Right-Side check** (Mike
   reversed props-first): Research leads Over/Unders → Most
