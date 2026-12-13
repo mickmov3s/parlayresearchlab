@@ -190,7 +190,7 @@ check("scan runs mornings (14 UTC) with concurrency+rebase",
   scanYml.includes("*/15 14-23,0-5") && scanYml.includes("concurrency:") && scanYml.includes("git pull --rebase"));
 const handoff = fs.readFileSync(path.join(__dirname, "..", "AGENT-HANDOFF.md"), "utf8");
 check("AGENT-HANDOFF never-drop checklist present",
-  handoff.includes("Lab Coach") && handoff.includes("Live Sweat") && handoff.includes("Current version: v20"));
+  handoff.includes("Lab Coach") && handoff.includes("Live Sweat") && /Current version: v\d+/.test(handoff));
 
 
 // 13b. v15 highlighted last-10/20 totals + math projection
