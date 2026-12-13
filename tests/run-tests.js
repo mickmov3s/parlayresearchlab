@@ -561,6 +561,23 @@ check("stale feed label", html.includes("STALE (over 1 hour old)"));
 check("poisson over 6.5 at lambda 6.5 ~47%", Math.abs(ctx.prlPoissonOver(6.5,6.5)-47.3)<1.5);
 check("poisson invalid = null", ctx.prlPoissonOver(null,6.5)===null);
 check("stdev basic", ctx.prlStdev([10,10,10])===0 && ctx.prlStdev([1,2])===null);
+
+// v23 best-combo picker
+check("leg quality missing research = null", ctx.prlLegQuality({hitRate:null,decimal:1.2})===null);
+check("leg quality shrinks small sample", ctx.prlLegQuality({hitRate:1,sample10:2,decimal:1.1}).model < 0.8);
+const bc = ctx.prlBestCombo([
+ {kind:"kalshi",player:"A",line_label:"1+ points",game:"G1",league:"NHL",hitRate:0.9,hitRate20:0.85,sample10:10,sample20:20,decimal:1.25},
+ {kind:"total",player:"G2",line_label:"Over 220.5",game:"G2",league:"NBA",hitRate:0.7,hitRate20:0.65,sample10:20,sample20:40,decimal:1.91,grade:"B"},
+ {kind:"kalshi",player:"B",line_label:"10+ points",game:"G2",league:"NBA",hitRate:0.95,sample10:10,decimal:1.1},
+ {kind:"kalshi",player:"C",line_label:"5+ assists",game:"G3",league:"NBA",hitRate:0.4,sample10:10,decimal:2.0},
+ {kind:"kalshi",player:"D",line_label:"1+ goals",game:"G4",league:"Premier League",hitRate:null,decimal:1.5},
+],3);
+check("best combo totals first", bc.legs[0].kind==="total");
+check("best combo one leg per game", new Set(bc.legs.map(l=>l.game)).size===bc.legs.length);
+check("best combo drops weak + unresearched legs", !bc.legs.some(l=>l.player==="C"||l.player==="D"));
+check("best combo honest hit prob", bc.hitProb>0 && bc.hitProb<1 && !!bc.weakest);
+check("combo hit prob missing leg = null", ctx.prlComboHitProb([{hitRate:0.8},{hitRate:null}])===null);
+check("v23 stamp + sw bump", html.includes("v23 — BEST COMBO") && html.includes("sw.js?v=23"));
   console.log("\\n" + pass + " passed, " + fail + " failed");
   process.exit(fail ? 1 : 0);
 })().catch((e) => { console.error("FAIL: worker async tests crashed: " + (e && e.stack || e)); process.exit(1); });
