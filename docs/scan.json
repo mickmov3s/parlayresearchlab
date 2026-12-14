@@ -1,10 +1,10 @@
 {
-  "generated_at_utc": "2026-12-14T22:41:41.398478+00:00",
+  "generated_at_utc": "2026-12-14T23:51:37.927846+00:00",
   "live_available": true,
   "kalshi": {
     "live_available": true,
-    "last_tried_utc": "2026-12-14T22:41:41.398478+00:00",
-    "open_markets_returned": 1106,
+    "last_tried_utc": "2026-12-14T23:51:37.927846+00:00",
+    "open_markets_returned": 1128,
     "series_fetched": [
       "KXNBAPTS",
       "KXNHLPTS",
@@ -30,10 +30,10 @@
     ],
     "series_stats": {
       "KXNBAPTS": {
-        "markets_fetched": 531,
-        "for_todays_games": 287,
-        "priced_in_formula_range": 213,
-        "distinct_players": 80,
+        "markets_fetched": 553,
+        "for_todays_games": 292,
+        "priced_in_formula_range": 215,
+        "distinct_players": 81,
         "error": null
       },
       "KXNHLPTS": {
@@ -180,7 +180,7 @@
     "note": "Kalshi responded. Prices are real yes-ask (or last-price fallback) values from the public markets endpoint, filtered to the formula series."
   },
   "player_team_check": {
-    "verified": 273,
+    "verified": 275,
     "unverified_kept": 1,
     "dropped_wrong_game": 0
   },
@@ -354,7 +354,7 @@
         },
         {
           "line": 15,
-          "cents": 75,
+          "cents": 73,
           "ticker": "KXNBAPTS-26DEC14MIACHI-MIABADEBAYO13-15"
         },
         {
@@ -364,7 +364,7 @@
         },
         {
           "line": 25,
-          "cents": 22,
+          "cents": 23,
           "ticker": "KXNBAPTS-26DEC14MIACHI-MIABADEBAYO13-25"
         },
         {
@@ -396,17 +396,17 @@
         },
         {
           "line": 2,
-          "cents": 50,
+          "cents": 49,
           "ticker": "KXNHLPTS-26DEC14EDMMTL-EDMCMCDAVID97-2"
         },
         {
           "line": 3,
-          "cents": 23,
+          "cents": 21,
           "ticker": "KXNHLPTS-26DEC14EDMMTL-EDMCMCDAVID97-3"
         },
         {
           "line": 4,
-          "cents": 9,
+          "cents": 8,
           "ticker": "KXNHLPTS-26DEC14EDMMTL-EDMCMCDAVID97-4"
         }
       ],
@@ -466,26 +466,26 @@
       "team": "Edmonton Oilers",
       "team_verified": true,
       "ticker": "KXNHLPTS-26DEC14EDMMTL-EDMLDRAISAITL29-1",
-      "kalshi_yes_ask_cents": 77,
+      "kalshi_yes_ask_cents": 75,
       "ladder": [
         {
           "line": 1,
-          "cents": 77,
+          "cents": 75,
           "ticker": "KXNHLPTS-26DEC14EDMMTL-EDMLDRAISAITL29-1"
         },
         {
           "line": 2,
-          "cents": 43,
+          "cents": 40,
           "ticker": "KXNHLPTS-26DEC14EDMMTL-EDMLDRAISAITL29-2"
         },
         {
           "line": 3,
-          "cents": 19,
+          "cents": 17,
           "ticker": "KXNHLPTS-26DEC14EDMMTL-EDMLDRAISAITL29-3"
         },
         {
           "line": 4,
-          "cents": 7,
+          "cents": 6,
           "ticker": "KXNHLPTS-26DEC14EDMMTL-EDMLDRAISAITL29-4"
         }
       ],
@@ -512,12 +512,12 @@
         },
         {
           "line": 15,
-          "cents": 71,
+          "cents": 72,
           "ticker": "KXNBAPTS-26DEC14TORCHA-CHABMILLER24-15"
         },
         {
           "line": 20,
-          "cents": 44,
+          "cents": 45,
           "ticker": "KXNBAPTS-26DEC14TORCHA-CHABMILLER24-20"
         },
         {
@@ -540,11 +540,11 @@
       "team": "Colorado Avalanche",
       "team_verified": true,
       "ticker": "KXNHLPTS-26DEC14UTACOL-COLCMAKAR8-1",
-      "kalshi_yes_ask_cents": 68,
+      "kalshi_yes_ask_cents": 67,
       "ladder": [
         {
           "line": 1,
-          "cents": 68,
+          "cents": 67,
           "ticker": "KXNHLPTS-26DEC14UTACOL-COLCMAKAR8-1"
         },
         {
@@ -600,6 +600,80 @@
     },
     {
       "kind": "player",
+      "player": "Clayton Keller",
+      "league": "NHL",
+      "stat": "points",
+      "line": 1,
+      "line_label": "1+ points",
+      "game": "Utah Mammoth @ Colorado Avalanche",
+      "team": "Utah Mammoth",
+      "team_verified": true,
+      "ticker": "KXNHLPTS-26DEC14UTACOL-UTACKELLER9-1",
+      "kalshi_yes_ask_cents": 67,
+      "ladder": [
+        {
+          "line": 1,
+          "cents": 67,
+          "ticker": "KXNHLPTS-26DEC14UTACOL-UTACKELLER9-1"
+        },
+        {
+          "line": 2,
+          "cents": 31,
+          "ticker": "KXNHLPTS-26DEC14UTACOL-UTACKELLER9-2"
+        },
+        {
+          "line": 3,
+          "cents": 11,
+          "ticker": "KXNHLPTS-26DEC14UTACOL-UTACKELLER9-3"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Norman Powell",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "Miami Heat @ Chicago Bulls",
+      "team": "Chicago Bulls",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-26DEC14MIACHI-CHINPOWELL24-10",
+      "kalshi_yes_ask_cents": 89,
+      "ladder": [
+        {
+          "line": 10,
+          "cents": 89,
+          "ticker": "KXNBAPTS-26DEC14MIACHI-CHINPOWELL24-10"
+        },
+        {
+          "line": 15,
+          "cents": 66,
+          "ticker": "KXNBAPTS-26DEC14MIACHI-CHINPOWELL24-15"
+        },
+        {
+          "line": 20,
+          "cents": 40,
+          "ticker": "KXNBAPTS-26DEC14MIACHI-CHINPOWELL24-20"
+        },
+        {
+          "line": 25,
+          "cents": 20,
+          "ticker": "KXNBAPTS-26DEC14MIACHI-CHINPOWELL24-25"
+        },
+        {
+          "line": 30,
+          "cents": 9,
+          "ticker": "KXNBAPTS-26DEC14MIACHI-CHINPOWELL24-30"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
       "player": "Evan Bouchard",
       "league": "NHL",
       "stat": "points",
@@ -618,82 +692,13 @@
         },
         {
           "line": 2,
-          "cents": 30,
+          "cents": 28,
           "ticker": "KXNHLPTS-26DEC14EDMMTL-EDMEBOUCHARD2-2"
         },
         {
           "line": 3,
-          "cents": 10,
+          "cents": 9,
           "ticker": "KXNHLPTS-26DEC14EDMMTL-EDMEBOUCHARD2-3"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Norman Powell",
-      "league": "NBA",
-      "stat": "points",
-      "line": 10,
-      "line_label": "10+ points",
-      "game": "Miami Heat @ Chicago Bulls",
-      "team": "Chicago Bulls",
-      "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC14MIACHI-CHINPOWELL24-10",
-      "kalshi_yes_ask_cents": 90,
-      "ladder": [
-        {
-          "line": 10,
-          "cents": 90,
-          "ticker": "KXNBAPTS-26DEC14MIACHI-CHINPOWELL24-10"
-        },
-        {
-          "line": 15,
-          "cents": 71,
-          "ticker": "KXNBAPTS-26DEC14MIACHI-CHINPOWELL24-15"
-        },
-        {
-          "line": 20,
-          "cents": 48,
-          "ticker": "KXNBAPTS-26DEC14MIACHI-CHINPOWELL24-20"
-        },
-        {
-          "line": 25,
-          "cents": 23,
-          "ticker": "KXNBAPTS-26DEC14MIACHI-CHINPOWELL24-25"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Martin Necas",
-      "league": "NHL",
-      "stat": "points",
-      "line": 1,
-      "line_label": "1+ points",
-      "game": "Utah Mammoth @ Colorado Avalanche",
-      "team": "Colorado Avalanche",
-      "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC14UTACOL-COLMNECAS88-1",
-      "kalshi_yes_ask_cents": 67,
-      "ladder": [
-        {
-          "line": 1,
-          "cents": 67,
-          "ticker": "KXNHLPTS-26DEC14UTACOL-COLMNECAS88-1"
-        },
-        {
-          "line": 2,
-          "cents": 30,
-          "ticker": "KXNHLPTS-26DEC14UTACOL-COLMNECAS88-2"
-        },
-        {
-          "line": 3,
-          "cents": 10,
-          "ticker": "KXNHLPTS-26DEC14UTACOL-COLMNECAS88-3"
         }
       ],
       "price_source": "yes_ask",
@@ -729,7 +734,7 @@
         },
         {
           "line": 25,
-          "cents": 14,
+          "cents": 12,
           "ticker": "KXNBAPTS-26DEC14PHIORL-PHILJAMES23-25"
         }
       ],
@@ -738,31 +743,31 @@
     },
     {
       "kind": "player",
-      "player": "Clayton Keller",
+      "player": "Martin Necas",
       "league": "NHL",
       "stat": "points",
       "line": 1,
       "line_label": "1+ points",
       "game": "Utah Mammoth @ Colorado Avalanche",
-      "team": "Utah Mammoth",
+      "team": "Colorado Avalanche",
       "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC14UTACOL-UTACKELLER9-1",
-      "kalshi_yes_ask_cents": 66,
+      "ticker": "KXNHLPTS-26DEC14UTACOL-COLMNECAS88-1",
+      "kalshi_yes_ask_cents": 67,
       "ladder": [
         {
           "line": 1,
-          "cents": 66,
-          "ticker": "KXNHLPTS-26DEC14UTACOL-UTACKELLER9-1"
+          "cents": 67,
+          "ticker": "KXNHLPTS-26DEC14UTACOL-COLMNECAS88-1"
         },
         {
           "line": 2,
           "cents": 31,
-          "ticker": "KXNHLPTS-26DEC14UTACOL-UTACKELLER9-2"
+          "ticker": "KXNHLPTS-26DEC14UTACOL-COLMNECAS88-2"
         },
         {
           "line": 3,
-          "cents": 12,
-          "ticker": "KXNHLPTS-26DEC14UTACOL-UTACKELLER9-3"
+          "cents": 10,
+          "ticker": "KXNHLPTS-26DEC14UTACOL-COLMNECAS88-3"
         }
       ],
       "price_source": "yes_ask",
@@ -788,17 +793,17 @@
         },
         {
           "line": 15,
-          "cents": 64,
+          "cents": 66,
           "ticker": "KXNBAPTS-26DEC14TORCHA-TORIQUICKLEY5-15"
         },
         {
           "line": 20,
-          "cents": 37,
+          "cents": 38,
           "ticker": "KXNBAPTS-26DEC14TORCHA-TORIQUICKLEY5-20"
         },
         {
           "line": 25,
-          "cents": 16,
+          "cents": 17,
           "ticker": "KXNBAPTS-26DEC14TORCHA-TORIQUICKLEY5-25"
         }
       ],
@@ -816,11 +821,11 @@
       "team": "Montreal Canadiens",
       "team_verified": true,
       "ticker": "KXNHLPTS-26DEC14EDMMTL-MTLNSUZUKI14-1",
-      "kalshi_yes_ask_cents": 64,
+      "kalshi_yes_ask_cents": 66,
       "ladder": [
         {
           "line": 1,
-          "cents": 64,
+          "cents": 66,
           "ticker": "KXNHLPTS-26DEC14EDMMTL-MTLNSUZUKI14-1"
         },
         {
@@ -830,7 +835,7 @@
         },
         {
           "line": 3,
-          "cents": 12,
+          "cents": 11,
           "ticker": "KXNHLPTS-26DEC14EDMMTL-MTLNSUZUKI14-3"
         }
       ],
@@ -857,12 +862,12 @@
         },
         {
           "line": 15,
-          "cents": 64,
+          "cents": 63,
           "ticker": "KXNBAPTS-26DEC14BKNDET-DETIJOESF-15"
         },
         {
           "line": 20,
-          "cents": 37,
+          "cents": 36,
           "ticker": "KXNBAPTS-26DEC14BKNDET-DETIJOESF-20"
         },
         {
@@ -885,16 +890,16 @@
       "team": "Florida Panthers",
       "team_verified": true,
       "ticker": "KXNHLPTS-26DEC14FLAPHI-FLAABARKOV16-1",
-      "kalshi_yes_ask_cents": 62,
+      "kalshi_yes_ask_cents": 63,
       "ladder": [
         {
           "line": 1,
-          "cents": 62,
+          "cents": 63,
           "ticker": "KXNHLPTS-26DEC14FLAPHI-FLAABARKOV16-1"
         },
         {
           "line": 2,
-          "cents": 24,
+          "cents": 27,
           "ticker": "KXNHLPTS-26DEC14FLAPHI-FLAABARKOV16-2"
         },
         {
@@ -945,31 +950,31 @@
     },
     {
       "kind": "player",
-      "player": "Cole Caufield",
+      "player": "Sam Reinhart",
       "league": "NHL",
       "stat": "points",
       "line": 1,
       "line_label": "1+ points",
-      "game": "Edmonton Oilers @ Montreal Canadiens",
-      "team": "Montreal Canadiens",
+      "game": "Florida Panthers @ Philadelphia Flyers",
+      "team": "Florida Panthers",
       "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC14EDMMTL-MTLCCAUFIELD13-1",
-      "kalshi_yes_ask_cents": 61,
+      "ticker": "KXNHLPTS-26DEC14FLAPHI-FLASREINHART13-1",
+      "kalshi_yes_ask_cents": 62,
       "ladder": [
         {
           "line": 1,
-          "cents": 61,
-          "ticker": "KXNHLPTS-26DEC14EDMMTL-MTLCCAUFIELD13-1"
+          "cents": 62,
+          "ticker": "KXNHLPTS-26DEC14FLAPHI-FLASREINHART13-1"
         },
         {
           "line": 2,
-          "cents": 24,
-          "ticker": "KXNHLPTS-26DEC14EDMMTL-MTLCCAUFIELD13-2"
+          "cents": 27,
+          "ticker": "KXNHLPTS-26DEC14FLAPHI-FLASREINHART13-2"
         },
         {
           "line": 3,
           "cents": 8,
-          "ticker": "KXNHLPTS-26DEC14EDMMTL-MTLCCAUFIELD13-3"
+          "ticker": "KXNHLPTS-26DEC14FLAPHI-FLASREINHART13-3"
         }
       ],
       "price_source": "yes_ask",
@@ -1014,31 +1019,31 @@
     },
     {
       "kind": "player",
-      "player": "Logan Cooley",
+      "player": "Cole Caufield",
       "league": "NHL",
       "stat": "points",
       "line": 1,
       "line_label": "1+ points",
-      "game": "Utah Mammoth @ Colorado Avalanche",
-      "team": "Utah Mammoth",
+      "game": "Edmonton Oilers @ Montreal Canadiens",
+      "team": "Montreal Canadiens",
       "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC14UTACOL-UTALCOOLEY92-1",
+      "ticker": "KXNHLPTS-26DEC14EDMMTL-MTLCCAUFIELD13-1",
       "kalshi_yes_ask_cents": 61,
       "ladder": [
         {
           "line": 1,
           "cents": 61,
-          "ticker": "KXNHLPTS-26DEC14UTACOL-UTALCOOLEY92-1"
+          "ticker": "KXNHLPTS-26DEC14EDMMTL-MTLCCAUFIELD13-1"
         },
         {
           "line": 2,
-          "cents": 26,
-          "ticker": "KXNHLPTS-26DEC14UTACOL-UTALCOOLEY92-2"
+          "cents": 24,
+          "ticker": "KXNHLPTS-26DEC14EDMMTL-MTLCCAUFIELD13-2"
         },
         {
           "line": 3,
           "cents": 8,
-          "ticker": "KXNHLPTS-26DEC14UTACOL-UTALCOOLEY92-3"
+          "ticker": "KXNHLPTS-26DEC14EDMMTL-MTLCCAUFIELD13-3"
         }
       ],
       "price_source": "yes_ask",
