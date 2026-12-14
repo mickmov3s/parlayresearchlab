@@ -1,10 +1,10 @@
 {
-  "generated_at_utc": "2026-12-14T15:41:40.692018+00:00",
+  "generated_at_utc": "2026-12-14T17:15:54.979585+00:00",
   "live_available": true,
   "kalshi": {
     "live_available": true,
-    "last_tried_utc": "2026-12-14T15:41:40.692018+00:00",
-    "open_markets_returned": 1064,
+    "last_tried_utc": "2026-12-14T17:15:54.979585+00:00",
+    "open_markets_returned": 1102,
     "series_fetched": [
       "KXNBAPTS",
       "KXNHLPTS",
@@ -30,17 +30,17 @@
     ],
     "series_stats": {
       "KXNBAPTS": {
-        "markets_fetched": 454,
-        "for_todays_games": 237,
-        "priced_in_formula_range": 177,
-        "distinct_players": 67,
+        "markets_fetched": 462,
+        "for_todays_games": 245,
+        "priced_in_formula_range": 182,
+        "distinct_players": 69,
         "error": null
       },
       "KXNHLPTS": {
-        "markets_fetched": 199,
-        "for_todays_games": 154,
-        "priced_in_formula_range": 60,
-        "distinct_players": 60,
+        "markets_fetched": 202,
+        "for_todays_games": 157,
+        "priced_in_formula_range": 61,
+        "distinct_players": 61,
         "error": null
       },
       "KXNFLPASSCOMP": {
@@ -114,10 +114,10 @@
         "error": null
       },
       "KXSERIEAGOAL": {
-        "markets_fetched": 0,
-        "for_todays_games": 0,
-        "priced_in_formula_range": 0,
-        "distinct_players": 0,
+        "markets_fetched": 27,
+        "for_todays_games": 27,
+        "priced_in_formula_range": 20,
+        "distinct_players": 20,
         "error": null
       },
       "KXSERIEATOTAL": {
@@ -138,7 +138,7 @@
         "markets_fetched": 0,
         "for_todays_games": 0,
         "priced_in_formula_range": 0,
-        "distinct_players": 0,
+        "distinct_players": 20,
         "error": null
       },
       "KXBUNDESLIGATOTAL": {
@@ -159,7 +159,7 @@
         "markets_fetched": 0,
         "for_todays_games": 0,
         "priced_in_formula_range": 0,
-        "distinct_players": 0,
+        "distinct_players": 20,
         "error": null
       },
       "KXLIGUE1TOTAL": {
@@ -180,7 +180,7 @@
     "note": "Kalshi responded. Prices are real yes-ask (or last-price fallback) values from the public markets endpoint, filtered to the formula series."
   },
   "player_team_check": {
-    "verified": 237,
+    "verified": 243,
     "unverified_kept": 0,
     "dropped_wrong_game": 0
   },
@@ -336,101 +336,6 @@
   "top_legs": [
     {
       "kind": "player",
-      "player": "Bam Adebayo",
-      "league": "NBA",
-      "stat": "points",
-      "line": 10,
-      "line_label": "10+ points",
-      "game": "Miami Heat @ Chicago Bulls",
-      "team": "Miami Heat",
-      "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC14MIACHI-MIABADEBAYO13-10",
-      "kalshi_yes_ask_cents": 93,
-      "ladder": [
-        {
-          "line": 10,
-          "cents": 93,
-          "ticker": "KXNBAPTS-26DEC14MIACHI-MIABADEBAYO13-10"
-        },
-        {
-          "line": 15,
-          "cents": 75,
-          "ticker": "KXNBAPTS-26DEC14MIACHI-MIABADEBAYO13-15"
-        },
-        {
-          "line": 20,
-          "cents": 47,
-          "ticker": "KXNBAPTS-26DEC14MIACHI-MIABADEBAYO13-20"
-        },
-        {
-          "line": 25,
-          "cents": 22,
-          "ticker": "KXNBAPTS-26DEC14MIACHI-MIABADEBAYO13-25"
-        },
-        {
-          "line": 30,
-          "cents": 8,
-          "ticker": "KXNBAPTS-26DEC14MIACHI-MIABADEBAYO13-30"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Connor McDavid",
-      "league": "NHL",
-      "stat": "points",
-      "line": 1,
-      "line_label": "1+ points",
-      "game": "Edmonton Oilers @ Montreal Canadiens",
-      "team": "Edmonton Oilers",
-      "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC14EDMMTL-EDMCMCDAVID97-1",
-      "kalshi_yes_ask_cents": 79,
-      "ladder": [
-        {
-          "line": 1,
-          "cents": 79,
-          "ticker": "KXNHLPTS-26DEC14EDMMTL-EDMCMCDAVID97-1"
-        },
-        {
-          "line": 2,
-          "cents": 48,
-          "ticker": "KXNHLPTS-26DEC14EDMMTL-EDMCMCDAVID97-2"
-        },
-        {
-          "line": 3,
-          "cents": 23,
-          "ticker": "KXNHLPTS-26DEC14EDMMTL-EDMCMCDAVID97-3"
-        },
-        {
-          "line": 4,
-          "cents": 9,
-          "ticker": "KXNHLPTS-26DEC14EDMMTL-EDMCMCDAVID97-4"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "game_total",
-      "player": "Match total",
-      "league": "Serie A",
-      "stat": "match total goals",
-      "line": 2.5,
-      "line_label": "Over 2.5 goals",
-      "game": "Genoa @ Atalanta",
-      "team": null,
-      "team_verified": false,
-      "ticker": "KXSERIEATOTAL-26DEC14ATAGEN-3",
-      "kalshi_yes_ask_cents": 59,
-      "ladder": [],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
       "player": "Desmond Bane",
       "league": "NBA",
       "stat": "points",
@@ -454,18 +359,129 @@
         },
         {
           "line": 20,
-          "cents": 52,
+          "cents": 53,
           "ticker": "KXNBAPTS-26DEC14PHIORL-ORLDBANE3-20"
         },
         {
           "line": 25,
-          "cents": 28,
+          "cents": 29,
           "ticker": "KXNBAPTS-26DEC14PHIORL-ORLDBANE3-25"
         },
         {
           "line": 30,
           "cents": 12,
           "ticker": "KXNBAPTS-26DEC14PHIORL-ORLDBANE3-30"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Connor McDavid",
+      "league": "NHL",
+      "stat": "points",
+      "line": 1,
+      "line_label": "1+ points",
+      "game": "Edmonton Oilers @ Montreal Canadiens",
+      "team": "Edmonton Oilers",
+      "team_verified": true,
+      "ticker": "KXNHLPTS-26DEC14EDMMTL-EDMCMCDAVID97-1",
+      "kalshi_yes_ask_cents": 80,
+      "ladder": [
+        {
+          "line": 1,
+          "cents": 80,
+          "ticker": "KXNHLPTS-26DEC14EDMMTL-EDMCMCDAVID97-1"
+        },
+        {
+          "line": 2,
+          "cents": 49,
+          "ticker": "KXNHLPTS-26DEC14EDMMTL-EDMCMCDAVID97-2"
+        },
+        {
+          "line": 3,
+          "cents": 22,
+          "ticker": "KXNHLPTS-26DEC14EDMMTL-EDMCMCDAVID97-3"
+        },
+        {
+          "line": 4,
+          "cents": 9,
+          "ticker": "KXNHLPTS-26DEC14EDMMTL-EDMCMCDAVID97-4"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Nikola Krstovic",
+      "league": "Serie A",
+      "stat": "goals",
+      "line": 1,
+      "line_label": "1+ goals",
+      "game": "Genoa @ Atalanta",
+      "team": null,
+      "team_verified": false,
+      "ticker": "KXSERIEAGOAL-26DEC14ATAGEN-ATANKRSTO90-1",
+      "kalshi_yes_ask_cents": 40,
+      "ladder": [
+        {
+          "line": 1,
+          "cents": 40,
+          "ticker": "KXSERIEAGOAL-26DEC14ATAGEN-ATANKRSTO90-1"
+        },
+        {
+          "line": 2,
+          "cents": 10,
+          "ticker": "KXSERIEAGOAL-26DEC14ATAGEN-ATANKRSTO90-2"
+        },
+        {
+          "line": 3,
+          "cents": 3,
+          "ticker": "KXSERIEAGOAL-26DEC14ATAGEN-ATANKRSTO90-3"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Bam Adebayo",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "Miami Heat @ Chicago Bulls",
+      "team": "Miami Heat",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-26DEC14MIACHI-MIABADEBAYO13-10",
+      "kalshi_yes_ask_cents": 92,
+      "ladder": [
+        {
+          "line": 10,
+          "cents": 92,
+          "ticker": "KXNBAPTS-26DEC14MIACHI-MIABADEBAYO13-10"
+        },
+        {
+          "line": 15,
+          "cents": 74,
+          "ticker": "KXNBAPTS-26DEC14MIACHI-MIABADEBAYO13-15"
+        },
+        {
+          "line": 20,
+          "cents": 47,
+          "ticker": "KXNBAPTS-26DEC14MIACHI-MIABADEBAYO13-20"
+        },
+        {
+          "line": 25,
+          "cents": 23,
+          "ticker": "KXNBAPTS-26DEC14MIACHI-MIABADEBAYO13-25"
+        },
+        {
+          "line": 30,
+          "cents": 9,
+          "ticker": "KXNBAPTS-26DEC14MIACHI-MIABADEBAYO13-30"
         }
       ],
       "price_source": "yes_ask",
@@ -491,12 +507,12 @@
         },
         {
           "line": 2,
-          "cents": 43,
+          "cents": 42,
           "ticker": "KXNHLPTS-26DEC14EDMMTL-EDMLDRAISAITL29-2"
         },
         {
           "line": 3,
-          "cents": 20,
+          "cents": 18,
           "ticker": "KXNHLPTS-26DEC14EDMMTL-EDMLDRAISAITL29-3"
         },
         {
@@ -509,18 +525,29 @@
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     },
     {
-      "kind": "game_total",
-      "player": "Match total",
+      "kind": "player",
+      "player": "Milutin Osmajic",
       "league": "Serie A",
-      "stat": "match total goals",
-      "line": 2.5,
-      "line_label": "Over 2.5 goals",
-      "game": "Monza @ Juventus",
+      "stat": "goals",
+      "line": 1,
+      "line_label": "1+ goals",
+      "game": "Genoa @ Atalanta",
       "team": null,
       "team_verified": false,
-      "ticker": "KXSERIEATOTAL-26DEC14JUVMON-3",
-      "kalshi_yes_ask_cents": 58,
-      "ladder": [],
+      "ticker": "KXSERIEAGOAL-26DEC14ATAGEN-GENMOSMAJ18-1",
+      "kalshi_yes_ask_cents": 25,
+      "ladder": [
+        {
+          "line": 1,
+          "cents": 25,
+          "ticker": "KXSERIEAGOAL-26DEC14ATAGEN-GENMOSMAJ18-1"
+        },
+        {
+          "line": 2,
+          "cents": 5,
+          "ticker": "KXSERIEAGOAL-26DEC14ATAGEN-GENMOSMAJ18-2"
+        }
+      ],
       "price_source": "yes_ask",
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     },
@@ -544,7 +571,7 @@
         },
         {
           "line": 15,
-          "cents": 72,
+          "cents": 71,
           "ticker": "KXNBAPTS-26DEC14TORCHA-CHABMILLER24-15"
         },
         {
@@ -572,11 +599,11 @@
       "team": "Ottawa Senators",
       "team_verified": true,
       "ticker": "KXNHLPTS-26DEC14BUFOTT-OTTTSTUTZLE18-1",
-      "kalshi_yes_ask_cents": 68,
+      "kalshi_yes_ask_cents": 69,
       "ladder": [
         {
           "line": 1,
-          "cents": 68,
+          "cents": 69,
           "ticker": "KXNHLPTS-26DEC14BUFOTT-OTTTSTUTZLE18-1"
         },
         {
@@ -594,18 +621,120 @@
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     },
     {
-      "kind": "game_total",
-      "player": "Match total",
-      "league": "Premier League",
-      "stat": "match total goals",
-      "line": 2.5,
-      "line_label": "Over 2.5 goals",
-      "game": "Tottenham Hotspur @ Hull City",
+      "kind": "player",
+      "player": "Charles De Ketelaere",
+      "league": "Serie A",
+      "stat": "goals",
+      "line": 1,
+      "line_label": "1+ goals",
+      "game": "Genoa @ Atalanta",
       "team": null,
       "team_verified": false,
-      "ticker": "KXEPLTOTAL-26DEC14HULTOT-3",
-      "kalshi_yes_ask_cents": 50,
-      "ladder": [],
+      "ticker": "KXSERIEAGOAL-26DEC14ATAGEN-ATACDEKET17-1",
+      "kalshi_yes_ask_cents": 23,
+      "ladder": [
+        {
+          "line": 1,
+          "cents": 23,
+          "ticker": "KXSERIEAGOAL-26DEC14ATAGEN-ATACDEKET17-1"
+        },
+        {
+          "line": 2,
+          "cents": 5,
+          "ticker": "KXSERIEAGOAL-26DEC14ATAGEN-ATACDEKET17-2"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Norman Powell",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "Miami Heat @ Chicago Bulls",
+      "team": "Chicago Bulls",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-26DEC14MIACHI-CHINPOWELL24-10",
+      "kalshi_yes_ask_cents": 90,
+      "ladder": [
+        {
+          "line": 10,
+          "cents": 90,
+          "ticker": "KXNBAPTS-26DEC14MIACHI-CHINPOWELL24-10"
+        },
+        {
+          "line": 15,
+          "cents": 70,
+          "ticker": "KXNBAPTS-26DEC14MIACHI-CHINPOWELL24-15"
+        },
+        {
+          "line": 20,
+          "cents": 45,
+          "ticker": "KXNBAPTS-26DEC14MIACHI-CHINPOWELL24-20"
+        },
+        {
+          "line": 25,
+          "cents": 24,
+          "ticker": "KXNBAPTS-26DEC14MIACHI-CHINPOWELL24-25"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Cale Makar",
+      "league": "NHL",
+      "stat": "points",
+      "line": 1,
+      "line_label": "1+ points",
+      "game": "Utah Mammoth @ Colorado Avalanche",
+      "team": "Colorado Avalanche",
+      "team_verified": true,
+      "ticker": "KXNHLPTS-26DEC14UTACOL-COLCMAKAR8-1",
+      "kalshi_yes_ask_cents": 67,
+      "ladder": [
+        {
+          "line": 1,
+          "cents": 67,
+          "ticker": "KXNHLPTS-26DEC14UTACOL-COLCMAKAR8-1"
+        },
+        {
+          "line": 2,
+          "cents": 32,
+          "ticker": "KXNHLPTS-26DEC14UTACOL-COLCMAKAR8-2"
+        },
+        {
+          "line": 3,
+          "cents": 12,
+          "ticker": "KXNHLPTS-26DEC14UTACOL-COLCMAKAR8-3"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Franck Kessie",
+      "league": "Serie A",
+      "stat": "goals",
+      "line": 1,
+      "line_label": "1+ goals",
+      "game": "Genoa @ Atalanta",
+      "team": null,
+      "team_verified": false,
+      "ticker": "KXSERIEAGOAL-26DEC14ATAGEN-ATAFKESSI19-1",
+      "kalshi_yes_ask_cents": 18,
+      "ladder": [
+        {
+          "line": 1,
+          "cents": 18,
+          "ticker": "KXSERIEAGOAL-26DEC14ATAGEN-ATAFKESSI19-1"
+        }
+      ],
       "price_source": "yes_ask",
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     },
@@ -629,17 +758,17 @@
         },
         {
           "line": 15,
-          "cents": 68,
+          "cents": 70,
           "ticker": "KXNBAPTS-26DEC14ATLPHX-PHXDBROOKS3-15"
         },
         {
           "line": 20,
-          "cents": 42,
+          "cents": 44,
           "ticker": "KXNBAPTS-26DEC14ATLPHX-PHXDBROOKS3-20"
         },
         {
           "line": 25,
-          "cents": 19,
+          "cents": 21,
           "ticker": "KXNBAPTS-26DEC14ATLPHX-PHXDBROOKS3-25"
         }
       ],
@@ -648,49 +777,55 @@
     },
     {
       "kind": "player",
-      "player": "Martin Necas",
+      "player": "Clayton Keller",
       "league": "NHL",
       "stat": "points",
       "line": 1,
       "line_label": "1+ points",
       "game": "Utah Mammoth @ Colorado Avalanche",
-      "team": "Colorado Avalanche",
+      "team": "Utah Mammoth",
       "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC14UTACOL-COLMNECAS88-1",
+      "ticker": "KXNHLPTS-26DEC14UTACOL-UTACKELLER9-1",
       "kalshi_yes_ask_cents": 66,
       "ladder": [
         {
           "line": 1,
           "cents": 66,
-          "ticker": "KXNHLPTS-26DEC14UTACOL-COLMNECAS88-1"
+          "ticker": "KXNHLPTS-26DEC14UTACOL-UTACKELLER9-1"
         },
         {
           "line": 2,
           "cents": 30,
-          "ticker": "KXNHLPTS-26DEC14UTACOL-COLMNECAS88-2"
+          "ticker": "KXNHLPTS-26DEC14UTACOL-UTACKELLER9-2"
         },
         {
           "line": 3,
-          "cents": 12,
-          "ticker": "KXNHLPTS-26DEC14UTACOL-COLMNECAS88-3"
+          "cents": 11,
+          "ticker": "KXNHLPTS-26DEC14UTACOL-UTACKELLER9-3"
         }
       ],
       "price_source": "yes_ask",
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     },
     {
-      "kind": "game_winner",
-      "player": "Juventus",
+      "kind": "player",
+      "player": "Eljif Elmas",
       "league": "Serie A",
-      "stat": "match winner",
+      "stat": "goals",
       "line": 1,
-      "line_label": "to win",
-      "game": "Monza @ Juventus",
+      "line_label": "1+ goals",
+      "game": "Genoa @ Atalanta",
       "team": null,
       "team_verified": false,
-      "ticker": "KXSERIEAGAME-26DEC14JUVMON-JUV",
-      "kalshi_yes_ask_cents": 71,
-      "ladder": [],
+      "ticker": "KXSERIEAGOAL-26DEC14ATAGEN-ATAEELMAS99-1",
+      "kalshi_yes_ask_cents": 16,
+      "ladder": [
+        {
+          "line": 1,
+          "cents": 16,
+          "ticker": "KXSERIEAGOAL-26DEC14ATAGEN-ATAEELMAS99-1"
+        }
+      ],
       "price_source": "yes_ask",
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     },
@@ -719,7 +854,7 @@
         },
         {
           "line": 20,
-          "cents": 34,
+          "cents": 33,
           "ticker": "KXNBAPTS-26DEC14PHIORL-PHILJAMES23-20"
         },
         {
@@ -733,49 +868,60 @@
     },
     {
       "kind": "player",
-      "player": "Cale Makar",
+      "player": "Evan Bouchard",
       "league": "NHL",
       "stat": "points",
       "line": 1,
       "line_label": "1+ points",
-      "game": "Utah Mammoth @ Colorado Avalanche",
-      "team": "Colorado Avalanche",
+      "game": "Edmonton Oilers @ Montreal Canadiens",
+      "team": "Edmonton Oilers",
       "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC14UTACOL-COLCMAKAR8-1",
-      "kalshi_yes_ask_cents": 65,
+      "ticker": "KXNHLPTS-26DEC14EDMMTL-EDMEBOUCHARD2-1",
+      "kalshi_yes_ask_cents": 66,
       "ladder": [
         {
           "line": 1,
-          "cents": 65,
-          "ticker": "KXNHLPTS-26DEC14UTACOL-COLCMAKAR8-1"
+          "cents": 66,
+          "ticker": "KXNHLPTS-26DEC14EDMMTL-EDMEBOUCHARD2-1"
         },
         {
           "line": 2,
-          "cents": 31,
-          "ticker": "KXNHLPTS-26DEC14UTACOL-COLCMAKAR8-2"
+          "cents": 29,
+          "ticker": "KXNHLPTS-26DEC14EDMMTL-EDMEBOUCHARD2-2"
         },
         {
           "line": 3,
-          "cents": 12,
-          "ticker": "KXNHLPTS-26DEC14UTACOL-COLCMAKAR8-3"
+          "cents": 10,
+          "ticker": "KXNHLPTS-26DEC14EDMMTL-EDMEBOUCHARD2-3"
         }
       ],
       "price_source": "yes_ask",
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     },
     {
-      "kind": "game_winner",
-      "player": "Atalanta",
+      "kind": "player",
+      "player": "Junior Messias",
       "league": "Serie A",
-      "stat": "match winner",
+      "stat": "goals",
       "line": 1,
-      "line_label": "to win",
+      "line_label": "1+ goals",
       "game": "Genoa @ Atalanta",
       "team": null,
       "team_verified": false,
-      "ticker": "KXSERIEAGAME-26DEC14ATAGEN-ATA",
-      "kalshi_yes_ask_cents": 55,
-      "ladder": [],
+      "ticker": "KXSERIEAGOAL-26DEC14ATAGEN-GENJMESSI10-1",
+      "kalshi_yes_ask_cents": 15,
+      "ladder": [
+        {
+          "line": 1,
+          "cents": 15,
+          "ticker": "KXSERIEAGOAL-26DEC14ATAGEN-GENJMESSI10-1"
+        },
+        {
+          "line": 2,
+          "cents": 2,
+          "ticker": "KXSERIEAGOAL-26DEC14ATAGEN-GENJMESSI10-2"
+        }
+      ],
       "price_source": "yes_ask",
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     },
@@ -818,116 +964,31 @@
     },
     {
       "kind": "player",
-      "player": "Clayton Keller",
+      "player": "Martin Necas",
       "league": "NHL",
       "stat": "points",
       "line": 1,
       "line_label": "1+ points",
       "game": "Utah Mammoth @ Colorado Avalanche",
-      "team": "Utah Mammoth",
+      "team": "Colorado Avalanche",
       "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC14UTACOL-UTACKELLER9-1",
+      "ticker": "KXNHLPTS-26DEC14UTACOL-COLMNECAS88-1",
       "kalshi_yes_ask_cents": 65,
       "ladder": [
         {
           "line": 1,
           "cents": 65,
-          "ticker": "KXNHLPTS-26DEC14UTACOL-UTACKELLER9-1"
+          "ticker": "KXNHLPTS-26DEC14UTACOL-COLMNECAS88-1"
         },
         {
           "line": 2,
-          "cents": 30,
-          "ticker": "KXNHLPTS-26DEC14UTACOL-UTACKELLER9-2"
+          "cents": 31,
+          "ticker": "KXNHLPTS-26DEC14UTACOL-COLMNECAS88-2"
         },
         {
           "line": 3,
-          "cents": 11,
-          "ticker": "KXNHLPTS-26DEC14UTACOL-UTACKELLER9-3"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "game_winner",
-      "player": "Tottenham",
-      "league": "Premier League",
-      "stat": "match winner",
-      "line": 1,
-      "line_label": "to win",
-      "game": "Tottenham Hotspur @ Hull City",
-      "team": null,
-      "team_verified": false,
-      "ticker": "KXEPLGAME-26DEC14HULTOT-TOT",
-      "kalshi_yes_ask_cents": 52,
-      "ladder": [],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Immanuel Quickley",
-      "league": "NBA",
-      "stat": "points",
-      "line": 10,
-      "line_label": "10+ points",
-      "game": "Toronto Raptors @ Charlotte Hornets",
-      "team": "Toronto Raptors",
-      "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC14TORCHA-TORIQUICKLEY5-10",
-      "kalshi_yes_ask_cents": 86,
-      "ladder": [
-        {
-          "line": 10,
-          "cents": 86,
-          "ticker": "KXNBAPTS-26DEC14TORCHA-TORIQUICKLEY5-10"
-        },
-        {
-          "line": 15,
-          "cents": 63,
-          "ticker": "KXNBAPTS-26DEC14TORCHA-TORIQUICKLEY5-15"
-        },
-        {
-          "line": 20,
-          "cents": 35,
-          "ticker": "KXNBAPTS-26DEC14TORCHA-TORIQUICKLEY5-20"
-        },
-        {
-          "line": 25,
-          "cents": 15,
-          "ticker": "KXNBAPTS-26DEC14TORCHA-TORIQUICKLEY5-25"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Evan Bouchard",
-      "league": "NHL",
-      "stat": "points",
-      "line": 1,
-      "line_label": "1+ points",
-      "game": "Edmonton Oilers @ Montreal Canadiens",
-      "team": "Edmonton Oilers",
-      "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC14EDMMTL-EDMEBOUCHARD2-1",
-      "kalshi_yes_ask_cents": 64,
-      "ladder": [
-        {
-          "line": 1,
-          "cents": 64,
-          "ticker": "KXNHLPTS-26DEC14EDMMTL-EDMEBOUCHARD2-1"
-        },
-        {
-          "line": 2,
-          "cents": 29,
-          "ticker": "KXNHLPTS-26DEC14EDMMTL-EDMEBOUCHARD2-2"
-        },
-        {
-          "line": 3,
-          "cents": 10,
-          "ticker": "KXNHLPTS-26DEC14EDMMTL-EDMEBOUCHARD2-3"
+          "cents": 12,
+          "ticker": "KXNHLPTS-26DEC14UTACOL-COLMNECAS88-3"
         }
       ],
       "price_source": "yes_ask",
