@@ -1,10 +1,10 @@
 {
-  "generated_at_utc": "2026-12-14T04:06:56.631875+00:00",
+  "generated_at_utc": "2026-12-14T05:57:21.426586+00:00",
   "live_available": true,
   "kalshi": {
     "live_available": true,
-    "last_tried_utc": "2026-12-14T04:06:56.631875+00:00",
-    "open_markets_returned": 543,
+    "last_tried_utc": "2026-12-14T05:57:21.426586+00:00",
+    "open_markets_returned": 653,
     "series_fetched": [
       "KXNBAPTS",
       "KXNHLPTS",
@@ -30,10 +30,10 @@
     ],
     "series_stats": {
       "KXNBAPTS": {
-        "markets_fetched": 130,
-        "for_todays_games": 45,
-        "priced_in_formula_range": 35,
-        "distinct_players": 13,
+        "markets_fetched": 242,
+        "for_todays_games": 155,
+        "priced_in_formula_range": 119,
+        "distinct_players": 45,
         "error": null
       },
       "KXNHLPTS": {
@@ -44,7 +44,7 @@
         "error": null
       },
       "KXNFLPASSCOMP": {
-        "markets_fetched": 8,
+        "markets_fetched": 6,
         "for_todays_games": 0,
         "priced_in_formula_range": 0,
         "distinct_players": 0,
@@ -180,7 +180,7 @@
     "note": "Kalshi responded. Prices are real yes-ask (or last-price fallback) values from the public markets endpoint, filtered to the formula series."
   },
   "player_team_check": {
-    "verified": 35,
+    "verified": 119,
     "unverified_kept": 0,
     "dropped_wrong_game": 0
   },
@@ -345,11 +345,11 @@
       "team": "Orlando Magic",
       "team_verified": true,
       "ticker": "KXNBAPTS-26DEC14PHIORL-ORLDBANE3-10",
-      "kalshi_yes_ask_cents": 96,
+      "kalshi_yes_ask_cents": 97,
       "ladder": [
         {
           "line": 10,
-          "cents": 96,
+          "cents": 97,
           "ticker": "KXNBAPTS-26DEC14PHIORL-ORLDBANE3-10"
         },
         {
@@ -359,7 +359,7 @@
         },
         {
           "line": 20,
-          "cents": 54,
+          "cents": 55,
           "ticker": "KXNBAPTS-26DEC14PHIORL-ORLDBANE3-20"
         },
         {
@@ -369,7 +369,7 @@
         },
         {
           "line": 30,
-          "cents": 13,
+          "cents": 14,
           "ticker": "KXNBAPTS-26DEC14PHIORL-ORLDBANE3-30"
         }
       ],
@@ -394,36 +394,41 @@
     },
     {
       "kind": "player",
-      "player": "LeBron James",
+      "player": "Bam Adebayo",
       "league": "NBA",
       "stat": "points",
       "line": 10,
       "line_label": "10+ points",
-      "game": "Philadelphia 76ers @ Orlando Magic",
-      "team": "Philadelphia 76ers",
+      "game": "Miami Heat @ Chicago Bulls",
+      "team": "Miami Heat",
       "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC14PHIORL-PHILJAMES23-10",
-      "kalshi_yes_ask_cents": 86,
+      "ticker": "KXNBAPTS-26DEC14MIACHI-MIABADEBAYO13-10",
+      "kalshi_yes_ask_cents": 94,
       "ladder": [
         {
           "line": 10,
-          "cents": 86,
-          "ticker": "KXNBAPTS-26DEC14PHIORL-PHILJAMES23-10"
+          "cents": 94,
+          "ticker": "KXNBAPTS-26DEC14MIACHI-MIABADEBAYO13-10"
         },
         {
           "line": 15,
-          "cents": 62,
-          "ticker": "KXNBAPTS-26DEC14PHIORL-PHILJAMES23-15"
+          "cents": 77,
+          "ticker": "KXNBAPTS-26DEC14MIACHI-MIABADEBAYO13-15"
         },
         {
           "line": 20,
-          "cents": 33,
-          "ticker": "KXNBAPTS-26DEC14PHIORL-PHILJAMES23-20"
+          "cents": 51,
+          "ticker": "KXNBAPTS-26DEC14MIACHI-MIABADEBAYO13-20"
         },
         {
           "line": 25,
-          "cents": 13,
-          "ticker": "KXNBAPTS-26DEC14PHIORL-PHILJAMES23-25"
+          "cents": 25,
+          "ticker": "KXNBAPTS-26DEC14MIACHI-MIABADEBAYO13-25"
+        },
+        {
+          "line": 30,
+          "cents": 10,
+          "ticker": "KXNBAPTS-26DEC14MIACHI-MIABADEBAYO13-30"
         }
       ],
       "price_source": "yes_ask",
@@ -447,31 +452,36 @@
     },
     {
       "kind": "player",
-      "player": "Anthony Black",
+      "player": "Dillon Brooks",
       "league": "NBA",
       "stat": "points",
       "line": 10,
       "line_label": "10+ points",
-      "game": "Philadelphia 76ers @ Orlando Magic",
-      "team": "Orlando Magic",
+      "game": "Atlanta Hawks @ Phoenix Suns",
+      "team": "Phoenix Suns",
       "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC14PHIORL-ORLABLACK0-10",
-      "kalshi_yes_ask_cents": 74,
+      "ticker": "KXNBAPTS-26DEC14ATLPHX-PHXDBROOKS3-10",
+      "kalshi_yes_ask_cents": 89,
       "ladder": [
         {
           "line": 10,
-          "cents": 74,
-          "ticker": "KXNBAPTS-26DEC14PHIORL-ORLABLACK0-10"
+          "cents": 89,
+          "ticker": "KXNBAPTS-26DEC14ATLPHX-PHXDBROOKS3-10"
         },
         {
           "line": 15,
-          "cents": 41,
-          "ticker": "KXNBAPTS-26DEC14PHIORL-ORLABLACK0-15"
+          "cents": 69,
+          "ticker": "KXNBAPTS-26DEC14ATLPHX-PHXDBROOKS3-15"
         },
         {
           "line": 20,
-          "cents": 16,
-          "ticker": "KXNBAPTS-26DEC14PHIORL-ORLABLACK0-20"
+          "cents": 42,
+          "ticker": "KXNBAPTS-26DEC14ATLPHX-PHXDBROOKS3-20"
+        },
+        {
+          "line": 25,
+          "cents": 22,
+          "ticker": "KXNBAPTS-26DEC14ATLPHX-PHXDBROOKS3-25"
         }
       ],
       "price_source": "yes_ask",
@@ -495,7 +505,7 @@
     },
     {
       "kind": "player",
-      "player": "VJ Edgecombe",
+      "player": "LeBron James",
       "league": "NBA",
       "stat": "points",
       "line": 10,
@@ -503,23 +513,28 @@
       "game": "Philadelphia 76ers @ Orlando Magic",
       "team": "Philadelphia 76ers",
       "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC14PHIORL-PHIVEDGECOMBE77-10",
-      "kalshi_yes_ask_cents": 71,
+      "ticker": "KXNBAPTS-26DEC14PHIORL-PHILJAMES23-10",
+      "kalshi_yes_ask_cents": 88,
       "ladder": [
         {
           "line": 10,
-          "cents": 71,
-          "ticker": "KXNBAPTS-26DEC14PHIORL-PHIVEDGECOMBE77-10"
+          "cents": 88,
+          "ticker": "KXNBAPTS-26DEC14PHIORL-PHILJAMES23-10"
         },
         {
           "line": 15,
-          "cents": 37,
-          "ticker": "KXNBAPTS-26DEC14PHIORL-PHIVEDGECOMBE77-15"
+          "cents": 63,
+          "ticker": "KXNBAPTS-26DEC14PHIORL-PHILJAMES23-15"
         },
         {
           "line": 20,
-          "cents": 14,
-          "ticker": "KXNBAPTS-26DEC14PHIORL-PHIVEDGECOMBE77-20"
+          "cents": 34,
+          "ticker": "KXNBAPTS-26DEC14PHIORL-PHILJAMES23-20"
+        },
+        {
+          "line": 25,
+          "cents": 15,
+          "ticker": "KXNBAPTS-26DEC14PHIORL-PHILJAMES23-25"
         }
       ],
       "price_source": "yes_ask",
@@ -536,38 +551,43 @@
       "team": null,
       "team_verified": false,
       "ticker": "KXSERIEAGAME-26DEC14JUVMON-JUV",
-      "kalshi_yes_ask_cents": 71,
+      "kalshi_yes_ask_cents": 72,
       "ladder": [],
       "price_source": "yes_ask",
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     },
     {
       "kind": "player",
-      "player": "Tristan da Silva",
+      "player": "Matas Buzelis",
       "league": "NBA",
       "stat": "points",
       "line": 10,
       "line_label": "10+ points",
-      "game": "Philadelphia 76ers @ Orlando Magic",
-      "team": "Orlando Magic",
+      "game": "Miami Heat @ Chicago Bulls",
+      "team": "Chicago Bulls",
       "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC14PHIORL-ORLTDASILVA23-10",
-      "kalshi_yes_ask_cents": 70,
+      "ticker": "KXNBAPTS-26DEC14MIACHI-CHIMBUZELIS14-10",
+      "kalshi_yes_ask_cents": 87,
       "ladder": [
         {
           "line": 10,
-          "cents": 70,
-          "ticker": "KXNBAPTS-26DEC14PHIORL-ORLTDASILVA23-10"
+          "cents": 87,
+          "ticker": "KXNBAPTS-26DEC14MIACHI-CHIMBUZELIS14-10"
         },
         {
           "line": 15,
-          "cents": 39,
-          "ticker": "KXNBAPTS-26DEC14PHIORL-ORLTDASILVA23-15"
+          "cents": 64,
+          "ticker": "KXNBAPTS-26DEC14MIACHI-CHIMBUZELIS14-15"
         },
         {
           "line": 20,
-          "cents": 16,
-          "ticker": "KXNBAPTS-26DEC14PHIORL-ORLTDASILVA23-20"
+          "cents": 36,
+          "ticker": "KXNBAPTS-26DEC14MIACHI-CHIMBUZELIS14-20"
+        },
+        {
+          "line": 25,
+          "cents": 14,
+          "ticker": "KXNBAPTS-26DEC14MIACHI-CHIMBUZELIS14-25"
         }
       ],
       "price_source": "yes_ask",
@@ -591,31 +611,36 @@
     },
     {
       "kind": "player",
-      "player": "Wendell Carter Jr.",
+      "player": "Aaron Wiggins",
       "league": "NBA",
       "stat": "points",
       "line": 10,
       "line_label": "10+ points",
-      "game": "Philadelphia 76ers @ Orlando Magic",
-      "team": "Orlando Magic",
+      "game": "Atlanta Hawks @ Phoenix Suns",
+      "team": "Atlanta Hawks",
       "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC14PHIORL-ORLWCARTER34-10",
-      "kalshi_yes_ask_cents": 68,
+      "ticker": "KXNBAPTS-26DEC14ATLPHX-ATLAWIGGINS2-10",
+      "kalshi_yes_ask_cents": 86,
       "ladder": [
         {
           "line": 10,
-          "cents": 68,
-          "ticker": "KXNBAPTS-26DEC14PHIORL-ORLWCARTER34-10"
+          "cents": 86,
+          "ticker": "KXNBAPTS-26DEC14ATLPHX-ATLAWIGGINS2-10"
         },
         {
           "line": 15,
-          "cents": 32,
-          "ticker": "KXNBAPTS-26DEC14PHIORL-ORLWCARTER34-15"
+          "cents": 64,
+          "ticker": "KXNBAPTS-26DEC14ATLPHX-ATLAWIGGINS2-15"
         },
         {
           "line": 20,
-          "cents": 11,
-          "ticker": "KXNBAPTS-26DEC14PHIORL-ORLWCARTER34-20"
+          "cents": 35,
+          "ticker": "KXNBAPTS-26DEC14ATLPHX-ATLAWIGGINS2-20"
+        },
+        {
+          "line": 25,
+          "cents": 16,
+          "ticker": "KXNBAPTS-26DEC14ATLPHX-ATLAWIGGINS2-25"
         }
       ],
       "price_source": "yes_ask",
@@ -632,38 +657,43 @@
       "team": null,
       "team_verified": false,
       "ticker": "KXEPLGAME-26DEC14HULTOT-TOT",
-      "kalshi_yes_ask_cents": 53,
+      "kalshi_yes_ask_cents": 52,
       "ladder": [],
       "price_source": "yes_ask",
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     },
     {
       "kind": "player",
-      "player": "Jalen Suggs",
+      "player": "Onyeka Okongwu",
       "league": "NBA",
       "stat": "points",
       "line": 10,
       "line_label": "10+ points",
-      "game": "Philadelphia 76ers @ Orlando Magic",
-      "team": "Orlando Magic",
+      "game": "Atlanta Hawks @ Phoenix Suns",
+      "team": "Atlanta Hawks",
       "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC14PHIORL-ORLJSUGGS4-10",
-      "kalshi_yes_ask_cents": 67,
+      "ticker": "KXNBAPTS-26DEC14ATLPHX-ATLOOKONGWU17-10",
+      "kalshi_yes_ask_cents": 82,
       "ladder": [
         {
           "line": 10,
-          "cents": 67,
-          "ticker": "KXNBAPTS-26DEC14PHIORL-ORLJSUGGS4-10"
+          "cents": 82,
+          "ticker": "KXNBAPTS-26DEC14ATLPHX-ATLOOKONGWU17-10"
         },
         {
           "line": 15,
-          "cents": 34,
-          "ticker": "KXNBAPTS-26DEC14PHIORL-ORLJSUGGS4-15"
+          "cents": 51,
+          "ticker": "KXNBAPTS-26DEC14ATLPHX-ATLOOKONGWU17-15"
         },
         {
           "line": 20,
-          "cents": 12,
-          "ticker": "KXNBAPTS-26DEC14PHIORL-ORLJSUGGS4-20"
+          "cents": 25,
+          "ticker": "KXNBAPTS-26DEC14ATLPHX-ATLOOKONGWU17-20"
+        },
+        {
+          "line": 25,
+          "cents": 9,
+          "ticker": "KXNBAPTS-26DEC14ATLPHX-ATLOOKONGWU17-25"
         }
       ],
       "price_source": "yes_ask",
@@ -687,31 +717,36 @@
     },
     {
       "kind": "player",
-      "player": "Kevin Porter Jr.",
+      "player": "P.J. Washington",
       "league": "NBA",
       "stat": "points",
       "line": 10,
       "line_label": "10+ points",
-      "game": "Philadelphia 76ers @ Orlando Magic",
-      "team": "Orlando Magic",
+      "game": "Milwaukee Bucks @ Dallas Mavericks",
+      "team": "Dallas Mavericks",
       "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC14PHIORL-ORLKPORTER7-10",
-      "kalshi_yes_ask_cents": 65,
+      "ticker": "KXNBAPTS-26DEC14MILDAL-DALPWASHINGTON25-10",
+      "kalshi_yes_ask_cents": 82,
       "ladder": [
         {
           "line": 10,
-          "cents": 65,
-          "ticker": "KXNBAPTS-26DEC14PHIORL-ORLKPORTER7-10"
+          "cents": 82,
+          "ticker": "KXNBAPTS-26DEC14MILDAL-DALPWASHINGTON25-10"
         },
         {
           "line": 15,
-          "cents": 34,
-          "ticker": "KXNBAPTS-26DEC14PHIORL-ORLKPORTER7-15"
+          "cents": 55,
+          "ticker": "KXNBAPTS-26DEC14MILDAL-DALPWASHINGTON25-15"
         },
         {
           "line": 20,
-          "cents": 17,
-          "ticker": "KXNBAPTS-26DEC14PHIORL-ORLKPORTER7-20"
+          "cents": 28,
+          "ticker": "KXNBAPTS-26DEC14MILDAL-DALPWASHINGTON25-20"
+        },
+        {
+          "line": 25,
+          "cents": 11,
+          "ticker": "KXNBAPTS-26DEC14MILDAL-DALPWASHINGTON25-25"
         }
       ],
       "price_source": "yes_ask",
@@ -735,36 +770,31 @@
     },
     {
       "kind": "player",
-      "player": "Anfernee Simons",
+      "player": "Miles Bridges",
       "league": "NBA",
       "stat": "points",
       "line": 10,
       "line_label": "10+ points",
-      "game": "Philadelphia 76ers @ Orlando Magic",
-      "team": "Philadelphia 76ers",
+      "game": "Atlanta Hawks @ Phoenix Suns",
+      "team": "Phoenix Suns",
       "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC14PHIORL-PHIASIMONS5-10",
-      "kalshi_yes_ask_cents": 49,
+      "ticker": "KXNBAPTS-26DEC14ATLPHX-PHXMBRIDGES22-10",
+      "kalshi_yes_ask_cents": 77,
       "ladder": [
         {
-          "line": 5,
-          "cents": 82,
-          "ticker": "KXNBAPTS-26DEC14PHIORL-PHIASIMONS5-5"
-        },
-        {
           "line": 10,
-          "cents": 49,
-          "ticker": "KXNBAPTS-26DEC14PHIORL-PHIASIMONS5-10"
+          "cents": 77,
+          "ticker": "KXNBAPTS-26DEC14ATLPHX-PHXMBRIDGES22-10"
         },
         {
           "line": 15,
-          "cents": 21,
-          "ticker": "KXNBAPTS-26DEC14PHIORL-PHIASIMONS5-15"
+          "cents": 47,
+          "ticker": "KXNBAPTS-26DEC14ATLPHX-PHXMBRIDGES22-15"
         },
         {
           "line": 20,
-          "cents": 7,
-          "ticker": "KXNBAPTS-26DEC14PHIORL-PHIASIMONS5-20"
+          "cents": 22,
+          "ticker": "KXNBAPTS-26DEC14ATLPHX-PHXMBRIDGES22-20"
         }
       ],
       "price_source": "yes_ask",
@@ -772,100 +802,95 @@
     },
     {
       "kind": "player",
-      "player": "Goga Bitadze",
+      "player": "Davion Mitchell",
       "league": "NBA",
       "stat": "points",
       "line": 10,
       "line_label": "10+ points",
-      "game": "Philadelphia 76ers @ Orlando Magic",
-      "team": "Orlando Magic",
+      "game": "Miami Heat @ Chicago Bulls",
+      "team": "Miami Heat",
       "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC14PHIORL-ORLGBITADZE35-10",
-      "kalshi_yes_ask_cents": 35,
+      "ticker": "KXNBAPTS-26DEC14MIACHI-MIADMITCHELL2-10",
+      "kalshi_yes_ask_cents": 76,
       "ladder": [
-        {
-          "line": 5,
-          "cents": 80,
-          "ticker": "KXNBAPTS-26DEC14PHIORL-ORLGBITADZE35-5"
-        },
         {
           "line": 10,
-          "cents": 35,
-          "ticker": "KXNBAPTS-26DEC14PHIORL-ORLGBITADZE35-10"
+          "cents": 76,
+          "ticker": "KXNBAPTS-26DEC14MIACHI-MIADMITCHELL2-10"
         },
         {
           "line": 15,
-          "cents": 10,
-          "ticker": "KXNBAPTS-26DEC14PHIORL-ORLGBITADZE35-15"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Kentavious Caldwell-Pope",
-      "league": "NBA",
-      "stat": "points",
-      "line": 10,
-      "line_label": "10+ points",
-      "game": "Philadelphia 76ers @ Orlando Magic",
-      "team": "Philadelphia 76ers",
-      "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC14PHIORL-PHIKCALDWELLPOPE1-10",
-      "kalshi_yes_ask_cents": 25,
-      "ladder": [
-        {
-          "line": 5,
-          "cents": 67,
-          "ticker": "KXNBAPTS-26DEC14PHIORL-PHIKCALDWELLPOPE1-5"
-        },
-        {
-          "line": 10,
-          "cents": 25,
-          "ticker": "KXNBAPTS-26DEC14PHIORL-PHIKCALDWELLPOPE1-10"
-        },
-        {
-          "line": 15,
-          "cents": 7,
-          "ticker": "KXNBAPTS-26DEC14PHIORL-PHIKCALDWELLPOPE1-15"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Tyrese Maxey",
-      "league": "NBA",
-      "stat": "points",
-      "line": 15,
-      "line_label": "15+ points",
-      "game": "Philadelphia 76ers @ Orlando Magic",
-      "team": "Philadelphia 76ers",
-      "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC14PHIORL-PHITMAXEY0-15",
-      "kalshi_yes_ask_cents": 88,
-      "ladder": [
-        {
-          "line": 15,
-          "cents": 88,
-          "ticker": "KXNBAPTS-26DEC14PHIORL-PHITMAXEY0-15"
+          "cents": 44,
+          "ticker": "KXNBAPTS-26DEC14MIACHI-MIADMITCHELL2-15"
         },
         {
           "line": 20,
-          "cents": 69,
-          "ticker": "KXNBAPTS-26DEC14PHIORL-PHITMAXEY0-20"
+          "cents": 19,
+          "ticker": "KXNBAPTS-26DEC14MIACHI-MIADMITCHELL2-20"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Klay Thompson",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "Miami Heat @ Chicago Bulls",
+      "team": "Miami Heat",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-26DEC14MIACHI-MIAKTHOMPSON11-10",
+      "kalshi_yes_ask_cents": 76,
+      "ladder": [
+        {
+          "line": 10,
+          "cents": 76,
+          "ticker": "KXNBAPTS-26DEC14MIACHI-MIAKTHOMPSON11-10"
         },
         {
-          "line": 25,
-          "cents": 43,
-          "ticker": "KXNBAPTS-26DEC14PHIORL-PHITMAXEY0-25"
+          "line": 15,
+          "cents": 46,
+          "ticker": "KXNBAPTS-26DEC14MIACHI-MIAKTHOMPSON11-15"
         },
         {
-          "line": 30,
-          "cents": 20,
-          "ticker": "KXNBAPTS-26DEC14PHIORL-PHITMAXEY0-30"
+          "line": 20,
+          "cents": 22,
+          "ticker": "KXNBAPTS-26DEC14MIACHI-MIAKTHOMPSON11-20"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Jaime Jaquez Jr.",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "Milwaukee Bucks @ Dallas Mavericks",
+      "team": "Milwaukee Bucks",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-26DEC14MILDAL-MILJJAQUEZ24-10",
+      "kalshi_yes_ask_cents": 75,
+      "ladder": [
+        {
+          "line": 10,
+          "cents": 75,
+          "ticker": "KXNBAPTS-26DEC14MILDAL-MILJJAQUEZ24-10"
+        },
+        {
+          "line": 15,
+          "cents": 46,
+          "ticker": "KXNBAPTS-26DEC14MILDAL-MILJJAQUEZ24-15"
+        },
+        {
+          "line": 20,
+          "cents": 19,
+          "ticker": "KXNBAPTS-26DEC14MILDAL-MILJJAQUEZ24-20"
         }
       ],
       "price_source": "yes_ask",
