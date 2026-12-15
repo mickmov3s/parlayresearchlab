@@ -1,10 +1,10 @@
 {
-  "generated_at_utc": "2026-12-15T18:11:19.041475+00:00",
+  "generated_at_utc": "2026-12-15T19:30:32.474055+00:00",
   "live_available": true,
   "kalshi": {
     "live_available": true,
-    "last_tried_utc": "2026-12-15T18:11:19.041475+00:00",
-    "open_markets_returned": 892,
+    "last_tried_utc": "2026-12-15T19:30:32.474055+00:00",
+    "open_markets_returned": 896,
     "series_fetched": [
       "KXNBAPTS",
       "KXNHLPTS",
@@ -37,10 +37,10 @@
         "error": null
       },
       "KXNHLPTS": {
-        "markets_fetched": 410,
-        "for_todays_games": 301,
-        "priced_in_formula_range": 126,
-        "distinct_players": 126,
+        "markets_fetched": 414,
+        "for_todays_games": 303,
+        "priced_in_formula_range": 127,
+        "distinct_players": 127,
         "error": null
       },
       "KXNFLPASSCOMP": {
@@ -180,7 +180,7 @@
     "note": "Kalshi responded. Prices are real yes-ask (or last-price fallback) values from the public markets endpoint, filtered to the formula series."
   },
   "player_team_check": {
-    "verified": 155,
+    "verified": 156,
     "unverified_kept": 2,
     "dropped_wrong_game": 0
   },
@@ -298,7 +298,7 @@
         },
         {
           "line": 15,
-          "cents": 77,
+          "cents": 78,
           "ticker": "KXNBAPTS-26DEC15DENPOR-PORJMORANT1-15"
         },
         {
@@ -363,27 +363,91 @@
       "team": "Portland Trail Blazers",
       "team_verified": true,
       "ticker": "KXNBAPTS-26DEC15DENPOR-PORSHENDERSON00-10",
-      "kalshi_yes_ask_cents": 81,
+      "kalshi_yes_ask_cents": 83,
       "ladder": [
         {
           "line": 10,
-          "cents": 81,
+          "cents": 83,
           "ticker": "KXNBAPTS-26DEC15DENPOR-PORSHENDERSON00-10"
         },
         {
           "line": 15,
-          "cents": 52,
+          "cents": 60,
           "ticker": "KXNBAPTS-26DEC15DENPOR-PORSHENDERSON00-15"
         },
         {
           "line": 20,
-          "cents": 25,
+          "cents": 31,
           "ticker": "KXNBAPTS-26DEC15DENPOR-PORSHENDERSON00-20"
         },
         {
           "line": 25,
-          "cents": 10,
+          "cents": 13,
           "ticker": "KXNBAPTS-26DEC15DENPOR-PORSHENDERSON00-25"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Filip Forsberg",
+      "league": "NHL",
+      "stat": "points",
+      "line": 1,
+      "line_label": "1+ points",
+      "game": "Seattle Kraken @ Nashville Predators",
+      "team": "Nashville Predators",
+      "team_verified": true,
+      "ticker": "KXNHLPTS-26DEC15SEANSH-NSHFFORSBERG9-1",
+      "kalshi_yes_ask_cents": 70,
+      "ladder": [
+        {
+          "line": 1,
+          "cents": 70,
+          "ticker": "KXNHLPTS-26DEC15SEANSH-NSHFFORSBERG9-1"
+        },
+        {
+          "line": 2,
+          "cents": 34,
+          "ticker": "KXNHLPTS-26DEC15SEANSH-NSHFFORSBERG9-2"
+        },
+        {
+          "line": 3,
+          "cents": 12,
+          "ticker": "KXNHLPTS-26DEC15SEANSH-NSHFFORSBERG9-3"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Donovan Clingan",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "Denver Nuggets @ Portland Trail Blazers",
+      "team": "Portland Trail Blazers",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-26DEC15DENPOR-PORDCLINGAN23-10",
+      "kalshi_yes_ask_cents": 71,
+      "ladder": [
+        {
+          "line": 10,
+          "cents": 71,
+          "ticker": "KXNBAPTS-26DEC15DENPOR-PORDCLINGAN23-10"
+        },
+        {
+          "line": 15,
+          "cents": 38,
+          "ticker": "KXNBAPTS-26DEC15DENPOR-PORDCLINGAN23-15"
+        },
+        {
+          "line": 20,
+          "cents": 14,
+          "ticker": "KXNBAPTS-26DEC15DENPOR-PORDCLINGAN23-20"
         }
       ],
       "price_source": "yes_ask",
@@ -409,141 +473,13 @@
         },
         {
           "line": 2,
-          "cents": 34,
+          "cents": 35,
           "ticker": "KXNHLPTS-26DEC15TORMIN-MINQHUGHES43-2"
         },
         {
           "line": 3,
           "cents": 13,
           "ticker": "KXNHLPTS-26DEC15TORMIN-MINQHUGHES43-3"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Donovan Clingan",
-      "league": "NBA",
-      "stat": "points",
-      "line": 10,
-      "line_label": "10+ points",
-      "game": "Denver Nuggets @ Portland Trail Blazers",
-      "team": "Portland Trail Blazers",
-      "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC15DENPOR-PORDCLINGAN23-10",
-      "kalshi_yes_ask_cents": 72,
-      "ladder": [
-        {
-          "line": 10,
-          "cents": 72,
-          "ticker": "KXNBAPTS-26DEC15DENPOR-PORDCLINGAN23-10"
-        },
-        {
-          "line": 15,
-          "cents": 39,
-          "ticker": "KXNBAPTS-26DEC15DENPOR-PORDCLINGAN23-15"
-        },
-        {
-          "line": 20,
-          "cents": 14,
-          "ticker": "KXNBAPTS-26DEC15DENPOR-PORDCLINGAN23-20"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Filip Forsberg",
-      "league": "NHL",
-      "stat": "points",
-      "line": 1,
-      "line_label": "1+ points",
-      "game": "Seattle Kraken @ Nashville Predators",
-      "team": "Nashville Predators",
-      "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC15SEANSH-NSHFFORSBERG9-1",
-      "kalshi_yes_ask_cents": 69,
-      "ladder": [
-        {
-          "line": 1,
-          "cents": 69,
-          "ticker": "KXNHLPTS-26DEC15SEANSH-NSHFFORSBERG9-1"
-        },
-        {
-          "line": 2,
-          "cents": 33,
-          "ticker": "KXNHLPTS-26DEC15SEANSH-NSHFFORSBERG9-2"
-        },
-        {
-          "line": 3,
-          "cents": 12,
-          "ticker": "KXNHLPTS-26DEC15SEANSH-NSHFFORSBERG9-3"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Cameron Johnson",
-      "league": "NBA",
-      "stat": "points",
-      "line": 10,
-      "line_label": "10+ points",
-      "game": "Denver Nuggets @ Portland Trail Blazers",
-      "team": "Denver Nuggets",
-      "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC15DENPOR-DENCJOHNSON23-10",
-      "kalshi_yes_ask_cents": 65,
-      "ladder": [
-        {
-          "line": 10,
-          "cents": 65,
-          "ticker": "KXNBAPTS-26DEC15DENPOR-DENCJOHNSON23-10"
-        },
-        {
-          "line": 15,
-          "cents": 31,
-          "ticker": "KXNBAPTS-26DEC15DENPOR-DENCJOHNSON23-15"
-        },
-        {
-          "line": 20,
-          "cents": 11,
-          "ticker": "KXNBAPTS-26DEC15DENPOR-DENCJOHNSON23-20"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Mikko Rantanen",
-      "league": "NHL",
-      "stat": "points",
-      "line": 1,
-      "line_label": "1+ points",
-      "game": "Washington Capitals @ Dallas Stars",
-      "team": "Dallas Stars",
-      "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC15WSHDAL-DALMRANTANEN96-1",
-      "kalshi_yes_ask_cents": 69,
-      "ladder": [
-        {
-          "line": 1,
-          "cents": 69,
-          "ticker": "KXNHLPTS-26DEC15WSHDAL-DALMRANTANEN96-1"
-        },
-        {
-          "line": 2,
-          "cents": 33,
-          "ticker": "KXNHLPTS-26DEC15WSHDAL-DALMRANTANEN96-2"
-        },
-        {
-          "line": 3,
-          "cents": 13,
-          "ticker": "KXNHLPTS-26DEC15WSHDAL-DALMRANTANEN96-3"
         }
       ],
       "price_source": "yes_ask",
@@ -583,6 +519,70 @@
     },
     {
       "kind": "player",
+      "player": "Mikko Rantanen",
+      "league": "NHL",
+      "stat": "points",
+      "line": 1,
+      "line_label": "1+ points",
+      "game": "Washington Capitals @ Dallas Stars",
+      "team": "Dallas Stars",
+      "team_verified": true,
+      "ticker": "KXNHLPTS-26DEC15WSHDAL-DALMRANTANEN96-1",
+      "kalshi_yes_ask_cents": 69,
+      "ladder": [
+        {
+          "line": 1,
+          "cents": 69,
+          "ticker": "KXNHLPTS-26DEC15WSHDAL-DALMRANTANEN96-1"
+        },
+        {
+          "line": 2,
+          "cents": 33,
+          "ticker": "KXNHLPTS-26DEC15WSHDAL-DALMRANTANEN96-2"
+        },
+        {
+          "line": 3,
+          "cents": 12,
+          "ticker": "KXNHLPTS-26DEC15WSHDAL-DALMRANTANEN96-3"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Cameron Johnson",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "Denver Nuggets @ Portland Trail Blazers",
+      "team": "Denver Nuggets",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-26DEC15DENPOR-DENCJOHNSON23-10",
+      "kalshi_yes_ask_cents": 64,
+      "ladder": [
+        {
+          "line": 10,
+          "cents": 64,
+          "ticker": "KXNBAPTS-26DEC15DENPOR-DENCJOHNSON23-10"
+        },
+        {
+          "line": 15,
+          "cents": 29,
+          "ticker": "KXNBAPTS-26DEC15DENPOR-DENCJOHNSON23-15"
+        },
+        {
+          "line": 20,
+          "cents": 11,
+          "ticker": "KXNBAPTS-26DEC15DENPOR-DENCJOHNSON23-20"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
       "player": "Sebastian Aho",
       "league": "NHL",
       "stat": "points",
@@ -592,11 +592,11 @@
       "team": "Carolina Hurricanes",
       "team_verified": true,
       "ticker": "KXNHLPTS-26DEC15CARCBJ-CARSAHO20-1",
-      "kalshi_yes_ask_cents": 68,
+      "kalshi_yes_ask_cents": 69,
       "ladder": [
         {
           "line": 1,
-          "cents": 68,
+          "cents": 69,
           "ticker": "KXNHLPTS-26DEC15CARCBJ-CARSAHO20-1"
         },
         {
@@ -606,7 +606,7 @@
         },
         {
           "line": 3,
-          "cents": 12,
+          "cents": 11,
           "ticker": "KXNHLPTS-26DEC15CARCBJ-CARSAHO20-3"
         }
       ],
@@ -624,27 +624,96 @@
       "team": "Denver Nuggets",
       "team_verified": true,
       "ticker": "KXNBAPTS-26DEC15DENPOR-DENDDEROZAN10-10",
-      "kalshi_yes_ask_cents": 55,
+      "kalshi_yes_ask_cents": 54,
       "ladder": [
         {
           "line": 5,
-          "cents": 85,
+          "cents": 84,
           "ticker": "KXNBAPTS-26DEC15DENPOR-DENDDEROZAN10-5"
         },
         {
           "line": 10,
-          "cents": 55,
+          "cents": 54,
           "ticker": "KXNBAPTS-26DEC15DENPOR-DENDDEROZAN10-10"
         },
         {
           "line": 15,
-          "cents": 23,
+          "cents": 22,
           "ticker": "KXNBAPTS-26DEC15DENPOR-DENDDEROZAN10-15"
         },
         {
           "line": 20,
           "cents": 7,
           "ticker": "KXNBAPTS-26DEC15DENPOR-DENDDEROZAN10-20"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Kyle Connor",
+      "league": "NHL",
+      "stat": "points",
+      "line": 1,
+      "line_label": "1+ points",
+      "game": "Winnipeg Jets @ St. Louis Blues",
+      "team": "Winnipeg Jets",
+      "team_verified": true,
+      "ticker": "KXNHLPTS-26DEC15WPGSTL-WPGKCONNOR81-1",
+      "kalshi_yes_ask_cents": 68,
+      "ladder": [
+        {
+          "line": 1,
+          "cents": 68,
+          "ticker": "KXNHLPTS-26DEC15WPGSTL-WPGKCONNOR81-1"
+        },
+        {
+          "line": 2,
+          "cents": 34,
+          "ticker": "KXNHLPTS-26DEC15WPGSTL-WPGKCONNOR81-2"
+        },
+        {
+          "line": 3,
+          "cents": 12,
+          "ticker": "KXNHLPTS-26DEC15WPGSTL-WPGKCONNOR81-3"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Aaron Gordon",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "Denver Nuggets @ Portland Trail Blazers",
+      "team": "Denver Nuggets",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-26DEC15DENPOR-DENAGORDON32-10",
+      "kalshi_yes_ask_cents": 49,
+      "ladder": [
+        {
+          "line": 5,
+          "cents": 84,
+          "ticker": "KXNBAPTS-26DEC15DENPOR-DENAGORDON32-5"
+        },
+        {
+          "line": 10,
+          "cents": 49,
+          "ticker": "KXNBAPTS-26DEC15DENPOR-DENAGORDON32-10"
+        },
+        {
+          "line": 15,
+          "cents": 19,
+          "ticker": "KXNBAPTS-26DEC15DENPOR-DENAGORDON32-15"
+        },
+        {
+          "line": 20,
+          "cents": 5,
+          "ticker": "KXNBAPTS-26DEC15DENPOR-DENAGORDON32-20"
         }
       ],
       "price_source": "yes_ask",
@@ -661,11 +730,11 @@
       "team": "Winnipeg Jets",
       "team_verified": true,
       "ticker": "KXNHLPTS-26DEC15WPGSTL-WPGMSCHEIFELE55-1",
-      "kalshi_yes_ask_cents": 67,
+      "kalshi_yes_ask_cents": 68,
       "ladder": [
         {
           "line": 1,
-          "cents": 67,
+          "cents": 68,
           "ticker": "KXNHLPTS-26DEC15WPGSTL-WPGMSCHEIFELE55-1"
         },
         {
@@ -684,7 +753,7 @@
     },
     {
       "kind": "player",
-      "player": "Aaron Gordon",
+      "player": "Julian Strawther",
       "league": "NBA",
       "stat": "points",
       "line": 10,
@@ -692,28 +761,87 @@
       "game": "Denver Nuggets @ Portland Trail Blazers",
       "team": "Denver Nuggets",
       "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC15DENPOR-DENAGORDON32-10",
-      "kalshi_yes_ask_cents": 50,
+      "ticker": "KXNBAPTS-26DEC15DENPOR-DENJSTRAWTHER1-10",
+      "kalshi_yes_ask_cents": 43,
       "ladder": [
         {
           "line": 5,
-          "cents": 85,
-          "ticker": "KXNBAPTS-26DEC15DENPOR-DENAGORDON32-5"
+          "cents": 76,
+          "ticker": "KXNBAPTS-26DEC15DENPOR-DENJSTRAWTHER1-5"
         },
         {
           "line": 10,
-          "cents": 50,
-          "ticker": "KXNBAPTS-26DEC15DENPOR-DENAGORDON32-10"
+          "cents": 43,
+          "ticker": "KXNBAPTS-26DEC15DENPOR-DENJSTRAWTHER1-10"
         },
         {
           "line": 15,
-          "cents": 19,
-          "ticker": "KXNBAPTS-26DEC15DENPOR-DENAGORDON32-15"
+          "cents": 18,
+          "ticker": "KXNBAPTS-26DEC15DENPOR-DENJSTRAWTHER1-15"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Ryan O'Reilly",
+      "league": "NHL",
+      "stat": "points",
+      "line": 1,
+      "line_label": "1+ points",
+      "game": "Seattle Kraken @ Nashville Predators",
+      "team": "Nashville Predators",
+      "team_verified": true,
+      "ticker": "KXNHLPTS-26DEC15SEANSH-NSHROREILLY90-1",
+      "kalshi_yes_ask_cents": 67,
+      "ladder": [
+        {
+          "line": 1,
+          "cents": 67,
+          "ticker": "KXNHLPTS-26DEC15SEANSH-NSHROREILLY90-1"
         },
         {
-          "line": 20,
-          "cents": 5,
-          "ticker": "KXNBAPTS-26DEC15DENPOR-DENAGORDON32-20"
+          "line": 2,
+          "cents": 30,
+          "ticker": "KXNHLPTS-26DEC15SEANSH-NSHROREILLY90-2"
+        },
+        {
+          "line": 3,
+          "cents": 10,
+          "ticker": "KXNHLPTS-26DEC15SEANSH-NSHROREILLY90-3"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Sidy Cissoko",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "Denver Nuggets @ Portland Trail Blazers",
+      "team": "Portland Trail Blazers",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-26DEC15DENPOR-PORSCISSOKO91-10",
+      "kalshi_yes_ask_cents": 40,
+      "ladder": [
+        {
+          "line": 5,
+          "cents": 78,
+          "ticker": "KXNBAPTS-26DEC15DENPOR-PORSCISSOKO91-5"
+        },
+        {
+          "line": 10,
+          "cents": 40,
+          "ticker": "KXNBAPTS-26DEC15DENPOR-PORSCISSOKO91-10"
+        },
+        {
+          "line": 15,
+          "cents": 15,
+          "ticker": "KXNBAPTS-26DEC15DENPOR-PORSCISSOKO91-15"
         }
       ],
       "price_source": "yes_ask",
@@ -739,7 +867,7 @@
         },
         {
           "line": 2,
-          "cents": 31,
+          "cents": 32,
           "ticker": "KXNHLPTS-26DEC15SEANSH-NSHSSTAMKOS91-2"
         },
         {
@@ -753,31 +881,41 @@
     },
     {
       "kind": "player",
-      "player": "Julian Strawther",
+      "player": "Deni Avdija",
       "league": "NBA",
       "stat": "points",
-      "line": 10,
-      "line_label": "10+ points",
+      "line": 15,
+      "line_label": "15+ points",
       "game": "Denver Nuggets @ Portland Trail Blazers",
-      "team": "Denver Nuggets",
+      "team": "Portland Trail Blazers",
       "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC15DENPOR-DENJSTRAWTHER1-10",
-      "kalshi_yes_ask_cents": 43,
+      "ticker": "KXNBAPTS-26DEC15DENPOR-PORDAVDIJA8-15",
+      "kalshi_yes_ask_cents": 92,
       "ladder": [
         {
-          "line": 5,
-          "cents": 77,
-          "ticker": "KXNBAPTS-26DEC15DENPOR-DENJSTRAWTHER1-5"
-        },
-        {
-          "line": 10,
-          "cents": 43,
-          "ticker": "KXNBAPTS-26DEC15DENPOR-DENJSTRAWTHER1-10"
-        },
-        {
           "line": 15,
-          "cents": 18,
-          "ticker": "KXNBAPTS-26DEC15DENPOR-DENJSTRAWTHER1-15"
+          "cents": 92,
+          "ticker": "KXNBAPTS-26DEC15DENPOR-PORDAVDIJA8-15"
+        },
+        {
+          "line": 20,
+          "cents": 82,
+          "ticker": "KXNBAPTS-26DEC15DENPOR-PORDAVDIJA8-20"
+        },
+        {
+          "line": 25,
+          "cents": 55,
+          "ticker": "KXNBAPTS-26DEC15DENPOR-PORDAVDIJA8-25"
+        },
+        {
+          "line": 30,
+          "cents": 33,
+          "ticker": "KXNBAPTS-26DEC15DENPOR-PORDAVDIJA8-30"
+        },
+        {
+          "line": 35,
+          "cents": 16,
+          "ticker": "KXNBAPTS-26DEC15DENPOR-PORDAVDIJA8-35"
         }
       ],
       "price_source": "yes_ask",
@@ -810,144 +948,6 @@
           "line": 3,
           "cents": 13,
           "ticker": "KXNHLPTS-26DEC15CGYBUF-BUFTTHOMPSON72-3"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Sidy Cissoko",
-      "league": "NBA",
-      "stat": "points",
-      "line": 10,
-      "line_label": "10+ points",
-      "game": "Denver Nuggets @ Portland Trail Blazers",
-      "team": "Portland Trail Blazers",
-      "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC15DENPOR-PORSCISSOKO91-10",
-      "kalshi_yes_ask_cents": 42,
-      "ladder": [
-        {
-          "line": 5,
-          "cents": 78,
-          "ticker": "KXNBAPTS-26DEC15DENPOR-PORSCISSOKO91-5"
-        },
-        {
-          "line": 10,
-          "cents": 42,
-          "ticker": "KXNBAPTS-26DEC15DENPOR-PORSCISSOKO91-10"
-        },
-        {
-          "line": 15,
-          "cents": 15,
-          "ticker": "KXNBAPTS-26DEC15DENPOR-PORSCISSOKO91-15"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Jason Robertson",
-      "league": "NHL",
-      "stat": "points",
-      "line": 1,
-      "line_label": "1+ points",
-      "game": "Washington Capitals @ Dallas Stars",
-      "team": "Dallas Stars",
-      "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC15WSHDAL-DALJROBERTSON21-1",
-      "kalshi_yes_ask_cents": 66,
-      "ladder": [
-        {
-          "line": 1,
-          "cents": 66,
-          "ticker": "KXNHLPTS-26DEC15WSHDAL-DALJROBERTSON21-1"
-        },
-        {
-          "line": 2,
-          "cents": 31,
-          "ticker": "KXNHLPTS-26DEC15WSHDAL-DALJROBERTSON21-2"
-        },
-        {
-          "line": 3,
-          "cents": 12,
-          "ticker": "KXNHLPTS-26DEC15WSHDAL-DALJROBERTSON21-3"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Deni Avdija",
-      "league": "NBA",
-      "stat": "points",
-      "line": 15,
-      "line_label": "15+ points",
-      "game": "Denver Nuggets @ Portland Trail Blazers",
-      "team": "Portland Trail Blazers",
-      "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC15DENPOR-PORDAVDIJA8-15",
-      "kalshi_yes_ask_cents": 93,
-      "ladder": [
-        {
-          "line": 15,
-          "cents": 93,
-          "ticker": "KXNBAPTS-26DEC15DENPOR-PORDAVDIJA8-15"
-        },
-        {
-          "line": 20,
-          "cents": 82,
-          "ticker": "KXNBAPTS-26DEC15DENPOR-PORDAVDIJA8-20"
-        },
-        {
-          "line": 25,
-          "cents": 56,
-          "ticker": "KXNBAPTS-26DEC15DENPOR-PORDAVDIJA8-25"
-        },
-        {
-          "line": 30,
-          "cents": 32,
-          "ticker": "KXNBAPTS-26DEC15DENPOR-PORDAVDIJA8-30"
-        },
-        {
-          "line": 35,
-          "cents": 16,
-          "ticker": "KXNBAPTS-26DEC15DENPOR-PORDAVDIJA8-35"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Kyle Connor",
-      "league": "NHL",
-      "stat": "points",
-      "line": 1,
-      "line_label": "1+ points",
-      "game": "Winnipeg Jets @ St. Louis Blues",
-      "team": "Winnipeg Jets",
-      "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC15WPGSTL-WPGKCONNOR81-1",
-      "kalshi_yes_ask_cents": 66,
-      "ladder": [
-        {
-          "line": 1,
-          "cents": 66,
-          "ticker": "KXNHLPTS-26DEC15WPGSTL-WPGKCONNOR81-1"
-        },
-        {
-          "line": 2,
-          "cents": 34,
-          "ticker": "KXNHLPTS-26DEC15WPGSTL-WPGKCONNOR81-2"
-        },
-        {
-          "line": 3,
-          "cents": 13,
-          "ticker": "KXNHLPTS-26DEC15WPGSTL-WPGKCONNOR81-3"
         }
       ],
       "price_source": "yes_ask",
