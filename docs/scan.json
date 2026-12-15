@@ -1,10 +1,10 @@
 {
-  "generated_at_utc": "2026-12-15T04:21:45.282177+00:00",
-  "live_available": false,
+  "generated_at_utc": "2026-12-15T06:07:20.291971+00:00",
+  "live_available": true,
   "kalshi": {
-    "live_available": false,
-    "last_tried_utc": "2026-12-15T04:21:45.282177+00:00",
-    "open_markets_returned": 667,
+    "live_available": true,
+    "last_tried_utc": "2026-12-15T06:07:20.291971+00:00",
+    "open_markets_returned": 470,
     "series_fetched": [
       "KXNBAPTS",
       "KXNHLPTS",
@@ -30,14 +30,14 @@
     ],
     "series_stats": {
       "KXNBAPTS": {
-        "markets_fetched": 183,
-        "for_todays_games": 0,
-        "priced_in_formula_range": 0,
-        "distinct_players": 0,
+        "markets_fetched": 80,
+        "for_todays_games": 37,
+        "priced_in_formula_range": 24,
+        "distinct_players": 9,
         "error": null
       },
       "KXNHLPTS": {
-        "markets_fetched": 94,
+        "markets_fetched": 0,
         "for_todays_games": 0,
         "priced_in_formula_range": 0,
         "distinct_players": 0,
@@ -177,10 +177,10 @@
         "error": null
       }
     },
-    "note": "Kalshi responded, but no priced leg was found for today's games. top_legs is empty on purpose; no prices are invented."
+    "note": "Kalshi responded. Prices are real yes-ask (or last-price fallback) values from the public markets endpoint, filtered to the formula series."
   },
   "player_team_check": {
-    "verified": 0,
+    "verified": 24,
     "unverified_kept": 0,
     "dropped_wrong_game": 0
   },
@@ -277,7 +277,346 @@
       "status": "STATUS_SCHEDULED"
     }
   ],
-  "top_legs": [],
-  "top_legs_note": "No priced leg for today's games. Either no market is listed for today's games yet, or the listed ones have no Kalshi price. No legs or prices are made up to fill this.",
+  "top_legs": [
+    {
+      "kind": "player",
+      "player": "Ja Morant",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "Denver Nuggets @ Portland Trail Blazers",
+      "team": "Portland Trail Blazers",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-26DEC15DENPOR-PORJMORANT1-10",
+      "kalshi_yes_ask_cents": 95,
+      "ladder": [
+        {
+          "line": 10,
+          "cents": 95,
+          "ticker": "KXNBAPTS-26DEC15DENPOR-PORJMORANT1-10"
+        },
+        {
+          "line": 15,
+          "cents": 78,
+          "ticker": "KXNBAPTS-26DEC15DENPOR-PORJMORANT1-15"
+        },
+        {
+          "line": 20,
+          "cents": 53,
+          "ticker": "KXNBAPTS-26DEC15DENPOR-PORJMORANT1-20"
+        },
+        {
+          "line": 25,
+          "cents": 26,
+          "ticker": "KXNBAPTS-26DEC15DENPOR-PORJMORANT1-25"
+        },
+        {
+          "line": 30,
+          "cents": 10,
+          "ticker": "KXNBAPTS-26DEC15DENPOR-PORJMORANT1-30"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Donovan Clingan",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "Denver Nuggets @ Portland Trail Blazers",
+      "team": "Portland Trail Blazers",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-26DEC15DENPOR-PORDCLINGAN23-10",
+      "kalshi_yes_ask_cents": 73,
+      "ladder": [
+        {
+          "line": 10,
+          "cents": 73,
+          "ticker": "KXNBAPTS-26DEC15DENPOR-PORDCLINGAN23-10"
+        },
+        {
+          "line": 15,
+          "cents": 37,
+          "ticker": "KXNBAPTS-26DEC15DENPOR-PORDCLINGAN23-15"
+        },
+        {
+          "line": 20,
+          "cents": 14,
+          "ticker": "KXNBAPTS-26DEC15DENPOR-PORDCLINGAN23-20"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Christian Braun",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "Denver Nuggets @ Portland Trail Blazers",
+      "team": "Denver Nuggets",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-26DEC15DENPOR-DENCBRAUN0-10",
+      "kalshi_yes_ask_cents": 66,
+      "ladder": [
+        {
+          "line": 10,
+          "cents": 66,
+          "ticker": "KXNBAPTS-26DEC15DENPOR-DENCBRAUN0-10"
+        },
+        {
+          "line": 15,
+          "cents": 31,
+          "ticker": "KXNBAPTS-26DEC15DENPOR-DENCBRAUN0-15"
+        },
+        {
+          "line": 20,
+          "cents": 10,
+          "ticker": "KXNBAPTS-26DEC15DENPOR-DENCBRAUN0-20"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Cameron Johnson",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "Denver Nuggets @ Portland Trail Blazers",
+      "team": "Denver Nuggets",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-26DEC15DENPOR-DENCJOHNSON23-10",
+      "kalshi_yes_ask_cents": 63,
+      "ladder": [
+        {
+          "line": 10,
+          "cents": 63,
+          "ticker": "KXNBAPTS-26DEC15DENPOR-DENCJOHNSON23-10"
+        },
+        {
+          "line": 15,
+          "cents": 30,
+          "ticker": "KXNBAPTS-26DEC15DENPOR-DENCJOHNSON23-15"
+        },
+        {
+          "line": 20,
+          "cents": 10,
+          "ticker": "KXNBAPTS-26DEC15DENPOR-DENCJOHNSON23-20"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "DeMar DeRozan",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "Denver Nuggets @ Portland Trail Blazers",
+      "team": "Denver Nuggets",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-26DEC15DENPOR-DENDDEROZAN10-10",
+      "kalshi_yes_ask_cents": 52,
+      "ladder": [
+        {
+          "line": 5,
+          "cents": 85,
+          "ticker": "KXNBAPTS-26DEC15DENPOR-DENDDEROZAN10-5"
+        },
+        {
+          "line": 10,
+          "cents": 52,
+          "ticker": "KXNBAPTS-26DEC15DENPOR-DENDDEROZAN10-10"
+        },
+        {
+          "line": 15,
+          "cents": 19,
+          "ticker": "KXNBAPTS-26DEC15DENPOR-DENDDEROZAN10-15"
+        },
+        {
+          "line": 20,
+          "cents": 7,
+          "ticker": "KXNBAPTS-26DEC15DENPOR-DENDDEROZAN10-20"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Aaron Gordon",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "Denver Nuggets @ Portland Trail Blazers",
+      "team": "Denver Nuggets",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-26DEC15DENPOR-DENAGORDON32-10",
+      "kalshi_yes_ask_cents": 51,
+      "ladder": [
+        {
+          "line": 5,
+          "cents": 86,
+          "ticker": "KXNBAPTS-26DEC15DENPOR-DENAGORDON32-5"
+        },
+        {
+          "line": 10,
+          "cents": 51,
+          "ticker": "KXNBAPTS-26DEC15DENPOR-DENAGORDON32-10"
+        },
+        {
+          "line": 15,
+          "cents": 20,
+          "ticker": "KXNBAPTS-26DEC15DENPOR-DENAGORDON32-15"
+        },
+        {
+          "line": 20,
+          "cents": 5,
+          "ticker": "KXNBAPTS-26DEC15DENPOR-DENAGORDON32-20"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Deni Avdija",
+      "league": "NBA",
+      "stat": "points",
+      "line": 15,
+      "line_label": "15+ points",
+      "game": "Denver Nuggets @ Portland Trail Blazers",
+      "team": "Portland Trail Blazers",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-26DEC15DENPOR-PORDAVDIJA8-15",
+      "kalshi_yes_ask_cents": 94,
+      "ladder": [
+        {
+          "line": 15,
+          "cents": 94,
+          "ticker": "KXNBAPTS-26DEC15DENPOR-PORDAVDIJA8-15"
+        },
+        {
+          "line": 20,
+          "cents": 78,
+          "ticker": "KXNBAPTS-26DEC15DENPOR-PORDAVDIJA8-20"
+        },
+        {
+          "line": 25,
+          "cents": 56,
+          "ticker": "KXNBAPTS-26DEC15DENPOR-PORDAVDIJA8-25"
+        },
+        {
+          "line": 30,
+          "cents": 32,
+          "ticker": "KXNBAPTS-26DEC15DENPOR-PORDAVDIJA8-30"
+        },
+        {
+          "line": 35,
+          "cents": 15,
+          "ticker": "KXNBAPTS-26DEC15DENPOR-PORDAVDIJA8-35"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Jamal Murray",
+      "league": "NBA",
+      "stat": "points",
+      "line": 15,
+      "line_label": "15+ points",
+      "game": "Denver Nuggets @ Portland Trail Blazers",
+      "team": "Denver Nuggets",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-26DEC15DENPOR-DENJMURRAY27-15",
+      "kalshi_yes_ask_cents": 90,
+      "ladder": [
+        {
+          "line": 15,
+          "cents": 90,
+          "ticker": "KXNBAPTS-26DEC15DENPOR-DENJMURRAY27-15"
+        },
+        {
+          "line": 20,
+          "cents": 74,
+          "ticker": "KXNBAPTS-26DEC15DENPOR-DENJMURRAY27-20"
+        },
+        {
+          "line": 25,
+          "cents": 51,
+          "ticker": "KXNBAPTS-26DEC15DENPOR-DENJMURRAY27-25"
+        },
+        {
+          "line": 30,
+          "cents": 30,
+          "ticker": "KXNBAPTS-26DEC15DENPOR-DENJMURRAY27-30"
+        },
+        {
+          "line": 35,
+          "cents": 17,
+          "ticker": "KXNBAPTS-26DEC15DENPOR-DENJMURRAY27-35"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Nikola Joki\u0107",
+      "league": "NBA",
+      "stat": "points",
+      "line": 15,
+      "line_label": "15+ points",
+      "game": "Denver Nuggets @ Portland Trail Blazers",
+      "team": "Denver Nuggets",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-26DEC15DENPOR-DENNJOKIC15-15",
+      "kalshi_yes_ask_cents": 90,
+      "ladder": [
+        {
+          "line": 15,
+          "cents": 90,
+          "ticker": "KXNBAPTS-26DEC15DENPOR-DENNJOKIC15-15"
+        },
+        {
+          "line": 20,
+          "cents": 74,
+          "ticker": "KXNBAPTS-26DEC15DENPOR-DENNJOKIC15-20"
+        },
+        {
+          "line": 25,
+          "cents": 51,
+          "ticker": "KXNBAPTS-26DEC15DENPOR-DENNJOKIC15-25"
+        },
+        {
+          "line": 30,
+          "cents": 27,
+          "ticker": "KXNBAPTS-26DEC15DENPOR-DENNJOKIC15-30"
+        },
+        {
+          "line": 35,
+          "cents": 12,
+          "ticker": "KXNBAPTS-26DEC15DENPOR-DENNJOKIC15-35"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    }
+  ],
+  "top_legs_note": "Top 9 priced legs for today's games. Ranked lowest line first within each sport, then highest Kalshi yes-ask; sports interleaved round-robin (NBA, NHL, NFL, Soccer; soccer capped at 8 unless only soccer is priced). NBA points 10-20 only, NHL 1+ point only, NFL passing completions 12-24 only, soccer anytime goalscorer 1+ goals, then match total Over 2.5 goals, then match winner; no assists/rebounds. No soccer team-total series exists on Kalshi, so team totals are not offered. Prices are Kalshi yes-ask in cents.",
   "note": "Public scan feed for Parlay Research Lab. Games come from ESPN scoreboards. Kalshi prices are only included when the public endpoint actually returns them; otherwise live_available is false and no price is shown. Each leg's game is checked against the player's team on ESPN rosters (team_verified=true); a leg whose verified team is not playing today is dropped, never published under the wrong game."
 }
