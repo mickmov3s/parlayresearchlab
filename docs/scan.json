@@ -1,10 +1,10 @@
 {
-  "generated_at_utc": "2026-12-16T19:44:15.996747+00:00",
+  "generated_at_utc": "2026-12-16T20:14:56.125736+00:00",
   "live_available": true,
   "kalshi": {
     "live_available": true,
-    "last_tried_utc": "2026-12-16T19:44:15.996747+00:00",
-    "open_markets_returned": 1209,
+    "last_tried_utc": "2026-12-16T20:14:56.125736+00:00",
+    "open_markets_returned": 1210,
     "series_fetched": [
       "KXNBAPTS",
       "KXNHLPTS",
@@ -30,8 +30,8 @@
     ],
     "series_stats": {
       "KXNBAPTS": {
-        "markets_fetched": 606,
-        "for_todays_games": 369,
+        "markets_fetched": 607,
+        "for_todays_games": 370,
         "priced_in_formula_range": 263,
         "distinct_players": 99,
         "error": null
@@ -341,7 +341,7 @@
         },
         {
           "line": 30,
-          "cents": 13,
+          "cents": 12,
           "ticker": "KXNBAPTS-26DEC16MILHOU-HOUASENGUN28-30"
         }
       ],
@@ -438,11 +438,11 @@
       "team": "Anaheim Ducks",
       "team_verified": true,
       "ticker": "KXNHLPTS-26DEC16VANANA-ANALCARLSSON91-1",
-      "kalshi_yes_ask_cents": 69,
+      "kalshi_yes_ask_cents": 70,
       "ladder": [
         {
           "line": 1,
-          "cents": 69,
+          "cents": 70,
           "ticker": "KXNHLPTS-26DEC16VANANA-ANALCARLSSON91-1"
         },
         {
@@ -461,41 +461,41 @@
     },
     {
       "kind": "player",
-      "player": "Kyrie Irving",
+      "player": "Darius Garland",
       "league": "NBA",
       "stat": "points",
       "line": 10,
       "line_label": "10+ points",
-      "game": "Dallas Mavericks @ Brooklyn Nets",
-      "team": "Dallas Mavericks",
+      "game": "LA Clippers @ Charlotte Hornets",
+      "team": "LA Clippers",
       "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC16DALBKN-DALKIRVING11-10",
-      "kalshi_yes_ask_cents": 94,
+      "ticker": "KXNBAPTS-26DEC16LACCHA-LACDGARLAND10-10",
+      "kalshi_yes_ask_cents": 93,
       "ladder": [
         {
           "line": 10,
-          "cents": 94,
-          "ticker": "KXNBAPTS-26DEC16DALBKN-DALKIRVING11-10"
+          "cents": 93,
+          "ticker": "KXNBAPTS-26DEC16LACCHA-LACDGARLAND10-10"
         },
         {
           "line": 15,
-          "cents": 78,
-          "ticker": "KXNBAPTS-26DEC16DALBKN-DALKIRVING11-15"
+          "cents": 74,
+          "ticker": "KXNBAPTS-26DEC16LACCHA-LACDGARLAND10-15"
         },
         {
           "line": 20,
-          "cents": 55,
-          "ticker": "KXNBAPTS-26DEC16DALBKN-DALKIRVING11-20"
+          "cents": 48,
+          "ticker": "KXNBAPTS-26DEC16LACCHA-LACDGARLAND10-20"
         },
         {
           "line": 25,
-          "cents": 29,
-          "ticker": "KXNBAPTS-26DEC16DALBKN-DALKIRVING11-25"
+          "cents": 25,
+          "ticker": "KXNBAPTS-26DEC16LACCHA-LACDGARLAND10-25"
         },
         {
           "line": 30,
-          "cents": 12,
-          "ticker": "KXNBAPTS-26DEC16DALBKN-DALKIRVING11-30"
+          "cents": 9,
+          "ticker": "KXNBAPTS-26DEC16LACCHA-LACDGARLAND10-30"
         }
       ],
       "price_source": "yes_ask",
@@ -528,6 +528,80 @@
           "line": 3,
           "cents": 12,
           "ticker": "KXNHLPTS-26DEC16VANANA-ANABSENNECKE45-3"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Kyrie Irving",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "Dallas Mavericks @ Brooklyn Nets",
+      "team": "Dallas Mavericks",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-26DEC16DALBKN-DALKIRVING11-10",
+      "kalshi_yes_ask_cents": 93,
+      "ladder": [
+        {
+          "line": 10,
+          "cents": 93,
+          "ticker": "KXNBAPTS-26DEC16DALBKN-DALKIRVING11-10"
+        },
+        {
+          "line": 15,
+          "cents": 79,
+          "ticker": "KXNBAPTS-26DEC16DALBKN-DALKIRVING11-15"
+        },
+        {
+          "line": 20,
+          "cents": 55,
+          "ticker": "KXNBAPTS-26DEC16DALBKN-DALKIRVING11-20"
+        },
+        {
+          "line": 25,
+          "cents": 30,
+          "ticker": "KXNBAPTS-26DEC16DALBKN-DALKIRVING11-25"
+        },
+        {
+          "line": 30,
+          "cents": 12,
+          "ticker": "KXNBAPTS-26DEC16DALBKN-DALKIRVING11-30"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Cale Makar",
+      "league": "NHL",
+      "stat": "points",
+      "line": 1,
+      "line_label": "1+ points",
+      "game": "New York Islanders @ Colorado Avalanche",
+      "team": "Colorado Avalanche",
+      "team_verified": true,
+      "ticker": "KXNHLPTS-26DEC16NYICOL-COLCMAKAR8-1",
+      "kalshi_yes_ask_cents": 68,
+      "ladder": [
+        {
+          "line": 1,
+          "cents": 68,
+          "ticker": "KXNHLPTS-26DEC16NYICOL-COLCMAKAR8-1"
+        },
+        {
+          "line": 2,
+          "cents": 32,
+          "ticker": "KXNHLPTS-26DEC16NYICOL-COLCMAKAR8-2"
+        },
+        {
+          "line": 3,
+          "cents": 11,
+          "ticker": "KXNHLPTS-26DEC16NYICOL-COLCMAKAR8-3"
         }
       ],
       "price_source": "yes_ask",
@@ -577,31 +651,31 @@
     },
     {
       "kind": "player",
-      "player": "Cale Makar",
+      "player": "Jackson LaCombe",
       "league": "NHL",
       "stat": "points",
       "line": 1,
       "line_label": "1+ points",
-      "game": "New York Islanders @ Colorado Avalanche",
-      "team": "Colorado Avalanche",
+      "game": "Vancouver Canucks @ Anaheim Ducks",
+      "team": "Anaheim Ducks",
       "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC16NYICOL-COLCMAKAR8-1",
-      "kalshi_yes_ask_cents": 68,
+      "ticker": "KXNHLPTS-26DEC16VANANA-ANAJLACOMBE2-1",
+      "kalshi_yes_ask_cents": 67,
       "ladder": [
         {
           "line": 1,
-          "cents": 68,
-          "ticker": "KXNHLPTS-26DEC16NYICOL-COLCMAKAR8-1"
+          "cents": 67,
+          "ticker": "KXNHLPTS-26DEC16VANANA-ANAJLACOMBE2-1"
         },
         {
           "line": 2,
-          "cents": 32,
-          "ticker": "KXNHLPTS-26DEC16NYICOL-COLCMAKAR8-2"
+          "cents": 30,
+          "ticker": "KXNHLPTS-26DEC16VANANA-ANAJLACOMBE2-2"
         },
         {
           "line": 3,
-          "cents": 11,
-          "ticker": "KXNHLPTS-26DEC16NYICOL-COLCMAKAR8-3"
+          "cents": 10,
+          "ticker": "KXNHLPTS-26DEC16VANANA-ANAJLACOMBE2-3"
         }
       ],
       "price_source": "yes_ask",
@@ -637,87 +711,13 @@
         },
         {
           "line": 25,
-          "cents": 24,
+          "cents": 23,
           "ticker": "KXNBAPTS-26DEC16LACCHA-CHABMILLER24-25"
         },
         {
           "line": 30,
-          "cents": 11,
+          "cents": 10,
           "ticker": "KXNBAPTS-26DEC16LACCHA-CHABMILLER24-30"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Jackson LaCombe",
-      "league": "NHL",
-      "stat": "points",
-      "line": 1,
-      "line_label": "1+ points",
-      "game": "Vancouver Canucks @ Anaheim Ducks",
-      "team": "Anaheim Ducks",
-      "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC16VANANA-ANAJLACOMBE2-1",
-      "kalshi_yes_ask_cents": 67,
-      "ladder": [
-        {
-          "line": 1,
-          "cents": 67,
-          "ticker": "KXNHLPTS-26DEC16VANANA-ANAJLACOMBE2-1"
-        },
-        {
-          "line": 2,
-          "cents": 30,
-          "ticker": "KXNHLPTS-26DEC16VANANA-ANAJLACOMBE2-2"
-        },
-        {
-          "line": 3,
-          "cents": 10,
-          "ticker": "KXNHLPTS-26DEC16VANANA-ANAJLACOMBE2-3"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Darius Garland",
-      "league": "NBA",
-      "stat": "points",
-      "line": 10,
-      "line_label": "10+ points",
-      "game": "LA Clippers @ Charlotte Hornets",
-      "team": "LA Clippers",
-      "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC16LACCHA-LACDGARLAND10-10",
-      "kalshi_yes_ask_cents": 92,
-      "ladder": [
-        {
-          "line": 10,
-          "cents": 92,
-          "ticker": "KXNBAPTS-26DEC16LACCHA-LACDGARLAND10-10"
-        },
-        {
-          "line": 15,
-          "cents": 75,
-          "ticker": "KXNBAPTS-26DEC16LACCHA-LACDGARLAND10-15"
-        },
-        {
-          "line": 20,
-          "cents": 49,
-          "ticker": "KXNBAPTS-26DEC16LACCHA-LACDGARLAND10-20"
-        },
-        {
-          "line": 25,
-          "cents": 25,
-          "ticker": "KXNBAPTS-26DEC16LACCHA-LACDGARLAND10-25"
-        },
-        {
-          "line": 30,
-          "cents": 10,
-          "ticker": "KXNBAPTS-26DEC16LACCHA-LACDGARLAND10-30"
         }
       ],
       "price_source": "yes_ask",
@@ -775,12 +775,12 @@
         },
         {
           "line": 15,
-          "cents": 74,
+          "cents": 75,
           "ticker": "KXNBAPTS-26DEC16LALMIN-MINLBALL1-15"
         },
         {
           "line": 20,
-          "cents": 47,
+          "cents": 49,
           "ticker": "KXNBAPTS-26DEC16LALMIN-MINLBALL1-20"
         },
         {
@@ -895,36 +895,36 @@
     },
     {
       "kind": "player",
-      "player": "Ayo Dosunmu",
+      "player": "James Harden",
       "league": "NBA",
       "stat": "points",
       "line": 10,
       "line_label": "10+ points",
-      "game": "Los Angeles Lakers @ Minnesota Timberwolves",
-      "team": "Minnesota Timberwolves",
+      "game": "Cleveland Cavaliers @ Orlando Magic",
+      "team": "Cleveland Cavaliers",
       "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC16LALMIN-MINADOSUNMU13-10",
+      "ticker": "KXNBAPTS-26DEC16CLEORL-CLEJHARDEN1-10",
       "kalshi_yes_ask_cents": 90,
       "ladder": [
         {
           "line": 10,
           "cents": 90,
-          "ticker": "KXNBAPTS-26DEC16LALMIN-MINADOSUNMU13-10"
+          "ticker": "KXNBAPTS-26DEC16CLEORL-CLEJHARDEN1-10"
         },
         {
           "line": 15,
-          "cents": 68,
-          "ticker": "KXNBAPTS-26DEC16LALMIN-MINADOSUNMU13-15"
+          "cents": 70,
+          "ticker": "KXNBAPTS-26DEC16CLEORL-CLEJHARDEN1-15"
         },
         {
           "line": 20,
-          "cents": 39,
-          "ticker": "KXNBAPTS-26DEC16LALMIN-MINADOSUNMU13-20"
+          "cents": 42,
+          "ticker": "KXNBAPTS-26DEC16CLEORL-CLEJHARDEN1-20"
         },
         {
           "line": 25,
-          "cents": 16,
-          "ticker": "KXNBAPTS-26DEC16LALMIN-MINADOSUNMU13-25"
+          "cents": 18,
+          "ticker": "KXNBAPTS-26DEC16CLEORL-CLEJHARDEN1-25"
         }
       ],
       "price_source": "yes_ask",
@@ -973,21 +973,21 @@
       "team": "Minnesota Timberwolves",
       "team_verified": true,
       "ticker": "KXNBAPTS-26DEC16LALMIN-MINJMCDANIELS3-10",
-      "kalshi_yes_ask_cents": 90,
+      "kalshi_yes_ask_cents": 89,
       "ladder": [
         {
           "line": 10,
-          "cents": 90,
+          "cents": 89,
           "ticker": "KXNBAPTS-26DEC16LALMIN-MINJMCDANIELS3-10"
         },
         {
           "line": 15,
-          "cents": 69,
+          "cents": 68,
           "ticker": "KXNBAPTS-26DEC16LALMIN-MINJMCDANIELS3-15"
         },
         {
           "line": 20,
-          "cents": 40,
+          "cents": 39,
           "ticker": "KXNBAPTS-26DEC16LALMIN-MINJMCDANIELS3-20"
         },
         {
