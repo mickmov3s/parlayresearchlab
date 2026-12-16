@@ -577,7 +577,7 @@ check("best combo one leg per game", new Set(bc.legs.map(l=>l.game)).size===bc.l
 check("best combo drops weak + unresearched legs", !bc.legs.some(l=>l.player==="C"||l.player==="D"));
 check("best combo honest hit prob", bc.hitProb>0 && bc.hitProb<1 && !!bc.weakest);
 check("combo hit prob missing leg = null", ctx.prlComboHitProb([{hitRate:0.8},{hitRate:null}])===null);
-check("v25 stamp + sw bump", html.includes("v25 — EQUATIONS") && html.includes("sw.js?v=25"));
+check("v26 stamp + sw bump", html.includes("v26 — DAILY COMBOS") && html.includes("sw.js?v=26") && html.includes("v25 — EQUATIONS"));
 
 // v24 accuracy: calibration / blend / context / minutes / gate / closing / correlation
 const calPicks=Array.from({length:25},(_,i)=>({result:i<15?"won":"lost",modelPct:75}));
@@ -653,6 +653,60 @@ check("Elo totals adjustment capped 1 pt", Math.abs(ctx.prlEloAdjust({teamElo:el
 check("v25 wiring present", html.includes("prlTotalsModelProb") && html.includes("prlEloRatings(eloResults)")
   && html.includes("Dixon-Coles") && html.includes("Shin no-vig"));
 
+// v26 daily combos presets + soccer confident/stretch
+const dcLeg=(o)=>({kind:"kalshi",hitRate:0.9,hitRate20:0.88,sample10:10,sample20:20,decimal:1.45,...o});
+check("combined odds -250 target math", (()=>{ const o=ctx.prlCombinedOdds([{decimal:1.25},{decimal:1.12}]);
+  return o.american===-250 && o.distanceFrom250===0 && o.inTargetRange===true; })());
+check("combined odds outside range labelled", ctx.prlCombinedOdds([{decimal:1.9},{decimal:1.9}]).inTargetRange===false);
+check("daily gate normal vs soccer-confident stricter",
+  ctx.prlDailyGate({model:0.60,edge:0.05},"confident")===true
+  && ctx.prlDailyGate({model:0.60,edge:0.05},"soccer-confident")===false
+  && ctx.prlDailyGate({model:0.75,edge:0.07},"soccer-confident")===true
+  && ctx.prlDailyGate({model:0.90,edge:0.10,minutesFlag:true},"stretch")===false);
+check("leg roles classified", ctx.prlLegRole({league:"NHL",stat:"points",line_label:"1+ points"})==="nhl-points"
+  && ctx.prlLegRole({league:"NFL",stat:"passing completions",line_label:"15+ passing completions"})==="nfl-completions"
+  && ctx.prlLegRole({league:"Premier League",stat:"shots on target",line_label:"1+ shots on target"})==="soccer-shots"
+  && ctx.prlLegRole({kind:"total",league:"NBA"})==="total");
+const daily=ctx.prlDailyPresets([
+  dcLeg({player:"McDavid",team:"Edmonton Oilers",game:"Edmonton Oilers @ Calgary Flames",league:"NHL",stat:"points",line_label:"1+ points",hitRate:1,hitRate20:1,sample10:20,sample20:20,decimal:1.30}),
+  dcLeg({player:"QB One",team:"Kansas City Chiefs",game:"Kansas City Chiefs @ Buffalo Bills",league:"NFL",stat:"passing completions",line_label:"15+ passing completions",hitRate:1,hitRate20:1,sample10:20,sample20:20,decimal:1.25}),
+  dcLeg({player:"Striker A",team:"Arsenal",game:"Arsenal @ Chelsea",league:"Premier League",stat:"shots on target",line_label:"1+ shots on target",hitRate:0.95,hitRate20:0.93,decimal:1.45,confirmed:true}),
+  dcLeg({player:"Striker B",team:"Liverpool",game:"Liverpool @ Everton",league:"Premier League",stat:"shots",line_label:"2+ shots",hitRate:0.95,hitRate20:0.93,decimal:1.45,confirmed:true}),
+  dcLeg({player:"Winger C",team:"Tottenham Hotspur",game:"Tottenham Hotspur @ Newcastle United",league:"Premier League",stat:"goals",line_label:"1+ goals",hitRate:0.75,hitRate20:0.7,decimal:1.80}),
+  {kind:"total",player:"A @ B",teams:["A","B"],game:"A @ B",league:"NBA",line_label:"Over 220.5",hitRate:0.72,hitRate20:0.7,sample10:20,sample20:40,decimal:1.91,oppositeDecimal:1.91},
+  {kind:"total",player:"C @ D",teams:["C","D"],game:"C @ D",league:"NHL",line_label:"Under 6.5",hitRate:0.72,hitRate20:0.7,sample10:20,sample20:40,decimal:1.91,oppositeDecimal:1.91},
+]);
+const pc=daily.find(x=>x.id==="points-completions"), tp=daily.find(x=>x.id==="totals-pair"),
+      bv=daily.find(x=>x.id==="best-value"), ss=daily.find(x=>x.id==="soccer-shots");
+check("points+completions preset pairs NHL+NFL near -250",
+  !!pc.confident && pc.confident.legs.some(l=>l.role==="nhl-points")
+  && pc.confident.legs.some(l=>l.role==="nfl-completions") && pc.confident.odds.distanceFrom250<100);
+check("totals pair different games", !!tp.confident && tp.confident.legs.length===2
+  && tp.confident.legs[0].game!==tp.confident.legs[1].game);
+check("best value preset built", !!bv.confident && bv.confident.legs.length>=2);
+check("soccer confident stricter gate built", !!ss.confident && ss.confident.legs.every(l=>l.quality.edge>=0.06&&l.quality.model>=0.70));
+check("stretch labelled + lower model + halved stake in copy",
+  !!ss.stretch && ss.stretch.model<ss.confident.model
+  && /STRETCH — lower hit %, bigger payout/.test(ctx.prlDailyCopyText(ss,"stretch",100))
+  && /halved for stretch/.test(ctx.prlDailyCopyText(ss,"stretch",100)));
+const subDaily=ctx.prlDailyPresets([
+  dcLeg({player:"McDavid",team:"Edmonton Oilers",game:"Edmonton Oilers @ Calgary Flames",league:"NHL",stat:"points",line_label:"1+ points",decimal:1.45}),
+  dcLeg({player:"Guard",team:"Boston Celtics",game:"Boston Celtics @ Miami Heat",league:"NBA",stat:"points",line_label:"10+ points",hitRate:0.95,hitRate20:0.93,decimal:1.35}),
+]);
+check("no NFL = substitution labelled", /substituted/.test(subDaily[0].substitution||"") && !!subDaily[0].confident);
+const weakSoccer=ctx.prlDailyPresets([
+  dcLeg({player:"Winger",team:"Arsenal",game:"Arsenal @ Chelsea",league:"Premier League",stat:"shots",line_label:"2+ shots",hitRate:0.75,hitRate20:0.7,decimal:1.60}),
+  dcLeg({player:"Winger2",team:"Liverpool",game:"Liverpool @ Everton",league:"Premier League",stat:"shots on target",line_label:"1+ shots on target",hitRate:0.75,hitRate20:0.7,decimal:1.60}),
+]);
+const wss=weakSoccer.find(x=>x.id==="soccer-shots");
+check("soccer nothing confident = plain card, stretch-only labelled",
+  wss.confident===null && /nothing confident enough/.test(wss.note)
+  && (wss.stretch===null || wss.stretchOnly===true));
+const emptyDaily=ctx.prlDailyPresets([]);
+check("daily presets never pad on empty slate",
+  emptyDaily.length===4 && emptyDaily.every(x=>x.confident===null));
+check("v26 wiring present", html.includes("renderDailyCombos") && html.includes("Daily Combos")
+  && html.includes("STRETCH — lower hit %, bigger payout") && html.includes("prlDailyPresets(cand"));
   console.log("\\n" + pass + " passed, " + fail + " failed");
   process.exit(fail ? 1 : 0);
 })().catch((e) => { console.error("FAIL: worker async tests crashed: " + (e && e.stack || e)); process.exit(1); });
