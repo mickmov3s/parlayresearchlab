@@ -577,7 +577,7 @@ check("best combo one leg per game", new Set(bc.legs.map(l=>l.game)).size===bc.l
 check("best combo drops weak + unresearched legs", !bc.legs.some(l=>l.player==="C"||l.player==="D"));
 check("best combo honest hit prob", bc.hitProb>0 && bc.hitProb<1 && !!bc.weakest);
 check("combo hit prob missing leg = null", ctx.prlComboHitProb([{hitRate:0.8},{hitRate:null}])===null);
-check("v26 stamp + sw bump", html.includes("v26 — DAILY COMBOS") && html.includes("sw.js?v=26") && html.includes("v25 — EQUATIONS"));
+check("v26 notes kept under v27 stamp", html.includes("v26 — DAILY COMBOS") && html.includes("sw.js?v=27") && html.includes("v25 — EQUATIONS"));
 
 // v24 accuracy: calibration / blend / context / minutes / gate / closing / correlation
 const calPicks=Array.from({length:25},(_,i)=>({result:i<15?"won":"lost",modelPct:75}));
@@ -707,6 +707,25 @@ check("daily presets never pad on empty slate",
   emptyDaily.length===4 && emptyDaily.every(x=>x.confident===null));
 check("v26 wiring present", html.includes("renderDailyCombos") && html.includes("Daily Combos")
   && html.includes("STRETCH — lower hit %, bigger payout") && html.includes("prlDailyPresets(cand"));
+// v27 speed + equation library
+check("v27 stamp + sw bump", html.includes("v27 — SPEED + EQUATION LIBRARY") && html.includes("sw.js?v=27") && html.includes("v26 — DAILY COMBOS"));
+let memoCalls=0; const memo=ctx.prlMemoize((k,v)=>{memoCalls++;return v*2;});
+check("memoize caches by key", memo("a",21)===42 && memo("a",99)===42 && memoCalls===1 && memo.size()===1);
+memo.clear(); check("memoize clear recomputes", memo("a",5)===10 && memoCalls===2);
+const chunk=ctx.prlChunkList([1,2,3,4,5],2);
+check("chunk caps without reordering", chunk.visible.join(",")==="1,2" && chunk.total===5 && chunk.remaining===3 && chunk.hasMore===true);
+check("chunk full list no more", ctx.prlChunkList([1,2],30).hasMore===false && ctx.prlChunkList(null,30).total===0);
+check("perf text honest unmeasured", /not measured yet/.test(ctx.prlPerfText(null)) && !/NaN/.test(ctx.prlPerfText({loadMs:NaN})));
+check("perf text measured", /load 120 ms/.test(ctx.prlPerfText({loadMs:120.4,renderMs:30,cards:30})));
+const lib=ctx.prlEquationLibrary();
+check("equation library 4 layers in order", lib.map(l=>l.layer).join(",")==="Data,Model,Market,Decision");
+const allEq=lib.flatMap(l=>l.equations);
+check("equation tiers honest set", allEq.every(e=>["Proven","Strong","Weak"].includes(e.tier) && e.formula && e.inputs && e.output && e.used && e.source));
+check("proven stack present", ["Shin no-vig","Expected value (EV)","Fractional Kelly","Closing line value (CLV)"].every(n=>allEq.some(e=>e.name===n&&e.tier==="Proven")));
+check("weak signals labelled weak", allEq.some(e=>/Head-to-head/.test(e.name)&&e.tier==="Weak"));
+check("pace labelled not in feed", allEq.some(e=>/Pace/.test(e.name)&&/not in feed/.test(e.inputs)));
+check("v27 wiring present", html.includes('data-view="equations"') && html.includes("renderEquations") && html.includes("prlMemoize") && html.includes("ouShowMore") && html.includes("scanShowMore") && html.includes("perfStamp") && html.includes("No equation guarantees beating the market"));
+
   console.log("\\n" + pass + " passed, " + fail + " failed");
   process.exit(fail ? 1 : 0);
 })().catch((e) => { console.error("FAIL: worker async tests crashed: " + (e && e.stack || e)); process.exit(1); });
