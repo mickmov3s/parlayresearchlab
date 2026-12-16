@@ -1,10 +1,10 @@
 {
-  "generated_at_utc": "2026-12-16T22:04:18.579711+00:00",
+  "generated_at_utc": "2026-12-16T22:40:53.577769+00:00",
   "live_available": true,
   "kalshi": {
     "live_available": true,
-    "last_tried_utc": "2026-12-16T22:04:18.579711+00:00",
-    "open_markets_returned": 1231,
+    "last_tried_utc": "2026-12-16T22:40:53.577769+00:00",
+    "open_markets_returned": 1252,
     "series_fetched": [
       "KXNBAPTS",
       "KXNHLPTS",
@@ -30,10 +30,10 @@
     ],
     "series_stats": {
       "KXNBAPTS": {
-        "markets_fetched": 622,
-        "for_todays_games": 381,
-        "priced_in_formula_range": 268,
-        "distinct_players": 101,
+        "markets_fetched": 637,
+        "for_todays_games": 390,
+        "priced_in_formula_range": 274,
+        "distinct_players": 104,
         "error": null
       },
       "KXNHLPTS": {
@@ -44,7 +44,7 @@
         "error": null
       },
       "KXNFLPASSCOMP": {
-        "markets_fetched": 6,
+        "markets_fetched": 12,
         "for_todays_games": 0,
         "priced_in_formula_range": 0,
         "distinct_players": 0,
@@ -180,7 +180,7 @@
     "note": "Kalshi responded. Prices are real yes-ask (or last-price fallback) values from the public markets endpoint, filtered to the formula series."
   },
   "player_team_check": {
-    "verified": 324,
+    "verified": 330,
     "unverified_kept": 0,
     "dropped_wrong_game": 0
   },
@@ -317,16 +317,16 @@
       "team": "Houston Rockets",
       "team_verified": true,
       "ticker": "KXNBAPTS-26DEC16MILHOU-HOUASENGUN28-10",
-      "kalshi_yes_ask_cents": 94,
+      "kalshi_yes_ask_cents": 95,
       "ladder": [
         {
           "line": 10,
-          "cents": 94,
+          "cents": 95,
           "ticker": "KXNBAPTS-26DEC16MILHOU-HOUASENGUN28-10"
         },
         {
           "line": 15,
-          "cents": 80,
+          "cents": 82,
           "ticker": "KXNBAPTS-26DEC16MILHOU-HOUASENGUN28-15"
         },
         {
@@ -341,7 +341,7 @@
         },
         {
           "line": 30,
-          "cents": 12,
+          "cents": 13,
           "ticker": "KXNBAPTS-26DEC16MILHOU-HOUASENGUN28-30"
         }
       ],
@@ -359,11 +359,11 @@
       "team": "Anaheim Ducks",
       "team_verified": true,
       "ticker": "KXNHLPTS-26DEC16VANANA-ANACGAUTHIER61-1",
-      "kalshi_yes_ask_cents": 75,
+      "kalshi_yes_ask_cents": 76,
       "ladder": [
         {
           "line": 1,
-          "cents": 75,
+          "cents": 76,
           "ticker": "KXNHLPTS-26DEC16VANANA-ANACGAUTHIER61-1"
         },
         {
@@ -378,82 +378,8 @@
         },
         {
           "line": 4,
-          "cents": 7,
+          "cents": 8,
           "ticker": "KXNHLPTS-26DEC16VANANA-ANACGAUTHIER61-4"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Brandon Ingram",
-      "league": "NBA",
-      "stat": "points",
-      "line": 10,
-      "line_label": "10+ points",
-      "game": "LA Clippers @ Charlotte Hornets",
-      "team": "LA Clippers",
-      "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC16LACCHA-LACBINGRAM7-10",
-      "kalshi_yes_ask_cents": 94,
-      "ladder": [
-        {
-          "line": 10,
-          "cents": 94,
-          "ticker": "KXNBAPTS-26DEC16LACCHA-LACBINGRAM7-10"
-        },
-        {
-          "line": 15,
-          "cents": 78,
-          "ticker": "KXNBAPTS-26DEC16LACCHA-LACBINGRAM7-15"
-        },
-        {
-          "line": 20,
-          "cents": 57,
-          "ticker": "KXNBAPTS-26DEC16LACCHA-LACBINGRAM7-20"
-        },
-        {
-          "line": 25,
-          "cents": 29,
-          "ticker": "KXNBAPTS-26DEC16LACCHA-LACBINGRAM7-25"
-        },
-        {
-          "line": 30,
-          "cents": 13,
-          "ticker": "KXNBAPTS-26DEC16LACCHA-LACBINGRAM7-30"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Leo Carlsson",
-      "league": "NHL",
-      "stat": "points",
-      "line": 1,
-      "line_label": "1+ points",
-      "game": "Vancouver Canucks @ Anaheim Ducks",
-      "team": "Anaheim Ducks",
-      "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC16VANANA-ANALCARLSSON91-1",
-      "kalshi_yes_ask_cents": 70,
-      "ladder": [
-        {
-          "line": 1,
-          "cents": 70,
-          "ticker": "KXNHLPTS-26DEC16VANANA-ANALCARLSSON91-1"
-        },
-        {
-          "line": 2,
-          "cents": 36,
-          "ticker": "KXNHLPTS-26DEC16VANANA-ANALCARLSSON91-2"
-        },
-        {
-          "line": 3,
-          "cents": 13,
-          "ticker": "KXNHLPTS-26DEC16VANANA-ANALCARLSSON91-3"
         }
       ],
       "price_source": "yes_ask",
@@ -484,7 +410,7 @@
         },
         {
           "line": 20,
-          "cents": 55,
+          "cents": 56,
           "ticker": "KXNBAPTS-26DEC16DALBKN-DALKIRVING11-20"
         },
         {
@@ -494,8 +420,82 @@
         },
         {
           "line": 30,
-          "cents": 12,
+          "cents": 13,
           "ticker": "KXNBAPTS-26DEC16DALBKN-DALKIRVING11-30"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Leo Carlsson",
+      "league": "NHL",
+      "stat": "points",
+      "line": 1,
+      "line_label": "1+ points",
+      "game": "Vancouver Canucks @ Anaheim Ducks",
+      "team": "Anaheim Ducks",
+      "team_verified": true,
+      "ticker": "KXNHLPTS-26DEC16VANANA-ANALCARLSSON91-1",
+      "kalshi_yes_ask_cents": 70,
+      "ladder": [
+        {
+          "line": 1,
+          "cents": 70,
+          "ticker": "KXNHLPTS-26DEC16VANANA-ANALCARLSSON91-1"
+        },
+        {
+          "line": 2,
+          "cents": 36,
+          "ticker": "KXNHLPTS-26DEC16VANANA-ANALCARLSSON91-2"
+        },
+        {
+          "line": 3,
+          "cents": 14,
+          "ticker": "KXNHLPTS-26DEC16VANANA-ANALCARLSSON91-3"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Brandon Ingram",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "LA Clippers @ Charlotte Hornets",
+      "team": "LA Clippers",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-26DEC16LACCHA-LACBINGRAM7-10",
+      "kalshi_yes_ask_cents": 93,
+      "ladder": [
+        {
+          "line": 10,
+          "cents": 93,
+          "ticker": "KXNBAPTS-26DEC16LACCHA-LACBINGRAM7-10"
+        },
+        {
+          "line": 15,
+          "cents": 78,
+          "ticker": "KXNBAPTS-26DEC16LACCHA-LACBINGRAM7-15"
+        },
+        {
+          "line": 20,
+          "cents": 57,
+          "ticker": "KXNBAPTS-26DEC16LACCHA-LACBINGRAM7-20"
+        },
+        {
+          "line": 25,
+          "cents": 30,
+          "ticker": "KXNBAPTS-26DEC16LACCHA-LACBINGRAM7-25"
+        },
+        {
+          "line": 30,
+          "cents": 12,
+          "ticker": "KXNBAPTS-26DEC16LACCHA-LACBINGRAM7-30"
         }
       ],
       "price_source": "yes_ask",
@@ -526,7 +526,7 @@
         },
         {
           "line": 3,
-          "cents": 12,
+          "cents": 13,
           "ticker": "KXNHLPTS-26DEC16VANANA-ANABSENNECKE45-3"
         }
       ],
@@ -558,7 +558,7 @@
         },
         {
           "line": 20,
-          "cents": 44,
+          "cents": 43,
           "ticker": "KXNBAPTS-26DEC16MIAMEM-MIABADEBAYO13-20"
         },
         {
@@ -568,7 +568,7 @@
         },
         {
           "line": 30,
-          "cents": 7,
+          "cents": 8,
           "ticker": "KXNBAPTS-26DEC16MIAMEM-MIABADEBAYO13-30"
         }
       ],
@@ -595,7 +595,7 @@
         },
         {
           "line": 2,
-          "cents": 34,
+          "cents": 33,
           "ticker": "KXNHLPTS-26DEC16NYICOL-COLCMAKAR8-2"
         },
         {
@@ -637,7 +637,7 @@
         },
         {
           "line": 25,
-          "cents": 23,
+          "cents": 24,
           "ticker": "KXNBAPTS-26DEC16LACCHA-CHABMILLER24-25"
         },
         {
@@ -711,7 +711,7 @@
         },
         {
           "line": 25,
-          "cents": 24,
+          "cents": 23,
           "ticker": "KXNBAPTS-26DEC16LACCHA-LACDGARLAND10-25"
         },
         {
@@ -748,7 +748,7 @@
         },
         {
           "line": 3,
-          "cents": 12,
+          "cents": 11,
           "ticker": "KXNHLPTS-26DEC16NYICOL-COLMNECAS88-3"
         }
       ],
@@ -844,12 +844,12 @@
         },
         {
           "line": 15,
-          "cents": 73,
+          "cents": 75,
           "ticker": "KXNBAPTS-26DEC16LALMIN-MINLBALL1-15"
         },
         {
           "line": 20,
-          "cents": 48,
+          "cents": 49,
           "ticker": "KXNBAPTS-26DEC16LALMIN-MINLBALL1-20"
         },
         {
@@ -918,7 +918,7 @@
         },
         {
           "line": 15,
-          "cents": 70,
+          "cents": 69,
           "ticker": "KXNBAPTS-26DEC16CLEORL-CLEJHARDEN1-15"
         },
         {
@@ -969,7 +969,7 @@
     },
     {
       "kind": "player",
-      "player": "Jaden McDaniels",
+      "player": "Ayo Dosunmu",
       "league": "NBA",
       "stat": "points",
       "line": 10,
@@ -977,28 +977,28 @@
       "game": "Los Angeles Lakers @ Minnesota Timberwolves",
       "team": "Minnesota Timberwolves",
       "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC16LALMIN-MINJMCDANIELS3-10",
+      "ticker": "KXNBAPTS-26DEC16LALMIN-MINADOSUNMU13-10",
       "kalshi_yes_ask_cents": 89,
       "ladder": [
         {
           "line": 10,
           "cents": 89,
-          "ticker": "KXNBAPTS-26DEC16LALMIN-MINJMCDANIELS3-10"
+          "ticker": "KXNBAPTS-26DEC16LALMIN-MINADOSUNMU13-10"
         },
         {
           "line": 15,
-          "cents": 69,
-          "ticker": "KXNBAPTS-26DEC16LALMIN-MINJMCDANIELS3-15"
+          "cents": 68,
+          "ticker": "KXNBAPTS-26DEC16LALMIN-MINADOSUNMU13-15"
         },
         {
           "line": 20,
-          "cents": 41,
-          "ticker": "KXNBAPTS-26DEC16LALMIN-MINJMCDANIELS3-20"
+          "cents": 38,
+          "ticker": "KXNBAPTS-26DEC16LALMIN-MINADOSUNMU13-20"
         },
         {
           "line": 25,
-          "cents": 18,
-          "ticker": "KXNBAPTS-26DEC16LALMIN-MINJMCDANIELS3-25"
+          "cents": 17,
+          "ticker": "KXNBAPTS-26DEC16LALMIN-MINADOSUNMU13-25"
         }
       ],
       "price_source": "yes_ask",
@@ -1029,7 +1029,7 @@
         },
         {
           "line": 3,
-          "cents": 6,
+          "cents": 7,
           "ticker": "KXNHLPTS-26DEC16VANANA-VANBBOESER6-3"
         }
       ],
