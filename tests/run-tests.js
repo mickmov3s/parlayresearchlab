@@ -577,7 +577,7 @@ check("best combo one leg per game", new Set(bc.legs.map(l=>l.game)).size===bc.l
 check("best combo drops weak + unresearched legs", !bc.legs.some(l=>l.player==="C"||l.player==="D"));
 check("best combo honest hit prob", bc.hitProb>0 && bc.hitProb<1 && !!bc.weakest);
 check("combo hit prob missing leg = null", ctx.prlComboHitProb([{hitRate:0.8},{hitRate:null}])===null);
-check("v26 notes kept under v27 stamp", html.includes("v26 — DAILY COMBOS") && html.includes("sw.js?v=27") && html.includes("v25 — EQUATIONS"));
+check("v26 notes kept under v28 stamp", html.includes("v26 — DAILY COMBOS") && html.includes("sw.js?v=28") && html.includes("v25 — EQUATIONS"));
 
 // v24 accuracy: calibration / blend / context / minutes / gate / closing / correlation
 const calPicks=Array.from({length:25},(_,i)=>({result:i<15?"won":"lost",modelPct:75}));
@@ -708,7 +708,7 @@ check("daily presets never pad on empty slate",
 check("v26 wiring present", html.includes("renderDailyCombos") && html.includes("Daily Combos")
   && html.includes("STRETCH — lower hit %, bigger payout") && html.includes("prlDailyPresets(cand"));
 // v27 speed + equation library
-check("v27 stamp + sw bump", html.includes("v27 — SPEED + EQUATION LIBRARY") && html.includes("sw.js?v=27") && html.includes("v26 — DAILY COMBOS"));
+check("v27 notes kept under v28 stamp", html.includes("v27 — SPEED + EQUATION LIBRARY") && html.includes("sw.js?v=28") && html.includes("v26 — DAILY COMBOS"));
 let memoCalls=0; const memo=ctx.prlMemoize((k,v)=>{memoCalls++;return v*2;});
 check("memoize caches by key", memo("a",21)===42 && memo("a",99)===42 && memoCalls===1 && memo.size()===1);
 memo.clear(); check("memoize clear recomputes", memo("a",5)===10 && memoCalls===2);
@@ -726,6 +726,22 @@ check("weak signals labelled weak", allEq.some(e=>/Head-to-head/.test(e.name)&&e
 check("pace labelled not in feed", allEq.some(e=>/Pace/.test(e.name)&&/not in feed/.test(e.inputs)));
 check("v27 wiring present", html.includes('data-view="equations"') && html.includes("renderEquations") && html.includes("prlMemoize") && html.includes("ouShowMore") && html.includes("scanShowMore") && html.includes("perfStamp") && html.includes("No equation guarantees beating the market"));
 
+// v28 most recommended phone fix
+check("v28 stamp + sw bump", html.includes("v28 — MOST RECOMMENDED PHONE FIX") && html.includes("sw.js?v=28") && html.includes("v27 — SPEED + EQUATION LIBRARY"));
+const recGames=[{league:"NBA",away:"Washington Wizards",home:"Boston Celtics"},{league:"College Basketball",away:"Northern Arizona Lumberjacks",home:"West Virginia Mountaineers"},{league:"NHL",away:"A",home:"B"}];
+check("NBA filter excludes college game", ctx.prlOuLeagueFilter(recGames,"NBA").length===1 && ctx.prlOuLeagueFilter(recGames,"NBA")[0].league==="NBA");
+check("Combine All includes every sport", ctx.prlOuLeagueFilter(recGames,"All").length===3 && ctx.prlOuLeagueFilter(recGames,null).length===3);
+check("empty state loading vs feed failed", ctx.prlRecEmptyState({feedTried:false,feedLoaded:false,league:"NBA",leagueGames:0,qualifying:0}).kind==="loading"
+  && ctx.prlRecEmptyState({feedTried:true,feedLoaded:false,league:"NBA",leagueGames:5,qualifying:0}).kind==="feed-failed"
+  && /Refresh/.test(ctx.prlRecEmptyState({feedTried:true,feedLoaded:false,league:"NBA",leagueGames:5,qualifying:0}).text));
+check("empty state no sport games vs no gap", ctx.prlRecEmptyState({feedTried:true,feedLoaded:true,league:"NHL",leagueGames:0,qualifying:0}).kind==="no-sport-games"
+  && ctx.prlRecEmptyState({feedTried:true,feedLoaded:true,league:"NBA",leagueGames:13,qualifying:0}).kind==="no-gap"
+  && ctx.prlRecEmptyState({feedTried:true,feedLoaded:true,league:"All",leagueGames:20,qualifying:3}).kind==="ok");
+check("v28 wiring: jump link, heading id, filter applied, section above calculator",
+  html.includes('href="#mostRecommended"') && html.includes('id="mostRecommended"')
+  && html.includes("prlOuLeagueFilter(games, state.ouLeague)")
+  && html.indexOf('id="mostRecommended"') < html.indexOf("Over / Under calculator — the equator")
+  && html.includes("totalsTried"));
   console.log("\\n" + pass + " passed, " + fail + " failed");
   process.exit(fail ? 1 : 0);
 })().catch((e) => { console.error("FAIL: worker async tests crashed: " + (e && e.stack || e)); process.exit(1); });
