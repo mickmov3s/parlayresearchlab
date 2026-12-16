@@ -577,7 +577,7 @@ check("best combo one leg per game", new Set(bc.legs.map(l=>l.game)).size===bc.l
 check("best combo drops weak + unresearched legs", !bc.legs.some(l=>l.player==="C"||l.player==="D"));
 check("best combo honest hit prob", bc.hitProb>0 && bc.hitProb<1 && !!bc.weakest);
 check("combo hit prob missing leg = null", ctx.prlComboHitProb([{hitRate:0.8},{hitRate:null}])===null);
-check("v26 notes kept under v29 stamp", html.includes("v26 — DAILY COMBOS") && html.includes("sw.js?v=29") && html.includes("v25 — EQUATIONS"));
+check("v26 notes kept under v29 stamp", html.includes("v26 — DAILY COMBOS") && html.includes("sw.js?v=30") && html.includes("v25 — EQUATIONS"));
 
 // v24 accuracy: calibration / blend / context / minutes / gate / closing / correlation
 const calPicks=Array.from({length:25},(_,i)=>({result:i<15?"won":"lost",modelPct:75}));
@@ -708,7 +708,7 @@ check("daily presets never pad on empty slate",
 check("v26 wiring present", html.includes("renderDailyCombos") && html.includes("Daily Combos")
   && html.includes("STRETCH — lower hit %, bigger payout") && html.includes("prlDailyPresets(cand"));
 // v27 speed + equation library
-check("v27 notes kept under v29 stamp", html.includes("v27 — SPEED + EQUATION LIBRARY") && html.includes("sw.js?v=29") && html.includes("v26 — DAILY COMBOS"));
+check("v27 notes kept under v29 stamp", html.includes("v27 — SPEED + EQUATION LIBRARY") && html.includes("sw.js?v=30") && html.includes("v26 — DAILY COMBOS"));
 let memoCalls=0; const memo=ctx.prlMemoize((k,v)=>{memoCalls++;return v*2;});
 check("memoize caches by key", memo("a",21)===42 && memo("a",99)===42 && memoCalls===1 && memo.size()===1);
 memo.clear(); check("memoize clear recomputes", memo("a",5)===10 && memoCalls===2);
@@ -727,7 +727,7 @@ check("pace labelled not in feed", allEq.some(e=>/Pace/.test(e.name)&&/not in fe
 check("v27 wiring present", html.includes('data-view="equations"') && html.includes("renderEquations") && html.includes("prlMemoize") && html.includes("ouShowMore") && html.includes("scanShowMore") && html.includes("perfStamp") && html.includes("No equation guarantees beating the market"));
 
 // v28 most recommended phone fix
-check("v28 notes kept under v29 stamp", html.includes("v28 — MOST RECOMMENDED PHONE FIX") && html.includes("sw.js?v=29") && html.includes("v27 — SPEED + EQUATION LIBRARY"));
+check("v28 notes kept under v29 stamp", html.includes("v28 — MOST RECOMMENDED PHONE FIX") && html.includes("sw.js?v=30") && html.includes("v27 — SPEED + EQUATION LIBRARY"));
 const recGames=[{league:"NBA",away:"Washington Wizards",home:"Boston Celtics"},{league:"College Basketball",away:"Northern Arizona Lumberjacks",home:"West Virginia Mountaineers"},{league:"NHL",away:"A",home:"B"}];
 check("NBA filter excludes college game", ctx.prlOuLeagueFilter(recGames,"NBA").length===1 && ctx.prlOuLeagueFilter(recGames,"NBA")[0].league==="NBA");
 check("Combine All includes every sport", ctx.prlOuLeagueFilter(recGames,"All").length===3 && ctx.prlOuLeagueFilter(recGames,null).length===3);
@@ -744,7 +744,7 @@ check("v28 wiring: jump link, heading id, filter applied, section above calculat
   && html.includes("totalsTried"));
 
 // v29 declutter + most recommended first
-check("v29 stamp short + notes kept", html.includes("v29 \u00b7 tap for notes") && html.includes("v29 \u2014 DECLUTTER + MOST RECOMMENDED FIRST") && html.includes("v28 \u2014 MOST RECOMMENDED PHONE FIX") && html.includes("sw.js?v=29"));
+check("v29 notes kept under v30 stamp", html.includes("v30 \u00b7 tap for notes") && html.includes("v29 \u2014 DECLUTTER + MOST RECOMMENDED FIRST") && html.includes("v28 \u2014 MOST RECOMMENDED PHONE FIX") && html.includes("sw.js?v=30"));
 check("most recommended above OU board + calculator + home",
   html.indexOf('id="ouFilters"') < html.indexOf('id="mostRecommended"')
   && html.indexOf('id="mostRecommended"') < html.indexOf('id="ouList"')
@@ -759,6 +759,38 @@ check("toast text helper", ctx.prlToastText(["Restored where you left off","Remo
   && ctx.prlToastText([])==="" && ctx.prlToastText(null)==="");
 check("sw update toast wiring", html.includes('id="updateToast"') && html.includes("New version \u2014 tap to update")
   && html.includes("updatefound") && html.includes("prl-skip-waiting") && ctx.prlUpdateToastText()==="New version \u2014 tap to update");
+
+// v30 combined ranking + collapsible filters + prop types
+check("v30 stamp + notes kept", html.includes("v30 \u00b7 tap for notes") && html.includes("v30 \u2014 COMBINED RANKING + COLLAPSIBLE FILTERS") && html.includes("v29 \u2014 DECLUTTER") && html.includes("sw.js?v=30"));
+check("default filters combined collapsed", (()=>{ const d=ctx.prlDefaultFilters();
+  return d.league==="All"&&d.market==="both"&&d.minGap===0&&d.open===false&&d.propType==="All"; })());
+check("filter summary slim bar", ctx.prlFilterSummary(ctx.prlDefaultFilters())==="Filters \u00b7 All sports \u00b7 Totals+Props \u25be"
+  && /NBA/.test(ctx.prlFilterSummary({league:"NBA",market:"props",minGap:5,open:true,propType:"assists"})));
+check("combined totals rank all sports by gap + minGap", (()=>{ const r=ctx.prlCombinedTotalsRank(
+  [{league:"NBA",_gap:4},{league:"College Basketball",_gap:-10.3},{league:"NHL",_gap:6}],{league:"All",minGap:5});
+  return r.length===2&&r[0].league==="College Basketball"&&r[1].league==="NHL"; })());
+check("prop types classified", ctx.prlPropType({league:"NHL",line_label:"1+ points"})==="nhl-points"
+  && ctx.prlPropType({league:"NHL",line_label:"1+ goals"})==="nhl-goals"
+  && ctx.prlPropType({league:"Premier League",line_label:"1+ goals"})==="soccer-goals"
+  && ctx.prlPropType({league:"La Liga",line_label:"2+ shots on target"})==="shots-on-target"
+  && ctx.prlPropType({league:"NBA",line_label:"5+ assists"})==="assists"
+  && ctx.prlPropType({league:"NBA",line_label:"20+ points"})==="nba-points");
+const propLegs=[
+ {league:"NHL",player:"McDavid",line_label:"1+ points",_hitRate10:1,_hitRate20:.95,kalshi_yes_ask_cents:80},
+ {league:"Premier League",player:"Striker",line_label:"1+ goals",_hitRate10:.8,_hitRate20:.75,kalshi_yes_ask_cents:60},
+ {league:"NBA",player:"Guard",line_label:"5+ assists",_hitRate10:.9,_hitRate20:.9,kalshi_yes_ask_cents:95},
+ {league:"NBA",player:"Unpriced",line_label:"20+ points",_hitRate10:1,_hitRate20:1}];
+check("props ranked combined by edge, unpriced excluded", (()=>{ const r=ctx.prlRankProps(propLegs,{league:"All"});
+  return r.length===3&&r[0].leg.player==="McDavid"&&r[0].edge===15; })());
+check("prop type filter assists only", ctx.prlRankProps(propLegs,{propType:"assists"}).length===1
+  && ctx.prlRankProps(propLegs,{league:"NHL"}).length===1);
+check("v30 wiring collapsed panel + props section in flow",
+  html.includes('id="filterToggle"') && html.includes('id="filterPanel" hidden')
+  && html.includes('id="propTypeFilters"') && html.includes('id="marketFilters"') && html.includes('id="gapFilters"')
+  && html.indexOf('id="recList"') < html.indexOf('id="mostRecommendedProps"')
+  && html.indexOf('id="mostRecommendedProps"') < html.indexOf('id="ouList"')
+  && html.includes('state.ouLeague = "All"; state.marketFilter = "both"'));
+
   console.log("\\n" + pass + " passed, " + fail + " failed");
   process.exit(fail ? 1 : 0);
 })().catch((e) => { console.error("FAIL: worker async tests crashed: " + (e && e.stack || e)); process.exit(1); });
