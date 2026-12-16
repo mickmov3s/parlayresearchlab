@@ -19,13 +19,18 @@
      feed with ?prl_fresh=… (network-first here) and re-renders.
    - First visit (no cache) is a plain network fetch, then cached.
    - Offline: last copy serves with its honest timestamp. */
-const CACHE = "prl-v28";
+const CACHE = "prl-v29";
 const SHELL = ["./", "index.html", "manifest.json", "icon.svg", "icon-192.png", "icon-512.png"]; // offline shell
 const FEEDS = ["scan.json", "tail.json", "totals.json", "proof.json"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE).then((c) => Promise.allSettled(SHELL.map((u) => c.add(u)))));
   self.skipWaiting();
+});
+
+/* v29: page update toast asks a waiting worker to take over. */
+self.addEventListener("message", (event) => {
+  if (event.data && event.data.type === "prl-skip-waiting") self.skipWaiting();
 });
 
 self.addEventListener("activate", (event) => {
