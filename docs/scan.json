@@ -1,10 +1,10 @@
 {
-  "generated_at_utc": "2026-12-16T03:01:38.805747+00:00",
+  "generated_at_utc": "2026-12-16T03:47:48.096532+00:00",
   "live_available": true,
   "kalshi": {
     "live_available": true,
-    "last_tried_utc": "2026-12-16T03:01:38.805747+00:00",
-    "open_markets_returned": 902,
+    "last_tried_utc": "2026-12-16T03:47:48.096532+00:00",
+    "open_markets_returned": 739,
     "series_fetched": [
       "KXNBAPTS",
       "KXNHLPTS",
@@ -30,21 +30,21 @@
     ],
     "series_stats": {
       "KXNBAPTS": {
-        "markets_fetched": 127,
-        "for_todays_games": 26,
-        "priced_in_formula_range": 18,
-        "distinct_players": 7,
+        "markets_fetched": 150,
+        "for_todays_games": 53,
+        "priced_in_formula_range": 38,
+        "distinct_players": 15,
         "error": null
       },
       "KXNHLPTS": {
-        "markets_fetched": 364,
+        "markets_fetched": 175,
         "for_todays_games": 0,
         "priced_in_formula_range": 0,
         "distinct_players": 0,
         "error": null
       },
       "KXNFLPASSCOMP": {
-        "markets_fetched": 0,
+        "markets_fetched": 3,
         "for_todays_games": 0,
         "priced_in_formula_range": 0,
         "distinct_players": 0,
@@ -180,7 +180,7 @@
     "note": "Kalshi responded. Prices are real yes-ask (or last-price fallback) values from the public markets endpoint, filtered to the formula series."
   },
   "player_team_check": {
-    "verified": 18,
+    "verified": 38,
     "unverified_kept": 0,
     "dropped_wrong_game": 0
   },
@@ -308,6 +308,48 @@
   "top_legs": [
     {
       "kind": "player",
+      "player": "Brandon Ingram",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "LA Clippers @ Charlotte Hornets",
+      "team": "LA Clippers",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-26DEC16LACCHA-LACBINGRAM7-10",
+      "kalshi_yes_ask_cents": 94,
+      "ladder": [
+        {
+          "line": 10,
+          "cents": 94,
+          "ticker": "KXNBAPTS-26DEC16LACCHA-LACBINGRAM7-10"
+        },
+        {
+          "line": 15,
+          "cents": 80,
+          "ticker": "KXNBAPTS-26DEC16LACCHA-LACBINGRAM7-15"
+        },
+        {
+          "line": 20,
+          "cents": 57,
+          "ticker": "KXNBAPTS-26DEC16LACCHA-LACBINGRAM7-20"
+        },
+        {
+          "line": 25,
+          "cents": 30,
+          "ticker": "KXNBAPTS-26DEC16LACCHA-LACBINGRAM7-25"
+        },
+        {
+          "line": 30,
+          "cents": 12,
+          "ticker": "KXNBAPTS-26DEC16LACCHA-LACBINGRAM7-30"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
       "player": "Brandon Miller",
       "league": "NBA",
       "stat": "points",
@@ -336,13 +378,50 @@
         },
         {
           "line": 25,
-          "cents": 24,
+          "cents": 25,
           "ticker": "KXNBAPTS-26DEC16LACCHA-CHABMILLER24-25"
         },
         {
           "line": 30,
           "cents": 10,
           "ticker": "KXNBAPTS-26DEC16LACCHA-CHABMILLER24-30"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Darius Garland",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "LA Clippers @ Charlotte Hornets",
+      "team": "LA Clippers",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-26DEC16LACCHA-LACDGARLAND10-10",
+      "kalshi_yes_ask_cents": 90,
+      "ladder": [
+        {
+          "line": 10,
+          "cents": 90,
+          "ticker": "KXNBAPTS-26DEC16LACCHA-LACDGARLAND10-10"
+        },
+        {
+          "line": 15,
+          "cents": 72,
+          "ticker": "KXNBAPTS-26DEC16LACCHA-LACDGARLAND10-15"
+        },
+        {
+          "line": 20,
+          "cents": 45,
+          "ticker": "KXNBAPTS-26DEC16LACCHA-LACDGARLAND10-20"
+        },
+        {
+          "line": 25,
+          "cents": 21,
+          "ticker": "KXNBAPTS-26DEC16LACCHA-LACDGARLAND10-25"
         }
       ],
       "price_source": "yes_ask",
@@ -387,6 +466,38 @@
     },
     {
       "kind": "player",
+      "player": "Rui Hachimura",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "LA Clippers @ Charlotte Hornets",
+      "team": "LA Clippers",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-26DEC16LACCHA-LACRHACHIMURA28-10",
+      "kalshi_yes_ask_cents": 74,
+      "ladder": [
+        {
+          "line": 10,
+          "cents": 74,
+          "ticker": "KXNBAPTS-26DEC16LACCHA-LACRHACHIMURA28-10"
+        },
+        {
+          "line": 15,
+          "cents": 42,
+          "ticker": "KXNBAPTS-26DEC16LACCHA-LACRHACHIMURA28-15"
+        },
+        {
+          "line": 20,
+          "cents": 17,
+          "ticker": "KXNBAPTS-26DEC16LACCHA-LACRHACHIMURA28-20"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
       "player": "Grayson Allen",
       "league": "NBA",
       "stat": "points",
@@ -410,8 +521,40 @@
         },
         {
           "line": 20,
-          "cents": 15,
+          "cents": 16,
           "ticker": "KXNBAPTS-26DEC16LACCHA-CHAGALLEN8-20"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Brook Lopez",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "LA Clippers @ Charlotte Hornets",
+      "team": "LA Clippers",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-26DEC16LACCHA-LACBLOPEZ11-10",
+      "kalshi_yes_ask_cents": 51,
+      "ladder": [
+        {
+          "line": 10,
+          "cents": 51,
+          "ticker": "KXNBAPTS-26DEC16LACCHA-LACBLOPEZ11-10"
+        },
+        {
+          "line": 15,
+          "cents": 21,
+          "ticker": "KXNBAPTS-26DEC16LACCHA-LACBLOPEZ11-15"
+        },
+        {
+          "line": 20,
+          "cents": 7,
+          "ticker": "KXNBAPTS-26DEC16LACCHA-LACBLOPEZ11-20"
         }
       ],
       "price_source": "yes_ask",
@@ -456,31 +599,95 @@
     },
     {
       "kind": "player",
-      "player": "Dennis Schr\u00f6der",
+      "player": "Derrick Jones Jr.",
       "league": "NBA",
       "stat": "points",
       "line": 10,
       "line_label": "10+ points",
       "game": "LA Clippers @ Charlotte Hornets",
-      "team": "Charlotte Hornets",
+      "team": "LA Clippers",
       "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC16LACCHA-CHADSCHRODERPG-10",
-      "kalshi_yes_ask_cents": 47,
+      "ticker": "KXNBAPTS-26DEC16LACCHA-LACDJONES5-10",
+      "kalshi_yes_ask_cents": 42,
       "ladder": [
         {
           "line": 5,
-          "cents": 84,
-          "ticker": "KXNBAPTS-26DEC16LACCHA-CHADSCHRODERPG-5"
+          "cents": 81,
+          "ticker": "KXNBAPTS-26DEC16LACCHA-LACDJONES5-5"
         },
         {
           "line": 10,
-          "cents": 47,
-          "ticker": "KXNBAPTS-26DEC16LACCHA-CHADSCHRODERPG-10"
+          "cents": 42,
+          "ticker": "KXNBAPTS-26DEC16LACCHA-LACDJONES5-10"
         },
         {
           "line": 15,
-          "cents": 30,
-          "ticker": "KXNBAPTS-26DEC16LACCHA-CHADSCHRODERPG-15"
+          "cents": 14,
+          "ticker": "KXNBAPTS-26DEC16LACCHA-LACDJONES5-15"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Keaton Wagler",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "LA Clippers @ Charlotte Hornets",
+      "team": "LA Clippers",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-26DEC16LACCHA-LACKWAGLER1-10",
+      "kalshi_yes_ask_cents": 41,
+      "ladder": [
+        {
+          "line": 5,
+          "cents": 78,
+          "ticker": "KXNBAPTS-26DEC16LACCHA-LACKWAGLER1-5"
+        },
+        {
+          "line": 10,
+          "cents": 41,
+          "ticker": "KXNBAPTS-26DEC16LACCHA-LACKWAGLER1-10"
+        },
+        {
+          "line": 15,
+          "cents": 14,
+          "ticker": "KXNBAPTS-26DEC16LACCHA-LACKWAGLER1-15"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Max Strus",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "LA Clippers @ Charlotte Hornets",
+      "team": "LA Clippers",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-26DEC16LACCHA-LACMSTRUSSF-10",
+      "kalshi_yes_ask_cents": 28,
+      "ladder": [
+        {
+          "line": 5,
+          "cents": 69,
+          "ticker": "KXNBAPTS-26DEC16LACCHA-LACMSTRUSSF-5"
+        },
+        {
+          "line": 10,
+          "cents": 28,
+          "ticker": "KXNBAPTS-26DEC16LACCHA-LACMSTRUSSF-10"
+        },
+        {
+          "line": 15,
+          "cents": 8,
+          "ticker": "KXNBAPTS-26DEC16LACCHA-LACMSTRUSSF-15"
         }
       ],
       "price_source": "yes_ask",
@@ -497,7 +704,7 @@
       "team": "Charlotte Hornets",
       "team_verified": true,
       "ticker": "KXNBAPTS-26DEC16LACCHA-CHAGWILLIAMS2-10",
-      "kalshi_yes_ask_cents": 25,
+      "kalshi_yes_ask_cents": 26,
       "ladder": [
         {
           "line": 5,
@@ -506,13 +713,77 @@
         },
         {
           "line": 10,
-          "cents": 25,
+          "cents": 26,
           "ticker": "KXNBAPTS-26DEC16LACCHA-CHAGWILLIAMS2-10"
         },
         {
           "line": 15,
           "cents": 8,
           "ticker": "KXNBAPTS-26DEC16LACCHA-CHAGWILLIAMS2-15"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Isaiah Jackson",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "LA Clippers @ Charlotte Hornets",
+      "team": "LA Clippers",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-26DEC16LACCHA-LACIJACKSON23-10",
+      "kalshi_yes_ask_cents": 26,
+      "ladder": [
+        {
+          "line": 5,
+          "cents": 67,
+          "ticker": "KXNBAPTS-26DEC16LACCHA-LACIJACKSON23-5"
+        },
+        {
+          "line": 10,
+          "cents": 26,
+          "ticker": "KXNBAPTS-26DEC16LACCHA-LACIJACKSON23-10"
+        },
+        {
+          "line": 15,
+          "cents": 7,
+          "ticker": "KXNBAPTS-26DEC16LACCHA-LACIJACKSON23-15"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Dennis Schr\u00f6der",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "LA Clippers @ Charlotte Hornets",
+      "team": "Charlotte Hornets",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-26DEC16LACCHA-CHADSCHRODERPG-10",
+      "kalshi_yes_ask_cents": 24,
+      "ladder": [
+        {
+          "line": 5,
+          "cents": 65,
+          "ticker": "KXNBAPTS-26DEC16LACCHA-CHADSCHRODERPG-5"
+        },
+        {
+          "line": 10,
+          "cents": 24,
+          "ticker": "KXNBAPTS-26DEC16LACCHA-CHADSCHRODERPG-10"
+        },
+        {
+          "line": 15,
+          "cents": 7,
+          "ticker": "KXNBAPTS-26DEC16LACCHA-CHADSCHRODERPG-15"
         }
       ],
       "price_source": "yes_ask",
@@ -556,6 +827,6 @@
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     }
   ],
-  "top_legs_note": "Top 7 priced legs for today's games. Ranked lowest line first within each sport, then highest Kalshi yes-ask; sports interleaved round-robin (NBA, NHL, NFL, Soccer; soccer capped at 8 unless only soccer is priced). NBA points 10-20 only, NHL 1+ point only, NFL passing completions 12-24 only, soccer anytime goalscorer 1+ goals, then match total Over 2.5 goals, then match winner; no assists/rebounds. No soccer team-total series exists on Kalshi, so team totals are not offered. Prices are Kalshi yes-ask in cents.",
+  "top_legs_note": "Top 15 priced legs for today's games. Ranked lowest line first within each sport, then highest Kalshi yes-ask; sports interleaved round-robin (NBA, NHL, NFL, Soccer; soccer capped at 8 unless only soccer is priced). NBA points 10-20 only, NHL 1+ point only, NFL passing completions 12-24 only, soccer anytime goalscorer 1+ goals, then match total Over 2.5 goals, then match winner; no assists/rebounds. No soccer team-total series exists on Kalshi, so team totals are not offered. Prices are Kalshi yes-ask in cents.",
   "note": "Public scan feed for Parlay Research Lab. Games come from ESPN scoreboards. Kalshi prices are only included when the public endpoint actually returns them; otherwise live_available is false and no price is shown. Each leg's game is checked against the player's team on ESPN rosters (team_verified=true); a leg whose verified team is not playing today is dropped, never published under the wrong game."
 }
