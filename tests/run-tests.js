@@ -566,7 +566,7 @@ check("stdev basic", ctx.prlStdev([10,10,10])===0 && ctx.prlStdev([1,2])===null)
 check("leg quality missing research = null", ctx.prlLegQuality({hitRate:null,decimal:1.2})===null);
 check("leg quality shrinks small sample", ctx.prlLegQuality({hitRate:1,sample10:2,decimal:1.1}).model < 0.8);
 const bc = ctx.prlBestCombo([
- {kind:"kalshi",player:"A",line_label:"1+ points",game:"G1",league:"NHL",hitRate:0.9,hitRate20:0.85,sample10:10,sample20:20,decimal:1.25},
+ {kind:"kalshi",player:"A",line_label:"1+ points",game:"G1",league:"NHL",hitRate:0.9,hitRate20:0.85,sample10:10,sample20:20,decimal:1.45},
  {kind:"total",player:"G2",line_label:"Over 220.5",game:"G2",league:"NBA",hitRate:0.7,hitRate20:0.65,sample10:20,sample20:40,decimal:1.91,grade:"B"},
  {kind:"kalshi",player:"B",line_label:"10+ points",game:"G2",league:"NBA",hitRate:0.95,sample10:10,decimal:1.1},
  {kind:"kalshi",player:"C",line_label:"5+ assists",game:"G3",league:"NBA",hitRate:0.4,sample10:10,decimal:2.0},
@@ -577,7 +577,41 @@ check("best combo one leg per game", new Set(bc.legs.map(l=>l.game)).size===bc.l
 check("best combo drops weak + unresearched legs", !bc.legs.some(l=>l.player==="C"||l.player==="D"));
 check("best combo honest hit prob", bc.hitProb>0 && bc.hitProb<1 && !!bc.weakest);
 check("combo hit prob missing leg = null", ctx.prlComboHitProb([{hitRate:0.8},{hitRate:null}])===null);
-check("v23 stamp + sw bump", html.includes("v23 — BEST COMBO") && html.includes("sw.js?v=23"));
+check("v24 stamp + sw bump", html.includes("v24 — ACCURACY") && html.includes("sw.js?v=24"));
+
+// v24 accuracy: calibration / blend / context / minutes / gate / closing / correlation
+const calPicks=Array.from({length:25},(_,i)=>({result:i<15?"won":"lost",modelPct:75}));
+const calAdj=ctx.prlCalibrationAdjust(0.75,calPicks);
+check("calibration shades overconfident bucket down", calAdj.applied && calAdj.adjusted<0.75 && calAdj.bucketN===25);
+const calThin=ctx.prlCalibrationAdjust(0.75,calPicks.slice(0,5));
+check("calibration thin bucket = calibrating, no correction", !calThin.applied && calThin.adjusted===0.75 && /calibrating — 5 graded/.test(calThin.status));
+const nv=ctx.prlNoVigProb(1.91,1.91);
+check("no-vig even market = 50%", Math.abs(nv.prob-0.5)<0.001 && nv.noVig===true);
+check("no opposite price = vig included labelled", ctx.prlNoVigProb(1.25,null).noVig===false);
+const blendQ=ctx.prlLegQuality({hitRate:0.9,hitRate20:0.9,sample10:10,sample20:20,decimal:1.91,oppositeDecimal:1.91});
+check("market blend pulls research toward market", blendQ.model<blendQ.researchModel && blendQ.model>blendQ.marketProb);
+const ctxAdj=ctx.prlContextAdjust({oppAllowed:120,leagueAllowedAvg:110,hitRate:0.7,isHome:true,homeHitRate:0.85});
+check("context adjust opponent+venue positive capped", ctxAdj.adj>0 && ctxAdj.adj<=0.04 && ctxAdj.reasons.length>=2);
+check("context adjust missing data = no vote", ctx.prlContextAdjust({}).adj===0);
+check("minutes guard flags 15%+ drop", ctx.prlMinutesGuard([20,20,20,20,20,30,30,30,30,30]).flag===true);
+check("minutes guard steady / missing", ctx.prlMinutesGuard([30,30,30,30,30,30,30]).flag===false && ctx.prlMinutesGuard(null).loaded===false);
+const gate=ctx.prlBestCombo([
+ {kind:"kalshi",player:"Expensive",line_label:"10+ points",game:"G1",league:"NBA",team:"Team A",hitRate:0.9,sample10:10,decimal:1.08},
+ {kind:"kalshi",player:"Value",line_label:"10+ points",game:"G2",league:"NBA",team:"Team B",hitRate:0.85,sample10:10,decimal:1.60},
+ {kind:"kalshi",player:"Tired",line_label:"10+ points",game:"G3",league:"NBA",team:"Team C",hitRate:0.9,sample10:10,decimal:1.60,minutes:[18,18,18,18,18,30,30,30,30,30]},
+],3);
+check("edge gate drops bad-price leg, never pads", gate.legs.length===1 && gate.legs[0].player==="Value" && gate.excluded.edgeGate>=1 && /will not pad/.test(gate.gateNote));
+check("minutes guard excludes leg from best combo", !gate.legs.some(l=>l.player==="Tired") && gate.excluded.minutes===1);
+const corr=ctx.prlBestCombo([
+ {kind:"kalshi",player:"P1",line_label:"10+ points",game:"G1",league:"NBA",team:"Same Team",hitRate:0.9,sample10:10,decimal:1.60},
+ {kind:"kalshi",player:"P2",line_label:"5+ assists",game:"G2",league:"NBA",team:"Same Team",hitRate:0.9,sample10:10,decimal:1.60},
+ {kind:"kalshi",player:"P3",line_label:"10+ points",game:"G3",league:"NHL",team:"Other Team",hitRate:0.9,sample10:10,decimal:1.60},
+],3);
+check("correlation guard blocks same-team legs", corr.legs.length===2 && corr.excluded.correlation>=1);
+const cs=ctx.prlClosingStats([{clvPer5:0.4},{clvPer5:-0.2},{clvPer5:0.1},{}]);
+check("closing stats beat rate", cs.n===3 && cs.beat===2 && Math.abs(cs.beatRate-2/3)<0.001);
+check("closing stats honest empty", /not enough data yet/.test(ctx.prlClosingStats([]).status));
+check("v24 wiring present", html.includes("extractPlayerMinutes") && html.includes("real-edge gate") && html.includes("Beat the close"));
   console.log("\\n" + pass + " passed, " + fail + " failed");
   process.exit(fail ? 1 : 0);
 })().catch((e) => { console.error("FAIL: worker async tests crashed: " + (e && e.stack || e)); process.exit(1); });
