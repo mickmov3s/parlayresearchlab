@@ -577,7 +577,7 @@ check("best combo one leg per game", new Set(bc.legs.map(l=>l.game)).size===bc.l
 check("best combo drops weak + unresearched legs", !bc.legs.some(l=>l.player==="C"||l.player==="D"));
 check("best combo honest hit prob", bc.hitProb>0 && bc.hitProb<1 && !!bc.weakest);
 check("combo hit prob missing leg = null", ctx.prlComboHitProb([{hitRate:0.8},{hitRate:null}])===null);
-check("v24 stamp + sw bump", html.includes("v24 — ACCURACY") && html.includes("sw.js?v=24"));
+check("v25 stamp + sw bump", html.includes("v25 — EQUATIONS") && html.includes("sw.js?v=25"));
 
 // v24 accuracy: calibration / blend / context / minutes / gate / closing / correlation
 const calPicks=Array.from({length:25},(_,i)=>({result:i<15?"won":"lost",modelPct:75}));
@@ -612,6 +612,47 @@ const cs=ctx.prlClosingStats([{clvPer5:0.4},{clvPer5:-0.2},{clvPer5:0.1},{}]);
 check("closing stats beat rate", cs.n===3 && cs.beat===2 && Math.abs(cs.beatRate-2/3)<0.001);
 check("closing stats honest empty", /not enough data yet/.test(ctx.prlClosingStats([]).status));
 check("v24 wiring present", html.includes("extractPlayerMinutes") && html.includes("real-edge gate") && html.includes("Beat the close"));
+// v25 equations: Shin / Poisson+Dixon-Coles / normal / Elo
+const shinSym=ctx.prlShinProb(1.909,1.909);
+check("Shin symmetric -110/-110 = 50%", Math.abs(shinSym.prob-0.5)<0.001 && shinSym.method==="Shin no-vig");
+const shinFav=ctx.prlShinProb(1.10,7.0), shinDog=ctx.prlShinProb(7.0,1.10);
+const propFav=(1/1.1)/((1/1.1)+(1/7));
+check("Shin favorite > proportional, longshot < proportional",
+  shinFav.prob>propFav && shinDog.prob<1-propFav && Math.abs(shinFav.prob+shinDog.prob-1)<0.001);
+check("Shin heavy favorite known value ~88.3%", Math.abs(shinFav.prob-0.883)<0.005);
+check("Shin missing opposite = incl. vig labelled", ctx.prlShinProb(1.25,null).method==="incl. vig" && ctx.prlNoVigProb(1.91,1.91).method==="Shin no-vig");
+const dc=ctx.prlTotalsModelProb({league:"Premier League",homeExp:1.6,awayExp:1.1,line:2.5,side:"over"});
+check("Dixon-Coles lambda 2.7 over 2.5 ~50.6%", dc.method==="Poisson + Dixon-Coles" && dc.lambda===2.7 && Math.abs(dc.prob-0.506)<0.01);
+const dcLow=ctx.prlTotalsModelProb({league:"Serie A",homeExp:0.9,awayExp:0.8,line:2.5,side:"under"});
+const plainLow=1-ctx.prlPoissonOver(1.7,2.5)/100;
+check("Dixon-Coles low-score correction boosts Under vs plain Poisson", dcLow.prob>plainLow);
+const nhlTm=ctx.prlTotalsModelProb({league:"NHL",homeExp:3.2,awayExp:2.9,line:6.5,side:"under"});
+check("NHL Poisson lambda 6.1 under 6.5 ~59%", nhlTm.method==="Poisson" && Math.abs(nhlTm.prob-0.59)<0.01);
+const nbaTm=ctx.prlTotalsModelProb({league:"NBA",homeExp:112,awayExp:108,line:225.5,side:"over",
+  totalsHistory:[210,230,218,240,205,226,219,233,214,228]});
+check("NBA normal approx with loaded sd", /normal approx/.test(nbaTm.method) && nbaTm.lambda===220 && nbaTm.prob>0.25 && nbaTm.prob<0.35);
+check("totals model missing variance/history = no vote",
+  ctx.prlTotalsModelProb({league:"NBA",homeExp:112,awayExp:108,line:225.5,side:"over",totalsHistory:[210,230]})===null
+  && ctx.prlTotalsModelProb({league:"Premier League",homeExp:null,awayExp:1.1,line:2.5,side:"over"})===null);
+const tmQ=ctx.prlLegQuality({kind:"total",hitRate:0.6,sample10:20,decimal:1.91,oppositeDecimal:1.91,totalsModel:dc});
+check("totals model blends into leg research + Shin market labelled",
+  tmQ.totalsModel===dc && tmQ.marketMethod==="Shin no-vig" && tmQ.researchModel>0.5 && tmQ.researchModel<0.65);
+const eloRes=[]; for(let i=0;i<6;i++) eloRes.push({league:"NBA",home:"Strong",away:"Weak",homeScore:120,awayScore:100,date:"2026-12-0"+(i+1)});
+eloRes.push({league:"NBA",home:"Strong",away:"Weak",homeScore:120,awayScore:100,date:"2026-12-01"}); // dupe dropped
+const eloT=ctx.prlEloRatings(eloRes);
+const eloS=ctx.prlEloLookup(eloT,"NBA","Strong"), eloW=ctx.prlEloLookup(eloT,"NBA","Weak");
+check("Elo winner rises, loser falls, dupes dropped, rd shrinks",
+  eloS.rating>1550 && eloW.rating<1450 && eloS.games===6 && eloS.rd<350 && eloS.rd>60);
+const eloAdj=ctx.prlEloAdjust({teamElo:eloS,oppElo:eloW});
+check("Elo gap adjustment positive capped 3 pts", eloAdj.loaded && eloAdj.adj>0 && eloAdj.adj<=0.03 && /Elo gap/.test(eloAdj.reason));
+check("Elo reverse gap negative", ctx.prlEloAdjust({teamElo:eloW,oppElo:eloS}).adj<0);
+check("Elo insufficient results = no vote, says so",
+  ctx.prlEloAdjust({teamElo:{rating:1600,games:2},oppElo:{rating:1400,games:9}}).adj===0
+  && /does not vote/.test(ctx.prlEloAdjust({}).reason));
+check("Elo totals adjustment capped 1 pt", Math.abs(ctx.prlEloAdjust({teamElo:eloS,oppElo:eloW,kind:"total",side:"over"}).adj)<=0.01);
+check("v25 wiring present", html.includes("prlTotalsModelProb") && html.includes("prlEloRatings(eloResults)")
+  && html.includes("Dixon-Coles") && html.includes("Shin no-vig"));
+
   console.log("\\n" + pass + " passed, " + fail + " failed");
   process.exit(fail ? 1 : 0);
 })().catch((e) => { console.error("FAIL: worker async tests crashed: " + (e && e.stack || e)); process.exit(1); });
