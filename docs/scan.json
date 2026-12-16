@@ -1,10 +1,10 @@
 {
-  "generated_at_utc": "2026-12-16T20:14:56.125736+00:00",
+  "generated_at_utc": "2026-12-16T20:53:15.499058+00:00",
   "live_available": true,
   "kalshi": {
     "live_available": true,
-    "last_tried_utc": "2026-12-16T20:14:56.125736+00:00",
-    "open_markets_returned": 1210,
+    "last_tried_utc": "2026-12-16T20:53:15.499058+00:00",
+    "open_markets_returned": 1225,
     "series_fetched": [
       "KXNBAPTS",
       "KXNHLPTS",
@@ -30,14 +30,14 @@
     ],
     "series_stats": {
       "KXNBAPTS": {
-        "markets_fetched": 607,
-        "for_todays_games": 370,
-        "priced_in_formula_range": 263,
-        "distinct_players": 99,
+        "markets_fetched": 619,
+        "for_todays_games": 375,
+        "priced_in_formula_range": 265,
+        "distinct_players": 100,
         "error": null
       },
       "KXNHLPTS": {
-        "markets_fetched": 185,
+        "markets_fetched": 188,
         "for_todays_games": 135,
         "priced_in_formula_range": 55,
         "distinct_players": 55,
@@ -180,7 +180,7 @@
     "note": "Kalshi responded. Prices are real yes-ask (or last-price fallback) values from the public markets endpoint, filtered to the formula series."
   },
   "player_team_check": {
-    "verified": 318,
+    "verified": 320,
     "unverified_kept": 0,
     "dropped_wrong_game": 0
   },
@@ -359,11 +359,11 @@
       "team": "Anaheim Ducks",
       "team_verified": true,
       "ticker": "KXNHLPTS-26DEC16VANANA-ANACGAUTHIER61-1",
-      "kalshi_yes_ask_cents": 75,
+      "kalshi_yes_ask_cents": 76,
       "ladder": [
         {
           "line": 1,
-          "cents": 75,
+          "cents": 76,
           "ticker": "KXNHLPTS-26DEC16VANANA-ANACGAUTHIER61-1"
         },
         {
@@ -447,87 +447,13 @@
         },
         {
           "line": 2,
-          "cents": 35,
+          "cents": 36,
           "ticker": "KXNHLPTS-26DEC16VANANA-ANALCARLSSON91-2"
         },
         {
           "line": 3,
           "cents": 13,
           "ticker": "KXNHLPTS-26DEC16VANANA-ANALCARLSSON91-3"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Darius Garland",
-      "league": "NBA",
-      "stat": "points",
-      "line": 10,
-      "line_label": "10+ points",
-      "game": "LA Clippers @ Charlotte Hornets",
-      "team": "LA Clippers",
-      "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC16LACCHA-LACDGARLAND10-10",
-      "kalshi_yes_ask_cents": 93,
-      "ladder": [
-        {
-          "line": 10,
-          "cents": 93,
-          "ticker": "KXNBAPTS-26DEC16LACCHA-LACDGARLAND10-10"
-        },
-        {
-          "line": 15,
-          "cents": 74,
-          "ticker": "KXNBAPTS-26DEC16LACCHA-LACDGARLAND10-15"
-        },
-        {
-          "line": 20,
-          "cents": 48,
-          "ticker": "KXNBAPTS-26DEC16LACCHA-LACDGARLAND10-20"
-        },
-        {
-          "line": 25,
-          "cents": 25,
-          "ticker": "KXNBAPTS-26DEC16LACCHA-LACDGARLAND10-25"
-        },
-        {
-          "line": 30,
-          "cents": 9,
-          "ticker": "KXNBAPTS-26DEC16LACCHA-LACDGARLAND10-30"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Beckett Sennecke",
-      "league": "NHL",
-      "stat": "points",
-      "line": 1,
-      "line_label": "1+ points",
-      "game": "Vancouver Canucks @ Anaheim Ducks",
-      "team": "Anaheim Ducks",
-      "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC16VANANA-ANABSENNECKE45-1",
-      "kalshi_yes_ask_cents": 68,
-      "ladder": [
-        {
-          "line": 1,
-          "cents": 68,
-          "ticker": "KXNHLPTS-26DEC16VANANA-ANABSENNECKE45-1"
-        },
-        {
-          "line": 2,
-          "cents": 33,
-          "ticker": "KXNHLPTS-26DEC16VANANA-ANABSENNECKE45-2"
-        },
-        {
-          "line": 3,
-          "cents": 12,
-          "ticker": "KXNHLPTS-26DEC16VANANA-ANABSENNECKE45-3"
         }
       ],
       "price_source": "yes_ask",
@@ -577,31 +503,31 @@
     },
     {
       "kind": "player",
-      "player": "Cale Makar",
+      "player": "Beckett Sennecke",
       "league": "NHL",
       "stat": "points",
       "line": 1,
       "line_label": "1+ points",
-      "game": "New York Islanders @ Colorado Avalanche",
-      "team": "Colorado Avalanche",
+      "game": "Vancouver Canucks @ Anaheim Ducks",
+      "team": "Anaheim Ducks",
       "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC16NYICOL-COLCMAKAR8-1",
+      "ticker": "KXNHLPTS-26DEC16VANANA-ANABSENNECKE45-1",
       "kalshi_yes_ask_cents": 68,
       "ladder": [
         {
           "line": 1,
           "cents": 68,
-          "ticker": "KXNHLPTS-26DEC16NYICOL-COLCMAKAR8-1"
+          "ticker": "KXNHLPTS-26DEC16VANANA-ANABSENNECKE45-1"
         },
         {
           "line": 2,
-          "cents": 32,
-          "ticker": "KXNHLPTS-26DEC16NYICOL-COLCMAKAR8-2"
+          "cents": 33,
+          "ticker": "KXNHLPTS-26DEC16VANANA-ANABSENNECKE45-2"
         },
         {
           "line": 3,
-          "cents": 11,
-          "ticker": "KXNHLPTS-26DEC16NYICOL-COLCMAKAR8-3"
+          "cents": 12,
+          "ticker": "KXNHLPTS-26DEC16VANANA-ANABSENNECKE45-3"
         }
       ],
       "price_source": "yes_ask",
@@ -632,7 +558,7 @@
         },
         {
           "line": 20,
-          "cents": 45,
+          "cents": 44,
           "ticker": "KXNBAPTS-26DEC16MIAMEM-MIABADEBAYO13-20"
         },
         {
@@ -642,7 +568,7 @@
         },
         {
           "line": 30,
-          "cents": 8,
+          "cents": 7,
           "ticker": "KXNBAPTS-26DEC16MIAMEM-MIABADEBAYO13-30"
         }
       ],
@@ -651,31 +577,31 @@
     },
     {
       "kind": "player",
-      "player": "Jackson LaCombe",
+      "player": "Cale Makar",
       "league": "NHL",
       "stat": "points",
       "line": 1,
       "line_label": "1+ points",
-      "game": "Vancouver Canucks @ Anaheim Ducks",
-      "team": "Anaheim Ducks",
+      "game": "New York Islanders @ Colorado Avalanche",
+      "team": "Colorado Avalanche",
       "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC16VANANA-ANAJLACOMBE2-1",
-      "kalshi_yes_ask_cents": 67,
+      "ticker": "KXNHLPTS-26DEC16NYICOL-COLCMAKAR8-1",
+      "kalshi_yes_ask_cents": 68,
       "ladder": [
         {
           "line": 1,
-          "cents": 67,
-          "ticker": "KXNHLPTS-26DEC16VANANA-ANAJLACOMBE2-1"
+          "cents": 68,
+          "ticker": "KXNHLPTS-26DEC16NYICOL-COLCMAKAR8-1"
         },
         {
           "line": 2,
-          "cents": 30,
-          "ticker": "KXNHLPTS-26DEC16VANANA-ANAJLACOMBE2-2"
+          "cents": 32,
+          "ticker": "KXNHLPTS-26DEC16NYICOL-COLCMAKAR8-2"
         },
         {
           "line": 3,
-          "cents": 10,
-          "ticker": "KXNHLPTS-26DEC16VANANA-ANAJLACOMBE2-3"
+          "cents": 12,
+          "ticker": "KXNHLPTS-26DEC16NYICOL-COLCMAKAR8-3"
         }
       ],
       "price_source": "yes_ask",
@@ -725,6 +651,80 @@
     },
     {
       "kind": "player",
+      "player": "Jackson LaCombe",
+      "league": "NHL",
+      "stat": "points",
+      "line": 1,
+      "line_label": "1+ points",
+      "game": "Vancouver Canucks @ Anaheim Ducks",
+      "team": "Anaheim Ducks",
+      "team_verified": true,
+      "ticker": "KXNHLPTS-26DEC16VANANA-ANAJLACOMBE2-1",
+      "kalshi_yes_ask_cents": 67,
+      "ladder": [
+        {
+          "line": 1,
+          "cents": 67,
+          "ticker": "KXNHLPTS-26DEC16VANANA-ANAJLACOMBE2-1"
+        },
+        {
+          "line": 2,
+          "cents": 30,
+          "ticker": "KXNHLPTS-26DEC16VANANA-ANAJLACOMBE2-2"
+        },
+        {
+          "line": 3,
+          "cents": 10,
+          "ticker": "KXNHLPTS-26DEC16VANANA-ANAJLACOMBE2-3"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Darius Garland",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "LA Clippers @ Charlotte Hornets",
+      "team": "LA Clippers",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-26DEC16LACCHA-LACDGARLAND10-10",
+      "kalshi_yes_ask_cents": 92,
+      "ladder": [
+        {
+          "line": 10,
+          "cents": 92,
+          "ticker": "KXNBAPTS-26DEC16LACCHA-LACDGARLAND10-10"
+        },
+        {
+          "line": 15,
+          "cents": 74,
+          "ticker": "KXNBAPTS-26DEC16LACCHA-LACDGARLAND10-15"
+        },
+        {
+          "line": 20,
+          "cents": 48,
+          "ticker": "KXNBAPTS-26DEC16LACCHA-LACDGARLAND10-20"
+        },
+        {
+          "line": 25,
+          "cents": 24,
+          "ticker": "KXNBAPTS-26DEC16LACCHA-LACDGARLAND10-25"
+        },
+        {
+          "line": 30,
+          "cents": 9,
+          "ticker": "KXNBAPTS-26DEC16LACCHA-LACDGARLAND10-30"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
       "player": "Martin Necas",
       "league": "NHL",
       "stat": "points",
@@ -748,77 +748,8 @@
         },
         {
           "line": 3,
-          "cents": 12,
+          "cents": 11,
           "ticker": "KXNHLPTS-26DEC16NYICOL-COLMNECAS88-3"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "LaMelo Ball",
-      "league": "NBA",
-      "stat": "points",
-      "line": 10,
-      "line_label": "10+ points",
-      "game": "Los Angeles Lakers @ Minnesota Timberwolves",
-      "team": "Minnesota Timberwolves",
-      "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC16LALMIN-MINLBALL1-10",
-      "kalshi_yes_ask_cents": 92,
-      "ladder": [
-        {
-          "line": 10,
-          "cents": 92,
-          "ticker": "KXNBAPTS-26DEC16LALMIN-MINLBALL1-10"
-        },
-        {
-          "line": 15,
-          "cents": 75,
-          "ticker": "KXNBAPTS-26DEC16LALMIN-MINLBALL1-15"
-        },
-        {
-          "line": 20,
-          "cents": 49,
-          "ticker": "KXNBAPTS-26DEC16LALMIN-MINLBALL1-20"
-        },
-        {
-          "line": 25,
-          "cents": 25,
-          "ticker": "KXNBAPTS-26DEC16LALMIN-MINLBALL1-25"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Mikael Granlund",
-      "league": "NHL",
-      "stat": "points",
-      "line": 1,
-      "line_label": "1+ points",
-      "game": "Vancouver Canucks @ Anaheim Ducks",
-      "team": "Anaheim Ducks",
-      "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC16VANANA-ANAMGRANLUND64-1",
-      "kalshi_yes_ask_cents": 66,
-      "ladder": [
-        {
-          "line": 1,
-          "cents": 66,
-          "ticker": "KXNHLPTS-26DEC16VANANA-ANAMGRANLUND64-1"
-        },
-        {
-          "line": 2,
-          "cents": 29,
-          "ticker": "KXNHLPTS-26DEC16VANANA-ANAMGRANLUND64-2"
-        },
-        {
-          "line": 3,
-          "cents": 10,
-          "ticker": "KXNHLPTS-26DEC16VANANA-ANAMGRANLUND64-3"
         }
       ],
       "price_source": "yes_ask",
@@ -863,31 +794,105 @@
     },
     {
       "kind": "player",
-      "player": "Mika Zibanejad",
+      "player": "Mikael Granlund",
       "league": "NHL",
       "stat": "points",
       "line": 1,
       "line_label": "1+ points",
-      "game": "New York Rangers @ Philadelphia Flyers",
-      "team": "New York Rangers",
+      "game": "Vancouver Canucks @ Anaheim Ducks",
+      "team": "Anaheim Ducks",
       "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC16NYRPHI-NYRMZIBANEJAD93-1",
-      "kalshi_yes_ask_cents": 59,
+      "ticker": "KXNHLPTS-26DEC16VANANA-ANAMGRANLUND64-1",
+      "kalshi_yes_ask_cents": 66,
       "ladder": [
         {
           "line": 1,
-          "cents": 59,
-          "ticker": "KXNHLPTS-26DEC16NYRPHI-NYRMZIBANEJAD93-1"
+          "cents": 66,
+          "ticker": "KXNHLPTS-26DEC16VANANA-ANAMGRANLUND64-1"
+        },
+        {
+          "line": 2,
+          "cents": 29,
+          "ticker": "KXNHLPTS-26DEC16VANANA-ANAMGRANLUND64-2"
+        },
+        {
+          "line": 3,
+          "cents": 10,
+          "ticker": "KXNHLPTS-26DEC16VANANA-ANAMGRANLUND64-3"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "LaMelo Ball",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "Los Angeles Lakers @ Minnesota Timberwolves",
+      "team": "Minnesota Timberwolves",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-26DEC16LALMIN-MINLBALL1-10",
+      "kalshi_yes_ask_cents": 91,
+      "ladder": [
+        {
+          "line": 10,
+          "cents": 91,
+          "ticker": "KXNBAPTS-26DEC16LALMIN-MINLBALL1-10"
+        },
+        {
+          "line": 15,
+          "cents": 76,
+          "ticker": "KXNBAPTS-26DEC16LALMIN-MINLBALL1-15"
+        },
+        {
+          "line": 20,
+          "cents": 49,
+          "ticker": "KXNBAPTS-26DEC16LALMIN-MINLBALL1-20"
+        },
+        {
+          "line": 25,
+          "cents": 25,
+          "ticker": "KXNBAPTS-26DEC16LALMIN-MINLBALL1-25"
+        },
+        {
+          "line": 30,
+          "cents": 11,
+          "ticker": "KXNBAPTS-26DEC16LALMIN-MINLBALL1-30"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Nazem Kadri",
+      "league": "NHL",
+      "stat": "points",
+      "line": 1,
+      "line_label": "1+ points",
+      "game": "New York Islanders @ Colorado Avalanche",
+      "team": "Colorado Avalanche",
+      "team_verified": true,
+      "ticker": "KXNHLPTS-26DEC16NYICOL-COLNKADRI91-1",
+      "kalshi_yes_ask_cents": 60,
+      "ladder": [
+        {
+          "line": 1,
+          "cents": 60,
+          "ticker": "KXNHLPTS-26DEC16NYICOL-COLNKADRI91-1"
         },
         {
           "line": 2,
           "cents": 24,
-          "ticker": "KXNHLPTS-26DEC16NYRPHI-NYRMZIBANEJAD93-2"
+          "ticker": "KXNHLPTS-26DEC16NYICOL-COLNKADRI91-2"
         },
         {
           "line": 3,
           "cents": 7,
-          "ticker": "KXNHLPTS-26DEC16NYRPHI-NYRMZIBANEJAD93-3"
+          "ticker": "KXNHLPTS-26DEC16NYICOL-COLNKADRI91-3"
         }
       ],
       "price_source": "yes_ask",
@@ -923,7 +928,7 @@
         },
         {
           "line": 25,
-          "cents": 18,
+          "cents": 19,
           "ticker": "KXNBAPTS-26DEC16CLEORL-CLEJHARDEN1-25"
         }
       ],
@@ -932,31 +937,31 @@
     },
     {
       "kind": "player",
-      "player": "Nazem Kadri",
+      "player": "Mika Zibanejad",
       "league": "NHL",
       "stat": "points",
       "line": 1,
       "line_label": "1+ points",
-      "game": "New York Islanders @ Colorado Avalanche",
-      "team": "Colorado Avalanche",
+      "game": "New York Rangers @ Philadelphia Flyers",
+      "team": "New York Rangers",
       "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC16NYICOL-COLNKADRI91-1",
+      "ticker": "KXNHLPTS-26DEC16NYRPHI-NYRMZIBANEJAD93-1",
       "kalshi_yes_ask_cents": 59,
       "ladder": [
         {
           "line": 1,
           "cents": 59,
-          "ticker": "KXNHLPTS-26DEC16NYICOL-COLNKADRI91-1"
+          "ticker": "KXNHLPTS-26DEC16NYRPHI-NYRMZIBANEJAD93-1"
         },
         {
           "line": 2,
           "cents": 24,
-          "ticker": "KXNHLPTS-26DEC16NYICOL-COLNKADRI91-2"
+          "ticker": "KXNHLPTS-26DEC16NYRPHI-NYRMZIBANEJAD93-2"
         },
         {
           "line": 3,
-          "cents": 8,
-          "ticker": "KXNHLPTS-26DEC16NYICOL-COLNKADRI91-3"
+          "cents": 7,
+          "ticker": "KXNHLPTS-26DEC16NYRPHI-NYRMZIBANEJAD93-3"
         }
       ],
       "price_source": "yes_ask",
@@ -987,7 +992,7 @@
         },
         {
           "line": 20,
-          "cents": 39,
+          "cents": 40,
           "ticker": "KXNBAPTS-26DEC16LALMIN-MINJMCDANIELS3-20"
         },
         {
@@ -1001,31 +1006,31 @@
     },
     {
       "kind": "player",
-      "player": "Brock Boeser",
+      "player": "Brock Nelson",
       "league": "NHL",
       "stat": "points",
       "line": 1,
       "line_label": "1+ points",
-      "game": "Vancouver Canucks @ Anaheim Ducks",
-      "team": "Vancouver Canucks",
+      "game": "New York Islanders @ Colorado Avalanche",
+      "team": "Colorado Avalanche",
       "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC16VANANA-VANBBOESER6-1",
+      "ticker": "KXNHLPTS-26DEC16NYICOL-COLBNELSON11-1",
       "kalshi_yes_ask_cents": 57,
       "ladder": [
         {
           "line": 1,
           "cents": 57,
-          "ticker": "KXNHLPTS-26DEC16VANANA-VANBBOESER6-1"
+          "ticker": "KXNHLPTS-26DEC16NYICOL-COLBNELSON11-1"
         },
         {
           "line": 2,
-          "cents": 21,
-          "ticker": "KXNHLPTS-26DEC16VANANA-VANBBOESER6-2"
+          "cents": 22,
+          "ticker": "KXNHLPTS-26DEC16NYICOL-COLBNELSON11-2"
         },
         {
           "line": 3,
-          "cents": 6,
-          "ticker": "KXNHLPTS-26DEC16VANANA-VANBBOESER6-3"
+          "cents": 7,
+          "ticker": "KXNHLPTS-26DEC16NYICOL-COLBNELSON11-3"
         }
       ],
       "price_source": "yes_ask",
