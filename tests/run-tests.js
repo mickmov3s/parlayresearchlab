@@ -577,7 +577,7 @@ check("best combo one leg per game", new Set(bc.legs.map(l=>l.game)).size===bc.l
 check("best combo drops weak + unresearched legs", !bc.legs.some(l=>l.player==="C"||l.player==="D"));
 check("best combo honest hit prob", bc.hitProb>0 && bc.hitProb<1 && !!bc.weakest);
 check("combo hit prob missing leg = null", ctx.prlComboHitProb([{hitRate:0.8},{hitRate:null}])===null);
-check("v26 notes kept under v29 stamp", html.includes("v26 — DAILY COMBOS") && html.includes("sw.js?v=31") && html.includes("v25 — EQUATIONS"));
+check("v26 notes kept under v29 stamp", html.includes("v26 — DAILY COMBOS") && html.includes("sw.js?v=32") && html.includes("v25 — EQUATIONS"));
 
 // v24 accuracy: calibration / blend / context / minutes / gate / closing / correlation
 const calPicks=Array.from({length:25},(_,i)=>({result:i<15?"won":"lost",modelPct:75}));
@@ -708,7 +708,7 @@ check("daily presets never pad on empty slate",
 check("v26 wiring present", html.includes("renderDailyCombos") && html.includes("Daily Combos")
   && html.includes("STRETCH — lower hit %, bigger payout") && html.includes("prlDailyPresets(cand"));
 // v27 speed + equation library
-check("v27 notes kept under v29 stamp", html.includes("v27 — SPEED + EQUATION LIBRARY") && html.includes("sw.js?v=31") && html.includes("v26 — DAILY COMBOS"));
+check("v27 notes kept under v29 stamp", html.includes("v27 — SPEED + EQUATION LIBRARY") && html.includes("sw.js?v=32") && html.includes("v26 — DAILY COMBOS"));
 let memoCalls=0; const memo=ctx.prlMemoize((k,v)=>{memoCalls++;return v*2;});
 check("memoize caches by key", memo("a",21)===42 && memo("a",99)===42 && memoCalls===1 && memo.size()===1);
 memo.clear(); check("memoize clear recomputes", memo("a",5)===10 && memoCalls===2);
@@ -727,7 +727,7 @@ check("pace labelled not in feed", allEq.some(e=>/Pace/.test(e.name)&&/not in fe
 check("v27 wiring present", html.includes('data-view="equations"') && html.includes("renderEquations") && html.includes("prlMemoize") && html.includes("ouShowMore") && html.includes("scanShowMore") && html.includes("perfStamp") && html.includes("No equation guarantees beating the market"));
 
 // v28 most recommended phone fix
-check("v28 notes kept under v29 stamp", html.includes("v28 — MOST RECOMMENDED PHONE FIX") && html.includes("sw.js?v=31") && html.includes("v27 — SPEED + EQUATION LIBRARY"));
+check("v28 notes kept under v29 stamp", html.includes("v28 — MOST RECOMMENDED PHONE FIX") && html.includes("sw.js?v=32") && html.includes("v27 — SPEED + EQUATION LIBRARY"));
 const recGames=[{league:"NBA",away:"Washington Wizards",home:"Boston Celtics"},{league:"College Basketball",away:"Northern Arizona Lumberjacks",home:"West Virginia Mountaineers"},{league:"NHL",away:"A",home:"B"}];
 check("NBA filter excludes college game", ctx.prlOuLeagueFilter(recGames,"NBA").length===1 && ctx.prlOuLeagueFilter(recGames,"NBA")[0].league==="NBA");
 check("Combine All includes every sport", ctx.prlOuLeagueFilter(recGames,"All").length===3 && ctx.prlOuLeagueFilter(recGames,null).length===3);
@@ -744,7 +744,7 @@ check("v28 wiring: jump link, heading id, filter applied, section above calculat
   && html.includes("totalsTried"));
 
 // v29 declutter + most recommended first
-check("v29 notes kept under v31 stamp", html.includes("v31 \u00b7 tap for notes") && html.includes("v29 \u2014 DECLUTTER + MOST RECOMMENDED FIRST") && html.includes("v28 \u2014 MOST RECOMMENDED PHONE FIX") && html.includes("sw.js?v=31"));
+check("v29 notes kept under v31 stamp", html.includes("v32 \u00b7 tap for notes") && html.includes("v29 \u2014 DECLUTTER + MOST RECOMMENDED FIRST") && html.includes("v28 \u2014 MOST RECOMMENDED PHONE FIX") && html.includes("sw.js?v=32"));
 check("most recommended above OU board + calculator + home",
   html.indexOf('id="ouFilters"') < html.indexOf('id="mostRecommended"')
   && html.indexOf('id="mostRecommended"') < html.indexOf('id="ouList"')
@@ -761,7 +761,7 @@ check("sw update toast wiring", html.includes('id="updateToast"') && html.includ
   && html.includes("updatefound") && html.includes("prl-skip-waiting") && ctx.prlUpdateToastText()==="New version \u2014 tap to update");
 
 // v30 combined ranking + collapsible filters + prop types
-check("v30 notes kept under v31 stamp", html.includes("v31 \u00b7 tap for notes") && html.includes("v30 \u2014 COMBINED RANKING + COLLAPSIBLE FILTERS") && html.includes("v29 \u2014 DECLUTTER") && html.includes("sw.js?v=31"));
+check("v30 notes kept under v31 stamp", html.includes("v32 \u00b7 tap for notes") && html.includes("v30 \u2014 COMBINED RANKING + COLLAPSIBLE FILTERS") && html.includes("v29 \u2014 DECLUTTER") && html.includes("sw.js?v=32"));
 check("default filters combined collapsed", (()=>{ const d=ctx.prlDefaultFilters();
   return d.league==="All"&&d.market==="both"&&d.minGap===0&&d.open===false&&d.propType==="All"; })());
 check("filter summary slim bar", ctx.prlFilterSummary(ctx.prlDefaultFilters())==="Filters \u00b7 All sports \u00b7 Totals+Props \u25be"
@@ -793,7 +793,7 @@ check("v30 wiring collapsed panel + props section in flow",
 
 
 // v31 props filter fix (Mike: hockey props filter showed hockey OU, no props)
-check("v31 stamp + sw", html.includes("v31 \u00b7 tap for notes") && html.includes("v31 \u2014 PROPS FILTER FIX") && html.includes("sw.js?v=31"));
+check("v31 notes kept under v32 stamp", html.includes("v32 \u00b7 tap for notes") && html.includes("v31 \u2014 PROPS FILTER FIX") && html.includes("sw.js?v=32"));
 check("props-only hides totals board/calc/best guesses", html.includes('id="totalsBoardSection"')
   && html.indexOf('id="totalsBoardSection"') < html.indexOf('id="ouList"')
   && html.indexOf("Best Guesses Tonight") < html.indexOf('id="homeDash"')
@@ -809,6 +809,23 @@ check("pending props verified price no history labelled pool", (()=>{
   const r=ctx.prlPendingProps(legs,{league:"NHL",propType:"nhl-points"});
   return r.length===1&&r[0].player==="McDavid"; })());
 check("filter summary props + type", /Props only \u00b7 NHL points/.test(ctx.prlFilterSummary({league:"NHL",market:"props",propType:"nhl-points",minGap:0,open:false})));
+
+
+// v32 proof scores (Brier/log loss vs pick-time price, same picks)
+check("proof scores: sharp model beats price", (()=>{ const r=ctx.prlProofScores([
+  {result:"won",modelPct:90,decimal:1.5},{result:"lost",modelPct:10,decimal:1.5}]);
+  return r.n===2&&r.modelBrier<0.02&&r.priceBrier>0.2&&/sharper than the price/.test(r.status); })());
+check("proof scores: hot model flagged vs price", (()=>{ const r=ctx.prlProofScores([
+  {result:"lost",modelPct:90,decimal:2},{result:"lost",modelPct:80,decimal:2}]);
+  return r.modelBrierPriced>r.priceBrier&&/runs hot/.test(r.status); })());
+check("proof scores: open/NaN never vote, empty honest", (()=>{ const r=ctx.prlProofScores([
+  {result:"open",modelPct:90},{result:"won",modelPct:NaN},null]);
+  return r.n===0&&r.modelBrier===null&&/not enough data/.test(r.status); })());
+check("proof scores: price subset is same-picks fair, cents price works", (()=>{ const r=ctx.prlProofScores([
+  {result:"won",modelPct:60,priceCents:50},{result:"won",modelPct:60}]);
+  return r.n===2&&r.priceN===1&&Math.abs(r.priceBrier-0.25)<1e-9&&Math.abs(r.modelBrierPriced-0.16)<1e-9; })());
+check("v32 stamp + wiring", html.includes("v32 \u00b7 tap for notes")&&html.includes("v32 \u2014 PROOF SCORES")
+  &&html.includes("prlProofScores(picks).status")&&html.includes("sw.js?v=32"));
 
   console.log("\\n" + pass + " passed, " + fail + " failed");
   process.exit(fail ? 1 : 0);
