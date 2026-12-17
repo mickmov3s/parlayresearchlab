@@ -1,10 +1,10 @@
 {
-  "generated_at_utc": "2026-12-17T04:04:55.748389+00:00",
-  "live_available": false,
+  "generated_at_utc": "2026-12-17T04:51:35.821963+00:00",
+  "live_available": true,
   "kalshi": {
-    "live_available": false,
-    "last_tried_utc": "2026-12-17T04:04:55.748389+00:00",
-    "open_markets_returned": 701,
+    "live_available": true,
+    "last_tried_utc": "2026-12-17T04:51:35.821963+00:00",
+    "open_markets_returned": 664,
     "series_fetched": [
       "KXNBAPTS",
       "KXNHLPTS",
@@ -30,14 +30,14 @@
     ],
     "series_stats": {
       "KXNBAPTS": {
-        "markets_fetched": 123,
-        "for_todays_games": 0,
-        "priced_in_formula_range": 0,
-        "distinct_players": 0,
+        "markets_fetched": 82,
+        "for_todays_games": 36,
+        "priced_in_formula_range": 26,
+        "distinct_players": 10,
         "error": null
       },
       "KXNHLPTS": {
-        "markets_fetched": 148,
+        "markets_fetched": 152,
         "for_todays_games": 0,
         "priced_in_formula_range": 0,
         "distinct_players": 0,
@@ -177,10 +177,10 @@
         "error": null
       }
     },
-    "note": "Kalshi responded, but no priced leg was found for today's games. top_legs is empty on purpose; no prices are invented."
+    "note": "Kalshi responded. Prices are real yes-ask (or last-price fallback) values from the public markets endpoint, filtered to the formula series."
   },
   "player_team_check": {
-    "verified": 0,
+    "verified": 26,
     "unverified_kept": 0,
     "dropped_wrong_game": 0
   },
@@ -270,7 +270,358 @@
       "status": "STATUS_SCHEDULED"
     }
   ],
-  "top_legs": [],
-  "top_legs_note": "No priced leg for today's games. Either no market is listed for today's games yet, or the listed ones have no Kalshi price. No legs or prices are made up to fill this.",
+  "top_legs": [
+    {
+      "kind": "player",
+      "player": "Aaron Wiggins",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "Atlanta Hawks @ Denver Nuggets",
+      "team": "Atlanta Hawks",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-26DEC17ATLDEN-ATLAWIGGINS2-10",
+      "kalshi_yes_ask_cents": 84,
+      "ladder": [
+        {
+          "line": 10,
+          "cents": 84,
+          "ticker": "KXNBAPTS-26DEC17ATLDEN-ATLAWIGGINS2-10"
+        },
+        {
+          "line": 15,
+          "cents": 60,
+          "ticker": "KXNBAPTS-26DEC17ATLDEN-ATLAWIGGINS2-15"
+        },
+        {
+          "line": 20,
+          "cents": 33,
+          "ticker": "KXNBAPTS-26DEC17ATLDEN-ATLAWIGGINS2-20"
+        },
+        {
+          "line": 25,
+          "cents": 13,
+          "ticker": "KXNBAPTS-26DEC17ATLDEN-ATLAWIGGINS2-25"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Onyeka Okongwu",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "Atlanta Hawks @ Denver Nuggets",
+      "team": "Atlanta Hawks",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-26DEC17ATLDEN-ATLOOKONGWU17-10",
+      "kalshi_yes_ask_cents": 82,
+      "ladder": [
+        {
+          "line": 10,
+          "cents": 82,
+          "ticker": "KXNBAPTS-26DEC17ATLDEN-ATLOOKONGWU17-10"
+        },
+        {
+          "line": 15,
+          "cents": 56,
+          "ticker": "KXNBAPTS-26DEC17ATLDEN-ATLOOKONGWU17-15"
+        },
+        {
+          "line": 20,
+          "cents": 28,
+          "ticker": "KXNBAPTS-26DEC17ATLDEN-ATLOOKONGWU17-20"
+        },
+        {
+          "line": 25,
+          "cents": 11,
+          "ticker": "KXNBAPTS-26DEC17ATLDEN-ATLOOKONGWU17-25"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Christian Braun",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "Atlanta Hawks @ Denver Nuggets",
+      "team": "Denver Nuggets",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-26DEC17ATLDEN-DENCBRAUN0-10",
+      "kalshi_yes_ask_cents": 71,
+      "ladder": [
+        {
+          "line": 10,
+          "cents": 71,
+          "ticker": "KXNBAPTS-26DEC17ATLDEN-DENCBRAUN0-10"
+        },
+        {
+          "line": 15,
+          "cents": 38,
+          "ticker": "KXNBAPTS-26DEC17ATLDEN-DENCBRAUN0-15"
+        },
+        {
+          "line": 20,
+          "cents": 14,
+          "ticker": "KXNBAPTS-26DEC17ATLDEN-DENCBRAUN0-20"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Cameron Johnson",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "Atlanta Hawks @ Denver Nuggets",
+      "team": "Denver Nuggets",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-26DEC17ATLDEN-DENCJOHNSON23-10",
+      "kalshi_yes_ask_cents": 70,
+      "ladder": [
+        {
+          "line": 10,
+          "cents": 70,
+          "ticker": "KXNBAPTS-26DEC17ATLDEN-DENCJOHNSON23-10"
+        },
+        {
+          "line": 15,
+          "cents": 36,
+          "ticker": "KXNBAPTS-26DEC17ATLDEN-DENCJOHNSON23-15"
+        },
+        {
+          "line": 20,
+          "cents": 14,
+          "ticker": "KXNBAPTS-26DEC17ATLDEN-DENCJOHNSON23-20"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Kingston Flemings",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "Atlanta Hawks @ Denver Nuggets",
+      "team": "Atlanta Hawks",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-26DEC17ATLDEN-ATLKFLEMINGS4-10",
+      "kalshi_yes_ask_cents": 65,
+      "ladder": [
+        {
+          "line": 10,
+          "cents": 65,
+          "ticker": "KXNBAPTS-26DEC17ATLDEN-ATLKFLEMINGS4-10"
+        },
+        {
+          "line": 15,
+          "cents": 33,
+          "ticker": "KXNBAPTS-26DEC17ATLDEN-ATLKFLEMINGS4-15"
+        },
+        {
+          "line": 20,
+          "cents": 11,
+          "ticker": "KXNBAPTS-26DEC17ATLDEN-ATLKFLEMINGS4-20"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Dyson Daniels",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "Atlanta Hawks @ Denver Nuggets",
+      "team": "Atlanta Hawks",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-26DEC17ATLDEN-ATLDDANIELS5-10",
+      "kalshi_yes_ask_cents": 64,
+      "ladder": [
+        {
+          "line": 10,
+          "cents": 64,
+          "ticker": "KXNBAPTS-26DEC17ATLDEN-ATLDDANIELS5-10"
+        },
+        {
+          "line": 15,
+          "cents": 27,
+          "ticker": "KXNBAPTS-26DEC17ATLDEN-ATLDDANIELS5-15"
+        },
+        {
+          "line": 20,
+          "cents": 8,
+          "ticker": "KXNBAPTS-26DEC17ATLDEN-ATLDDANIELS5-20"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Luguentz Dort",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "Atlanta Hawks @ Denver Nuggets",
+      "team": "Atlanta Hawks",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-26DEC17ATLDEN-ATLLDORT0-10",
+      "kalshi_yes_ask_cents": 63,
+      "ladder": [
+        {
+          "line": 10,
+          "cents": 63,
+          "ticker": "KXNBAPTS-26DEC17ATLDEN-ATLLDORT0-10"
+        },
+        {
+          "line": 15,
+          "cents": 30,
+          "ticker": "KXNBAPTS-26DEC17ATLDEN-ATLLDORT0-15"
+        },
+        {
+          "line": 20,
+          "cents": 11,
+          "ticker": "KXNBAPTS-26DEC17ATLDEN-ATLLDORT0-20"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Jamal Murray",
+      "league": "NBA",
+      "stat": "points",
+      "line": 15,
+      "line_label": "15+ points",
+      "game": "Atlanta Hawks @ Denver Nuggets",
+      "team": "Denver Nuggets",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-26DEC17ATLDEN-DENJMURRAY27-15",
+      "kalshi_yes_ask_cents": 92,
+      "ladder": [
+        {
+          "line": 15,
+          "cents": 92,
+          "ticker": "KXNBAPTS-26DEC17ATLDEN-DENJMURRAY27-15"
+        },
+        {
+          "line": 20,
+          "cents": 76,
+          "ticker": "KXNBAPTS-26DEC17ATLDEN-DENJMURRAY27-20"
+        },
+        {
+          "line": 25,
+          "cents": 52,
+          "ticker": "KXNBAPTS-26DEC17ATLDEN-DENJMURRAY27-25"
+        },
+        {
+          "line": 30,
+          "cents": 30,
+          "ticker": "KXNBAPTS-26DEC17ATLDEN-DENJMURRAY27-30"
+        },
+        {
+          "line": 35,
+          "cents": 12,
+          "ticker": "KXNBAPTS-26DEC17ATLDEN-DENJMURRAY27-35"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Nickeil Alexander-Walker",
+      "league": "NBA",
+      "stat": "points",
+      "line": 15,
+      "line_label": "15+ points",
+      "game": "Atlanta Hawks @ Denver Nuggets",
+      "team": "Atlanta Hawks",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-26DEC17ATLDEN-ATLNALEXANDERWALKER7-15",
+      "kalshi_yes_ask_cents": 84,
+      "ladder": [
+        {
+          "line": 15,
+          "cents": 84,
+          "ticker": "KXNBAPTS-26DEC17ATLDEN-ATLNALEXANDERWALKER7-15"
+        },
+        {
+          "line": 20,
+          "cents": 63,
+          "ticker": "KXNBAPTS-26DEC17ATLDEN-ATLNALEXANDERWALKER7-20"
+        },
+        {
+          "line": 25,
+          "cents": 38,
+          "ticker": "KXNBAPTS-26DEC17ATLDEN-ATLNALEXANDERWALKER7-25"
+        },
+        {
+          "line": 30,
+          "cents": 18,
+          "ticker": "KXNBAPTS-26DEC17ATLDEN-ATLNALEXANDERWALKER7-30"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Nikola Joki\u0107",
+      "league": "NBA",
+      "stat": "points",
+      "line": 20,
+      "line_label": "20+ points",
+      "game": "Atlanta Hawks @ Denver Nuggets",
+      "team": "Denver Nuggets",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-26DEC17ATLDEN-DENNJOKIC15-20",
+      "kalshi_yes_ask_cents": 83,
+      "ladder": [
+        {
+          "line": 20,
+          "cents": 83,
+          "ticker": "KXNBAPTS-26DEC17ATLDEN-DENNJOKIC15-20"
+        },
+        {
+          "line": 25,
+          "cents": 57,
+          "ticker": "KXNBAPTS-26DEC17ATLDEN-DENNJOKIC15-25"
+        },
+        {
+          "line": 30,
+          "cents": 33,
+          "ticker": "KXNBAPTS-26DEC17ATLDEN-DENNJOKIC15-30"
+        },
+        {
+          "line": 35,
+          "cents": 14,
+          "ticker": "KXNBAPTS-26DEC17ATLDEN-DENNJOKIC15-35"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    }
+  ],
+  "top_legs_note": "Top 10 priced legs for today's games. Ranked lowest line first within each sport, then highest Kalshi yes-ask; sports interleaved round-robin (NBA, NHL, NFL, Soccer; soccer capped at 8 unless only soccer is priced). NBA points 10-20 only, NHL 1+ point only, NFL passing completions 12-24 only, soccer anytime goalscorer 1+ goals, then match total Over 2.5 goals, then match winner; no assists/rebounds. No soccer team-total series exists on Kalshi, so team totals are not offered. Prices are Kalshi yes-ask in cents.",
   "note": "Public scan feed for Parlay Research Lab. Games come from ESPN scoreboards. Kalshi prices are only included when the public endpoint actually returns them; otherwise live_available is false and no price is shown. Each leg's game is checked against the player's team on ESPN rosters (team_verified=true); a leg whose verified team is not playing today is dropped, never published under the wrong game."
 }
