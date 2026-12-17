@@ -1,10 +1,10 @@
 {
-  "generated_at_utc": "2026-12-17T04:51:35.821963+00:00",
+  "generated_at_utc": "2026-12-17T05:30:17.101366+00:00",
   "live_available": true,
   "kalshi": {
     "live_available": true,
-    "last_tried_utc": "2026-12-17T04:51:35.821963+00:00",
-    "open_markets_returned": 664,
+    "last_tried_utc": "2026-12-17T05:30:17.101366+00:00",
+    "open_markets_returned": 546,
     "series_fetched": [
       "KXNBAPTS",
       "KXNHLPTS",
@@ -30,14 +30,14 @@
     ],
     "series_stats": {
       "KXNBAPTS": {
-        "markets_fetched": 82,
-        "for_todays_games": 36,
-        "priced_in_formula_range": 26,
-        "distinct_players": 10,
+        "markets_fetched": 61,
+        "for_todays_games": 61,
+        "priced_in_formula_range": 44,
+        "distinct_players": 17,
         "error": null
       },
       "KXNHLPTS": {
-        "markets_fetched": 152,
+        "markets_fetched": 55,
         "for_todays_games": 0,
         "priced_in_formula_range": 0,
         "distinct_players": 0,
@@ -180,7 +180,7 @@
     "note": "Kalshi responded. Prices are real yes-ask (or last-price fallback) values from the public markets endpoint, filtered to the formula series."
   },
   "player_team_check": {
-    "verified": 26,
+    "verified": 44,
     "unverified_kept": 0,
     "dropped_wrong_game": 0
   },
@@ -273,6 +273,48 @@
   "top_legs": [
     {
       "kind": "player",
+      "player": "Ja Morant",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "Portland Trail Blazers @ Indiana Pacers",
+      "team": "Portland Trail Blazers",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-26DEC17PORIND-PORJMORANT1-10",
+      "kalshi_yes_ask_cents": 97,
+      "ladder": [
+        {
+          "line": 10,
+          "cents": 97,
+          "ticker": "KXNBAPTS-26DEC17PORIND-PORJMORANT1-10"
+        },
+        {
+          "line": 15,
+          "cents": 79,
+          "ticker": "KXNBAPTS-26DEC17PORIND-PORJMORANT1-15"
+        },
+        {
+          "line": 20,
+          "cents": 52,
+          "ticker": "KXNBAPTS-26DEC17PORIND-PORJMORANT1-20"
+        },
+        {
+          "line": 25,
+          "cents": 27,
+          "ticker": "KXNBAPTS-26DEC17PORIND-PORJMORANT1-25"
+        },
+        {
+          "line": 30,
+          "cents": 11,
+          "ticker": "KXNBAPTS-26DEC17PORIND-PORJMORANT1-30"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
       "player": "Aaron Wiggins",
       "league": "NBA",
       "stat": "points",
@@ -291,7 +333,7 @@
         },
         {
           "line": 15,
-          "cents": 60,
+          "cents": 61,
           "ticker": "KXNBAPTS-26DEC17ATLDEN-ATLAWIGGINS2-15"
         },
         {
@@ -319,27 +361,91 @@
       "team": "Atlanta Hawks",
       "team_verified": true,
       "ticker": "KXNBAPTS-26DEC17ATLDEN-ATLOOKONGWU17-10",
-      "kalshi_yes_ask_cents": 82,
+      "kalshi_yes_ask_cents": 81,
       "ladder": [
         {
           "line": 10,
-          "cents": 82,
+          "cents": 81,
           "ticker": "KXNBAPTS-26DEC17ATLDEN-ATLOOKONGWU17-10"
         },
         {
           "line": 15,
-          "cents": 56,
+          "cents": 54,
           "ticker": "KXNBAPTS-26DEC17ATLDEN-ATLOOKONGWU17-15"
         },
         {
           "line": 20,
-          "cents": 28,
+          "cents": 26,
           "ticker": "KXNBAPTS-26DEC17ATLDEN-ATLOOKONGWU17-20"
         },
         {
           "line": 25,
-          "cents": 11,
+          "cents": 10,
           "ticker": "KXNBAPTS-26DEC17ATLDEN-ATLOOKONGWU17-25"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Toumani Camara",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "Portland Trail Blazers @ Indiana Pacers",
+      "team": "Portland Trail Blazers",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-26DEC17PORIND-PORTCAMARA33-10",
+      "kalshi_yes_ask_cents": 77,
+      "ladder": [
+        {
+          "line": 10,
+          "cents": 77,
+          "ticker": "KXNBAPTS-26DEC17PORIND-PORTCAMARA33-10"
+        },
+        {
+          "line": 15,
+          "cents": 46,
+          "ticker": "KXNBAPTS-26DEC17PORIND-PORTCAMARA33-15"
+        },
+        {
+          "line": 20,
+          "cents": 20,
+          "ticker": "KXNBAPTS-26DEC17PORIND-PORTCAMARA33-20"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Scoot Henderson",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "Portland Trail Blazers @ Indiana Pacers",
+      "team": "Portland Trail Blazers",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-26DEC17PORIND-PORSHENDERSON00-10",
+      "kalshi_yes_ask_cents": 76,
+      "ladder": [
+        {
+          "line": 10,
+          "cents": 76,
+          "ticker": "KXNBAPTS-26DEC17PORIND-PORSHENDERSON00-10"
+        },
+        {
+          "line": 15,
+          "cents": 45,
+          "ticker": "KXNBAPTS-26DEC17PORIND-PORSHENDERSON00-15"
+        },
+        {
+          "line": 20,
+          "cents": 20,
+          "ticker": "KXNBAPTS-26DEC17PORIND-PORSHENDERSON00-20"
         }
       ],
       "price_source": "yes_ask",
@@ -356,16 +462,16 @@
       "team": "Denver Nuggets",
       "team_verified": true,
       "ticker": "KXNBAPTS-26DEC17ATLDEN-DENCBRAUN0-10",
-      "kalshi_yes_ask_cents": 71,
+      "kalshi_yes_ask_cents": 72,
       "ladder": [
         {
           "line": 10,
-          "cents": 71,
+          "cents": 72,
           "ticker": "KXNBAPTS-26DEC17ATLDEN-DENCBRAUN0-10"
         },
         {
           "line": 15,
-          "cents": 38,
+          "cents": 37,
           "ticker": "KXNBAPTS-26DEC17ATLDEN-DENCBRAUN0-15"
         },
         {
@@ -388,21 +494,21 @@
       "team": "Denver Nuggets",
       "team_verified": true,
       "ticker": "KXNBAPTS-26DEC17ATLDEN-DENCJOHNSON23-10",
-      "kalshi_yes_ask_cents": 70,
+      "kalshi_yes_ask_cents": 68,
       "ladder": [
         {
           "line": 10,
-          "cents": 70,
+          "cents": 68,
           "ticker": "KXNBAPTS-26DEC17ATLDEN-DENCJOHNSON23-10"
         },
         {
           "line": 15,
-          "cents": 36,
+          "cents": 37,
           "ticker": "KXNBAPTS-26DEC17ATLDEN-DENCJOHNSON23-15"
         },
         {
           "line": 20,
-          "cents": 14,
+          "cents": 12,
           "ticker": "KXNBAPTS-26DEC17ATLDEN-DENCJOHNSON23-20"
         }
       ],
@@ -411,31 +517,31 @@
     },
     {
       "kind": "player",
-      "player": "Kingston Flemings",
+      "player": "Donovan Clingan",
       "league": "NBA",
       "stat": "points",
       "line": 10,
       "line_label": "10+ points",
-      "game": "Atlanta Hawks @ Denver Nuggets",
-      "team": "Atlanta Hawks",
+      "game": "Portland Trail Blazers @ Indiana Pacers",
+      "team": "Portland Trail Blazers",
       "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC17ATLDEN-ATLKFLEMINGS4-10",
-      "kalshi_yes_ask_cents": 65,
+      "ticker": "KXNBAPTS-26DEC17PORIND-PORDCLINGAN23-10",
+      "kalshi_yes_ask_cents": 68,
       "ladder": [
         {
           "line": 10,
-          "cents": 65,
-          "ticker": "KXNBAPTS-26DEC17ATLDEN-ATLKFLEMINGS4-10"
+          "cents": 68,
+          "ticker": "KXNBAPTS-26DEC17PORIND-PORDCLINGAN23-10"
         },
         {
           "line": 15,
-          "cents": 33,
-          "ticker": "KXNBAPTS-26DEC17ATLDEN-ATLKFLEMINGS4-15"
+          "cents": 32,
+          "ticker": "KXNBAPTS-26DEC17PORIND-PORDCLINGAN23-15"
         },
         {
           "line": 20,
           "cents": 11,
-          "ticker": "KXNBAPTS-26DEC17ATLDEN-ATLKFLEMINGS4-20"
+          "ticker": "KXNBAPTS-26DEC17PORIND-PORDCLINGAN23-20"
         }
       ],
       "price_source": "yes_ask",
@@ -475,6 +581,38 @@
     },
     {
       "kind": "player",
+      "player": "Kingston Flemings",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "Atlanta Hawks @ Denver Nuggets",
+      "team": "Atlanta Hawks",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-26DEC17ATLDEN-ATLKFLEMINGS4-10",
+      "kalshi_yes_ask_cents": 64,
+      "ladder": [
+        {
+          "line": 10,
+          "cents": 64,
+          "ticker": "KXNBAPTS-26DEC17ATLDEN-ATLKFLEMINGS4-10"
+        },
+        {
+          "line": 15,
+          "cents": 30,
+          "ticker": "KXNBAPTS-26DEC17ATLDEN-ATLKFLEMINGS4-15"
+        },
+        {
+          "line": 20,
+          "cents": 10,
+          "ticker": "KXNBAPTS-26DEC17ATLDEN-ATLKFLEMINGS4-20"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
       "player": "Luguentz Dort",
       "league": "NBA",
       "stat": "points",
@@ -493,13 +631,119 @@
         },
         {
           "line": 15,
-          "cents": 30,
+          "cents": 29,
           "ticker": "KXNBAPTS-26DEC17ATLDEN-ATLLDORT0-15"
         },
         {
           "line": 20,
           "cents": 11,
           "ticker": "KXNBAPTS-26DEC17ATLDEN-ATLLDORT0-20"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Sidy Cissoko",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "Portland Trail Blazers @ Indiana Pacers",
+      "team": "Portland Trail Blazers",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-26DEC17PORIND-PORSCISSOKO91-10",
+      "kalshi_yes_ask_cents": 32,
+      "ladder": [
+        {
+          "line": 5,
+          "cents": 73,
+          "ticker": "KXNBAPTS-26DEC17PORIND-PORSCISSOKO91-5"
+        },
+        {
+          "line": 10,
+          "cents": 32,
+          "ticker": "KXNBAPTS-26DEC17PORIND-PORSCISSOKO91-10"
+        },
+        {
+          "line": 15,
+          "cents": 9,
+          "ticker": "KXNBAPTS-26DEC17PORIND-PORSCISSOKO91-15"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Robert Williams III",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "Portland Trail Blazers @ Indiana Pacers",
+      "team": "Portland Trail Blazers",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-26DEC17PORIND-PORRWILLIAMS35-10",
+      "kalshi_yes_ask_cents": 14,
+      "ladder": [
+        {
+          "line": 5,
+          "cents": 48,
+          "ticker": "KXNBAPTS-26DEC17PORIND-PORRWILLIAMS35-5"
+        },
+        {
+          "line": 10,
+          "cents": 14,
+          "ticker": "KXNBAPTS-26DEC17PORIND-PORRWILLIAMS35-10"
+        },
+        {
+          "line": 15,
+          "cents": 3,
+          "ticker": "KXNBAPTS-26DEC17PORIND-PORRWILLIAMS35-15"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Deni Avdija",
+      "league": "NBA",
+      "stat": "points",
+      "line": 15,
+      "line_label": "15+ points",
+      "game": "Portland Trail Blazers @ Indiana Pacers",
+      "team": "Portland Trail Blazers",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-26DEC17PORIND-PORDAVDIJA8-15",
+      "kalshi_yes_ask_cents": 92,
+      "ladder": [
+        {
+          "line": 15,
+          "cents": 92,
+          "ticker": "KXNBAPTS-26DEC17PORIND-PORDAVDIJA8-15"
+        },
+        {
+          "line": 20,
+          "cents": 78,
+          "ticker": "KXNBAPTS-26DEC17PORIND-PORDAVDIJA8-20"
+        },
+        {
+          "line": 25,
+          "cents": 53,
+          "ticker": "KXNBAPTS-26DEC17PORIND-PORDAVDIJA8-25"
+        },
+        {
+          "line": 30,
+          "cents": 32,
+          "ticker": "KXNBAPTS-26DEC17PORIND-PORDAVDIJA8-30"
+        },
+        {
+          "line": 35,
+          "cents": 13,
+          "ticker": "KXNBAPTS-26DEC17PORIND-PORDAVDIJA8-35"
         }
       ],
       "price_source": "yes_ask",
@@ -516,21 +760,21 @@
       "team": "Denver Nuggets",
       "team_verified": true,
       "ticker": "KXNBAPTS-26DEC17ATLDEN-DENJMURRAY27-15",
-      "kalshi_yes_ask_cents": 92,
+      "kalshi_yes_ask_cents": 91,
       "ladder": [
         {
           "line": 15,
-          "cents": 92,
+          "cents": 91,
           "ticker": "KXNBAPTS-26DEC17ATLDEN-DENJMURRAY27-15"
         },
         {
           "line": 20,
-          "cents": 76,
+          "cents": 75,
           "ticker": "KXNBAPTS-26DEC17ATLDEN-DENJMURRAY27-20"
         },
         {
           "line": 25,
-          "cents": 52,
+          "cents": 51,
           "ticker": "KXNBAPTS-26DEC17ATLDEN-DENJMURRAY27-25"
         },
         {
@@ -540,7 +784,7 @@
         },
         {
           "line": 35,
-          "cents": 12,
+          "cents": 11,
           "ticker": "KXNBAPTS-26DEC17ATLDEN-DENJMURRAY27-35"
         }
       ],
@@ -558,16 +802,16 @@
       "team": "Atlanta Hawks",
       "team_verified": true,
       "ticker": "KXNBAPTS-26DEC17ATLDEN-ATLNALEXANDERWALKER7-15",
-      "kalshi_yes_ask_cents": 84,
+      "kalshi_yes_ask_cents": 82,
       "ladder": [
         {
           "line": 15,
-          "cents": 84,
+          "cents": 82,
           "ticker": "KXNBAPTS-26DEC17ATLDEN-ATLNALEXANDERWALKER7-15"
         },
         {
           "line": 20,
-          "cents": 63,
+          "cents": 61,
           "ticker": "KXNBAPTS-26DEC17ATLDEN-ATLNALEXANDERWALKER7-20"
         },
         {
@@ -577,7 +821,7 @@
         },
         {
           "line": 30,
-          "cents": 18,
+          "cents": 16,
           "ticker": "KXNBAPTS-26DEC17ATLDEN-ATLNALEXANDERWALKER7-30"
         }
       ],
@@ -595,11 +839,11 @@
       "team": "Denver Nuggets",
       "team_verified": true,
       "ticker": "KXNBAPTS-26DEC17ATLDEN-DENNJOKIC15-20",
-      "kalshi_yes_ask_cents": 83,
+      "kalshi_yes_ask_cents": 79,
       "ladder": [
         {
           "line": 20,
-          "cents": 83,
+          "cents": 79,
           "ticker": "KXNBAPTS-26DEC17ATLDEN-DENNJOKIC15-20"
         },
         {
@@ -614,7 +858,7 @@
         },
         {
           "line": 35,
-          "cents": 14,
+          "cents": 15,
           "ticker": "KXNBAPTS-26DEC17ATLDEN-DENNJOKIC15-35"
         }
       ],
@@ -622,6 +866,6 @@
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     }
   ],
-  "top_legs_note": "Top 10 priced legs for today's games. Ranked lowest line first within each sport, then highest Kalshi yes-ask; sports interleaved round-robin (NBA, NHL, NFL, Soccer; soccer capped at 8 unless only soccer is priced). NBA points 10-20 only, NHL 1+ point only, NFL passing completions 12-24 only, soccer anytime goalscorer 1+ goals, then match total Over 2.5 goals, then match winner; no assists/rebounds. No soccer team-total series exists on Kalshi, so team totals are not offered. Prices are Kalshi yes-ask in cents.",
+  "top_legs_note": "Top 17 priced legs for today's games. Ranked lowest line first within each sport, then highest Kalshi yes-ask; sports interleaved round-robin (NBA, NHL, NFL, Soccer; soccer capped at 8 unless only soccer is priced). NBA points 10-20 only, NHL 1+ point only, NFL passing completions 12-24 only, soccer anytime goalscorer 1+ goals, then match total Over 2.5 goals, then match winner; no assists/rebounds. No soccer team-total series exists on Kalshi, so team totals are not offered. Prices are Kalshi yes-ask in cents.",
   "note": "Public scan feed for Parlay Research Lab. Games come from ESPN scoreboards. Kalshi prices are only included when the public endpoint actually returns them; otherwise live_available is false and no price is shown. Each leg's game is checked against the player's team on ESPN rosters (team_verified=true); a leg whose verified team is not playing today is dropped, never published under the wrong game."
 }
