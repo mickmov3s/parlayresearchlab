@@ -462,6 +462,16 @@ def price_cents(market):
     return None, None
 
 
+def no_ask_cents(market):
+    """Kalshi NO ask in cents (v33), None when not posted/illiquid-zero."""
+    raw = (market or {}).get("no_ask_dollars")
+    try:
+        cents = int(round(float(raw) * 100))
+    except (TypeError, ValueError):
+        return None
+    return cents if 0 < cents < 100 else None
+
+
 def make_leg(player, league, stat, line, line_label, game, market, cents,
              source, team=None, team_verified=False, kind="player"):
     return {
@@ -478,6 +488,7 @@ def make_leg(player, league, stat, line, line_label, game, market, cents,
         "team_verified": team_verified,
         "ticker": market.get("ticker"),
         "kalshi_yes_ask_cents": cents,
+        "kalshi_no_ask_cents": no_ask_cents(market),
         # v16: full threshold ladder for this player/stat/game
         # [{line, cents, ticker}] so the site can estimate the
         # sportsbook-style main line (50% crossing). Filled by caller.
