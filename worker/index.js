@@ -78,6 +78,12 @@ export function priceCents(market) {
   return [null, null];
 }
 
+export function noAskCents(market) {
+  const raw = market ? market.no_ask_dollars : null;
+  const cents = Math.round(parseFloat(raw) * 100);
+  return Number.isFinite(cents) && cents > 0 && cents < 100 ? cents : null;
+}
+
 export function makeLeg(player, league, stat, line, lineLabel, game, market, cents, source, kind) {
   return {
     kind: kind || "player",
@@ -88,6 +94,7 @@ export function makeLeg(player, league, stat, line, lineLabel, game, market, cen
     team_verified: false,
     ticker: (market && market.ticker) || null,
     kalshi_yes_ask_cents: cents,
+    kalshi_no_ask_cents: noAskCents(market),
     ladder: [], // v16 full threshold ladder, filled by buildScan
     price_source: source,
     note: source === "yes_ask"
@@ -439,6 +446,7 @@ export async function buildPrices(fetchFn, tickers) {
     prices[t] = cents == null ? null : {
       ticker: t,
       kalshi_yes_ask_cents: cents,
+      kalshi_no_ask_cents: noAskCents(m),
       price_source: source,
       status: m.status || null,
     };
