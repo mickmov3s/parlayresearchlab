@@ -1,10 +1,10 @@
 {
-  "generated_at_utc": "2026-12-18T02:31:34.274505+00:00",
+  "generated_at_utc": "2026-12-18T03:22:29.492935+00:00",
   "live_available": true,
   "kalshi": {
     "live_available": true,
-    "last_tried_utc": "2026-12-18T02:31:34.274505+00:00",
-    "open_markets_returned": 1108,
+    "last_tried_utc": "2026-12-18T03:22:29.492935+00:00",
+    "open_markets_returned": 812,
     "series_fetched": [
       "KXNBAPTS",
       "KXNHLPTS",
@@ -30,21 +30,21 @@
     ],
     "series_stats": {
       "KXNBAPTS": {
-        "markets_fetched": 233,
-        "for_todays_games": 24,
-        "priced_in_formula_range": 20,
-        "distinct_players": 7,
+        "markets_fetched": 229,
+        "for_todays_games": 50,
+        "priced_in_formula_range": 38,
+        "distinct_players": 14,
         "error": null
       },
       "KXNHLPTS": {
-        "markets_fetched": 376,
+        "markets_fetched": 86,
         "for_todays_games": 0,
         "priced_in_formula_range": 0,
         "distinct_players": 0,
         "error": null
       },
       "KXNFLPASSCOMP": {
-        "markets_fetched": 84,
+        "markets_fetched": 82,
         "for_todays_games": 0,
         "priced_in_formula_range": 0,
         "distinct_players": 0,
@@ -180,7 +180,7 @@
     "note": "Kalshi responded. Prices are real yes-ask (or last-price fallback) values from the public markets endpoint, filtered to the formula series."
   },
   "player_team_check": {
-    "verified": 20,
+    "verified": 38,
     "unverified_kept": 0,
     "dropped_wrong_game": 0
   },
@@ -359,12 +359,12 @@
       "team": "Orlando Magic",
       "team_verified": true,
       "ticker": "KXNBAPTS-26DEC18ORLBKN-ORLDBANE3-10",
-      "kalshi_yes_ask_cents": 94,
+      "kalshi_yes_ask_cents": 93,
       "kalshi_no_ask_cents": 8,
       "ladder": [
         {
           "line": 10,
-          "cents": 94,
+          "cents": 93,
           "ticker": "KXNBAPTS-26DEC18ORLBKN-ORLDBANE3-10"
         },
         {
@@ -410,6 +410,116 @@
     },
     {
       "kind": "player",
+      "player": "Trey Murphy III",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "Orlando Magic @ Brooklyn Nets",
+      "team": "Brooklyn Nets",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-26DEC18ORLBKN-BKNTMURPHY25-10",
+      "kalshi_yes_ask_cents": 88,
+      "kalshi_no_ask_cents": 16,
+      "ladder": [
+        {
+          "line": 10,
+          "cents": 88,
+          "ticker": "KXNBAPTS-26DEC18ORLBKN-BKNTMURPHY25-10"
+        },
+        {
+          "line": 15,
+          "cents": 62,
+          "ticker": "KXNBAPTS-26DEC18ORLBKN-BKNTMURPHY25-15"
+        },
+        {
+          "line": 20,
+          "cents": 33,
+          "ticker": "KXNBAPTS-26DEC18ORLBKN-BKNTMURPHY25-20"
+        },
+        {
+          "line": 25,
+          "cents": 13,
+          "ticker": "KXNBAPTS-26DEC18ORLBKN-BKNTMURPHY25-25"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "game_total",
+      "player": "Match total",
+      "league": "Serie A",
+      "stat": "match total goals",
+      "line": 2.5,
+      "line_label": "Over 2.5 goals",
+      "game": "Lazio @ Frosinone",
+      "team": null,
+      "team_verified": false,
+      "ticker": "KXSERIEATOTAL-26DEC18FROLAZ-3",
+      "kalshi_yes_ask_cents": 74,
+      "kalshi_no_ask_cents": 27,
+      "ladder": [],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Mikel Brown Jr.",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "Orlando Magic @ Brooklyn Nets",
+      "team": "Brooklyn Nets",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-26DEC18ORLBKN-BKNMBROWN0-10",
+      "kalshi_yes_ask_cents": 86,
+      "kalshi_no_ask_cents": 16,
+      "ladder": [
+        {
+          "line": 10,
+          "cents": 86,
+          "ticker": "KXNBAPTS-26DEC18ORLBKN-BKNMBROWN0-10"
+        },
+        {
+          "line": 15,
+          "cents": 60,
+          "ticker": "KXNBAPTS-26DEC18ORLBKN-BKNMBROWN0-15"
+        },
+        {
+          "line": 20,
+          "cents": 32,
+          "ticker": "KXNBAPTS-26DEC18ORLBKN-BKNMBROWN0-20"
+        },
+        {
+          "line": 25,
+          "cents": 13,
+          "ticker": "KXNBAPTS-26DEC18ORLBKN-BKNMBROWN0-25"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "game_total",
+      "player": "Match total",
+      "league": "Serie A",
+      "stat": "match total goals",
+      "line": 2.5,
+      "line_label": "Over 2.5 goals",
+      "game": "Internazionale @ Lecce",
+      "team": null,
+      "team_verified": false,
+      "ticker": "KXSERIEATOTAL-26DEC18LECINT-3",
+      "kalshi_yes_ask_cents": 69,
+      "kalshi_no_ask_cents": 32,
+      "ladder": [],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
       "player": "Anthony Black",
       "league": "NBA",
       "stat": "points",
@@ -447,18 +557,18 @@
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     },
     {
-      "kind": "game_total",
-      "player": "Match total",
+      "kind": "game_winner",
+      "player": "Inter",
       "league": "Serie A",
-      "stat": "match total goals",
-      "line": 2.5,
-      "line_label": "Over 2.5 goals",
-      "game": "Lazio @ Frosinone",
+      "stat": "match winner",
+      "line": 1,
+      "line_label": "to win",
+      "game": "Internazionale @ Lecce",
       "team": null,
       "team_verified": false,
-      "ticker": "KXSERIEATOTAL-26DEC18FROLAZ-3",
-      "kalshi_yes_ask_cents": 74,
-      "kalshi_no_ask_cents": 27,
+      "ticker": "KXSERIEAGAME-26DEC18LECINT-INT",
+      "kalshi_yes_ask_cents": 77,
+      "kalshi_no_ask_cents": 24,
       "ladder": [],
       "price_source": "yes_ask",
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
@@ -474,12 +584,12 @@
       "team": "Orlando Magic",
       "team_verified": true,
       "ticker": "KXNBAPTS-26DEC18ORLBKN-ORLJSUGGS4-10",
-      "kalshi_yes_ask_cents": 76,
+      "kalshi_yes_ask_cents": 75,
       "kalshi_no_ask_cents": 26,
       "ladder": [
         {
           "line": 10,
-          "cents": 76,
+          "cents": 75,
           "ticker": "KXNBAPTS-26DEC18ORLBKN-ORLJSUGGS4-10"
         },
         {
@@ -497,18 +607,18 @@
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     },
     {
-      "kind": "game_total",
-      "player": "Match total",
-      "league": "Serie A",
-      "stat": "match total goals",
-      "line": 2.5,
-      "line_label": "Over 2.5 goals",
-      "game": "Internazionale @ Lecce",
+      "kind": "game_winner",
+      "player": "Bayern Munich",
+      "league": "Bundesliga",
+      "stat": "match winner",
+      "line": 1,
+      "line_label": "to win",
+      "game": "Werder Bremen @ Bayern Munich",
       "team": null,
       "team_verified": false,
-      "ticker": "KXSERIEATOTAL-26DEC18LECINT-3",
-      "kalshi_yes_ask_cents": 69,
-      "kalshi_no_ask_cents": 32,
+      "ticker": "KXBUNDESLIGAGAME-26DEC18BMUSVW-BMU",
+      "kalshi_yes_ask_cents": 73,
+      "kalshi_no_ask_cents": 28,
       "ladder": [],
       "price_source": "yes_ask",
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
@@ -525,7 +635,7 @@
       "team_verified": true,
       "ticker": "KXNBAPTS-26DEC18ORLBKN-ORLTDASILVA23-10",
       "kalshi_yes_ask_cents": 71,
-      "kalshi_no_ask_cents": 33,
+      "kalshi_no_ask_cents": 34,
       "ladder": [
         {
           "line": 10,
@@ -539,7 +649,7 @@
         },
         {
           "line": 20,
-          "cents": 16,
+          "cents": 17,
           "ticker": "KXNBAPTS-26DEC18ORLBKN-ORLTDASILVA23-20"
         }
       ],
@@ -548,17 +658,17 @@
     },
     {
       "kind": "game_winner",
-      "player": "Inter",
+      "player": "Lazio",
       "league": "Serie A",
       "stat": "match winner",
       "line": 1,
       "line_label": "to win",
-      "game": "Internazionale @ Lecce",
+      "game": "Lazio @ Frosinone",
       "team": null,
       "team_verified": false,
-      "ticker": "KXSERIEAGAME-26DEC18LECINT-INT",
-      "kalshi_yes_ask_cents": 77,
-      "kalshi_no_ask_cents": 24,
+      "ticker": "KXSERIEAGAME-26DEC18FROLAZ-LAZ",
+      "kalshi_yes_ask_cents": 46,
+      "kalshi_no_ask_cents": 55,
       "ladder": [],
       "price_source": "yes_ask",
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
@@ -584,113 +694,13 @@
         },
         {
           "line": 15,
-          "cents": 31,
+          "cents": 33,
           "ticker": "KXNBAPTS-26DEC18ORLBKN-ORLWCARTER34-15"
         },
         {
           "line": 20,
           "cents": 11,
           "ticker": "KXNBAPTS-26DEC18ORLBKN-ORLWCARTER34-20"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "game_winner",
-      "player": "Bayern Munich",
-      "league": "Bundesliga",
-      "stat": "match winner",
-      "line": 1,
-      "line_label": "to win",
-      "game": "Werder Bremen @ Bayern Munich",
-      "team": null,
-      "team_verified": false,
-      "ticker": "KXBUNDESLIGAGAME-26DEC18BMUSVW-BMU",
-      "kalshi_yes_ask_cents": 73,
-      "kalshi_no_ask_cents": 28,
-      "ladder": [],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Kevin Porter Jr.",
-      "league": "NBA",
-      "stat": "points",
-      "line": 10,
-      "line_label": "10+ points",
-      "game": "Orlando Magic @ Brooklyn Nets",
-      "team": "Orlando Magic",
-      "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC18ORLBKN-ORLKPORTER7-10",
-      "kalshi_yes_ask_cents": 65,
-      "kalshi_no_ask_cents": 37,
-      "ladder": [
-        {
-          "line": 10,
-          "cents": 65,
-          "ticker": "KXNBAPTS-26DEC18ORLBKN-ORLKPORTER7-10"
-        },
-        {
-          "line": 15,
-          "cents": 33,
-          "ticker": "KXNBAPTS-26DEC18ORLBKN-ORLKPORTER7-15"
-        },
-        {
-          "line": 20,
-          "cents": 13,
-          "ticker": "KXNBAPTS-26DEC18ORLBKN-ORLKPORTER7-20"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "game_winner",
-      "player": "Lazio",
-      "league": "Serie A",
-      "stat": "match winner",
-      "line": 1,
-      "line_label": "to win",
-      "game": "Lazio @ Frosinone",
-      "team": null,
-      "team_verified": false,
-      "ticker": "KXSERIEAGAME-26DEC18FROLAZ-LAZ",
-      "kalshi_yes_ask_cents": 46,
-      "kalshi_no_ask_cents": 55,
-      "ladder": [],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Goga Bitadze",
-      "league": "NBA",
-      "stat": "points",
-      "line": 10,
-      "line_label": "10+ points",
-      "game": "Orlando Magic @ Brooklyn Nets",
-      "team": "Orlando Magic",
-      "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC18ORLBKN-ORLGBITADZE35-10",
-      "kalshi_yes_ask_cents": 45,
-      "kalshi_no_ask_cents": 56,
-      "ladder": [
-        {
-          "line": 5,
-          "cents": 84,
-          "ticker": "KXNBAPTS-26DEC18ORLBKN-ORLGBITADZE35-5"
-        },
-        {
-          "line": 10,
-          "cents": 45,
-          "ticker": "KXNBAPTS-26DEC18ORLBKN-ORLGBITADZE35-10"
-        },
-        {
-          "line": 15,
-          "cents": 15,
-          "ticker": "KXNBAPTS-26DEC18ORLBKN-ORLGBITADZE35-15"
         }
       ],
       "price_source": "yes_ask",
@@ -714,6 +724,39 @@
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     },
     {
+      "kind": "player",
+      "player": "Kevin Porter Jr.",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "Orlando Magic @ Brooklyn Nets",
+      "team": "Orlando Magic",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-26DEC18ORLBKN-ORLKPORTER7-10",
+      "kalshi_yes_ask_cents": 66,
+      "kalshi_no_ask_cents": 37,
+      "ladder": [
+        {
+          "line": 10,
+          "cents": 66,
+          "ticker": "KXNBAPTS-26DEC18ORLBKN-ORLKPORTER7-10"
+        },
+        {
+          "line": 15,
+          "cents": 35,
+          "ticker": "KXNBAPTS-26DEC18ORLBKN-ORLKPORTER7-15"
+        },
+        {
+          "line": 20,
+          "cents": 13,
+          "ticker": "KXNBAPTS-26DEC18ORLBKN-ORLKPORTER7-20"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
       "kind": "game_winner",
       "player": "Bremen",
       "league": "Bundesliga",
@@ -731,23 +774,148 @@
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     },
     {
-      "kind": "game_winner",
-      "player": "Lecce",
-      "league": "Serie A",
-      "stat": "match winner",
-      "line": 1,
-      "line_label": "to win",
-      "game": "Internazionale @ Lecce",
-      "team": null,
-      "team_verified": false,
-      "ticker": "KXSERIEAGAME-26DEC18LECINT-LEC",
-      "kalshi_yes_ask_cents": 10,
-      "kalshi_no_ask_cents": 91,
-      "ladder": [],
+      "kind": "player",
+      "player": "Egor D\u00ebmin",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "Orlando Magic @ Brooklyn Nets",
+      "team": "Brooklyn Nets",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-26DEC18ORLBKN-BKNEDEMIN8-10",
+      "kalshi_yes_ask_cents": 50,
+      "kalshi_no_ask_cents": 52,
+      "ladder": [
+        {
+          "line": 5,
+          "cents": 85,
+          "ticker": "KXNBAPTS-26DEC18ORLBKN-BKNEDEMIN8-5"
+        },
+        {
+          "line": 10,
+          "cents": 50,
+          "ticker": "KXNBAPTS-26DEC18ORLBKN-BKNEDEMIN8-10"
+        },
+        {
+          "line": 15,
+          "cents": 21,
+          "ticker": "KXNBAPTS-26DEC18ORLBKN-BKNEDEMIN8-15"
+        },
+        {
+          "line": 20,
+          "cents": 7,
+          "ticker": "KXNBAPTS-26DEC18ORLBKN-BKNEDEMIN8-20"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Day'Ron Sharpe",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "Orlando Magic @ Brooklyn Nets",
+      "team": "Brooklyn Nets",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-26DEC18ORLBKN-BKNDSHARPE20-10",
+      "kalshi_yes_ask_cents": 46,
+      "kalshi_no_ask_cents": 56,
+      "ladder": [
+        {
+          "line": 5,
+          "cents": 84,
+          "ticker": "KXNBAPTS-26DEC18ORLBKN-BKNDSHARPE20-5"
+        },
+        {
+          "line": 10,
+          "cents": 46,
+          "ticker": "KXNBAPTS-26DEC18ORLBKN-BKNDSHARPE20-10"
+        },
+        {
+          "line": 15,
+          "cents": 15,
+          "ticker": "KXNBAPTS-26DEC18ORLBKN-BKNDSHARPE20-15"
+        },
+        {
+          "line": 20,
+          "cents": 4,
+          "ticker": "KXNBAPTS-26DEC18ORLBKN-BKNDSHARPE20-20"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Goga Bitadze",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "Orlando Magic @ Brooklyn Nets",
+      "team": "Orlando Magic",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-26DEC18ORLBKN-ORLGBITADZE35-10",
+      "kalshi_yes_ask_cents": 45,
+      "kalshi_no_ask_cents": 56,
+      "ladder": [
+        {
+          "line": 5,
+          "cents": 83,
+          "ticker": "KXNBAPTS-26DEC18ORLBKN-ORLGBITADZE35-5"
+        },
+        {
+          "line": 10,
+          "cents": 45,
+          "ticker": "KXNBAPTS-26DEC18ORLBKN-ORLGBITADZE35-10"
+        },
+        {
+          "line": 15,
+          "cents": 15,
+          "ticker": "KXNBAPTS-26DEC18ORLBKN-ORLGBITADZE35-15"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Danny Wolf",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "Orlando Magic @ Brooklyn Nets",
+      "team": "Brooklyn Nets",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-26DEC18ORLBKN-BKNDWOLF2-10",
+      "kalshi_yes_ask_cents": 41,
+      "kalshi_no_ask_cents": 67,
+      "ladder": [
+        {
+          "line": 5,
+          "cents": 79,
+          "ticker": "KXNBAPTS-26DEC18ORLBKN-BKNDWOLF2-5"
+        },
+        {
+          "line": 10,
+          "cents": 41,
+          "ticker": "KXNBAPTS-26DEC18ORLBKN-BKNDWOLF2-10"
+        },
+        {
+          "line": 15,
+          "cents": 15,
+          "ticker": "KXNBAPTS-26DEC18ORLBKN-BKNDWOLF2-15"
+        }
+      ],
       "price_source": "yes_ask",
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     }
   ],
-  "top_legs_note": "Top 16 priced legs for today's games, including 9 soccer. Ranked lowest line first within each sport, then highest Kalshi yes-ask; sports interleaved round-robin (NBA, NHL, NFL, Soccer; soccer capped at 8 unless only soccer is priced). NBA points 10-20 only, NHL 1+ point only, NFL passing completions 12-24 only, soccer anytime goalscorer 1+ goals, then match total Over 2.5 goals, then match winner; no assists/rebounds. No soccer team-total series exists on Kalshi, so team totals are not offered. Prices are Kalshi yes-ask in cents.",
+  "top_legs_note": "Top 20 priced legs for today's games, including 8 soccer. Ranked lowest line first within each sport, then highest Kalshi yes-ask; sports interleaved round-robin (NBA, NHL, NFL, Soccer; soccer capped at 8 unless only soccer is priced). NBA points 10-20 only, NHL 1+ point only, NFL passing completions 12-24 only, soccer anytime goalscorer 1+ goals, then match total Over 2.5 goals, then match winner; no assists/rebounds. No soccer team-total series exists on Kalshi, so team totals are not offered. Prices are Kalshi yes-ask in cents.",
   "note": "Public scan feed for Parlay Research Lab. Games come from ESPN scoreboards. Kalshi prices are only included when the public endpoint actually returns them; otherwise live_available is false and no price is shown. Each leg's game is checked against the player's team on ESPN rosters (team_verified=true); a leg whose verified team is not playing today is dropped, never published under the wrong game."
 }
