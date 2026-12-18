@@ -1,10 +1,10 @@
 {
-  "generated_at_utc": "2026-12-18T06:06:27.496117+00:00",
+  "generated_at_utc": "2026-12-18T14:34:28.015356+00:00",
   "live_available": true,
   "kalshi": {
     "live_available": true,
-    "last_tried_utc": "2026-12-18T06:06:27.496117+00:00",
-    "open_markets_returned": 957,
+    "last_tried_utc": "2026-12-18T14:34:28.015356+00:00",
+    "open_markets_returned": 1320,
     "series_fetched": [
       "KXNBAPTS",
       "KXNHLPTS",
@@ -30,17 +30,17 @@
     ],
     "series_stats": {
       "KXNBAPTS": {
-        "markets_fetched": 464,
-        "for_todays_games": 283,
-        "priced_in_formula_range": 200,
-        "distinct_players": 78,
+        "markets_fetched": 575,
+        "for_todays_games": 329,
+        "priced_in_formula_range": 228,
+        "distinct_players": 88,
         "error": null
       },
       "KXNHLPTS": {
-        "markets_fetched": 0,
-        "for_todays_games": 0,
-        "priced_in_formula_range": 0,
-        "distinct_players": 0,
+        "markets_fetched": 252,
+        "for_todays_games": 252,
+        "priced_in_formula_range": 99,
+        "distinct_players": 99,
         "error": null
       },
       "KXNFLPASSCOMP": {
@@ -180,8 +180,8 @@
     "note": "Kalshi responded. Prices are real yes-ask (or last-price fallback) values from the public markets endpoint, filtered to the formula series."
   },
   "player_team_check": {
-    "verified": 200,
-    "unverified_kept": 0,
+    "verified": 325,
+    "unverified_kept": 2,
     "dropped_wrong_game": 0
   },
   "games": [
@@ -360,7 +360,7 @@
       "team_verified": true,
       "ticker": "KXNBAPTS-26DEC18ORLBKN-ORLDBANE3-10",
       "kalshi_yes_ask_cents": 95,
-      "kalshi_no_ask_cents": 9,
+      "kalshi_no_ask_cents": 10,
       "ladder": [
         {
           "line": 10,
@@ -369,23 +369,61 @@
         },
         {
           "line": 15,
-          "cents": 79,
+          "cents": 80,
           "ticker": "KXNBAPTS-26DEC18ORLBKN-ORLDBANE3-15"
         },
         {
           "line": 20,
-          "cents": 56,
+          "cents": 55,
           "ticker": "KXNBAPTS-26DEC18ORLBKN-ORLDBANE3-20"
         },
         {
           "line": 25,
-          "cents": 28,
+          "cents": 30,
           "ticker": "KXNBAPTS-26DEC18ORLBKN-ORLDBANE3-25"
         },
         {
           "line": 30,
           "cents": 14,
           "ticker": "KXNBAPTS-26DEC18ORLBKN-ORLDBANE3-30"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Tim Stutzle",
+      "league": "NHL",
+      "stat": "points",
+      "line": 1,
+      "line_label": "1+ points",
+      "game": "Chicago Blackhawks @ Ottawa Senators",
+      "team": "Ottawa Senators",
+      "team_verified": true,
+      "ticker": "KXNHLPTS-26DEC18CHIOTT-OTTTSTUTZLE18-1",
+      "kalshi_yes_ask_cents": 74,
+      "kalshi_no_ask_cents": 27,
+      "ladder": [
+        {
+          "line": 1,
+          "cents": 74,
+          "ticker": "KXNHLPTS-26DEC18CHIOTT-OTTTSTUTZLE18-1"
+        },
+        {
+          "line": 2,
+          "cents": 43,
+          "ticker": "KXNHLPTS-26DEC18CHIOTT-OTTTSTUTZLE18-2"
+        },
+        {
+          "line": 3,
+          "cents": 18,
+          "ticker": "KXNHLPTS-26DEC18CHIOTT-OTTTSTUTZLE18-3"
+        },
+        {
+          "line": 4,
+          "cents": 6,
+          "ticker": "KXNHLPTS-26DEC18CHIOTT-OTTTSTUTZLE18-4"
         }
       ],
       "price_source": "yes_ask",
@@ -402,68 +440,8 @@
       "team": null,
       "team_verified": false,
       "ticker": "KXBUNDESLIGATOTAL-26DEC18BMUSVW-3",
-      "kalshi_yes_ask_cents": 77,
-      "kalshi_no_ask_cents": 24,
-      "ladder": [],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Ayo Dosunmu",
-      "league": "NBA",
-      "stat": "points",
-      "line": 10,
-      "line_label": "10+ points",
-      "game": "Los Angeles Lakers @ Minnesota Timberwolves",
-      "team": "Minnesota Timberwolves",
-      "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC18LALMIN-MINADOSUNMU13-10",
-      "kalshi_yes_ask_cents": 94,
-      "kalshi_no_ask_cents": 9,
-      "ladder": [
-        {
-          "line": 10,
-          "cents": 94,
-          "ticker": "KXNBAPTS-26DEC18LALMIN-MINADOSUNMU13-10"
-        },
-        {
-          "line": 15,
-          "cents": 76,
-          "ticker": "KXNBAPTS-26DEC18LALMIN-MINADOSUNMU13-15"
-        },
-        {
-          "line": 20,
-          "cents": 48,
-          "ticker": "KXNBAPTS-26DEC18LALMIN-MINADOSUNMU13-20"
-        },
-        {
-          "line": 25,
-          "cents": 23,
-          "ticker": "KXNBAPTS-26DEC18LALMIN-MINADOSUNMU13-25"
-        },
-        {
-          "line": 30,
-          "cents": 10,
-          "ticker": "KXNBAPTS-26DEC18LALMIN-MINADOSUNMU13-30"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "game_total",
-      "player": "Match total",
-      "league": "Serie A",
-      "stat": "match total goals",
-      "line": 2.5,
-      "line_label": "Over 2.5 goals",
-      "game": "Lazio @ Frosinone",
-      "team": null,
-      "team_verified": false,
-      "ticker": "KXSERIEATOTAL-26DEC18FROLAZ-3",
-      "kalshi_yes_ask_cents": 73,
-      "kalshi_no_ask_cents": 28,
+      "kalshi_yes_ask_cents": 79,
+      "kalshi_no_ask_cents": 22,
       "ladder": [],
       "price_source": "yes_ask",
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
@@ -489,12 +467,12 @@
         },
         {
           "line": 15,
-          "cents": 77,
+          "cents": 76,
           "ticker": "KXNBAPTS-26DEC18LACMIA-MIABADEBAYO13-15"
         },
         {
           "line": 20,
-          "cents": 50,
+          "cents": 49,
           "ticker": "KXNBAPTS-26DEC18LACMIA-MIABADEBAYO13-20"
         },
         {
@@ -512,18 +490,56 @@
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     },
     {
+      "kind": "player",
+      "player": "Matt Boldy",
+      "league": "NHL",
+      "stat": "points",
+      "line": 1,
+      "line_label": "1+ points",
+      "game": "Anaheim Ducks @ Minnesota Wild",
+      "team": "Minnesota Wild",
+      "team_verified": true,
+      "ticker": "KXNHLPTS-26DEC18ANAMIN-MINMBOLDY12-1",
+      "kalshi_yes_ask_cents": 73,
+      "kalshi_no_ask_cents": 29,
+      "ladder": [
+        {
+          "line": 1,
+          "cents": 73,
+          "ticker": "KXNHLPTS-26DEC18ANAMIN-MINMBOLDY12-1"
+        },
+        {
+          "line": 2,
+          "cents": 40,
+          "ticker": "KXNHLPTS-26DEC18ANAMIN-MINMBOLDY12-2"
+        },
+        {
+          "line": 3,
+          "cents": 18,
+          "ticker": "KXNHLPTS-26DEC18ANAMIN-MINMBOLDY12-3"
+        },
+        {
+          "line": 4,
+          "cents": 7,
+          "ticker": "KXNHLPTS-26DEC18ANAMIN-MINMBOLDY12-4"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
       "kind": "game_total",
       "player": "Match total",
       "league": "Serie A",
       "stat": "match total goals",
       "line": 2.5,
       "line_label": "Over 2.5 goals",
-      "game": "Internazionale @ Lecce",
+      "game": "Lazio @ Frosinone",
       "team": null,
       "team_verified": false,
-      "ticker": "KXSERIEATOTAL-26DEC18LECINT-3",
-      "kalshi_yes_ask_cents": 68,
-      "kalshi_no_ask_cents": 33,
+      "ticker": "KXSERIEATOTAL-26DEC18FROLAZ-3",
+      "kalshi_yes_ask_cents": 71,
+      "kalshi_no_ask_cents": 30,
       "ladder": [],
       "price_source": "yes_ask",
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
@@ -554,18 +570,144 @@
         },
         {
           "line": 20,
-          "cents": 53,
+          "cents": 54,
           "ticker": "KXNBAPTS-26DEC18LACMIA-LACBINGRAM7-20"
         },
         {
           "line": 25,
-          "cents": 28,
+          "cents": 29,
           "ticker": "KXNBAPTS-26DEC18LACMIA-LACBINGRAM7-25"
         },
         {
           "line": 30,
           "cents": 13,
           "ticker": "KXNBAPTS-26DEC18LACMIA-LACBINGRAM7-30"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Quinn Hughes",
+      "league": "NHL",
+      "stat": "points",
+      "line": 1,
+      "line_label": "1+ points",
+      "game": "Anaheim Ducks @ Minnesota Wild",
+      "team": "Minnesota Wild",
+      "team_verified": true,
+      "ticker": "KXNHLPTS-26DEC18ANAMIN-MINQHUGHES43-1",
+      "kalshi_yes_ask_cents": 70,
+      "kalshi_no_ask_cents": 31,
+      "ladder": [
+        {
+          "line": 1,
+          "cents": 70,
+          "ticker": "KXNHLPTS-26DEC18ANAMIN-MINQHUGHES43-1"
+        },
+        {
+          "line": 2,
+          "cents": 36,
+          "ticker": "KXNHLPTS-26DEC18ANAMIN-MINQHUGHES43-2"
+        },
+        {
+          "line": 3,
+          "cents": 15,
+          "ticker": "KXNHLPTS-26DEC18ANAMIN-MINQHUGHES43-3"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "game_total",
+      "player": "Match total",
+      "league": "Serie A",
+      "stat": "match total goals",
+      "line": 2.5,
+      "line_label": "Over 2.5 goals",
+      "game": "Internazionale @ Lecce",
+      "team": null,
+      "team_verified": false,
+      "ticker": "KXSERIEATOTAL-26DEC18LECINT-3",
+      "kalshi_yes_ask_cents": 67,
+      "kalshi_no_ask_cents": 34,
+      "ladder": [],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Dillon Brooks",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "Phoenix Suns @ Milwaukee Bucks",
+      "team": "Phoenix Suns",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-26DEC18PHXMIL-PHXDBROOKS3-10",
+      "kalshi_yes_ask_cents": 94,
+      "kalshi_no_ask_cents": 8,
+      "ladder": [
+        {
+          "line": 10,
+          "cents": 94,
+          "ticker": "KXNBAPTS-26DEC18PHXMIL-PHXDBROOKS3-10"
+        },
+        {
+          "line": 15,
+          "cents": 78,
+          "ticker": "KXNBAPTS-26DEC18PHXMIL-PHXDBROOKS3-15"
+        },
+        {
+          "line": 20,
+          "cents": 54,
+          "ticker": "KXNBAPTS-26DEC18PHXMIL-PHXDBROOKS3-20"
+        },
+        {
+          "line": 25,
+          "cents": 28,
+          "ticker": "KXNBAPTS-26DEC18PHXMIL-PHXDBROOKS3-25"
+        },
+        {
+          "line": 30,
+          "cents": 11,
+          "ticker": "KXNBAPTS-26DEC18PHXMIL-PHXDBROOKS3-30"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Filip Forsberg",
+      "league": "NHL",
+      "stat": "points",
+      "line": 1,
+      "line_label": "1+ points",
+      "game": "Nashville Predators @ New York Rangers",
+      "team": "Nashville Predators",
+      "team_verified": true,
+      "ticker": "KXNHLPTS-26DEC18NSHNYR-NSHFFORSBERG9-1",
+      "kalshi_yes_ask_cents": 65,
+      "kalshi_no_ask_cents": 36,
+      "ladder": [
+        {
+          "line": 1,
+          "cents": 65,
+          "ticker": "KXNHLPTS-26DEC18NSHNYR-NSHFFORSBERG9-1"
+        },
+        {
+          "line": 2,
+          "cents": 29,
+          "ticker": "KXNHLPTS-26DEC18NSHNYR-NSHFFORSBERG9-2"
+        },
+        {
+          "line": 3,
+          "cents": 9,
+          "ticker": "KXNHLPTS-26DEC18NSHNYR-NSHFFORSBERG9-3"
         }
       ],
       "price_source": "yes_ask",
@@ -582,45 +724,83 @@
       "team": null,
       "team_verified": false,
       "ticker": "KXSERIEAGAME-26DEC18LECINT-INT",
-      "kalshi_yes_ask_cents": 76,
-      "kalshi_no_ask_cents": 25,
+      "kalshi_yes_ask_cents": 77,
+      "kalshi_no_ask_cents": 24,
       "ladder": [],
       "price_source": "yes_ask",
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     },
     {
       "kind": "player",
-      "player": "Darius Garland",
+      "player": "Ayo Dosunmu",
       "league": "NBA",
       "stat": "points",
       "line": 10,
       "line_label": "10+ points",
-      "game": "LA Clippers @ Miami Heat",
-      "team": "LA Clippers",
+      "game": "Los Angeles Lakers @ Minnesota Timberwolves",
+      "team": "Minnesota Timberwolves",
       "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC18LACMIA-LACDGARLAND10-10",
-      "kalshi_yes_ask_cents": 91,
-      "kalshi_no_ask_cents": 10,
+      "ticker": "KXNBAPTS-26DEC18LALMIN-MINADOSUNMU13-10",
+      "kalshi_yes_ask_cents": 93,
+      "kalshi_no_ask_cents": 9,
       "ladder": [
         {
           "line": 10,
-          "cents": 91,
-          "ticker": "KXNBAPTS-26DEC18LACMIA-LACDGARLAND10-10"
+          "cents": 93,
+          "ticker": "KXNBAPTS-26DEC18LALMIN-MINADOSUNMU13-10"
         },
         {
           "line": 15,
-          "cents": 71,
-          "ticker": "KXNBAPTS-26DEC18LACMIA-LACDGARLAND10-15"
+          "cents": 74,
+          "ticker": "KXNBAPTS-26DEC18LALMIN-MINADOSUNMU13-15"
         },
         {
           "line": 20,
-          "cents": 45,
-          "ticker": "KXNBAPTS-26DEC18LACMIA-LACDGARLAND10-20"
+          "cents": 47,
+          "ticker": "KXNBAPTS-26DEC18LALMIN-MINADOSUNMU13-20"
         },
         {
           "line": 25,
-          "cents": 22,
-          "ticker": "KXNBAPTS-26DEC18LACMIA-LACDGARLAND10-25"
+          "cents": 23,
+          "ticker": "KXNBAPTS-26DEC18LALMIN-MINADOSUNMU13-25"
+        },
+        {
+          "line": 30,
+          "cents": 9,
+          "ticker": "KXNBAPTS-26DEC18LALMIN-MINADOSUNMU13-30"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Sidney Crosby",
+      "league": "NHL",
+      "stat": "points",
+      "line": 1,
+      "line_label": "1+ points",
+      "game": "Seattle Kraken @ Pittsburgh Penguins",
+      "team": "Pittsburgh Penguins",
+      "team_verified": true,
+      "ticker": "KXNHLPTS-26DEC18SEAPIT-PITSCROSBY87-1",
+      "kalshi_yes_ask_cents": 65,
+      "kalshi_no_ask_cents": 37,
+      "ladder": [
+        {
+          "line": 1,
+          "cents": 65,
+          "ticker": "KXNHLPTS-26DEC18SEAPIT-PITSCROSBY87-1"
+        },
+        {
+          "line": 2,
+          "cents": 31,
+          "ticker": "KXNHLPTS-26DEC18SEAPIT-PITSCROSBY87-2"
+        },
+        {
+          "line": 3,
+          "cents": 12,
+          "ticker": "KXNHLPTS-26DEC18SEAPIT-PITSCROSBY87-3"
         }
       ],
       "price_source": "yes_ask",
@@ -637,45 +817,83 @@
       "team": null,
       "team_verified": false,
       "ticker": "KXBUNDESLIGAGAME-26DEC18BMUSVW-BMU",
-      "kalshi_yes_ask_cents": 73,
-      "kalshi_no_ask_cents": 28,
+      "kalshi_yes_ask_cents": 74,
+      "kalshi_no_ask_cents": 27,
       "ladder": [],
       "price_source": "yes_ask",
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     },
     {
       "kind": "player",
-      "player": "Naz Reid",
+      "player": "Darius Garland",
       "league": "NBA",
       "stat": "points",
       "line": 10,
       "line_label": "10+ points",
-      "game": "Oklahoma City Thunder @ Charlotte Hornets",
-      "team": "Charlotte Hornets",
+      "game": "LA Clippers @ Miami Heat",
+      "team": "LA Clippers",
       "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC18OKCCHA-CHANREID0-10",
-      "kalshi_yes_ask_cents": 91,
-      "kalshi_no_ask_cents": 12,
+      "ticker": "KXNBAPTS-26DEC18LACMIA-LACDGARLAND10-10",
+      "kalshi_yes_ask_cents": 92,
+      "kalshi_no_ask_cents": 10,
       "ladder": [
         {
           "line": 10,
-          "cents": 91,
-          "ticker": "KXNBAPTS-26DEC18OKCCHA-CHANREID0-10"
+          "cents": 92,
+          "ticker": "KXNBAPTS-26DEC18LACMIA-LACDGARLAND10-10"
         },
         {
           "line": 15,
-          "cents": 69,
-          "ticker": "KXNBAPTS-26DEC18OKCCHA-CHANREID0-15"
+          "cents": 73,
+          "ticker": "KXNBAPTS-26DEC18LACMIA-LACDGARLAND10-15"
         },
         {
           "line": 20,
-          "cents": 41,
-          "ticker": "KXNBAPTS-26DEC18OKCCHA-CHANREID0-20"
+          "cents": 48,
+          "ticker": "KXNBAPTS-26DEC18LACMIA-LACDGARLAND10-20"
         },
         {
           "line": 25,
-          "cents": 19,
-          "ticker": "KXNBAPTS-26DEC18OKCCHA-CHANREID0-25"
+          "cents": 24,
+          "ticker": "KXNBAPTS-26DEC18LACMIA-LACDGARLAND10-25"
+        },
+        {
+          "line": 30,
+          "cents": 10,
+          "ticker": "KXNBAPTS-26DEC18LACMIA-LACDGARLAND10-30"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Tage Thompson",
+      "league": "NHL",
+      "stat": "points",
+      "line": 1,
+      "line_label": "1+ points",
+      "game": "Montreal Canadiens @ Buffalo Sabres",
+      "team": "Buffalo Sabres",
+      "team_verified": true,
+      "ticker": "KXNHLPTS-26DEC18MTLBUF-BUFTTHOMPSON72-1",
+      "kalshi_yes_ask_cents": 65,
+      "kalshi_no_ask_cents": 36,
+      "ladder": [
+        {
+          "line": 1,
+          "cents": 65,
+          "ticker": "KXNHLPTS-26DEC18MTLBUF-BUFTTHOMPSON72-1"
+        },
+        {
+          "line": 2,
+          "cents": 31,
+          "ticker": "KXNHLPTS-26DEC18MTLBUF-BUFTTHOMPSON72-2"
+        },
+        {
+          "line": 3,
+          "cents": 11,
+          "ticker": "KXNHLPTS-26DEC18MTLBUF-BUFTTHOMPSON72-3"
         }
       ],
       "price_source": "yes_ask",
@@ -700,61 +918,6 @@
     },
     {
       "kind": "player",
-      "player": "Evan Mobley",
-      "league": "NBA",
-      "stat": "points",
-      "line": 10,
-      "line_label": "10+ points",
-      "game": "Cleveland Cavaliers @ Detroit Pistons",
-      "team": "Cleveland Cavaliers",
-      "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC18CLEDET-CLEEMOBLEY4-10",
-      "kalshi_yes_ask_cents": 90,
-      "kalshi_no_ask_cents": 21,
-      "ladder": [
-        {
-          "line": 10,
-          "cents": 90,
-          "ticker": "KXNBAPTS-26DEC18CLEDET-CLEEMOBLEY4-10"
-        },
-        {
-          "line": 15,
-          "cents": 61,
-          "ticker": "KXNBAPTS-26DEC18CLEDET-CLEEMOBLEY4-15"
-        },
-        {
-          "line": 20,
-          "cents": 32,
-          "ticker": "KXNBAPTS-26DEC18CLEDET-CLEEMOBLEY4-20"
-        },
-        {
-          "line": 25,
-          "cents": 14,
-          "ticker": "KXNBAPTS-26DEC18CLEDET-CLEEMOBLEY4-25"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "game_winner",
-      "player": "Frosinone",
-      "league": "Serie A",
-      "stat": "match winner",
-      "line": 1,
-      "line_label": "to win",
-      "game": "Lazio @ Frosinone",
-      "team": null,
-      "team_verified": false,
-      "ticker": "KXSERIEAGAME-26DEC18FROLAZ-FRO",
-      "kalshi_yes_ask_cents": 31,
-      "kalshi_no_ask_cents": 70,
-      "ladder": [],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
       "player": "Jaden McDaniels",
       "league": "NBA",
       "stat": "points",
@@ -765,7 +928,7 @@
       "team_verified": true,
       "ticker": "KXNBAPTS-26DEC18LALMIN-MINJMCDANIELS3-10",
       "kalshi_yes_ask_cents": 90,
-      "kalshi_no_ask_cents": 14,
+      "kalshi_no_ask_cents": 13,
       "ladder": [
         {
           "line": 10,
@@ -784,7 +947,7 @@
         },
         {
           "line": 25,
-          "cents": 15,
+          "cents": 16,
           "ticker": "KXNBAPTS-26DEC18LALMIN-MINJMCDANIELS3-25"
         }
       ],
@@ -792,175 +955,39 @@
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     },
     {
-      "kind": "game_winner",
-      "player": "Bremen",
-      "league": "Bundesliga",
-      "stat": "match winner",
+      "kind": "player",
+      "player": "Evgeni Malkin",
+      "league": "NHL",
+      "stat": "points",
       "line": 1,
-      "line_label": "to win",
-      "game": "Werder Bremen @ Bayern Munich",
-      "team": null,
-      "team_verified": false,
-      "ticker": "KXBUNDESLIGAGAME-26DEC18BMUSVW-SVW",
-      "kalshi_yes_ask_cents": 12,
-      "kalshi_no_ask_cents": 89,
-      "ladder": [],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Ajay Mitchell",
-      "league": "NBA",
-      "stat": "points",
-      "line": 10,
-      "line_label": "10+ points",
-      "game": "Oklahoma City Thunder @ Charlotte Hornets",
-      "team": "Oklahoma City Thunder",
+      "line_label": "1+ points",
+      "game": "Seattle Kraken @ Pittsburgh Penguins",
+      "team": "Pittsburgh Penguins",
       "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC18OKCCHA-OKCAMITCHELL25-10",
-      "kalshi_yes_ask_cents": 89,
-      "kalshi_no_ask_cents": 14,
+      "ticker": "KXNHLPTS-26DEC18SEAPIT-PITEMALKIN71-1",
+      "kalshi_yes_ask_cents": 64,
+      "kalshi_no_ask_cents": 37,
       "ladder": [
         {
-          "line": 10,
-          "cents": 89,
-          "ticker": "KXNBAPTS-26DEC18OKCCHA-OKCAMITCHELL25-10"
+          "line": 1,
+          "cents": 64,
+          "ticker": "KXNHLPTS-26DEC18SEAPIT-PITEMALKIN71-1"
         },
         {
-          "line": 15,
-          "cents": 65,
-          "ticker": "KXNBAPTS-26DEC18OKCCHA-OKCAMITCHELL25-15"
+          "line": 2,
+          "cents": 30,
+          "ticker": "KXNHLPTS-26DEC18SEAPIT-PITEMALKIN71-2"
         },
         {
-          "line": 20,
-          "cents": 35,
-          "ticker": "KXNBAPTS-26DEC18OKCCHA-OKCAMITCHELL25-20"
-        },
-        {
-          "line": 25,
-          "cents": 14,
-          "ticker": "KXNBAPTS-26DEC18OKCCHA-OKCAMITCHELL25-25"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "James Harden",
-      "league": "NBA",
-      "stat": "points",
-      "line": 10,
-      "line_label": "10+ points",
-      "game": "Cleveland Cavaliers @ Detroit Pistons",
-      "team": "Cleveland Cavaliers",
-      "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC18CLEDET-CLEJHARDEN1-10",
-      "kalshi_yes_ask_cents": 89,
-      "kalshi_no_ask_cents": 19,
-      "ladder": [
-        {
-          "line": 10,
-          "cents": 89,
-          "ticker": "KXNBAPTS-26DEC18CLEDET-CLEJHARDEN1-10"
-        },
-        {
-          "line": 15,
-          "cents": 66,
-          "ticker": "KXNBAPTS-26DEC18CLEDET-CLEJHARDEN1-15"
-        },
-        {
-          "line": 20,
-          "cents": 38,
-          "ticker": "KXNBAPTS-26DEC18CLEDET-CLEJHARDEN1-20"
-        },
-        {
-          "line": 25,
-          "cents": 17,
-          "ticker": "KXNBAPTS-26DEC18CLEDET-CLEJHARDEN1-25"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Trey Murphy III",
-      "league": "NBA",
-      "stat": "points",
-      "line": 10,
-      "line_label": "10+ points",
-      "game": "Orlando Magic @ Brooklyn Nets",
-      "team": "Brooklyn Nets",
-      "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC18ORLBKN-BKNTMURPHY25-10",
-      "kalshi_yes_ask_cents": 88,
-      "kalshi_no_ask_cents": 17,
-      "ladder": [
-        {
-          "line": 10,
-          "cents": 88,
-          "ticker": "KXNBAPTS-26DEC18ORLBKN-BKNTMURPHY25-10"
-        },
-        {
-          "line": 15,
-          "cents": 62,
-          "ticker": "KXNBAPTS-26DEC18ORLBKN-BKNTMURPHY25-15"
-        },
-        {
-          "line": 20,
-          "cents": 33,
-          "ticker": "KXNBAPTS-26DEC18ORLBKN-BKNTMURPHY25-20"
-        },
-        {
-          "line": 25,
-          "cents": 13,
-          "ticker": "KXNBAPTS-26DEC18ORLBKN-BKNTMURPHY25-25"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Amen Thompson",
-      "league": "NBA",
-      "stat": "points",
-      "line": 10,
-      "line_label": "10+ points",
-      "game": "Houston Rockets @ Memphis Grizzlies",
-      "team": "Houston Rockets",
-      "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC18HOUMEM-HOUATHOMPSON1-10",
-      "kalshi_yes_ask_cents": 86,
-      "kalshi_no_ask_cents": 16,
-      "ladder": [
-        {
-          "line": 10,
-          "cents": 86,
-          "ticker": "KXNBAPTS-26DEC18HOUMEM-HOUATHOMPSON1-10"
-        },
-        {
-          "line": 15,
-          "cents": 57,
-          "ticker": "KXNBAPTS-26DEC18HOUMEM-HOUATHOMPSON1-15"
-        },
-        {
-          "line": 20,
-          "cents": 27,
-          "ticker": "KXNBAPTS-26DEC18HOUMEM-HOUATHOMPSON1-20"
-        },
-        {
-          "line": 25,
-          "cents": 10,
-          "ticker": "KXNBAPTS-26DEC18HOUMEM-HOUATHOMPSON1-25"
+          "line": 3,
+          "cents": 12,
+          "ticker": "KXNHLPTS-26DEC18SEAPIT-PITEMALKIN71-3"
         }
       ],
       "price_source": "yes_ask",
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     }
   ],
-  "top_legs_note": "Top 20 priced legs for today's games, including 8 soccer. Ranked lowest line first within each sport, then highest Kalshi yes-ask; sports interleaved round-robin (NBA, NHL, NFL, Soccer; soccer capped at 8 unless only soccer is priced). NBA points 10-20 only, NHL 1+ point only, NFL passing completions 12-24 only, soccer anytime goalscorer 1+ goals, then match total Over 2.5 goals, then match winner; no assists/rebounds. No soccer team-total series exists on Kalshi, so team totals are not offered. Prices are Kalshi yes-ask in cents.",
+  "top_legs_note": "Top 20 priced legs for today's games, including 6 soccer. Ranked lowest line first within each sport, then highest Kalshi yes-ask; sports interleaved round-robin (NBA, NHL, NFL, Soccer; soccer capped at 8 unless only soccer is priced). NBA points 10-20 only, NHL 1+ point only, NFL passing completions 12-24 only, soccer anytime goalscorer 1+ goals, then match total Over 2.5 goals, then match winner; no assists/rebounds. No soccer team-total series exists on Kalshi, so team totals are not offered. Prices are Kalshi yes-ask in cents.",
   "note": "Public scan feed for Parlay Research Lab. Games come from ESPN scoreboards. Kalshi prices are only included when the public endpoint actually returns them; otherwise live_available is false and no price is shown. Each leg's game is checked against the player's team on ESPN rosters (team_verified=true); a leg whose verified team is not playing today is dropped, never published under the wrong game."
 }
