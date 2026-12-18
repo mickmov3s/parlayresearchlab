@@ -1,10 +1,10 @@
 {
-  "generated_at_utc": "2026-12-18T05:28:30.320278+00:00",
+  "generated_at_utc": "2026-12-18T06:06:27.496117+00:00",
   "live_available": true,
   "kalshi": {
     "live_available": true,
-    "last_tried_utc": "2026-12-18T05:28:30.320278+00:00",
-    "open_markets_returned": 886,
+    "last_tried_utc": "2026-12-18T06:06:27.496117+00:00",
+    "open_markets_returned": 957,
     "series_fetched": [
       "KXNBAPTS",
       "KXNHLPTS",
@@ -30,10 +30,10 @@
     ],
     "series_stats": {
       "KXNBAPTS": {
-        "markets_fetched": 393,
-        "for_todays_games": 212,
-        "priced_in_formula_range": 149,
-        "distinct_players": 58,
+        "markets_fetched": 464,
+        "for_todays_games": 283,
+        "priced_in_formula_range": 200,
+        "distinct_players": 78,
         "error": null
       },
       "KXNHLPTS": {
@@ -180,7 +180,7 @@
     "note": "Kalshi responded. Prices are real yes-ask (or last-price fallback) values from the public markets endpoint, filtered to the formula series."
   },
   "player_team_check": {
-    "verified": 149,
+    "verified": 200,
     "unverified_kept": 0,
     "dropped_wrong_game": 0
   },
@@ -350,6 +350,66 @@
   "top_legs": [
     {
       "kind": "player",
+      "player": "Desmond Bane",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "Orlando Magic @ Brooklyn Nets",
+      "team": "Orlando Magic",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-26DEC18ORLBKN-ORLDBANE3-10",
+      "kalshi_yes_ask_cents": 95,
+      "kalshi_no_ask_cents": 9,
+      "ladder": [
+        {
+          "line": 10,
+          "cents": 95,
+          "ticker": "KXNBAPTS-26DEC18ORLBKN-ORLDBANE3-10"
+        },
+        {
+          "line": 15,
+          "cents": 79,
+          "ticker": "KXNBAPTS-26DEC18ORLBKN-ORLDBANE3-15"
+        },
+        {
+          "line": 20,
+          "cents": 56,
+          "ticker": "KXNBAPTS-26DEC18ORLBKN-ORLDBANE3-20"
+        },
+        {
+          "line": 25,
+          "cents": 28,
+          "ticker": "KXNBAPTS-26DEC18ORLBKN-ORLDBANE3-25"
+        },
+        {
+          "line": 30,
+          "cents": 14,
+          "ticker": "KXNBAPTS-26DEC18ORLBKN-ORLDBANE3-30"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "game_total",
+      "player": "Match total",
+      "league": "Bundesliga",
+      "stat": "match total goals",
+      "line": 2.5,
+      "line_label": "Over 2.5 goals",
+      "game": "Werder Bremen @ Bayern Munich",
+      "team": null,
+      "team_verified": false,
+      "ticker": "KXBUNDESLIGATOTAL-26DEC18BMUSVW-3",
+      "kalshi_yes_ask_cents": 77,
+      "kalshi_no_ask_cents": 24,
+      "ladder": [],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
       "player": "Ayo Dosunmu",
       "league": "NBA",
       "stat": "points",
@@ -394,16 +454,16 @@
     {
       "kind": "game_total",
       "player": "Match total",
-      "league": "Bundesliga",
+      "league": "Serie A",
       "stat": "match total goals",
       "line": 2.5,
       "line_label": "Over 2.5 goals",
-      "game": "Werder Bremen @ Bayern Munich",
+      "game": "Lazio @ Frosinone",
       "team": null,
       "team_verified": false,
-      "ticker": "KXBUNDESLIGATOTAL-26DEC18BMUSVW-3",
-      "kalshi_yes_ask_cents": 77,
-      "kalshi_no_ask_cents": 24,
+      "ticker": "KXSERIEATOTAL-26DEC18FROLAZ-3",
+      "kalshi_yes_ask_cents": 73,
+      "kalshi_no_ask_cents": 28,
       "ladder": [],
       "price_source": "yes_ask",
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
@@ -434,7 +494,7 @@
         },
         {
           "line": 20,
-          "cents": 49,
+          "cents": 50,
           "ticker": "KXNBAPTS-26DEC18LACMIA-MIABADEBAYO13-20"
         },
         {
@@ -458,12 +518,12 @@
       "stat": "match total goals",
       "line": 2.5,
       "line_label": "Over 2.5 goals",
-      "game": "Lazio @ Frosinone",
+      "game": "Internazionale @ Lecce",
       "team": null,
       "team_verified": false,
-      "ticker": "KXSERIEATOTAL-26DEC18FROLAZ-3",
-      "kalshi_yes_ask_cents": 73,
-      "kalshi_no_ask_cents": 28,
+      "ticker": "KXSERIEATOTAL-26DEC18LECINT-3",
+      "kalshi_yes_ask_cents": 68,
+      "kalshi_no_ask_cents": 33,
       "ladder": [],
       "price_source": "yes_ask",
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
@@ -499,73 +559,13 @@
         },
         {
           "line": 25,
-          "cents": 29,
+          "cents": 28,
           "ticker": "KXNBAPTS-26DEC18LACMIA-LACBINGRAM7-25"
         },
         {
           "line": 30,
           "cents": 13,
           "ticker": "KXNBAPTS-26DEC18LACMIA-LACBINGRAM7-30"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "game_total",
-      "player": "Match total",
-      "league": "Serie A",
-      "stat": "match total goals",
-      "line": 2.5,
-      "line_label": "Over 2.5 goals",
-      "game": "Internazionale @ Lecce",
-      "team": null,
-      "team_verified": false,
-      "ticker": "KXSERIEATOTAL-26DEC18LECINT-3",
-      "kalshi_yes_ask_cents": 68,
-      "kalshi_no_ask_cents": 33,
-      "ladder": [],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Desmond Bane",
-      "league": "NBA",
-      "stat": "points",
-      "line": 10,
-      "line_label": "10+ points",
-      "game": "Orlando Magic @ Brooklyn Nets",
-      "team": "Orlando Magic",
-      "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC18ORLBKN-ORLDBANE3-10",
-      "kalshi_yes_ask_cents": 94,
-      "kalshi_no_ask_cents": 8,
-      "ladder": [
-        {
-          "line": 10,
-          "cents": 94,
-          "ticker": "KXNBAPTS-26DEC18ORLBKN-ORLDBANE3-10"
-        },
-        {
-          "line": 15,
-          "cents": 79,
-          "ticker": "KXNBAPTS-26DEC18ORLBKN-ORLDBANE3-15"
-        },
-        {
-          "line": 20,
-          "cents": 56,
-          "ticker": "KXNBAPTS-26DEC18ORLBKN-ORLDBANE3-20"
-        },
-        {
-          "line": 25,
-          "cents": 29,
-          "ticker": "KXNBAPTS-26DEC18ORLBKN-ORLDBANE3-25"
-        },
-        {
-          "line": 30,
-          "cents": 13,
-          "ticker": "KXNBAPTS-26DEC18ORLBKN-ORLDBANE3-30"
         }
       ],
       "price_source": "yes_ask",
@@ -664,7 +664,7 @@
         },
         {
           "line": 15,
-          "cents": 70,
+          "cents": 69,
           "ticker": "KXNBAPTS-26DEC18OKCCHA-CHANREID0-15"
         },
         {
@@ -700,37 +700,37 @@
     },
     {
       "kind": "player",
-      "player": "Jaden McDaniels",
+      "player": "Evan Mobley",
       "league": "NBA",
       "stat": "points",
       "line": 10,
       "line_label": "10+ points",
-      "game": "Los Angeles Lakers @ Minnesota Timberwolves",
-      "team": "Minnesota Timberwolves",
+      "game": "Cleveland Cavaliers @ Detroit Pistons",
+      "team": "Cleveland Cavaliers",
       "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC18LALMIN-MINJMCDANIELS3-10",
+      "ticker": "KXNBAPTS-26DEC18CLEDET-CLEEMOBLEY4-10",
       "kalshi_yes_ask_cents": 90,
-      "kalshi_no_ask_cents": 13,
+      "kalshi_no_ask_cents": 21,
       "ladder": [
         {
           "line": 10,
           "cents": 90,
-          "ticker": "KXNBAPTS-26DEC18LALMIN-MINJMCDANIELS3-10"
+          "ticker": "KXNBAPTS-26DEC18CLEDET-CLEEMOBLEY4-10"
         },
         {
           "line": 15,
-          "cents": 66,
-          "ticker": "KXNBAPTS-26DEC18LALMIN-MINJMCDANIELS3-15"
+          "cents": 61,
+          "ticker": "KXNBAPTS-26DEC18CLEDET-CLEEMOBLEY4-15"
         },
         {
           "line": 20,
-          "cents": 37,
-          "ticker": "KXNBAPTS-26DEC18LALMIN-MINJMCDANIELS3-20"
+          "cents": 32,
+          "ticker": "KXNBAPTS-26DEC18CLEDET-CLEEMOBLEY4-20"
         },
         {
           "line": 25,
           "cents": 14,
-          "ticker": "KXNBAPTS-26DEC18LALMIN-MINJMCDANIELS3-25"
+          "ticker": "KXNBAPTS-26DEC18CLEDET-CLEEMOBLEY4-25"
         }
       ],
       "price_source": "yes_ask",
@@ -749,6 +749,61 @@
       "ticker": "KXSERIEAGAME-26DEC18FROLAZ-FRO",
       "kalshi_yes_ask_cents": 31,
       "kalshi_no_ask_cents": 70,
+      "ladder": [],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Jaden McDaniels",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "Los Angeles Lakers @ Minnesota Timberwolves",
+      "team": "Minnesota Timberwolves",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-26DEC18LALMIN-MINJMCDANIELS3-10",
+      "kalshi_yes_ask_cents": 90,
+      "kalshi_no_ask_cents": 14,
+      "ladder": [
+        {
+          "line": 10,
+          "cents": 90,
+          "ticker": "KXNBAPTS-26DEC18LALMIN-MINJMCDANIELS3-10"
+        },
+        {
+          "line": 15,
+          "cents": 66,
+          "ticker": "KXNBAPTS-26DEC18LALMIN-MINJMCDANIELS3-15"
+        },
+        {
+          "line": 20,
+          "cents": 37,
+          "ticker": "KXNBAPTS-26DEC18LALMIN-MINJMCDANIELS3-20"
+        },
+        {
+          "line": 25,
+          "cents": 15,
+          "ticker": "KXNBAPTS-26DEC18LALMIN-MINJMCDANIELS3-25"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "game_winner",
+      "player": "Bremen",
+      "league": "Bundesliga",
+      "stat": "match winner",
+      "line": 1,
+      "line_label": "to win",
+      "game": "Werder Bremen @ Bayern Munich",
+      "team": null,
+      "team_verified": false,
+      "ticker": "KXBUNDESLIGAGAME-26DEC18BMUSVW-SVW",
+      "kalshi_yes_ask_cents": 12,
+      "kalshi_no_ask_cents": 89,
       "ladder": [],
       "price_source": "yes_ask",
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
@@ -792,19 +847,40 @@
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     },
     {
-      "kind": "game_winner",
-      "player": "Bremen",
-      "league": "Bundesliga",
-      "stat": "match winner",
-      "line": 1,
-      "line_label": "to win",
-      "game": "Werder Bremen @ Bayern Munich",
-      "team": null,
-      "team_verified": false,
-      "ticker": "KXBUNDESLIGAGAME-26DEC18BMUSVW-SVW",
-      "kalshi_yes_ask_cents": 12,
-      "kalshi_no_ask_cents": 89,
-      "ladder": [],
+      "kind": "player",
+      "player": "James Harden",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "Cleveland Cavaliers @ Detroit Pistons",
+      "team": "Cleveland Cavaliers",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-26DEC18CLEDET-CLEJHARDEN1-10",
+      "kalshi_yes_ask_cents": 89,
+      "kalshi_no_ask_cents": 19,
+      "ladder": [
+        {
+          "line": 10,
+          "cents": 89,
+          "ticker": "KXNBAPTS-26DEC18CLEDET-CLEJHARDEN1-10"
+        },
+        {
+          "line": 15,
+          "cents": 66,
+          "ticker": "KXNBAPTS-26DEC18CLEDET-CLEJHARDEN1-15"
+        },
+        {
+          "line": 20,
+          "cents": 38,
+          "ticker": "KXNBAPTS-26DEC18CLEDET-CLEJHARDEN1-20"
+        },
+        {
+          "line": 25,
+          "cents": 17,
+          "ticker": "KXNBAPTS-26DEC18CLEDET-CLEJHARDEN1-25"
+        }
+      ],
       "price_source": "yes_ask",
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     },
@@ -820,7 +896,7 @@
       "team_verified": true,
       "ticker": "KXNBAPTS-26DEC18ORLBKN-BKNTMURPHY25-10",
       "kalshi_yes_ask_cents": 88,
-      "kalshi_no_ask_cents": 16,
+      "kalshi_no_ask_cents": 17,
       "ladder": [
         {
           "line": 10,
@@ -848,113 +924,37 @@
     },
     {
       "kind": "player",
-      "player": "Daniss Jenkins",
+      "player": "Amen Thompson",
       "league": "NBA",
       "stat": "points",
       "line": 10,
       "line_label": "10+ points",
-      "game": "Cleveland Cavaliers @ Detroit Pistons",
-      "team": "Detroit Pistons",
+      "game": "Houston Rockets @ Memphis Grizzlies",
+      "team": "Houston Rockets",
       "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC18CLEDET-DETDJENKINS24-10",
-      "kalshi_yes_ask_cents": 86,
-      "kalshi_no_ask_cents": 22,
-      "ladder": [
-        {
-          "line": 10,
-          "cents": 86,
-          "ticker": "KXNBAPTS-26DEC18CLEDET-DETDJENKINS24-10"
-        },
-        {
-          "line": 15,
-          "cents": 60,
-          "ticker": "KXNBAPTS-26DEC18CLEDET-DETDJENKINS24-15"
-        },
-        {
-          "line": 20,
-          "cents": 35,
-          "ticker": "KXNBAPTS-26DEC18CLEDET-DETDJENKINS24-20"
-        },
-        {
-          "line": 25,
-          "cents": 16,
-          "ticker": "KXNBAPTS-26DEC18CLEDET-DETDJENKINS24-25"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Mikel Brown Jr.",
-      "league": "NBA",
-      "stat": "points",
-      "line": 10,
-      "line_label": "10+ points",
-      "game": "Orlando Magic @ Brooklyn Nets",
-      "team": "Brooklyn Nets",
-      "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC18ORLBKN-BKNMBROWN0-10",
+      "ticker": "KXNBAPTS-26DEC18HOUMEM-HOUATHOMPSON1-10",
       "kalshi_yes_ask_cents": 86,
       "kalshi_no_ask_cents": 16,
       "ladder": [
         {
           "line": 10,
           "cents": 86,
-          "ticker": "KXNBAPTS-26DEC18ORLBKN-BKNMBROWN0-10"
+          "ticker": "KXNBAPTS-26DEC18HOUMEM-HOUATHOMPSON1-10"
         },
         {
           "line": 15,
-          "cents": 60,
-          "ticker": "KXNBAPTS-26DEC18ORLBKN-BKNMBROWN0-15"
+          "cents": 57,
+          "ticker": "KXNBAPTS-26DEC18HOUMEM-HOUATHOMPSON1-15"
         },
         {
           "line": 20,
-          "cents": 33,
-          "ticker": "KXNBAPTS-26DEC18ORLBKN-BKNMBROWN0-20"
-        },
-        {
-          "line": 25,
-          "cents": 13,
-          "ticker": "KXNBAPTS-26DEC18ORLBKN-BKNMBROWN0-25"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Duncan Robinson",
-      "league": "NBA",
-      "stat": "points",
-      "line": 10,
-      "line_label": "10+ points",
-      "game": "Cleveland Cavaliers @ Detroit Pistons",
-      "team": "Detroit Pistons",
-      "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC18CLEDET-DETDROBINSON55-10",
-      "kalshi_yes_ask_cents": 80,
-      "kalshi_no_ask_cents": 30,
-      "ladder": [
-        {
-          "line": 10,
-          "cents": 80,
-          "ticker": "KXNBAPTS-26DEC18CLEDET-DETDROBINSON55-10"
-        },
-        {
-          "line": 15,
-          "cents": 48,
-          "ticker": "KXNBAPTS-26DEC18CLEDET-DETDROBINSON55-15"
-        },
-        {
-          "line": 20,
-          "cents": 25,
-          "ticker": "KXNBAPTS-26DEC18CLEDET-DETDROBINSON55-20"
+          "cents": 27,
+          "ticker": "KXNBAPTS-26DEC18HOUMEM-HOUATHOMPSON1-20"
         },
         {
           "line": 25,
           "cents": 10,
-          "ticker": "KXNBAPTS-26DEC18CLEDET-DETDROBINSON55-25"
+          "ticker": "KXNBAPTS-26DEC18HOUMEM-HOUATHOMPSON1-25"
         }
       ],
       "price_source": "yes_ask",
