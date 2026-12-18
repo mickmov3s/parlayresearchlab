@@ -1,10 +1,10 @@
 {
-  "generated_at_utc": "2026-12-18T18:31:33.000017+00:00",
+  "generated_at_utc": "2026-12-18T19:24:28.239821+00:00",
   "live_available": true,
   "kalshi": {
     "live_available": true,
-    "last_tried_utc": "2026-12-18T18:31:33.000017+00:00",
-    "open_markets_returned": 1444,
+    "last_tried_utc": "2026-12-18T19:24:28.239821+00:00",
+    "open_markets_returned": 1496,
     "series_fetched": [
       "KXNBAPTS",
       "KXNHLPTS",
@@ -30,17 +30,17 @@
     ],
     "series_stats": {
       "KXNBAPTS": {
-        "markets_fetched": 580,
-        "for_todays_games": 333,
-        "priced_in_formula_range": 231,
-        "distinct_players": 89,
+        "markets_fetched": 591,
+        "for_todays_games": 344,
+        "priced_in_formula_range": 239,
+        "distinct_players": 91,
         "error": null
       },
       "KXNHLPTS": {
-        "markets_fetched": 335,
-        "for_todays_games": 335,
-        "priced_in_formula_range": 143,
-        "distinct_players": 143,
+        "markets_fetched": 337,
+        "for_todays_games": 337,
+        "priced_in_formula_range": 144,
+        "distinct_players": 144,
         "error": null
       },
       "KXNFLPASSCOMP": {
@@ -114,36 +114,36 @@
         "error": null
       },
       "KXSERIEAGOAL": {
-        "markets_fetched": 32,
-        "for_todays_games": 0,
-        "priced_in_formula_range": 0,
-        "distinct_players": 0,
+        "markets_fetched": 29,
+        "for_todays_games": 29,
+        "priced_in_formula_range": 20,
+        "distinct_players": 20,
         "error": null
       },
       "KXSERIEATOTAL": {
-        "markets_fetched": 61,
+        "markets_fetched": 65,
         "for_todays_games": 6,
         "priced_in_formula_range": 1,
         "distinct_players": null,
         "error": null
       },
       "KXSERIEAGAME": {
-        "markets_fetched": 30,
+        "markets_fetched": 27,
         "for_todays_games": 3,
         "priced_in_formula_range": 2,
         "distinct_players": null,
         "error": null
       },
       "KXBUNDESLIGAGOAL": {
-        "markets_fetched": 0,
-        "for_todays_games": 0,
-        "priced_in_formula_range": 0,
-        "distinct_players": 0,
+        "markets_fetched": 40,
+        "for_todays_games": 40,
+        "priced_in_formula_range": 20,
+        "distinct_players": 40,
         "error": null
       },
       "KXBUNDESLIGATOTAL": {
-        "markets_fetched": 54,
-        "for_todays_games": 6,
+        "markets_fetched": 55,
+        "for_todays_games": 7,
         "priced_in_formula_range": 1,
         "distinct_players": null,
         "error": null
@@ -159,7 +159,7 @@
         "markets_fetched": 0,
         "for_todays_games": 0,
         "priced_in_formula_range": 0,
-        "distinct_players": 0,
+        "distinct_players": 40,
         "error": null
       },
       "KXLIGUE1TOTAL": {
@@ -180,7 +180,7 @@
     "note": "Kalshi responded. Prices are real yes-ask (or last-price fallback) values from the public markets endpoint, filtered to the formula series."
   },
   "player_team_check": {
-    "verified": 371,
+    "verified": 380,
     "unverified_kept": 3,
     "dropped_wrong_game": 0
   },
@@ -330,7 +330,7 @@
       "league": "Serie A",
       "home": "Frosinone",
       "away": "Lazio",
-      "status": "STATUS_HALFTIME"
+      "status": "STATUS_FULL_TIME"
     },
     {
       "date": "2026-12-18T19:45Z",
@@ -360,7 +360,7 @@
       "team_verified": true,
       "ticker": "KXNBAPTS-26DEC18LACMIA-MIABADEBAYO13-10",
       "kalshi_yes_ask_cents": 94,
-      "kalshi_no_ask_cents": 9,
+      "kalshi_no_ask_cents": 7,
       "ladder": [
         {
           "line": 10,
@@ -369,7 +369,7 @@
         },
         {
           "line": 15,
-          "cents": 79,
+          "cents": 78,
           "ticker": "KXNBAPTS-26DEC18LACMIA-MIABADEBAYO13-15"
         },
         {
@@ -393,51 +393,47 @@
     },
     {
       "kind": "player",
-      "player": "Shane Pinto",
+      "player": "Anton Frondell",
       "league": "NHL",
       "stat": "points",
       "line": 1,
       "line_label": "1+ points",
       "game": "Chicago Blackhawks @ Ottawa Senators",
-      "team": "Ottawa Senators",
+      "team": "Chicago Blackhawks",
       "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC18CHIOTT-OTTSPINTO12-1",
-      "kalshi_yes_ask_cents": 95,
-      "kalshi_no_ask_cents": 63,
+      "ticker": "KXNHLPTS-26DEC18CHIOTT-CHIAFRONDELL16-1",
+      "kalshi_yes_ask_cents": 100,
+      "kalshi_no_ask_cents": 1,
       "ladder": [
         {
-          "line": 1,
-          "cents": 95,
-          "ticker": "KXNHLPTS-26DEC18CHIOTT-OTTSPINTO12-1"
-        },
-        {
           "line": 2,
-          "cents": 47,
-          "ticker": "KXNHLPTS-26DEC18CHIOTT-OTTSPINTO12-2"
-        },
-        {
-          "line": 3,
-          "cents": 17,
-          "ticker": "KXNHLPTS-26DEC18CHIOTT-OTTSPINTO12-3"
+          "cents": 94,
+          "ticker": "KXNHLPTS-26DEC18CHIOTT-CHIAFRONDELL16-2"
         }
       ],
       "price_source": "yes_ask",
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     },
     {
-      "kind": "game_total",
-      "player": "Match total",
-      "league": "Bundesliga",
-      "stat": "match total goals",
-      "line": 2.5,
-      "line_label": "Over 2.5 goals",
-      "game": "Werder Bremen @ Bayern Munich",
+      "kind": "player",
+      "player": "Lautaro Martinez",
+      "league": "Serie A",
+      "stat": "goals",
+      "line": 1,
+      "line_label": "1+ goals",
+      "game": "Internazionale @ Lecce",
       "team": null,
       "team_verified": false,
-      "ticker": "KXBUNDESLIGATOTAL-26DEC18BMUSVW-3",
-      "kalshi_yes_ask_cents": 80,
-      "kalshi_no_ask_cents": 21,
-      "ladder": [],
+      "ticker": "KXSERIEAGOAL-26DEC18LECINT-INTLMARTI10-1",
+      "kalshi_yes_ask_cents": 52,
+      "kalshi_no_ask_cents": 50,
+      "ladder": [
+        {
+          "line": 1,
+          "cents": 52,
+          "ticker": "KXSERIEAGOAL-26DEC18LECINT-INTLMARTI10-1"
+        }
+      ],
       "price_source": "yes_ask",
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     },
@@ -462,7 +458,7 @@
         },
         {
           "line": 15,
-          "cents": 78,
+          "cents": 79,
           "ticker": "KXNBAPTS-26DEC18LACMIA-LACBINGRAM7-15"
         },
         {
@@ -486,7 +482,7 @@
     },
     {
       "kind": "player",
-      "player": "Andrew Mangiapane",
+      "player": "Sam Rinzel",
       "league": "NHL",
       "stat": "points",
       "line": 1,
@@ -494,33 +490,49 @@
       "game": "Chicago Blackhawks @ Ottawa Senators",
       "team": "Chicago Blackhawks",
       "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC18CHIOTT-CHIAMANGIAPANE26-1",
-      "kalshi_yes_ask_cents": 93,
-      "kalshi_no_ask_cents": 96,
+      "ticker": "KXNHLPTS-26DEC18CHIOTT-CHISRINZEL6-1",
+      "kalshi_yes_ask_cents": 100,
+      "kalshi_no_ask_cents": 1,
       "ladder": [
         {
-          "line": 1,
-          "cents": 93,
-          "ticker": "KXNHLPTS-26DEC18CHIOTT-CHIAMANGIAPANE26-1"
+          "line": 2,
+          "cents": 89,
+          "ticker": "KXNHLPTS-26DEC18CHIOTT-CHISRINZEL6-2"
         }
       ],
       "price_source": "yes_ask",
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     },
     {
-      "kind": "game_total",
-      "player": "Match total",
-      "league": "Serie A",
-      "stat": "match total goals",
-      "line": 2.5,
-      "line_label": "Over 2.5 goals",
-      "game": "Internazionale @ Lecce",
+      "kind": "player",
+      "player": "Michael Olise",
+      "league": "Bundesliga",
+      "stat": "goals",
+      "line": 1,
+      "line_label": "1+ goals",
+      "game": "Werder Bremen @ Bayern Munich",
       "team": null,
       "team_verified": false,
-      "ticker": "KXSERIEATOTAL-26DEC18LECINT-3",
-      "kalshi_yes_ask_cents": 66,
-      "kalshi_no_ask_cents": 35,
-      "ladder": [],
+      "ticker": "KXBUNDESLIGAGOAL-26DEC18BMUSVW-BMUMOLISE17-1",
+      "kalshi_yes_ask_cents": 48,
+      "kalshi_no_ask_cents": 53,
+      "ladder": [
+        {
+          "line": 1,
+          "cents": 48,
+          "ticker": "KXBUNDESLIGAGOAL-26DEC18BMUSVW-BMUMOLISE17-1"
+        },
+        {
+          "line": 2,
+          "cents": 16,
+          "ticker": "KXBUNDESLIGAGOAL-26DEC18BMUSVW-BMUMOLISE17-2"
+        },
+        {
+          "line": 3,
+          "cents": 4,
+          "ticker": "KXBUNDESLIGAGOAL-26DEC18BMUSVW-BMUMOLISE17-3"
+        }
+      ],
       "price_source": "yes_ask",
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     },
@@ -536,7 +548,7 @@
       "team_verified": true,
       "ticker": "KXNBAPTS-26DEC18ORLBKN-ORLDBANE3-10",
       "kalshi_yes_ask_cents": 94,
-      "kalshi_no_ask_cents": 7,
+      "kalshi_no_ask_cents": 8,
       "ladder": [
         {
           "line": 10,
@@ -569,46 +581,57 @@
     },
     {
       "kind": "player",
-      "player": "Artem Zub",
+      "player": "Tyler Bertuzzi",
       "league": "NHL",
       "stat": "points",
       "line": 1,
       "line_label": "1+ points",
       "game": "Chicago Blackhawks @ Ottawa Senators",
-      "team": "Ottawa Senators",
+      "team": "Chicago Blackhawks",
       "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC18CHIOTT-OTTAZUB2-1",
-      "kalshi_yes_ask_cents": 93,
-      "kalshi_no_ask_cents": 96,
+      "ticker": "KXNHLPTS-26DEC18CHIOTT-CHITBERTUZZI59-1",
+      "kalshi_yes_ask_cents": 100,
+      "kalshi_no_ask_cents": 1,
       "ladder": [
         {
-          "line": 1,
-          "cents": 93,
-          "ticker": "KXNHLPTS-26DEC18CHIOTT-OTTAZUB2-1"
-        },
-        {
           "line": 2,
-          "cents": 92,
-          "ticker": "KXNHLPTS-26DEC18CHIOTT-OTTAZUB2-2"
+          "cents": 73,
+          "ticker": "KXNHLPTS-26DEC18CHIOTT-CHITBERTUZZI59-2"
         }
       ],
       "price_source": "yes_ask",
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     },
     {
-      "kind": "game_winner",
-      "player": "Bayern Munich",
+      "kind": "player",
+      "player": "Luis Diaz",
       "league": "Bundesliga",
-      "stat": "match winner",
+      "stat": "goals",
       "line": 1,
-      "line_label": "to win",
+      "line_label": "1+ goals",
       "game": "Werder Bremen @ Bayern Munich",
       "team": null,
       "team_verified": false,
-      "ticker": "KXBUNDESLIGAGAME-26DEC18BMUSVW-BMU",
-      "kalshi_yes_ask_cents": 78,
-      "kalshi_no_ask_cents": 23,
-      "ladder": [],
+      "ticker": "KXBUNDESLIGAGOAL-26DEC18BMUSVW-BMULDIAZ14-1",
+      "kalshi_yes_ask_cents": 45,
+      "kalshi_no_ask_cents": 56,
+      "ladder": [
+        {
+          "line": 1,
+          "cents": 45,
+          "ticker": "KXBUNDESLIGAGOAL-26DEC18BMUSVW-BMULDIAZ14-1"
+        },
+        {
+          "line": 2,
+          "cents": 14,
+          "ticker": "KXBUNDESLIGAGOAL-26DEC18BMUSVW-BMULDIAZ14-2"
+        },
+        {
+          "line": 3,
+          "cents": 4,
+          "ticker": "KXBUNDESLIGAGOAL-26DEC18BMUSVW-BMULDIAZ14-3"
+        }
+      ],
       "price_source": "yes_ask",
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     },
@@ -623,27 +646,27 @@
       "team": "Phoenix Suns",
       "team_verified": true,
       "ticker": "KXNBAPTS-26DEC18PHXMIL-PHXDBROOKS3-10",
-      "kalshi_yes_ask_cents": 93,
-      "kalshi_no_ask_cents": 8,
+      "kalshi_yes_ask_cents": 94,
+      "kalshi_no_ask_cents": 9,
       "ladder": [
         {
           "line": 10,
-          "cents": 93,
+          "cents": 94,
           "ticker": "KXNBAPTS-26DEC18PHXMIL-PHXDBROOKS3-10"
         },
         {
           "line": 15,
-          "cents": 77,
+          "cents": 79,
           "ticker": "KXNBAPTS-26DEC18PHXMIL-PHXDBROOKS3-15"
         },
         {
           "line": 20,
-          "cents": 52,
+          "cents": 59,
           "ticker": "KXNBAPTS-26DEC18PHXMIL-PHXDBROOKS3-20"
         },
         {
           "line": 25,
-          "cents": 27,
+          "cents": 33,
           "ticker": "KXNBAPTS-26DEC18PHXMIL-PHXDBROOKS3-25"
         },
         {
@@ -657,7 +680,7 @@
     },
     {
       "kind": "player",
-      "player": "Cole Smith",
+      "player": "Alex Vlasic",
       "league": "NHL",
       "stat": "points",
       "line": 1,
@@ -665,33 +688,43 @@
       "game": "Chicago Blackhawks @ Ottawa Senators",
       "team": "Chicago Blackhawks",
       "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC18CHIOTT-CHICSMITH22-1",
-      "kalshi_yes_ask_cents": 93,
+      "ticker": "KXNHLPTS-26DEC18CHIOTT-CHIAVLASIC72-1",
+      "kalshi_yes_ask_cents": 99,
       "kalshi_no_ask_cents": 96,
-      "ladder": [
-        {
-          "line": 1,
-          "cents": 93,
-          "ticker": "KXNHLPTS-26DEC18CHIOTT-CHICSMITH22-1"
-        }
-      ],
+      "ladder": [],
       "price_source": "yes_ask",
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     },
     {
-      "kind": "game_winner",
-      "player": "Inter",
+      "kind": "player",
+      "player": "Francesco Pio Esposito",
       "league": "Serie A",
-      "stat": "match winner",
+      "stat": "goals",
       "line": 1,
-      "line_label": "to win",
+      "line_label": "1+ goals",
       "game": "Internazionale @ Lecce",
       "team": null,
       "team_verified": false,
-      "ticker": "KXSERIEAGAME-26DEC18LECINT-INT",
-      "kalshi_yes_ask_cents": 77,
-      "kalshi_no_ask_cents": 24,
-      "ladder": [],
+      "ticker": "KXSERIEAGOAL-26DEC18LECINT-INTFESPOS94-1",
+      "kalshi_yes_ask_cents": 41,
+      "kalshi_no_ask_cents": 61,
+      "ladder": [
+        {
+          "line": 1,
+          "cents": 41,
+          "ticker": "KXSERIEAGOAL-26DEC18LECINT-INTFESPOS94-1"
+        },
+        {
+          "line": 2,
+          "cents": 11,
+          "ticker": "KXSERIEAGOAL-26DEC18LECINT-INTFESPOS94-2"
+        },
+        {
+          "line": 3,
+          "cents": 3,
+          "ticker": "KXSERIEAGOAL-26DEC18LECINT-INTFESPOS94-3"
+        }
+      ],
       "price_source": "yes_ask",
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     },
@@ -707,7 +740,7 @@
       "team_verified": true,
       "ticker": "KXNBAPTS-26DEC18LALMIN-MINADOSUNMU13-10",
       "kalshi_yes_ask_cents": 92,
-      "kalshi_no_ask_cents": 9,
+      "kalshi_no_ask_cents": 10,
       "ladder": [
         {
           "line": 10,
@@ -721,7 +754,7 @@
         },
         {
           "line": 20,
-          "cents": 46,
+          "cents": 45,
           "ticker": "KXNBAPTS-26DEC18LALMIN-MINADOSUNMU13-20"
         },
         {
@@ -740,7 +773,7 @@
     },
     {
       "kind": "player",
-      "player": "Ethan Del Mastro",
+      "player": "Andrew Mangiapane",
       "league": "NHL",
       "stat": "points",
       "line": 1,
@@ -748,33 +781,43 @@
       "game": "Chicago Blackhawks @ Ottawa Senators",
       "team": "Chicago Blackhawks",
       "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC18CHIOTT-CHIEDELMASTRO38-1",
-      "kalshi_yes_ask_cents": 93,
+      "ticker": "KXNHLPTS-26DEC18CHIOTT-CHIAMANGIAPANE26-1",
+      "kalshi_yes_ask_cents": 99,
       "kalshi_no_ask_cents": 96,
-      "ladder": [
-        {
-          "line": 1,
-          "cents": 93,
-          "ticker": "KXNHLPTS-26DEC18CHIOTT-CHIEDELMASTRO38-1"
-        }
-      ],
+      "ladder": [],
       "price_source": "yes_ask",
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     },
     {
-      "kind": "game_winner",
-      "player": "Bremen",
+      "kind": "player",
+      "player": "Serge Gnabry",
       "league": "Bundesliga",
-      "stat": "match winner",
+      "stat": "goals",
       "line": 1,
-      "line_label": "to win",
+      "line_label": "1+ goals",
       "game": "Werder Bremen @ Bayern Munich",
       "team": null,
       "team_verified": false,
-      "ticker": "KXBUNDESLIGAGAME-26DEC18BMUSVW-SVW",
-      "kalshi_yes_ask_cents": 10,
-      "kalshi_no_ask_cents": 91,
-      "ladder": [],
+      "ticker": "KXBUNDESLIGAGOAL-26DEC18BMUSVW-BMUSGNABR7-1",
+      "kalshi_yes_ask_cents": 38,
+      "kalshi_no_ask_cents": 63,
+      "ladder": [
+        {
+          "line": 1,
+          "cents": 38,
+          "ticker": "KXBUNDESLIGAGOAL-26DEC18BMUSVW-BMUSGNABR7-1"
+        },
+        {
+          "line": 2,
+          "cents": 10,
+          "ticker": "KXBUNDESLIGAGOAL-26DEC18BMUSVW-BMUSGNABR7-2"
+        },
+        {
+          "line": 3,
+          "cents": 2,
+          "ticker": "KXBUNDESLIGAGOAL-26DEC18BMUSVW-BMUSGNABR7-3"
+        }
+      ],
       "price_source": "yes_ask",
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     },
@@ -804,12 +847,12 @@
         },
         {
           "line": 20,
-          "cents": 48,
+          "cents": 47,
           "ticker": "KXNBAPTS-26DEC18LACMIA-LACDGARLAND10-20"
         },
         {
           "line": 25,
-          "cents": 25,
+          "cents": 24,
           "ticker": "KXNBAPTS-26DEC18LACMIA-LACDGARLAND10-25"
         },
         {
@@ -823,7 +866,7 @@
     },
     {
       "kind": "player",
-      "player": "Nick Cousins",
+      "player": "Artem Zub",
       "league": "NHL",
       "stat": "points",
       "line": 1,
@@ -831,69 +874,85 @@
       "game": "Chicago Blackhawks @ Ottawa Senators",
       "team": "Ottawa Senators",
       "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC18CHIOTT-OTTNCOUSINS21-1",
-      "kalshi_yes_ask_cents": 93,
-      "kalshi_no_ask_cents": 97,
+      "ticker": "KXNHLPTS-26DEC18CHIOTT-OTTAZUB2-1",
+      "kalshi_yes_ask_cents": 99,
+      "kalshi_no_ask_cents": 95,
       "ladder": [
         {
-          "line": 1,
-          "cents": 93,
-          "ticker": "KXNHLPTS-26DEC18CHIOTT-OTTNCOUSINS21-1"
+          "line": 2,
+          "cents": 97,
+          "ticker": "KXNHLPTS-26DEC18CHIOTT-OTTAZUB2-2"
         }
       ],
       "price_source": "yes_ask",
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     },
     {
-      "kind": "game_winner",
-      "player": "Lecce",
-      "league": "Serie A",
-      "stat": "match winner",
+      "kind": "player",
+      "player": "Lennart Karl",
+      "league": "Bundesliga",
+      "stat": "goals",
       "line": 1,
-      "line_label": "to win",
-      "game": "Internazionale @ Lecce",
+      "line_label": "1+ goals",
+      "game": "Werder Bremen @ Bayern Munich",
       "team": null,
       "team_verified": false,
-      "ticker": "KXSERIEAGAME-26DEC18LECINT-LEC",
-      "kalshi_yes_ask_cents": 9,
-      "kalshi_no_ask_cents": 92,
-      "ladder": [],
+      "ticker": "KXBUNDESLIGAGOAL-26DEC18BMUSVW-BMULKARL42-1",
+      "kalshi_yes_ask_cents": 35,
+      "kalshi_no_ask_cents": 66,
+      "ladder": [
+        {
+          "line": 1,
+          "cents": 35,
+          "ticker": "KXBUNDESLIGAGOAL-26DEC18BMUSVW-BMULKARL42-1"
+        },
+        {
+          "line": 2,
+          "cents": 8,
+          "ticker": "KXBUNDESLIGAGOAL-26DEC18BMUSVW-BMULKARL42-2"
+        },
+        {
+          "line": 3,
+          "cents": 3,
+          "ticker": "KXBUNDESLIGAGOAL-26DEC18BMUSVW-BMULKARL42-3"
+        }
+      ],
       "price_source": "yes_ask",
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     },
     {
       "kind": "player",
-      "player": "Jaden McDaniels",
+      "player": "Ajay Mitchell",
       "league": "NBA",
       "stat": "points",
       "line": 10,
       "line_label": "10+ points",
-      "game": "Los Angeles Lakers @ Minnesota Timberwolves",
-      "team": "Minnesota Timberwolves",
+      "game": "Oklahoma City Thunder @ Charlotte Hornets",
+      "team": "Oklahoma City Thunder",
       "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC18LALMIN-MINJMCDANIELS3-10",
+      "ticker": "KXNBAPTS-26DEC18OKCCHA-OKCAMITCHELL25-10",
       "kalshi_yes_ask_cents": 89,
       "kalshi_no_ask_cents": 14,
       "ladder": [
         {
           "line": 10,
           "cents": 89,
-          "ticker": "KXNBAPTS-26DEC18LALMIN-MINJMCDANIELS3-10"
+          "ticker": "KXNBAPTS-26DEC18OKCCHA-OKCAMITCHELL25-10"
         },
         {
           "line": 15,
-          "cents": 64,
-          "ticker": "KXNBAPTS-26DEC18LALMIN-MINJMCDANIELS3-15"
+          "cents": 62,
+          "ticker": "KXNBAPTS-26DEC18OKCCHA-OKCAMITCHELL25-15"
         },
         {
           "line": 20,
-          "cents": 36,
-          "ticker": "KXNBAPTS-26DEC18LALMIN-MINJMCDANIELS3-20"
+          "cents": 34,
+          "ticker": "KXNBAPTS-26DEC18OKCCHA-OKCAMITCHELL25-20"
         },
         {
           "line": 25,
           "cents": 14,
-          "ticker": "KXNBAPTS-26DEC18LALMIN-MINJMCDANIELS3-25"
+          "ticker": "KXNBAPTS-26DEC18OKCCHA-OKCAMITCHELL25-25"
         }
       ],
       "price_source": "yes_ask",
@@ -901,24 +960,18 @@
     },
     {
       "kind": "player",
-      "player": "Nikolas Matinpalo",
+      "player": "Artyom Levshunov",
       "league": "NHL",
       "stat": "points",
       "line": 1,
       "line_label": "1+ points",
       "game": "Chicago Blackhawks @ Ottawa Senators",
-      "team": "Ottawa Senators",
+      "team": "Chicago Blackhawks",
       "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC18CHIOTT-OTTNMATINPALO33-1",
-      "kalshi_yes_ask_cents": 93,
-      "kalshi_no_ask_cents": 97,
-      "ladder": [
-        {
-          "line": 1,
-          "cents": 93,
-          "ticker": "KXNHLPTS-26DEC18CHIOTT-OTTNMATINPALO33-1"
-        }
-      ],
+      "ticker": "KXNHLPTS-26DEC18CHIOTT-CHIALEVSHUNOV55-1",
+      "kalshi_yes_ask_cents": 99,
+      "kalshi_no_ask_cents": 96,
+      "ladder": [],
       "price_source": "yes_ask",
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     }
