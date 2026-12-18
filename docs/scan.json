@@ -1,10 +1,10 @@
 {
-  "generated_at_utc": "2026-12-18T17:29:22.305826+00:00",
+  "generated_at_utc": "2026-12-18T17:57:59.109363+00:00",
   "live_available": true,
   "kalshi": {
     "live_available": true,
-    "last_tried_utc": "2026-12-18T17:29:22.305826+00:00",
-    "open_markets_returned": 1416,
+    "last_tried_utc": "2026-12-18T17:57:59.109363+00:00",
+    "open_markets_returned": 1447,
     "series_fetched": [
       "KXNBAPTS",
       "KXNHLPTS",
@@ -30,17 +30,17 @@
     ],
     "series_stats": {
       "KXNBAPTS": {
-        "markets_fetched": 582,
-        "for_todays_games": 335,
-        "priced_in_formula_range": 232,
+        "markets_fetched": 583,
+        "for_todays_games": 336,
+        "priced_in_formula_range": 233,
         "distinct_players": 90,
         "error": null
       },
       "KXNHLPTS": {
-        "markets_fetched": 306,
-        "for_todays_games": 306,
-        "priced_in_formula_range": 121,
-        "distinct_players": 121,
+        "markets_fetched": 335,
+        "for_todays_games": 335,
+        "priced_in_formula_range": 143,
+        "distinct_players": 143,
         "error": null
       },
       "KXNFLPASSCOMP": {
@@ -115,22 +115,22 @@
       },
       "KXSERIEAGOAL": {
         "markets_fetched": 32,
-        "for_todays_games": 32,
-        "priced_in_formula_range": 20,
-        "distinct_players": 20,
+        "for_todays_games": 0,
+        "priced_in_formula_range": 0,
+        "distinct_players": 0,
         "error": null
       },
       "KXSERIEATOTAL": {
-        "markets_fetched": 60,
-        "for_todays_games": 12,
-        "priced_in_formula_range": 2,
+        "markets_fetched": 61,
+        "for_todays_games": 6,
+        "priced_in_formula_range": 1,
         "distinct_players": null,
         "error": null
       },
       "KXSERIEAGAME": {
         "markets_fetched": 30,
-        "for_todays_games": 6,
-        "priced_in_formula_range": 4,
+        "for_todays_games": 3,
+        "priced_in_formula_range": 2,
         "distinct_players": null,
         "error": null
       },
@@ -138,7 +138,7 @@
         "markets_fetched": 0,
         "for_todays_games": 0,
         "priced_in_formula_range": 0,
-        "distinct_players": 20,
+        "distinct_players": 0,
         "error": null
       },
       "KXBUNDESLIGATOTAL": {
@@ -159,7 +159,7 @@
         "markets_fetched": 0,
         "for_todays_games": 0,
         "priced_in_formula_range": 0,
-        "distinct_players": 20,
+        "distinct_players": 0,
         "error": null
       },
       "KXLIGUE1TOTAL": {
@@ -180,7 +180,7 @@
     "note": "Kalshi responded. Prices are real yes-ask (or last-price fallback) values from the public markets endpoint, filtered to the formula series."
   },
   "player_team_check": {
-    "verified": 350,
+    "verified": 373,
     "unverified_kept": 3,
     "dropped_wrong_game": 0
   },
@@ -330,7 +330,7 @@
       "league": "Serie A",
       "home": "Frosinone",
       "away": "Lazio",
-      "status": "STATUS_SCHEDULED"
+      "status": "STATUS_FIRST_HALF"
     },
     {
       "date": "2026-12-18T19:45Z",
@@ -360,7 +360,7 @@
       "team_verified": true,
       "ticker": "KXNBAPTS-26DEC18LACMIA-MIABADEBAYO13-10",
       "kalshi_yes_ask_cents": 94,
-      "kalshi_no_ask_cents": 8,
+      "kalshi_no_ask_cents": 7,
       "ladder": [
         {
           "line": 10,
@@ -402,22 +402,22 @@
       "team": "Ottawa Senators",
       "team_verified": true,
       "ticker": "KXNHLPTS-26DEC18CHIOTT-OTTTSTUTZLE18-1",
-      "kalshi_yes_ask_cents": 76,
-      "kalshi_no_ask_cents": 25,
+      "kalshi_yes_ask_cents": 77,
+      "kalshi_no_ask_cents": 24,
       "ladder": [
         {
           "line": 1,
-          "cents": 76,
+          "cents": 77,
           "ticker": "KXNHLPTS-26DEC18CHIOTT-OTTTSTUTZLE18-1"
         },
         {
           "line": 2,
-          "cents": 44,
+          "cents": 45,
           "ticker": "KXNHLPTS-26DEC18CHIOTT-OTTTSTUTZLE18-2"
         },
         {
           "line": 3,
-          "cents": 19,
+          "cents": 20,
           "ticker": "KXNHLPTS-26DEC18CHIOTT-OTTTSTUTZLE18-3"
         },
         {
@@ -430,30 +430,19 @@
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     },
     {
-      "kind": "player",
-      "player": "Tijjani Noslin",
-      "league": "Serie A",
-      "stat": "goals",
-      "line": 1,
-      "line_label": "1+ goals",
-      "game": "Lazio @ Frosinone",
+      "kind": "game_total",
+      "player": "Match total",
+      "league": "Bundesliga",
+      "stat": "match total goals",
+      "line": 2.5,
+      "line_label": "Over 2.5 goals",
+      "game": "Werder Bremen @ Bayern Munich",
       "team": null,
       "team_verified": false,
-      "ticker": "KXSERIEAGOAL-26DEC18FROLAZ-LAZTNOSLI14-1",
-      "kalshi_yes_ask_cents": 35,
-      "kalshi_no_ask_cents": 66,
-      "ladder": [
-        {
-          "line": 1,
-          "cents": 35,
-          "ticker": "KXSERIEAGOAL-26DEC18FROLAZ-LAZTNOSLI14-1"
-        },
-        {
-          "line": 2,
-          "cents": 8,
-          "ticker": "KXSERIEAGOAL-26DEC18FROLAZ-LAZTNOSLI14-2"
-        }
-      ],
+      "ticker": "KXBUNDESLIGATOTAL-26DEC18BMUSVW-3",
+      "kalshi_yes_ask_cents": 79,
+      "kalshi_no_ask_cents": 22,
+      "ladder": [],
       "price_source": "yes_ask",
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     },
@@ -469,7 +458,7 @@
       "team_verified": true,
       "ticker": "KXNBAPTS-26DEC18LACMIA-LACBINGRAM7-10",
       "kalshi_yes_ask_cents": 94,
-      "kalshi_no_ask_cents": 8,
+      "kalshi_no_ask_cents": 7,
       "ladder": [
         {
           "line": 10,
@@ -539,35 +528,19 @@
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     },
     {
-      "kind": "player",
-      "player": "Tomas Bobcek",
+      "kind": "game_total",
+      "player": "Match total",
       "league": "Serie A",
-      "stat": "goals",
-      "line": 1,
-      "line_label": "1+ goals",
-      "game": "Lazio @ Frosinone",
+      "stat": "match total goals",
+      "line": 2.5,
+      "line_label": "Over 2.5 goals",
+      "game": "Internazionale @ Lecce",
       "team": null,
       "team_verified": false,
-      "ticker": "KXSERIEAGOAL-26DEC18FROLAZ-FROTBOBCE89-1",
-      "kalshi_yes_ask_cents": 33,
-      "kalshi_no_ask_cents": 68,
-      "ladder": [
-        {
-          "line": 1,
-          "cents": 33,
-          "ticker": "KXSERIEAGOAL-26DEC18FROLAZ-FROTBOBCE89-1"
-        },
-        {
-          "line": 2,
-          "cents": 7,
-          "ticker": "KXSERIEAGOAL-26DEC18FROLAZ-FROTBOBCE89-2"
-        },
-        {
-          "line": 3,
-          "cents": 2,
-          "ticker": "KXSERIEAGOAL-26DEC18FROLAZ-FROTBOBCE89-3"
-        }
-      ],
+      "ticker": "KXSERIEATOTAL-26DEC18LECINT-3",
+      "kalshi_yes_ask_cents": 66,
+      "kalshi_no_ask_cents": 35,
+      "ladder": [],
       "price_source": "yes_ask",
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     },
@@ -602,12 +575,12 @@
         },
         {
           "line": 25,
-          "cents": 29,
+          "cents": 28,
           "ticker": "KXNBAPTS-26DEC18ORLBKN-ORLDBANE3-25"
         },
         {
           "line": 30,
-          "cents": 13,
+          "cents": 14,
           "ticker": "KXNBAPTS-26DEC18ORLBKN-ORLDBANE3-30"
         }
       ],
@@ -653,30 +626,19 @@
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     },
     {
-      "kind": "player",
-      "player": "Mattia Zaccagni",
+      "kind": "game_winner",
+      "player": "Inter",
       "league": "Serie A",
-      "stat": "goals",
+      "stat": "match winner",
       "line": 1,
-      "line_label": "1+ goals",
-      "game": "Lazio @ Frosinone",
+      "line_label": "to win",
+      "game": "Internazionale @ Lecce",
       "team": null,
       "team_verified": false,
-      "ticker": "KXSERIEAGOAL-26DEC18FROLAZ-LAZMZACCA10-1",
-      "kalshi_yes_ask_cents": 30,
-      "kalshi_no_ask_cents": 72,
-      "ladder": [
-        {
-          "line": 1,
-          "cents": 30,
-          "ticker": "KXSERIEAGOAL-26DEC18FROLAZ-LAZMZACCA10-1"
-        },
-        {
-          "line": 2,
-          "cents": 6,
-          "ticker": "KXSERIEAGOAL-26DEC18FROLAZ-LAZMZACCA10-2"
-        }
-      ],
+      "ticker": "KXSERIEAGAME-26DEC18LECINT-INT",
+      "kalshi_yes_ask_cents": 77,
+      "kalshi_no_ask_cents": 24,
+      "ladder": [],
       "price_source": "yes_ask",
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     },
@@ -692,7 +654,7 @@
       "team_verified": true,
       "ticker": "KXNBAPTS-26DEC18LALMIN-MINADOSUNMU13-10",
       "kalshi_yes_ask_cents": 93,
-      "kalshi_no_ask_cents": 9,
+      "kalshi_no_ask_cents": 10,
       "ladder": [
         {
           "line": 10,
@@ -701,12 +663,12 @@
         },
         {
           "line": 15,
-          "cents": 74,
+          "cents": 75,
           "ticker": "KXNBAPTS-26DEC18LALMIN-MINADOSUNMU13-15"
         },
         {
           "line": 20,
-          "cents": 47,
+          "cents": 46,
           "ticker": "KXNBAPTS-26DEC18LALMIN-MINADOSUNMU13-20"
         },
         {
@@ -762,30 +724,19 @@
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     },
     {
-      "kind": "player",
-      "player": "Gustav Isaksen",
-      "league": "Serie A",
-      "stat": "goals",
+      "kind": "game_winner",
+      "player": "Bayern Munich",
+      "league": "Bundesliga",
+      "stat": "match winner",
       "line": 1,
-      "line_label": "1+ goals",
-      "game": "Lazio @ Frosinone",
+      "line_label": "to win",
+      "game": "Werder Bremen @ Bayern Munich",
       "team": null,
       "team_verified": false,
-      "ticker": "KXSERIEAGOAL-26DEC18FROLAZ-LAZGISAKS11-1",
-      "kalshi_yes_ask_cents": 29,
-      "kalshi_no_ask_cents": 72,
-      "ladder": [
-        {
-          "line": 1,
-          "cents": 29,
-          "ticker": "KXSERIEAGOAL-26DEC18FROLAZ-LAZGISAKS11-1"
-        },
-        {
-          "line": 2,
-          "cents": 6,
-          "ticker": "KXSERIEAGOAL-26DEC18FROLAZ-LAZGISAKS11-2"
-        }
-      ],
+      "ticker": "KXBUNDESLIGAGAME-26DEC18BMUSVW-BMU",
+      "kalshi_yes_ask_cents": 74,
+      "kalshi_no_ask_cents": 27,
+      "ladder": [],
       "price_source": "yes_ask",
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     },
@@ -815,7 +766,7 @@
         },
         {
           "line": 20,
-          "cents": 53,
+          "cents": 51,
           "ticker": "KXNBAPTS-26DEC18PHXMIL-PHXDBROOKS3-20"
         },
         {
@@ -866,35 +817,19 @@
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     },
     {
-      "kind": "player",
-      "player": "Fares Ghedjemis",
-      "league": "Serie A",
-      "stat": "goals",
+      "kind": "game_winner",
+      "player": "Bremen",
+      "league": "Bundesliga",
+      "stat": "match winner",
       "line": 1,
-      "line_label": "1+ goals",
-      "game": "Lazio @ Frosinone",
+      "line_label": "to win",
+      "game": "Werder Bremen @ Bayern Munich",
       "team": null,
       "team_verified": false,
-      "ticker": "KXSERIEAGOAL-26DEC18FROLAZ-FROFGHEDJ7-1",
-      "kalshi_yes_ask_cents": 25,
-      "kalshi_no_ask_cents": 76,
-      "ladder": [
-        {
-          "line": 1,
-          "cents": 25,
-          "ticker": "KXSERIEAGOAL-26DEC18FROLAZ-FROFGHEDJ7-1"
-        },
-        {
-          "line": 2,
-          "cents": 5,
-          "ticker": "KXSERIEAGOAL-26DEC18FROLAZ-FROFGHEDJ7-2"
-        },
-        {
-          "line": 3,
-          "cents": 2,
-          "ticker": "KXSERIEAGOAL-26DEC18FROLAZ-FROFGHEDJ7-3"
-        }
-      ],
+      "ticker": "KXBUNDESLIGAGAME-26DEC18BMUSVW-SVW",
+      "kalshi_yes_ask_cents": 12,
+      "kalshi_no_ask_cents": 89,
+      "ladder": [],
       "price_source": "yes_ask",
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     },
@@ -909,12 +844,12 @@
       "team": "LA Clippers",
       "team_verified": true,
       "ticker": "KXNBAPTS-26DEC18LACMIA-LACDGARLAND10-10",
-      "kalshi_yes_ask_cents": 91,
-      "kalshi_no_ask_cents": 11,
+      "kalshi_yes_ask_cents": 92,
+      "kalshi_no_ask_cents": 10,
       "ladder": [
         {
           "line": 10,
-          "cents": 91,
+          "cents": 92,
           "ticker": "KXNBAPTS-26DEC18LACMIA-LACDGARLAND10-10"
         },
         {
@@ -924,7 +859,7 @@
         },
         {
           "line": 20,
-          "cents": 48,
+          "cents": 47,
           "ticker": "KXNBAPTS-26DEC18LACMIA-LACDGARLAND10-20"
         },
         {
@@ -975,35 +910,19 @@
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     },
     {
-      "kind": "player",
-      "player": "Giorgi Kvernadze",
+      "kind": "game_winner",
+      "player": "Lecce",
       "league": "Serie A",
-      "stat": "goals",
+      "stat": "match winner",
       "line": 1,
-      "line_label": "1+ goals",
-      "game": "Lazio @ Frosinone",
+      "line_label": "to win",
+      "game": "Internazionale @ Lecce",
       "team": null,
       "team_verified": false,
-      "ticker": "KXSERIEAGOAL-26DEC18FROLAZ-FROGKVERN17-1",
-      "kalshi_yes_ask_cents": 22,
-      "kalshi_no_ask_cents": 79,
-      "ladder": [
-        {
-          "line": 1,
-          "cents": 22,
-          "ticker": "KXSERIEAGOAL-26DEC18FROLAZ-FROGKVERN17-1"
-        },
-        {
-          "line": 2,
-          "cents": 4,
-          "ticker": "KXSERIEAGOAL-26DEC18FROLAZ-FROGKVERN17-2"
-        },
-        {
-          "line": 3,
-          "cents": 1,
-          "ticker": "KXSERIEAGOAL-26DEC18FROLAZ-FROGKVERN17-3"
-        }
-      ],
+      "ticker": "KXSERIEAGAME-26DEC18LECINT-LEC",
+      "kalshi_yes_ask_cents": 9,
+      "kalshi_no_ask_cents": 92,
+      "ladder": [],
       "price_source": "yes_ask",
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     },
@@ -1066,7 +985,7 @@
         },
         {
           "line": 2,
-          "cents": 26,
+          "cents": 28,
           "ticker": "KXNHLPTS-26DEC18MTLBUF-MTLNSUZUKI14-2"
         },
         {
