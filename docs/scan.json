@@ -1,10 +1,10 @@
 {
-  "generated_at_utc": "2026-12-18T17:57:59.109363+00:00",
+  "generated_at_utc": "2026-12-18T18:31:33.000017+00:00",
   "live_available": true,
   "kalshi": {
     "live_available": true,
-    "last_tried_utc": "2026-12-18T17:57:59.109363+00:00",
-    "open_markets_returned": 1447,
+    "last_tried_utc": "2026-12-18T18:31:33.000017+00:00",
+    "open_markets_returned": 1444,
     "series_fetched": [
       "KXNBAPTS",
       "KXNHLPTS",
@@ -30,10 +30,10 @@
     ],
     "series_stats": {
       "KXNBAPTS": {
-        "markets_fetched": 583,
-        "for_todays_games": 336,
-        "priced_in_formula_range": 233,
-        "distinct_players": 90,
+        "markets_fetched": 580,
+        "for_todays_games": 333,
+        "priced_in_formula_range": 231,
+        "distinct_players": 89,
         "error": null
       },
       "KXNHLPTS": {
@@ -180,7 +180,7 @@
     "note": "Kalshi responded. Prices are real yes-ask (or last-price fallback) values from the public markets endpoint, filtered to the formula series."
   },
   "player_team_check": {
-    "verified": 373,
+    "verified": 371,
     "unverified_kept": 3,
     "dropped_wrong_game": 0
   },
@@ -274,7 +274,7 @@
       "league": "NHL",
       "home": "Ottawa Senators",
       "away": "Chicago Blackhawks",
-      "status": "STATUS_SCHEDULED"
+      "status": "STATUS_IN_PROGRESS"
     },
     {
       "date": "2026-12-19T00:00Z",
@@ -330,7 +330,7 @@
       "league": "Serie A",
       "home": "Frosinone",
       "away": "Lazio",
-      "status": "STATUS_FIRST_HALF"
+      "status": "STATUS_HALFTIME"
     },
     {
       "date": "2026-12-18T19:45Z",
@@ -360,7 +360,7 @@
       "team_verified": true,
       "ticker": "KXNBAPTS-26DEC18LACMIA-MIABADEBAYO13-10",
       "kalshi_yes_ask_cents": 94,
-      "kalshi_no_ask_cents": 7,
+      "kalshi_no_ask_cents": 9,
       "ladder": [
         {
           "line": 10,
@@ -369,22 +369,22 @@
         },
         {
           "line": 15,
-          "cents": 76,
+          "cents": 79,
           "ticker": "KXNBAPTS-26DEC18LACMIA-MIABADEBAYO13-15"
         },
         {
           "line": 20,
-          "cents": 50,
+          "cents": 52,
           "ticker": "KXNBAPTS-26DEC18LACMIA-MIABADEBAYO13-20"
         },
         {
           "line": 25,
-          "cents": 25,
+          "cents": 29,
           "ticker": "KXNBAPTS-26DEC18LACMIA-MIABADEBAYO13-25"
         },
         {
           "line": 30,
-          "cents": 11,
+          "cents": 12,
           "ticker": "KXNBAPTS-26DEC18LACMIA-MIABADEBAYO13-30"
         }
       ],
@@ -393,7 +393,7 @@
     },
     {
       "kind": "player",
-      "player": "Tim Stutzle",
+      "player": "Shane Pinto",
       "league": "NHL",
       "stat": "points",
       "line": 1,
@@ -401,29 +401,24 @@
       "game": "Chicago Blackhawks @ Ottawa Senators",
       "team": "Ottawa Senators",
       "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC18CHIOTT-OTTTSTUTZLE18-1",
-      "kalshi_yes_ask_cents": 77,
-      "kalshi_no_ask_cents": 24,
+      "ticker": "KXNHLPTS-26DEC18CHIOTT-OTTSPINTO12-1",
+      "kalshi_yes_ask_cents": 95,
+      "kalshi_no_ask_cents": 63,
       "ladder": [
         {
           "line": 1,
-          "cents": 77,
-          "ticker": "KXNHLPTS-26DEC18CHIOTT-OTTTSTUTZLE18-1"
+          "cents": 95,
+          "ticker": "KXNHLPTS-26DEC18CHIOTT-OTTSPINTO12-1"
         },
         {
           "line": 2,
-          "cents": 45,
-          "ticker": "KXNHLPTS-26DEC18CHIOTT-OTTTSTUTZLE18-2"
+          "cents": 47,
+          "ticker": "KXNHLPTS-26DEC18CHIOTT-OTTSPINTO12-2"
         },
         {
           "line": 3,
-          "cents": 20,
-          "ticker": "KXNHLPTS-26DEC18CHIOTT-OTTTSTUTZLE18-3"
-        },
-        {
-          "line": 4,
-          "cents": 7,
-          "ticker": "KXNHLPTS-26DEC18CHIOTT-OTTTSTUTZLE18-4"
+          "cents": 17,
+          "ticker": "KXNHLPTS-26DEC18CHIOTT-OTTSPINTO12-3"
         }
       ],
       "price_source": "yes_ask",
@@ -440,8 +435,8 @@
       "team": null,
       "team_verified": false,
       "ticker": "KXBUNDESLIGATOTAL-26DEC18BMUSVW-3",
-      "kalshi_yes_ask_cents": 79,
-      "kalshi_no_ask_cents": 22,
+      "kalshi_yes_ask_cents": 80,
+      "kalshi_no_ask_cents": 21,
       "ladder": [],
       "price_source": "yes_ask",
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
@@ -491,37 +486,22 @@
     },
     {
       "kind": "player",
-      "player": "Matt Boldy",
+      "player": "Andrew Mangiapane",
       "league": "NHL",
       "stat": "points",
       "line": 1,
       "line_label": "1+ points",
-      "game": "Anaheim Ducks @ Minnesota Wild",
-      "team": "Minnesota Wild",
+      "game": "Chicago Blackhawks @ Ottawa Senators",
+      "team": "Chicago Blackhawks",
       "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC18ANAMIN-MINMBOLDY12-1",
-      "kalshi_yes_ask_cents": 73,
-      "kalshi_no_ask_cents": 28,
+      "ticker": "KXNHLPTS-26DEC18CHIOTT-CHIAMANGIAPANE26-1",
+      "kalshi_yes_ask_cents": 93,
+      "kalshi_no_ask_cents": 96,
       "ladder": [
         {
           "line": 1,
-          "cents": 73,
-          "ticker": "KXNHLPTS-26DEC18ANAMIN-MINMBOLDY12-1"
-        },
-        {
-          "line": 2,
-          "cents": 40,
-          "ticker": "KXNHLPTS-26DEC18ANAMIN-MINMBOLDY12-2"
-        },
-        {
-          "line": 3,
-          "cents": 17,
-          "ticker": "KXNHLPTS-26DEC18ANAMIN-MINMBOLDY12-3"
-        },
-        {
-          "line": 4,
-          "cents": 7,
-          "ticker": "KXNHLPTS-26DEC18ANAMIN-MINMBOLDY12-4"
+          "cents": 93,
+          "ticker": "KXNHLPTS-26DEC18CHIOTT-CHIAMANGIAPANE26-1"
         }
       ],
       "price_source": "yes_ask",
@@ -556,7 +536,7 @@
       "team_verified": true,
       "ticker": "KXNBAPTS-26DEC18ORLBKN-ORLDBANE3-10",
       "kalshi_yes_ask_cents": 94,
-      "kalshi_no_ask_cents": 8,
+      "kalshi_no_ask_cents": 7,
       "ladder": [
         {
           "line": 10,
@@ -589,37 +569,110 @@
     },
     {
       "kind": "player",
-      "player": "Jack Eichel",
+      "player": "Artem Zub",
       "league": "NHL",
       "stat": "points",
       "line": 1,
       "line_label": "1+ points",
-      "game": "New York Islanders @ Vegas Golden Knights",
-      "team": "Vegas Golden Knights",
+      "game": "Chicago Blackhawks @ Ottawa Senators",
+      "team": "Ottawa Senators",
       "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC18NYIVGK-VGKJEICHEL9-1",
-      "kalshi_yes_ask_cents": 72,
-      "kalshi_no_ask_cents": 30,
+      "ticker": "KXNHLPTS-26DEC18CHIOTT-OTTAZUB2-1",
+      "kalshi_yes_ask_cents": 93,
+      "kalshi_no_ask_cents": 96,
       "ladder": [
         {
           "line": 1,
-          "cents": 72,
-          "ticker": "KXNHLPTS-26DEC18NYIVGK-VGKJEICHEL9-1"
+          "cents": 93,
+          "ticker": "KXNHLPTS-26DEC18CHIOTT-OTTAZUB2-1"
         },
         {
           "line": 2,
-          "cents": 38,
-          "ticker": "KXNHLPTS-26DEC18NYIVGK-VGKJEICHEL9-2"
+          "cents": 92,
+          "ticker": "KXNHLPTS-26DEC18CHIOTT-OTTAZUB2-2"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "game_winner",
+      "player": "Bayern Munich",
+      "league": "Bundesliga",
+      "stat": "match winner",
+      "line": 1,
+      "line_label": "to win",
+      "game": "Werder Bremen @ Bayern Munich",
+      "team": null,
+      "team_verified": false,
+      "ticker": "KXBUNDESLIGAGAME-26DEC18BMUSVW-BMU",
+      "kalshi_yes_ask_cents": 78,
+      "kalshi_no_ask_cents": 23,
+      "ladder": [],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Dillon Brooks",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "Phoenix Suns @ Milwaukee Bucks",
+      "team": "Phoenix Suns",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-26DEC18PHXMIL-PHXDBROOKS3-10",
+      "kalshi_yes_ask_cents": 93,
+      "kalshi_no_ask_cents": 8,
+      "ladder": [
+        {
+          "line": 10,
+          "cents": 93,
+          "ticker": "KXNBAPTS-26DEC18PHXMIL-PHXDBROOKS3-10"
         },
         {
-          "line": 3,
-          "cents": 16,
-          "ticker": "KXNHLPTS-26DEC18NYIVGK-VGKJEICHEL9-3"
+          "line": 15,
+          "cents": 77,
+          "ticker": "KXNBAPTS-26DEC18PHXMIL-PHXDBROOKS3-15"
         },
         {
-          "line": 4,
-          "cents": 7,
-          "ticker": "KXNHLPTS-26DEC18NYIVGK-VGKJEICHEL9-4"
+          "line": 20,
+          "cents": 52,
+          "ticker": "KXNBAPTS-26DEC18PHXMIL-PHXDBROOKS3-20"
+        },
+        {
+          "line": 25,
+          "cents": 27,
+          "ticker": "KXNBAPTS-26DEC18PHXMIL-PHXDBROOKS3-25"
+        },
+        {
+          "line": 30,
+          "cents": 12,
+          "ticker": "KXNBAPTS-26DEC18PHXMIL-PHXDBROOKS3-30"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Cole Smith",
+      "league": "NHL",
+      "stat": "points",
+      "line": 1,
+      "line_label": "1+ points",
+      "game": "Chicago Blackhawks @ Ottawa Senators",
+      "team": "Chicago Blackhawks",
+      "team_verified": true,
+      "ticker": "KXNHLPTS-26DEC18CHIOTT-CHICSMITH22-1",
+      "kalshi_yes_ask_cents": 93,
+      "kalshi_no_ask_cents": 96,
+      "ladder": [
+        {
+          "line": 1,
+          "cents": 93,
+          "ticker": "KXNHLPTS-26DEC18CHIOTT-CHICSMITH22-1"
         }
       ],
       "price_source": "yes_ask",
@@ -653,17 +706,17 @@
       "team": "Minnesota Timberwolves",
       "team_verified": true,
       "ticker": "KXNBAPTS-26DEC18LALMIN-MINADOSUNMU13-10",
-      "kalshi_yes_ask_cents": 93,
-      "kalshi_no_ask_cents": 10,
+      "kalshi_yes_ask_cents": 92,
+      "kalshi_no_ask_cents": 9,
       "ladder": [
         {
           "line": 10,
-          "cents": 93,
+          "cents": 92,
           "ticker": "KXNBAPTS-26DEC18LALMIN-MINADOSUNMU13-10"
         },
         {
           "line": 15,
-          "cents": 75,
+          "cents": 74,
           "ticker": "KXNBAPTS-26DEC18LALMIN-MINADOSUNMU13-15"
         },
         {
@@ -687,130 +740,22 @@
     },
     {
       "kind": "player",
-      "player": "Quinn Hughes",
+      "player": "Ethan Del Mastro",
       "league": "NHL",
       "stat": "points",
       "line": 1,
       "line_label": "1+ points",
-      "game": "Anaheim Ducks @ Minnesota Wild",
-      "team": "Minnesota Wild",
+      "game": "Chicago Blackhawks @ Ottawa Senators",
+      "team": "Chicago Blackhawks",
       "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC18ANAMIN-MINQHUGHES43-1",
-      "kalshi_yes_ask_cents": 70,
-      "kalshi_no_ask_cents": 31,
-      "ladder": [
-        {
-          "line": 1,
-          "cents": 70,
-          "ticker": "KXNHLPTS-26DEC18ANAMIN-MINQHUGHES43-1"
-        },
-        {
-          "line": 2,
-          "cents": 34,
-          "ticker": "KXNHLPTS-26DEC18ANAMIN-MINQHUGHES43-2"
-        },
-        {
-          "line": 3,
-          "cents": 14,
-          "ticker": "KXNHLPTS-26DEC18ANAMIN-MINQHUGHES43-3"
-        },
-        {
-          "line": 4,
-          "cents": 6,
-          "ticker": "KXNHLPTS-26DEC18ANAMIN-MINQHUGHES43-4"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "game_winner",
-      "player": "Bayern Munich",
-      "league": "Bundesliga",
-      "stat": "match winner",
-      "line": 1,
-      "line_label": "to win",
-      "game": "Werder Bremen @ Bayern Munich",
-      "team": null,
-      "team_verified": false,
-      "ticker": "KXBUNDESLIGAGAME-26DEC18BMUSVW-BMU",
-      "kalshi_yes_ask_cents": 74,
-      "kalshi_no_ask_cents": 27,
-      "ladder": [],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Dillon Brooks",
-      "league": "NBA",
-      "stat": "points",
-      "line": 10,
-      "line_label": "10+ points",
-      "game": "Phoenix Suns @ Milwaukee Bucks",
-      "team": "Phoenix Suns",
-      "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC18PHXMIL-PHXDBROOKS3-10",
+      "ticker": "KXNHLPTS-26DEC18CHIOTT-CHIEDELMASTRO38-1",
       "kalshi_yes_ask_cents": 93,
-      "kalshi_no_ask_cents": 8,
-      "ladder": [
-        {
-          "line": 10,
-          "cents": 93,
-          "ticker": "KXNBAPTS-26DEC18PHXMIL-PHXDBROOKS3-10"
-        },
-        {
-          "line": 15,
-          "cents": 77,
-          "ticker": "KXNBAPTS-26DEC18PHXMIL-PHXDBROOKS3-15"
-        },
-        {
-          "line": 20,
-          "cents": 51,
-          "ticker": "KXNBAPTS-26DEC18PHXMIL-PHXDBROOKS3-20"
-        },
-        {
-          "line": 25,
-          "cents": 27,
-          "ticker": "KXNBAPTS-26DEC18PHXMIL-PHXDBROOKS3-25"
-        },
-        {
-          "line": 30,
-          "cents": 12,
-          "ticker": "KXNBAPTS-26DEC18PHXMIL-PHXDBROOKS3-30"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Mitch Marner",
-      "league": "NHL",
-      "stat": "points",
-      "line": 1,
-      "line_label": "1+ points",
-      "game": "New York Islanders @ Vegas Golden Knights",
-      "team": "Vegas Golden Knights",
-      "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC18NYIVGK-VGKMMARNER93-1",
-      "kalshi_yes_ask_cents": 67,
-      "kalshi_no_ask_cents": 34,
+      "kalshi_no_ask_cents": 96,
       "ladder": [
         {
           "line": 1,
-          "cents": 67,
-          "ticker": "KXNHLPTS-26DEC18NYIVGK-VGKMMARNER93-1"
-        },
-        {
-          "line": 2,
-          "cents": 32,
-          "ticker": "KXNHLPTS-26DEC18NYIVGK-VGKMMARNER93-2"
-        },
-        {
-          "line": 3,
-          "cents": 13,
-          "ticker": "KXNHLPTS-26DEC18NYIVGK-VGKMMARNER93-3"
+          "cents": 93,
+          "ticker": "KXNHLPTS-26DEC18CHIOTT-CHIEDELMASTRO38-1"
         }
       ],
       "price_source": "yes_ask",
@@ -827,8 +772,8 @@
       "team": null,
       "team_verified": false,
       "ticker": "KXBUNDESLIGAGAME-26DEC18BMUSVW-SVW",
-      "kalshi_yes_ask_cents": 12,
-      "kalshi_no_ask_cents": 89,
+      "kalshi_yes_ask_cents": 10,
+      "kalshi_no_ask_cents": 91,
       "ladder": [],
       "price_source": "yes_ask",
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
@@ -859,7 +804,7 @@
         },
         {
           "line": 20,
-          "cents": 47,
+          "cents": 48,
           "ticker": "KXNBAPTS-26DEC18LACMIA-LACDGARLAND10-20"
         },
         {
@@ -869,7 +814,7 @@
         },
         {
           "line": 30,
-          "cents": 10,
+          "cents": 11,
           "ticker": "KXNBAPTS-26DEC18LACMIA-LACDGARLAND10-30"
         }
       ],
@@ -878,32 +823,22 @@
     },
     {
       "kind": "player",
-      "player": "Mark Stone",
+      "player": "Nick Cousins",
       "league": "NHL",
       "stat": "points",
       "line": 1,
       "line_label": "1+ points",
-      "game": "New York Islanders @ Vegas Golden Knights",
-      "team": "Vegas Golden Knights",
+      "game": "Chicago Blackhawks @ Ottawa Senators",
+      "team": "Ottawa Senators",
       "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC18NYIVGK-VGKMSTONE61-1",
-      "kalshi_yes_ask_cents": 66,
-      "kalshi_no_ask_cents": 35,
+      "ticker": "KXNHLPTS-26DEC18CHIOTT-OTTNCOUSINS21-1",
+      "kalshi_yes_ask_cents": 93,
+      "kalshi_no_ask_cents": 97,
       "ladder": [
         {
           "line": 1,
-          "cents": 66,
-          "ticker": "KXNHLPTS-26DEC18NYIVGK-VGKMSTONE61-1"
-        },
-        {
-          "line": 2,
-          "cents": 32,
-          "ticker": "KXNHLPTS-26DEC18NYIVGK-VGKMSTONE61-2"
-        },
-        {
-          "line": 3,
-          "cents": 12,
-          "ticker": "KXNHLPTS-26DEC18NYIVGK-VGKMSTONE61-3"
+          "cents": 93,
+          "ticker": "KXNHLPTS-26DEC18CHIOTT-OTTNCOUSINS21-1"
         }
       ],
       "price_source": "yes_ask",
@@ -928,37 +863,37 @@
     },
     {
       "kind": "player",
-      "player": "Naz Reid",
+      "player": "Jaden McDaniels",
       "league": "NBA",
       "stat": "points",
       "line": 10,
       "line_label": "10+ points",
-      "game": "Oklahoma City Thunder @ Charlotte Hornets",
-      "team": "Charlotte Hornets",
+      "game": "Los Angeles Lakers @ Minnesota Timberwolves",
+      "team": "Minnesota Timberwolves",
       "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC18OKCCHA-CHANREID0-10",
-      "kalshi_yes_ask_cents": 90,
-      "kalshi_no_ask_cents": 12,
+      "ticker": "KXNBAPTS-26DEC18LALMIN-MINJMCDANIELS3-10",
+      "kalshi_yes_ask_cents": 89,
+      "kalshi_no_ask_cents": 14,
       "ladder": [
         {
           "line": 10,
-          "cents": 90,
-          "ticker": "KXNBAPTS-26DEC18OKCCHA-CHANREID0-10"
+          "cents": 89,
+          "ticker": "KXNBAPTS-26DEC18LALMIN-MINJMCDANIELS3-10"
         },
         {
           "line": 15,
-          "cents": 67,
-          "ticker": "KXNBAPTS-26DEC18OKCCHA-CHANREID0-15"
+          "cents": 64,
+          "ticker": "KXNBAPTS-26DEC18LALMIN-MINJMCDANIELS3-15"
         },
         {
           "line": 20,
-          "cents": 39,
-          "ticker": "KXNBAPTS-26DEC18OKCCHA-CHANREID0-20"
+          "cents": 36,
+          "ticker": "KXNBAPTS-26DEC18LALMIN-MINJMCDANIELS3-20"
         },
         {
           "line": 25,
-          "cents": 17,
-          "ticker": "KXNBAPTS-26DEC18OKCCHA-CHANREID0-25"
+          "cents": 14,
+          "ticker": "KXNBAPTS-26DEC18LALMIN-MINJMCDANIELS3-25"
         }
       ],
       "price_source": "yes_ask",
@@ -966,32 +901,22 @@
     },
     {
       "kind": "player",
-      "player": "Nick Suzuki",
+      "player": "Nikolas Matinpalo",
       "league": "NHL",
       "stat": "points",
       "line": 1,
       "line_label": "1+ points",
-      "game": "Montreal Canadiens @ Buffalo Sabres",
-      "team": "Montreal Canadiens",
+      "game": "Chicago Blackhawks @ Ottawa Senators",
+      "team": "Ottawa Senators",
       "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC18MTLBUF-MTLNSUZUKI14-1",
-      "kalshi_yes_ask_cents": 66,
-      "kalshi_no_ask_cents": 35,
+      "ticker": "KXNHLPTS-26DEC18CHIOTT-OTTNMATINPALO33-1",
+      "kalshi_yes_ask_cents": 93,
+      "kalshi_no_ask_cents": 97,
       "ladder": [
         {
           "line": 1,
-          "cents": 66,
-          "ticker": "KXNHLPTS-26DEC18MTLBUF-MTLNSUZUKI14-1"
-        },
-        {
-          "line": 2,
-          "cents": 28,
-          "ticker": "KXNHLPTS-26DEC18MTLBUF-MTLNSUZUKI14-2"
-        },
-        {
-          "line": 3,
-          "cents": 8,
-          "ticker": "KXNHLPTS-26DEC18MTLBUF-MTLNSUZUKI14-3"
+          "cents": 93,
+          "ticker": "KXNHLPTS-26DEC18CHIOTT-OTTNMATINPALO33-1"
         }
       ],
       "price_source": "yes_ask",
