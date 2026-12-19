@@ -1,10 +1,10 @@
 {
-  "generated_at_utc": "2026-12-19T23:34:57.221101+00:00",
+  "generated_at_utc": "2026-12-19T23:59:15.251901+00:00",
   "live_available": true,
   "kalshi": {
     "live_available": true,
-    "last_tried_utc": "2026-12-19T23:34:57.221101+00:00",
-    "open_markets_returned": 892,
+    "last_tried_utc": "2026-12-19T23:59:15.251901+00:00",
+    "open_markets_returned": 889,
     "series_fetched": [
       "KXNBAPTS",
       "KXNHLPTS",
@@ -30,10 +30,10 @@
     ],
     "series_stats": {
       "KXNBAPTS": {
-        "markets_fetched": 205,
-        "for_todays_games": 205,
-        "priced_in_formula_range": 150,
-        "distinct_players": 55,
+        "markets_fetched": 204,
+        "for_todays_games": 204,
+        "priced_in_formula_range": 148,
+        "distinct_players": 54,
         "error": null
       },
       "KXNHLPTS": {
@@ -44,9 +44,9 @@
         "error": null
       },
       "KXNFLPASSCOMP": {
-        "markets_fetched": 87,
-        "for_todays_games": 12,
-        "priced_in_formula_range": 10,
+        "markets_fetched": 85,
+        "for_todays_games": 10,
+        "priced_in_formula_range": 8,
         "distinct_players": 4,
         "error": null
       },
@@ -180,7 +180,7 @@
     "note": "Kalshi responded. Prices are real yes-ask (or last-price fallback) values from the public markets endpoint, filtered to the formula series."
   },
   "player_team_check": {
-    "verified": 209,
+    "verified": 205,
     "unverified_kept": 1,
     "dropped_wrong_game": 0
   },
@@ -190,7 +190,7 @@
       "league": "NBA",
       "home": "Charlotte Hornets",
       "away": "Portland Trail Blazers",
-      "status": "STATUS_END_PERIOD"
+      "status": "STATUS_IN_PROGRESS"
     },
     {
       "date": "2026-12-20T00:00Z",
@@ -413,37 +413,32 @@
   "top_legs": [
     {
       "kind": "player",
-      "player": "Naz Reid",
+      "player": "Ja Morant",
       "league": "NBA",
       "stat": "points",
       "line": 10,
       "line_label": "10+ points",
       "game": "Portland Trail Blazers @ Charlotte Hornets",
-      "team": "Charlotte Hornets",
+      "team": "Portland Trail Blazers",
       "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC19PORCHA-CHANREID0-10",
+      "ticker": "KXNBAPTS-26DEC19PORCHA-PORJMORANT1-10",
       "kalshi_yes_ask_cents": 100,
       "kalshi_no_ask_cents": 1,
       "ladder": [
         {
-          "line": 15,
-          "cents": 94,
-          "ticker": "KXNBAPTS-26DEC19PORCHA-CHANREID0-15"
-        },
-        {
           "line": 20,
-          "cents": 72,
-          "ticker": "KXNBAPTS-26DEC19PORCHA-CHANREID0-20"
+          "cents": 91,
+          "ticker": "KXNBAPTS-26DEC19PORCHA-PORJMORANT1-20"
         },
         {
           "line": 25,
-          "cents": 36,
-          "ticker": "KXNBAPTS-26DEC19PORCHA-CHANREID0-25"
+          "cents": 66,
+          "ticker": "KXNBAPTS-26DEC19PORCHA-PORJMORANT1-25"
         },
         {
           "line": 30,
-          "cents": 22,
-          "ticker": "KXNBAPTS-26DEC19PORCHA-CHANREID0-30"
+          "cents": 30,
+          "ticker": "KXNBAPTS-26DEC19PORCHA-PORJMORANT1-30"
         }
       ],
       "price_source": "yes_ask",
@@ -460,12 +455,12 @@
       "team": "Minnesota Wild",
       "team_verified": true,
       "ticker": "KXNHLPTS-26DEC19MTLMIN-MINMBOLDY12-1",
-      "kalshi_yes_ask_cents": 69,
-      "kalshi_no_ask_cents": 32,
+      "kalshi_yes_ask_cents": 70,
+      "kalshi_no_ask_cents": 33,
       "ladder": [
         {
           "line": 1,
-          "cents": 69,
+          "cents": 70,
           "ticker": "KXNHLPTS-26DEC19MTLMIN-MINMBOLDY12-1"
         },
         {
@@ -477,219 +472,6 @@
           "line": 3,
           "cents": 12,
           "ticker": "KXNHLPTS-26DEC19MTLMIN-MINMBOLDY12-3"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Joe Milton III",
-      "league": "NFL",
-      "stat": "passing completions",
-      "line": 12,
-      "line_label": "12+ passing completions",
-      "game": "Seattle Seahawks @ Philadelphia Eagles",
-      "team": "Philadelphia Eagles",
-      "team_verified": true,
-      "ticker": "KXNFLPASSCOMP-26DEC19SEAPHI-PHIJMILTON10-12",
-      "kalshi_yes_ask_cents": 100,
-      "kalshi_no_ask_cents": 1,
-      "ladder": [
-        {
-          "line": 17,
-          "cents": 93,
-          "ticker": "KXNFLPASSCOMP-26DEC19SEAPHI-PHIJMILTON10-17"
-        },
-        {
-          "line": 22,
-          "cents": 33,
-          "ticker": "KXNFLPASSCOMP-26DEC19SEAPHI-PHIJMILTON10-22"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Ja Morant",
-      "league": "NBA",
-      "stat": "points",
-      "line": 10,
-      "line_label": "10+ points",
-      "game": "Portland Trail Blazers @ Charlotte Hornets",
-      "team": "Portland Trail Blazers",
-      "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC19PORCHA-PORJMORANT1-10",
-      "kalshi_yes_ask_cents": 98,
-      "kalshi_no_ask_cents": 4,
-      "ladder": [
-        {
-          "line": 10,
-          "cents": 98,
-          "ticker": "KXNBAPTS-26DEC19PORCHA-PORJMORANT1-10"
-        },
-        {
-          "line": 15,
-          "cents": 94,
-          "ticker": "KXNBAPTS-26DEC19PORCHA-PORJMORANT1-15"
-        },
-        {
-          "line": 20,
-          "cents": 76,
-          "ticker": "KXNBAPTS-26DEC19PORCHA-PORJMORANT1-20"
-        },
-        {
-          "line": 25,
-          "cents": 43,
-          "ticker": "KXNBAPTS-26DEC19PORCHA-PORJMORANT1-25"
-        },
-        {
-          "line": 30,
-          "cents": 18,
-          "ticker": "KXNBAPTS-26DEC19PORCHA-PORJMORANT1-30"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Mikko Rantanen",
-      "league": "NHL",
-      "stat": "points",
-      "line": 1,
-      "line_label": "1+ points",
-      "game": "Dallas Stars @ Winnipeg Jets",
-      "team": "Dallas Stars",
-      "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC19DALWPG-DALMRANTANEN96-1",
-      "kalshi_yes_ask_cents": 67,
-      "kalshi_no_ask_cents": 34,
-      "ladder": [
-        {
-          "line": 1,
-          "cents": 67,
-          "ticker": "KXNHLPTS-26DEC19DALWPG-DALMRANTANEN96-1"
-        },
-        {
-          "line": 2,
-          "cents": 32,
-          "ticker": "KXNHLPTS-26DEC19DALWPG-DALMRANTANEN96-2"
-        },
-        {
-          "line": 3,
-          "cents": 12,
-          "ticker": "KXNHLPTS-26DEC19DALWPG-DALMRANTANEN96-3"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Sam Darnold",
-      "league": "NFL",
-      "stat": "passing completions",
-      "line": 13,
-      "line_label": "13+ passing completions",
-      "game": "Seattle Seahawks @ Philadelphia Eagles",
-      "team": "Seattle Seahawks",
-      "team_verified": true,
-      "ticker": "KXNFLPASSCOMP-26DEC19SEAPHI-SEASDARNOLD14-13",
-      "kalshi_yes_ask_cents": 97,
-      "kalshi_no_ask_cents": 13,
-      "ladder": [
-        {
-          "line": 13,
-          "cents": 97,
-          "ticker": "KXNFLPASSCOMP-26DEC19SEAPHI-SEASDARNOLD14-13"
-        },
-        {
-          "line": 18,
-          "cents": 57,
-          "ticker": "KXNFLPASSCOMP-26DEC19SEAPHI-SEASDARNOLD14-18"
-        },
-        {
-          "line": 23,
-          "cents": 15,
-          "ticker": "KXNFLPASSCOMP-26DEC19SEAPHI-SEASDARNOLD14-23"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Desmond Bane",
-      "league": "NBA",
-      "stat": "points",
-      "line": 10,
-      "line_label": "10+ points",
-      "game": "Orlando Magic @ Atlanta Hawks",
-      "team": "Orlando Magic",
-      "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC19ORLATL-ORLDBANE3-10",
-      "kalshi_yes_ask_cents": 92,
-      "kalshi_no_ask_cents": 9,
-      "ladder": [
-        {
-          "line": 10,
-          "cents": 92,
-          "ticker": "KXNBAPTS-26DEC19ORLATL-ORLDBANE3-10"
-        },
-        {
-          "line": 15,
-          "cents": 76,
-          "ticker": "KXNBAPTS-26DEC19ORLATL-ORLDBANE3-15"
-        },
-        {
-          "line": 20,
-          "cents": 49,
-          "ticker": "KXNBAPTS-26DEC19ORLATL-ORLDBANE3-20"
-        },
-        {
-          "line": 25,
-          "cents": 25,
-          "ticker": "KXNBAPTS-26DEC19ORLATL-ORLDBANE3-25"
-        },
-        {
-          "line": 30,
-          "cents": 10,
-          "ticker": "KXNBAPTS-26DEC19ORLATL-ORLDBANE3-30"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Quinn Hughes",
-      "league": "NHL",
-      "stat": "points",
-      "line": 1,
-      "line_label": "1+ points",
-      "game": "Montreal Canadiens @ Minnesota Wild",
-      "team": "Minnesota Wild",
-      "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC19MTLMIN-MINQHUGHES43-1",
-      "kalshi_yes_ask_cents": 67,
-      "kalshi_no_ask_cents": 34,
-      "ladder": [
-        {
-          "line": 1,
-          "cents": 67,
-          "ticker": "KXNHLPTS-26DEC19MTLMIN-MINQHUGHES43-1"
-        },
-        {
-          "line": 2,
-          "cents": 31,
-          "ticker": "KXNHLPTS-26DEC19MTLMIN-MINQHUGHES43-2"
-        },
-        {
-          "line": 3,
-          "cents": 10,
-          "ticker": "KXNHLPTS-26DEC19MTLMIN-MINQHUGHES43-3"
         }
       ],
       "price_source": "yes_ask",
@@ -730,37 +512,37 @@
     },
     {
       "kind": "player",
-      "player": "Matas Buzelis",
+      "player": "Naz Reid",
       "league": "NBA",
       "stat": "points",
       "line": 10,
       "line_label": "10+ points",
-      "game": "Chicago Bulls @ Dallas Mavericks",
-      "team": "Chicago Bulls",
+      "game": "Portland Trail Blazers @ Charlotte Hornets",
+      "team": "Charlotte Hornets",
       "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC19CHIDAL-CHIMBUZELIS14-10",
-      "kalshi_yes_ask_cents": 86,
-      "kalshi_no_ask_cents": 18,
+      "ticker": "KXNBAPTS-26DEC19PORCHA-CHANREID0-10",
+      "kalshi_yes_ask_cents": 100,
+      "kalshi_no_ask_cents": 1,
       "ladder": [
         {
-          "line": 10,
-          "cents": 86,
-          "ticker": "KXNBAPTS-26DEC19CHIDAL-CHIMBUZELIS14-10"
-        },
-        {
           "line": 15,
-          "cents": 61,
-          "ticker": "KXNBAPTS-26DEC19CHIDAL-CHIMBUZELIS14-15"
+          "cents": 88,
+          "ticker": "KXNBAPTS-26DEC19PORCHA-CHANREID0-15"
         },
         {
           "line": 20,
-          "cents": 33,
-          "ticker": "KXNBAPTS-26DEC19CHIDAL-CHIMBUZELIS14-20"
+          "cents": 53,
+          "ticker": "KXNBAPTS-26DEC19PORCHA-CHANREID0-20"
         },
         {
           "line": 25,
-          "cents": 14,
-          "ticker": "KXNBAPTS-26DEC19CHIDAL-CHIMBUZELIS14-25"
+          "cents": 24,
+          "ticker": "KXNBAPTS-26DEC19PORCHA-CHANREID0-25"
+        },
+        {
+          "line": 30,
+          "cents": 15,
+          "ticker": "KXNBAPTS-26DEC19PORCHA-CHANREID0-30"
         }
       ],
       "price_source": "yes_ask",
@@ -768,7 +550,7 @@
     },
     {
       "kind": "player",
-      "player": "Jason Robertson",
+      "player": "Mikko Rantanen",
       "league": "NHL",
       "stat": "points",
       "line": 1,
@@ -776,24 +558,118 @@
       "game": "Dallas Stars @ Winnipeg Jets",
       "team": "Dallas Stars",
       "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC19DALWPG-DALJROBERTSON21-1",
-      "kalshi_yes_ask_cents": 66,
-      "kalshi_no_ask_cents": 35,
+      "ticker": "KXNHLPTS-26DEC19DALWPG-DALMRANTANEN96-1",
+      "kalshi_yes_ask_cents": 67,
+      "kalshi_no_ask_cents": 34,
       "ladder": [
         {
           "line": 1,
-          "cents": 66,
-          "ticker": "KXNHLPTS-26DEC19DALWPG-DALJROBERTSON21-1"
+          "cents": 67,
+          "ticker": "KXNHLPTS-26DEC19DALWPG-DALMRANTANEN96-1"
         },
         {
           "line": 2,
-          "cents": 30,
-          "ticker": "KXNHLPTS-26DEC19DALWPG-DALJROBERTSON21-2"
+          "cents": 32,
+          "ticker": "KXNHLPTS-26DEC19DALWPG-DALMRANTANEN96-2"
         },
         {
           "line": 3,
-          "cents": 10,
-          "ticker": "KXNHLPTS-26DEC19DALWPG-DALJROBERTSON21-3"
+          "cents": 12,
+          "ticker": "KXNHLPTS-26DEC19DALWPG-DALMRANTANEN96-3"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Joe Milton III",
+      "league": "NFL",
+      "stat": "passing completions",
+      "line": 17,
+      "line_label": "17+ passing completions",
+      "game": "Seattle Seahawks @ Philadelphia Eagles",
+      "team": "Philadelphia Eagles",
+      "team_verified": true,
+      "ticker": "KXNFLPASSCOMP-26DEC19SEAPHI-PHIJMILTON10-17",
+      "kalshi_yes_ask_cents": 75,
+      "kalshi_no_ask_cents": 27,
+      "ladder": [
+        {
+          "line": 17,
+          "cents": 75,
+          "ticker": "KXNFLPASSCOMP-26DEC19SEAPHI-PHIJMILTON10-17"
+        },
+        {
+          "line": 22,
+          "cents": 13,
+          "ticker": "KXNFLPASSCOMP-26DEC19SEAPHI-PHIJMILTON10-22"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Scoot Henderson",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "Portland Trail Blazers @ Charlotte Hornets",
+      "team": "Portland Trail Blazers",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-26DEC19PORCHA-PORSHENDERSON00-10",
+      "kalshi_yes_ask_cents": 100,
+      "kalshi_no_ask_cents": 1,
+      "ladder": [
+        {
+          "line": 15,
+          "cents": 82,
+          "ticker": "KXNBAPTS-26DEC19PORCHA-PORSHENDERSON00-15"
+        },
+        {
+          "line": 20,
+          "cents": 37,
+          "ticker": "KXNBAPTS-26DEC19PORCHA-PORSHENDERSON00-20"
+        },
+        {
+          "line": 25,
+          "cents": 12,
+          "ticker": "KXNBAPTS-26DEC19PORCHA-PORSHENDERSON00-25"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Quinn Hughes",
+      "league": "NHL",
+      "stat": "points",
+      "line": 1,
+      "line_label": "1+ points",
+      "game": "Montreal Canadiens @ Minnesota Wild",
+      "team": "Minnesota Wild",
+      "team_verified": true,
+      "ticker": "KXNHLPTS-26DEC19MTLMIN-MINQHUGHES43-1",
+      "kalshi_yes_ask_cents": 67,
+      "kalshi_no_ask_cents": 34,
+      "ladder": [
+        {
+          "line": 1,
+          "cents": 67,
+          "ticker": "KXNHLPTS-26DEC19MTLMIN-MINQHUGHES43-1"
+        },
+        {
+          "line": 2,
+          "cents": 31,
+          "ticker": "KXNHLPTS-26DEC19MTLMIN-MINQHUGHES43-2"
+        },
+        {
+          "line": 3,
+          "cents": 11,
+          "ticker": "KXNHLPTS-26DEC19MTLMIN-MINQHUGHES43-3"
         }
       ],
       "price_source": "yes_ask",
@@ -810,12 +686,12 @@
       "team": "Chicago Bears",
       "team_verified": true,
       "ticker": "KXNFLPASSCOMP-26DEC19CHIBUF-CHICWILLIAMS18-18",
-      "kalshi_yes_ask_cents": 77,
+      "kalshi_yes_ask_cents": 78,
       "kalshi_no_ask_cents": 25,
       "ladder": [
         {
           "line": 18,
-          "cents": 77,
+          "cents": 78,
           "ticker": "KXNFLPASSCOMP-26DEC19CHIBUF-CHICWILLIAMS18-18"
         },
         {
@@ -843,33 +719,137 @@
       "team": "Charlotte Hornets",
       "team_verified": true,
       "ticker": "KXNBAPTS-26DEC19PORCHA-CHABMILLER24-10",
-      "kalshi_yes_ask_cents": 85,
-      "kalshi_no_ask_cents": 20,
+      "kalshi_yes_ask_cents": 96,
+      "kalshi_no_ask_cents": 5,
       "ladder": [
         {
           "line": 10,
-          "cents": 85,
+          "cents": 96,
           "ticker": "KXNBAPTS-26DEC19PORCHA-CHABMILLER24-10"
         },
         {
           "line": 15,
-          "cents": 59,
+          "cents": 82,
           "ticker": "KXNBAPTS-26DEC19PORCHA-CHABMILLER24-15"
         },
         {
           "line": 20,
-          "cents": 27,
+          "cents": 49,
           "ticker": "KXNBAPTS-26DEC19PORCHA-CHABMILLER24-20"
         },
         {
           "line": 25,
-          "cents": 13,
+          "cents": 21,
           "ticker": "KXNBAPTS-26DEC19PORCHA-CHABMILLER24-25"
         },
         {
           "line": 30,
-          "cents": 6,
+          "cents": 7,
           "ticker": "KXNBAPTS-26DEC19PORCHA-CHABMILLER24-30"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Jason Robertson",
+      "league": "NHL",
+      "stat": "points",
+      "line": 1,
+      "line_label": "1+ points",
+      "game": "Dallas Stars @ Winnipeg Jets",
+      "team": "Dallas Stars",
+      "team_verified": true,
+      "ticker": "KXNHLPTS-26DEC19DALWPG-DALJROBERTSON21-1",
+      "kalshi_yes_ask_cents": 66,
+      "kalshi_no_ask_cents": 37,
+      "ladder": [
+        {
+          "line": 1,
+          "cents": 66,
+          "ticker": "KXNHLPTS-26DEC19DALWPG-DALJROBERTSON21-1"
+        },
+        {
+          "line": 2,
+          "cents": 30,
+          "ticker": "KXNHLPTS-26DEC19DALWPG-DALJROBERTSON21-2"
+        },
+        {
+          "line": 3,
+          "cents": 11,
+          "ticker": "KXNHLPTS-26DEC19DALWPG-DALJROBERTSON21-3"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Sam Darnold",
+      "league": "NFL",
+      "stat": "passing completions",
+      "line": 18,
+      "line_label": "18+ passing completions",
+      "game": "Seattle Seahawks @ Philadelphia Eagles",
+      "team": "Seattle Seahawks",
+      "team_verified": true,
+      "ticker": "KXNFLPASSCOMP-26DEC19SEAPHI-SEASDARNOLD14-18",
+      "kalshi_yes_ask_cents": 78,
+      "kalshi_no_ask_cents": 43,
+      "ladder": [
+        {
+          "line": 18,
+          "cents": 78,
+          "ticker": "KXNFLPASSCOMP-26DEC19SEAPHI-SEASDARNOLD14-18"
+        },
+        {
+          "line": 23,
+          "cents": 24,
+          "ticker": "KXNFLPASSCOMP-26DEC19SEAPHI-SEASDARNOLD14-23"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Norman Powell",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "Chicago Bulls @ Dallas Mavericks",
+      "team": "Chicago Bulls",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-26DEC19CHIDAL-CHINPOWELL24-10",
+      "kalshi_yes_ask_cents": 93,
+      "kalshi_no_ask_cents": 11,
+      "ladder": [
+        {
+          "line": 10,
+          "cents": 93,
+          "ticker": "KXNBAPTS-26DEC19CHIDAL-CHINPOWELL24-10"
+        },
+        {
+          "line": 15,
+          "cents": 78,
+          "ticker": "KXNBAPTS-26DEC19CHIDAL-CHINPOWELL24-15"
+        },
+        {
+          "line": 20,
+          "cents": 56,
+          "ticker": "KXNBAPTS-26DEC19CHIDAL-CHINPOWELL24-20"
+        },
+        {
+          "line": 25,
+          "cents": 29,
+          "ticker": "KXNBAPTS-26DEC19CHIDAL-CHINPOWELL24-25"
+        },
+        {
+          "line": 30,
+          "cents": 13,
+          "ticker": "KXNBAPTS-26DEC19CHIDAL-CHINPOWELL24-30"
         }
       ],
       "price_source": "yes_ask",
@@ -886,22 +866,22 @@
       "team": "Winnipeg Jets",
       "team_verified": true,
       "ticker": "KXNHLPTS-26DEC19DALWPG-WPGMSCHEIFELE55-1",
-      "kalshi_yes_ask_cents": 65,
+      "kalshi_yes_ask_cents": 64,
       "kalshi_no_ask_cents": 37,
       "ladder": [
         {
           "line": 1,
-          "cents": 65,
+          "cents": 64,
           "ticker": "KXNHLPTS-26DEC19DALWPG-WPGMSCHEIFELE55-1"
         },
         {
           "line": 2,
-          "cents": 27,
+          "cents": 26,
           "ticker": "KXNHLPTS-26DEC19DALWPG-WPGMSCHEIFELE55-2"
         },
         {
           "line": 3,
-          "cents": 9,
+          "cents": 10,
           "ticker": "KXNHLPTS-26DEC19DALWPG-WPGMSCHEIFELE55-3"
         }
       ],
@@ -910,37 +890,42 @@
     },
     {
       "kind": "player",
-      "player": "Jalen Suggs",
+      "player": "Coby White",
       "league": "NBA",
       "stat": "points",
       "line": 10,
       "line_label": "10+ points",
-      "game": "Orlando Magic @ Atlanta Hawks",
-      "team": "Orlando Magic",
+      "game": "Portland Trail Blazers @ Charlotte Hornets",
+      "team": "Charlotte Hornets",
       "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC19ORLATL-ORLJSUGGS4-10",
-      "kalshi_yes_ask_cents": 84,
-      "kalshi_no_ask_cents": 19,
+      "ticker": "KXNBAPTS-26DEC19PORCHA-CHACWHITE3-10",
+      "kalshi_yes_ask_cents": 91,
+      "kalshi_no_ask_cents": 10,
       "ladder": [
         {
           "line": 10,
-          "cents": 84,
-          "ticker": "KXNBAPTS-26DEC19ORLATL-ORLJSUGGS4-10"
+          "cents": 91,
+          "ticker": "KXNBAPTS-26DEC19PORCHA-CHACWHITE3-10"
         },
         {
           "line": 15,
-          "cents": 58,
-          "ticker": "KXNBAPTS-26DEC19ORLATL-ORLJSUGGS4-15"
+          "cents": 66,
+          "ticker": "KXNBAPTS-26DEC19PORCHA-CHACWHITE3-15"
         },
         {
           "line": 20,
-          "cents": 30,
-          "ticker": "KXNBAPTS-26DEC19ORLATL-ORLJSUGGS4-20"
+          "cents": 34,
+          "ticker": "KXNBAPTS-26DEC19PORCHA-CHACWHITE3-20"
         },
         {
           "line": 25,
           "cents": 12,
-          "ticker": "KXNBAPTS-26DEC19ORLATL-ORLJSUGGS4-25"
+          "ticker": "KXNBAPTS-26DEC19PORCHA-CHACWHITE3-25"
+        },
+        {
+          "line": 30,
+          "cents": 4,
+          "ticker": "KXNBAPTS-26DEC19PORCHA-CHACWHITE3-30"
         }
       ],
       "price_source": "yes_ask",
@@ -972,7 +957,7 @@
         },
         {
           "line": 3,
-          "cents": 10,
+          "cents": 9,
           "ticker": "KXNHLPTS-26DEC19DALWPG-WPGKCONNOR81-3"
         }
       ],
@@ -981,37 +966,42 @@
     },
     {
       "kind": "player",
-      "player": "Quentin Grimes",
+      "player": "Desmond Bane",
       "league": "NBA",
       "stat": "points",
       "line": 10,
       "line_label": "10+ points",
-      "game": "Los Angeles Lakers @ Denver Nuggets",
-      "team": "Los Angeles Lakers",
+      "game": "Orlando Magic @ Atlanta Hawks",
+      "team": "Orlando Magic",
       "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC19LALDEN-LALQGRIMES5-10",
-      "kalshi_yes_ask_cents": 84,
-      "kalshi_no_ask_cents": 17,
+      "ticker": "KXNBAPTS-26DEC19ORLATL-ORLDBANE3-10",
+      "kalshi_yes_ask_cents": 91,
+      "kalshi_no_ask_cents": 10,
       "ladder": [
         {
           "line": 10,
-          "cents": 84,
-          "ticker": "KXNBAPTS-26DEC19LALDEN-LALQGRIMES5-10"
+          "cents": 91,
+          "ticker": "KXNBAPTS-26DEC19ORLATL-ORLDBANE3-10"
         },
         {
           "line": 15,
-          "cents": 64,
-          "ticker": "KXNBAPTS-26DEC19LALDEN-LALQGRIMES5-15"
+          "cents": 76,
+          "ticker": "KXNBAPTS-26DEC19ORLATL-ORLDBANE3-15"
         },
         {
           "line": 20,
-          "cents": 38,
-          "ticker": "KXNBAPTS-26DEC19LALDEN-LALQGRIMES5-20"
+          "cents": 50,
+          "ticker": "KXNBAPTS-26DEC19ORLATL-ORLDBANE3-20"
         },
         {
           "line": 25,
-          "cents": 17,
-          "ticker": "KXNBAPTS-26DEC19LALDEN-LALQGRIMES5-25"
+          "cents": 25,
+          "ticker": "KXNBAPTS-26DEC19ORLATL-ORLDBANE3-25"
+        },
+        {
+          "line": 30,
+          "cents": 10,
+          "ticker": "KXNBAPTS-26DEC19ORLATL-ORLDBANE3-30"
         }
       ],
       "price_source": "yes_ask",
@@ -1029,7 +1019,7 @@
       "team_verified": true,
       "ticker": "KXNHLPTS-26DEC19STLWSH-WSHCHUTSON44-1",
       "kalshi_yes_ask_cents": 62,
-      "kalshi_no_ask_cents": 39,
+      "kalshi_no_ask_cents": 40,
       "ladder": [
         {
           "line": 1,
@@ -1038,7 +1028,7 @@
         },
         {
           "line": 2,
-          "cents": 25,
+          "cents": 26,
           "ticker": "KXNHLPTS-26DEC19STLWSH-WSHCHUTSON44-2"
         },
         {
@@ -1052,37 +1042,37 @@
     },
     {
       "kind": "player",
-      "player": "Onyeka Okongwu",
+      "player": "Matas Buzelis",
       "league": "NBA",
       "stat": "points",
       "line": 10,
       "line_label": "10+ points",
-      "game": "Orlando Magic @ Atlanta Hawks",
-      "team": "Atlanta Hawks",
+      "game": "Chicago Bulls @ Dallas Mavericks",
+      "team": "Chicago Bulls",
       "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC19ORLATL-ATLOOKONGWU17-10",
-      "kalshi_yes_ask_cents": 82,
-      "kalshi_no_ask_cents": 22,
+      "ticker": "KXNBAPTS-26DEC19CHIDAL-CHIMBUZELIS14-10",
+      "kalshi_yes_ask_cents": 85,
+      "kalshi_no_ask_cents": 18,
       "ladder": [
         {
           "line": 10,
-          "cents": 82,
-          "ticker": "KXNBAPTS-26DEC19ORLATL-ATLOOKONGWU17-10"
+          "cents": 85,
+          "ticker": "KXNBAPTS-26DEC19CHIDAL-CHIMBUZELIS14-10"
         },
         {
           "line": 15,
-          "cents": 52,
-          "ticker": "KXNBAPTS-26DEC19ORLATL-ATLOOKONGWU17-15"
+          "cents": 56,
+          "ticker": "KXNBAPTS-26DEC19CHIDAL-CHIMBUZELIS14-15"
         },
         {
           "line": 20,
-          "cents": 25,
-          "ticker": "KXNBAPTS-26DEC19ORLATL-ATLOOKONGWU17-20"
+          "cents": 32,
+          "ticker": "KXNBAPTS-26DEC19CHIDAL-CHIMBUZELIS14-20"
         },
         {
           "line": 25,
-          "cents": 9,
-          "ticker": "KXNBAPTS-26DEC19ORLATL-ATLOOKONGWU17-25"
+          "cents": 12,
+          "ticker": "KXNBAPTS-26DEC19CHIDAL-CHIMBUZELIS14-25"
         }
       ],
       "price_source": "yes_ask",
@@ -1100,7 +1090,7 @@
       "team_verified": true,
       "ticker": "KXNHLPTS-26DEC19DALWPG-DALWJOHNSTON53-1",
       "kalshi_yes_ask_cents": 62,
-      "kalshi_no_ask_cents": 39,
+      "kalshi_no_ask_cents": 40,
       "ladder": [
         {
           "line": 1,
