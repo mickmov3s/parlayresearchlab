@@ -1,10 +1,10 @@
 {
-  "generated_at_utc": "2026-12-19T15:19:24.476229+00:00",
+  "generated_at_utc": "2026-12-19T15:54:45.513914+00:00",
   "live_available": true,
   "kalshi": {
     "live_available": true,
-    "last_tried_utc": "2026-12-19T15:19:24.476229+00:00",
-    "open_markets_returned": 1349,
+    "last_tried_utc": "2026-12-19T15:54:45.513914+00:00",
+    "open_markets_returned": 1346,
     "series_fetched": [
       "KXNBAPTS",
       "KXNHLPTS",
@@ -37,10 +37,10 @@
         "error": null
       },
       "KXNHLPTS": {
-        "markets_fetched": 336,
-        "for_todays_games": 183,
-        "priced_in_formula_range": 73,
-        "distinct_players": 73,
+        "markets_fetched": 351,
+        "for_todays_games": 189,
+        "priced_in_formula_range": 76,
+        "distinct_players": 76,
         "error": null
       },
       "KXNFLPASSCOMP": {
@@ -72,7 +72,7 @@
         "error": null
       },
       "KXEPLGOAL": {
-        "markets_fetched": 96,
+        "markets_fetched": 95,
         "for_todays_games": 0,
         "priced_in_formula_range": 0,
         "distinct_players": 0,
@@ -114,7 +114,7 @@
         "error": null
       },
       "KXSERIEAGOAL": {
-        "markets_fetched": 25,
+        "markets_fetched": 21,
         "for_todays_games": 0,
         "priced_in_formula_range": 0,
         "distinct_players": 0,
@@ -135,7 +135,7 @@
         "error": null
       },
       "KXBUNDESLIGAGOAL": {
-        "markets_fetched": 135,
+        "markets_fetched": 122,
         "for_todays_games": 0,
         "priced_in_formula_range": 0,
         "distinct_players": 0,
@@ -180,7 +180,7 @@
     "note": "Kalshi responded. Prices are real yes-ask (or last-price fallback) values from the public markets endpoint, filtered to the formula series."
   },
   "player_team_check": {
-    "verified": 204,
+    "verified": 207,
     "unverified_kept": 1,
     "dropped_wrong_game": 0
   },
@@ -302,21 +302,21 @@
       "league": "Premier League",
       "home": "AFC Bournemouth",
       "away": "Coventry City",
-      "status": "STATUS_FIRST_HALF"
+      "status": "STATUS_HALFTIME"
     },
     {
       "date": "2026-12-19T15:00Z",
       "league": "Premier League",
       "home": "Leeds United",
       "away": "Fulham",
-      "status": "STATUS_FIRST_HALF"
+      "status": "STATUS_HALFTIME"
     },
     {
       "date": "2026-12-19T15:00Z",
       "league": "Premier League",
       "home": "Manchester City",
       "away": "Hull City",
-      "status": "STATUS_FIRST_HALF"
+      "status": "STATUS_HALFTIME"
     },
     {
       "date": "2026-12-19T17:30Z",
@@ -379,28 +379,28 @@
       "league": "Bundesliga",
       "home": "Bayer Leverkusen",
       "away": "Eintracht Frankfurt",
-      "status": "STATUS_HALFTIME"
+      "status": "STATUS_SECOND_HALF"
     },
     {
       "date": "2026-12-19T14:30Z",
       "league": "Bundesliga",
       "home": "FC Augsburg",
       "away": "SC Paderborn 07",
-      "status": "STATUS_HALFTIME"
+      "status": "STATUS_SECOND_HALF"
     },
     {
       "date": "2026-12-19T14:30Z",
       "league": "Bundesliga",
       "home": "Mainz",
       "away": "FC Cologne",
-      "status": "STATUS_HALFTIME"
+      "status": "STATUS_SECOND_HALF"
     },
     {
       "date": "2026-12-19T14:30Z",
       "league": "Bundesliga",
       "home": "SV Elversberg",
       "away": "Hamburg SV",
-      "status": "STATUS_HALFTIME"
+      "status": "STATUS_SECOND_HALF"
     },
     {
       "date": "2026-12-19T17:30Z",
@@ -422,12 +422,12 @@
       "team": "Portland Trail Blazers",
       "team_verified": true,
       "ticker": "KXNBAPTS-26DEC19PORCHA-PORJMORANT1-10",
-      "kalshi_yes_ask_cents": 93,
-      "kalshi_no_ask_cents": 9,
+      "kalshi_yes_ask_cents": 94,
+      "kalshi_no_ask_cents": 7,
       "ladder": [
         {
           "line": 10,
-          "cents": 93,
+          "cents": 94,
           "ticker": "KXNBAPTS-26DEC19PORCHA-PORJMORANT1-10"
         },
         {
@@ -442,7 +442,7 @@
         },
         {
           "line": 25,
-          "cents": 24,
+          "cents": 26,
           "ticker": "KXNBAPTS-26DEC19PORCHA-PORJMORANT1-25"
         },
         {
@@ -475,7 +475,7 @@
         },
         {
           "line": 2,
-          "cents": 50,
+          "cents": 51,
           "ticker": "KXNHLPTS-26DEC19UTAEDM-EDMCMCDAVID97-2"
         },
         {
@@ -503,17 +503,17 @@
       "team": "Philadelphia Eagles",
       "team_verified": true,
       "ticker": "KXNFLPASSCOMP-26DEC19SEAPHI-PHIJMILTON10-12",
-      "kalshi_yes_ask_cents": 87,
+      "kalshi_yes_ask_cents": 86,
       "kalshi_no_ask_cents": 19,
       "ladder": [
         {
           "line": 12,
-          "cents": 87,
+          "cents": 86,
           "ticker": "KXNFLPASSCOMP-26DEC19SEAPHI-PHIJMILTON10-12"
         },
         {
           "line": 17,
-          "cents": 48,
+          "cents": 49,
           "ticker": "KXNFLPASSCOMP-26DEC19SEAPHI-PHIJMILTON10-17"
         },
         {
@@ -563,7 +563,7 @@
         },
         {
           "line": 15,
-          "cents": 76,
+          "cents": 75,
           "ticker": "KXNBAPTS-26DEC19ORLATL-ORLDBANE3-15"
         },
         {
@@ -573,7 +573,7 @@
         },
         {
           "line": 25,
-          "cents": 28,
+          "cents": 27,
           "ticker": "KXNBAPTS-26DEC19ORLATL-ORLDBANE3-25"
         },
         {
@@ -597,7 +597,7 @@
       "team_verified": true,
       "ticker": "KXNHLPTS-26DEC19UTAEDM-EDMLDRAISAITL29-1",
       "kalshi_yes_ask_cents": 77,
-      "kalshi_no_ask_cents": 26,
+      "kalshi_no_ask_cents": 27,
       "ladder": [
         {
           "line": 1,
@@ -606,7 +606,7 @@
         },
         {
           "line": 2,
-          "cents": 46,
+          "cents": 47,
           "ticker": "KXNHLPTS-26DEC19UTAEDM-EDMLDRAISAITL29-2"
         },
         {
@@ -644,7 +644,7 @@
         },
         {
           "line": 18,
-          "cents": 49,
+          "cents": 50,
           "ticker": "KXNFLPASSCOMP-26DEC19SEAPHI-SEASDARNOLD14-18"
         },
         {
@@ -684,22 +684,22 @@
       "team": "Charlotte Hornets",
       "team_verified": true,
       "ticker": "KXNBAPTS-26DEC19PORCHA-CHANREID0-10",
-      "kalshi_yes_ask_cents": 88,
-      "kalshi_no_ask_cents": 14,
+      "kalshi_yes_ask_cents": 87,
+      "kalshi_no_ask_cents": 15,
       "ladder": [
         {
           "line": 10,
-          "cents": 88,
+          "cents": 87,
           "ticker": "KXNBAPTS-26DEC19PORCHA-CHANREID0-10"
         },
         {
           "line": 15,
-          "cents": 65,
+          "cents": 64,
           "ticker": "KXNBAPTS-26DEC19PORCHA-CHANREID0-15"
         },
         {
           "line": 20,
-          "cents": 38,
+          "cents": 37,
           "ticker": "KXNBAPTS-26DEC19PORCHA-CHANREID0-20"
         },
         {
@@ -732,7 +732,7 @@
         },
         {
           "line": 2,
-          "cents": 32,
+          "cents": 33,
           "ticker": "KXNHLPTS-26DEC19UTAEDM-EDMEBOUCHARD2-2"
         },
         {
@@ -755,17 +755,17 @@
       "team": "Buffalo Bills",
       "team_verified": true,
       "ticker": "KXNFLPASSCOMP-26DEC19CHIBUF-BUFJALLEN17-16",
-      "kalshi_yes_ask_cents": 85,
+      "kalshi_yes_ask_cents": 84,
       "kalshi_no_ask_cents": 19,
       "ladder": [
         {
           "line": 16,
-          "cents": 85,
+          "cents": 84,
           "ticker": "KXNFLPASSCOMP-26DEC19CHIBUF-BUFJALLEN17-16"
         },
         {
           "line": 21,
-          "cents": 47,
+          "cents": 49,
           "ticker": "KXNFLPASSCOMP-26DEC19CHIBUF-BUFJALLEN17-21"
         },
         {
@@ -806,7 +806,7 @@
       "team_verified": true,
       "ticker": "KXNBAPTS-26DEC19ORLATL-ORLJSUGGS4-10",
       "kalshi_yes_ask_cents": 83,
-      "kalshi_no_ask_cents": 19,
+      "kalshi_no_ask_cents": 18,
       "ladder": [
         {
           "line": 10,
@@ -877,7 +877,7 @@
       "team_verified": true,
       "ticker": "KXNFLPASSCOMP-26DEC19CHIBUF-CHICWILLIAMS18-18",
       "kalshi_yes_ask_cents": 78,
-      "kalshi_no_ask_cents": 24,
+      "kalshi_no_ask_cents": 25,
       "ladder": [
         {
           "line": 18,
@@ -926,12 +926,12 @@
       "team": "Chicago Bulls",
       "team_verified": true,
       "ticker": "KXNBAPTS-26DEC19CHIDAL-CHIMBUZELIS14-10",
-      "kalshi_yes_ask_cents": 82,
-      "kalshi_no_ask_cents": 21,
+      "kalshi_yes_ask_cents": 81,
+      "kalshi_no_ask_cents": 20,
       "ladder": [
         {
           "line": 10,
-          "cents": 82,
+          "cents": 81,
           "ticker": "KXNBAPTS-26DEC19CHIDAL-CHIMBUZELIS14-10"
         },
         {
@@ -941,7 +941,7 @@
         },
         {
           "line": 20,
-          "cents": 28,
+          "cents": 29,
           "ticker": "KXNBAPTS-26DEC19CHIDAL-CHIMBUZELIS14-20"
         },
         {
@@ -1014,12 +1014,12 @@
       "team": "Atlanta Hawks",
       "team_verified": true,
       "ticker": "KXNBAPTS-26DEC19ORLATL-ATLOOKONGWU17-10",
-      "kalshi_yes_ask_cents": 81,
-      "kalshi_no_ask_cents": 21,
+      "kalshi_yes_ask_cents": 80,
+      "kalshi_no_ask_cents": 22,
       "ladder": [
         {
           "line": 10,
-          "cents": 81,
+          "cents": 80,
           "ticker": "KXNBAPTS-26DEC19ORLATL-ATLOOKONGWU17-10"
         },
         {
