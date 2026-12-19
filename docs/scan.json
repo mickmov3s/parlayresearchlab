@@ -1,10 +1,10 @@
 {
-  "generated_at_utc": "2026-12-19T20:05:18.784801+00:00",
+  "generated_at_utc": "2026-12-19T20:39:53.139930+00:00",
   "live_available": true,
   "kalshi": {
     "live_available": true,
-    "last_tried_utc": "2026-12-19T20:05:18.784801+00:00",
-    "open_markets_returned": 1006,
+    "last_tried_utc": "2026-12-19T20:39:53.139930+00:00",
+    "open_markets_returned": 1019,
     "series_fetched": [
       "KXNBAPTS",
       "KXNHLPTS",
@@ -30,21 +30,21 @@
     ],
     "series_stats": {
       "KXNBAPTS": {
-        "markets_fetched": 185,
-        "for_todays_games": 185,
+        "markets_fetched": 181,
+        "for_todays_games": 181,
         "priced_in_formula_range": 133,
         "distinct_players": 49,
         "error": null
       },
       "KXNHLPTS": {
-        "markets_fetched": 314,
-        "for_todays_games": 196,
-        "priced_in_formula_range": 80,
-        "distinct_players": 80,
+        "markets_fetched": 320,
+        "for_todays_games": 198,
+        "priced_in_formula_range": 81,
+        "distinct_players": 81,
         "error": null
       },
       "KXNFLPASSCOMP": {
-        "markets_fetched": 84,
+        "markets_fetched": 87,
         "for_todays_games": 12,
         "priced_in_formula_range": 10,
         "distinct_players": 4,
@@ -79,7 +79,7 @@
         "error": null
       },
       "KXEPLTOTAL": {
-        "markets_fetched": 66,
+        "markets_fetched": 72,
         "for_todays_games": 0,
         "priced_in_formula_range": 0,
         "distinct_players": null,
@@ -100,7 +100,7 @@
         "error": null
       },
       "KXLALIGATOTAL": {
-        "markets_fetched": 44,
+        "markets_fetched": 46,
         "for_todays_games": 0,
         "priced_in_formula_range": 0,
         "distinct_players": null,
@@ -180,7 +180,7 @@
     "note": "Kalshi responded. Prices are real yes-ask (or last-price fallback) values from the public markets endpoint, filtered to the formula series."
   },
   "player_team_check": {
-    "verified": 222,
+    "verified": 223,
     "unverified_kept": 1,
     "dropped_wrong_game": 0
   },
@@ -239,7 +239,7 @@
       "league": "NHL",
       "home": "Florida Panthers",
       "away": "Calgary Flames",
-      "status": "STATUS_IN_PROGRESS"
+      "status": "STATUS_FINAL"
     },
     {
       "date": "2026-12-19T20:30Z",
@@ -372,7 +372,7 @@
       "league": "Serie A",
       "home": "AS Roma",
       "away": "Juventus",
-      "status": "STATUS_IN_PROGRESS"
+      "status": "STATUS_HALFTIME"
     },
     {
       "date": "2026-12-19T14:30Z",
@@ -442,7 +442,7 @@
         },
         {
           "line": 25,
-          "cents": 24,
+          "cents": 25,
           "ticker": "KXNBAPTS-26DEC19PORCHA-PORJMORANT1-25"
         },
         {
@@ -470,12 +470,12 @@
       "ladder": [
         {
           "line": 2,
-          "cents": 90,
+          "cents": 1,
           "ticker": "KXNHLPTS-26DEC19CGYFLA-FLAABARKOV16-2"
         },
         {
           "line": 3,
-          "cents": 65,
+          "cents": 1,
           "ticker": "KXNHLPTS-26DEC19CGYFLA-FLAABARKOV16-3"
         }
       ],
@@ -493,12 +493,12 @@
       "team": "Philadelphia Eagles",
       "team_verified": true,
       "ticker": "KXNFLPASSCOMP-26DEC19SEAPHI-PHIJMILTON10-12",
-      "kalshi_yes_ask_cents": 84,
+      "kalshi_yes_ask_cents": 83,
       "kalshi_no_ask_cents": 20,
       "ladder": [
         {
           "line": 12,
-          "cents": 84,
+          "cents": 83,
           "ticker": "KXNFLPASSCOMP-26DEC19SEAPHI-PHIJMILTON10-12"
         },
         {
@@ -508,7 +508,7 @@
         },
         {
           "line": 22,
-          "cents": 16,
+          "cents": 15,
           "ticker": "KXNFLPASSCOMP-26DEC19SEAPHI-PHIJMILTON10-22"
         }
       ],
@@ -517,42 +517,42 @@
     },
     {
       "kind": "player",
-      "player": "Desmond Bane",
+      "player": "Coby White",
       "league": "NBA",
       "stat": "points",
       "line": 10,
       "line_label": "10+ points",
-      "game": "Orlando Magic @ Atlanta Hawks",
-      "team": "Orlando Magic",
+      "game": "Portland Trail Blazers @ Charlotte Hornets",
+      "team": "Charlotte Hornets",
       "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC19ORLATL-ORLDBANE3-10",
+      "ticker": "KXNBAPTS-26DEC19PORCHA-CHACWHITE3-10",
       "kalshi_yes_ask_cents": 92,
-      "kalshi_no_ask_cents": 10,
+      "kalshi_no_ask_cents": 12,
       "ladder": [
         {
           "line": 10,
           "cents": 92,
-          "ticker": "KXNBAPTS-26DEC19ORLATL-ORLDBANE3-10"
+          "ticker": "KXNBAPTS-26DEC19PORCHA-CHACWHITE3-10"
         },
         {
           "line": 15,
-          "cents": 76,
-          "ticker": "KXNBAPTS-26DEC19ORLATL-ORLDBANE3-15"
+          "cents": 74,
+          "ticker": "KXNBAPTS-26DEC19PORCHA-CHACWHITE3-15"
         },
         {
           "line": 20,
-          "cents": 49,
-          "ticker": "KXNBAPTS-26DEC19ORLATL-ORLDBANE3-20"
+          "cents": 48,
+          "ticker": "KXNBAPTS-26DEC19PORCHA-CHACWHITE3-20"
         },
         {
           "line": 25,
-          "cents": 25,
-          "ticker": "KXNBAPTS-26DEC19ORLATL-ORLDBANE3-25"
+          "cents": 24,
+          "ticker": "KXNBAPTS-26DEC19PORCHA-CHACWHITE3-25"
         },
         {
           "line": 30,
-          "cents": 11,
-          "ticker": "KXNBAPTS-26DEC19ORLATL-ORLDBANE3-30"
+          "cents": 10,
+          "ticker": "KXNBAPTS-26DEC19PORCHA-CHACWHITE3-30"
         }
       ],
       "price_source": "yes_ask",
@@ -570,16 +570,16 @@
       "team_verified": true,
       "ticker": "KXNHLPTS-26DEC19CGYFLA-FLABTKACHUK8-1",
       "kalshi_yes_ask_cents": 100,
-      "kalshi_no_ask_cents": 5,
+      "kalshi_no_ask_cents": 6,
       "ladder": [
         {
           "line": 2,
-          "cents": 80,
+          "cents": 1,
           "ticker": "KXNHLPTS-26DEC19CGYFLA-FLABTKACHUK8-2"
         },
         {
           "line": 3,
-          "cents": 82,
+          "cents": 1,
           "ticker": "KXNHLPTS-26DEC19CGYFLA-FLABTKACHUK8-3"
         }
       ],
@@ -621,42 +621,42 @@
     },
     {
       "kind": "player",
-      "player": "Coby White",
+      "player": "Desmond Bane",
       "league": "NBA",
       "stat": "points",
       "line": 10,
       "line_label": "10+ points",
-      "game": "Portland Trail Blazers @ Charlotte Hornets",
-      "team": "Charlotte Hornets",
+      "game": "Orlando Magic @ Atlanta Hawks",
+      "team": "Orlando Magic",
       "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC19PORCHA-CHACWHITE3-10",
+      "ticker": "KXNBAPTS-26DEC19ORLATL-ORLDBANE3-10",
       "kalshi_yes_ask_cents": 91,
-      "kalshi_no_ask_cents": 13,
+      "kalshi_no_ask_cents": 10,
       "ladder": [
         {
           "line": 10,
           "cents": 91,
-          "ticker": "KXNBAPTS-26DEC19PORCHA-CHACWHITE3-10"
+          "ticker": "KXNBAPTS-26DEC19ORLATL-ORLDBANE3-10"
         },
         {
           "line": 15,
-          "cents": 74,
-          "ticker": "KXNBAPTS-26DEC19PORCHA-CHACWHITE3-15"
+          "cents": 76,
+          "ticker": "KXNBAPTS-26DEC19ORLATL-ORLDBANE3-15"
         },
         {
           "line": 20,
-          "cents": 48,
-          "ticker": "KXNBAPTS-26DEC19PORCHA-CHACWHITE3-20"
+          "cents": 50,
+          "ticker": "KXNBAPTS-26DEC19ORLATL-ORLDBANE3-20"
         },
         {
           "line": 25,
-          "cents": 24,
-          "ticker": "KXNBAPTS-26DEC19PORCHA-CHACWHITE3-25"
+          "cents": 25,
+          "ticker": "KXNBAPTS-26DEC19ORLATL-ORLDBANE3-25"
         },
         {
           "line": 30,
-          "cents": 10,
-          "ticker": "KXNBAPTS-26DEC19PORCHA-CHACWHITE3-30"
+          "cents": 11,
+          "ticker": "KXNBAPTS-26DEC19ORLATL-ORLDBANE3-30"
         }
       ],
       "price_source": "yes_ask",
@@ -678,12 +678,12 @@
       "ladder": [
         {
           "line": 2,
-          "cents": 86,
+          "cents": 1,
           "ticker": "KXNHLPTS-26DEC19CGYFLA-FLACVERHAEGHE23-2"
         },
         {
           "line": 3,
-          "cents": 86,
+          "cents": 1,
           "ticker": "KXNHLPTS-26DEC19CGYFLA-FLACVERHAEGHE23-3"
         }
       ],
@@ -701,17 +701,17 @@
       "team": "Buffalo Bills",
       "team_verified": true,
       "ticker": "KXNFLPASSCOMP-26DEC19CHIBUF-BUFJALLEN17-16",
-      "kalshi_yes_ask_cents": 83,
+      "kalshi_yes_ask_cents": 82,
       "kalshi_no_ask_cents": 19,
       "ladder": [
         {
           "line": 16,
-          "cents": 83,
+          "cents": 82,
           "ticker": "KXNFLPASSCOMP-26DEC19CHIBUF-BUFJALLEN17-16"
         },
         {
           "line": 21,
-          "cents": 47,
+          "cents": 48,
           "ticker": "KXNFLPASSCOMP-26DEC19CHIBUF-BUFJALLEN17-21"
         },
         {
@@ -734,17 +734,17 @@
       "team": "Charlotte Hornets",
       "team_verified": true,
       "ticker": "KXNBAPTS-26DEC19PORCHA-CHABMILLER24-10",
-      "kalshi_yes_ask_cents": 89,
+      "kalshi_yes_ask_cents": 90,
       "kalshi_no_ask_cents": 15,
       "ladder": [
         {
           "line": 10,
-          "cents": 89,
+          "cents": 90,
           "ticker": "KXNBAPTS-26DEC19PORCHA-CHABMILLER24-10"
         },
         {
           "line": 15,
-          "cents": 70,
+          "cents": 72,
           "ticker": "KXNBAPTS-26DEC19PORCHA-CHABMILLER24-15"
         },
         {
@@ -782,7 +782,7 @@
       "ladder": [
         {
           "line": 2,
-          "cents": 74,
+          "cents": 1,
           "ticker": "KXNHLPTS-26DEC19CGYFLA-CGYJHUBERDEAU10-2"
         }
       ],
@@ -800,12 +800,12 @@
       "team": "Chicago Bears",
       "team_verified": true,
       "ticker": "KXNFLPASSCOMP-26DEC19CHIBUF-CHICWILLIAMS18-18",
-      "kalshi_yes_ask_cents": 77,
+      "kalshi_yes_ask_cents": 76,
       "kalshi_no_ask_cents": 25,
       "ladder": [
         {
           "line": 18,
-          "cents": 77,
+          "cents": 76,
           "ticker": "KXNFLPASSCOMP-26DEC19CHIBUF-CHICWILLIAMS18-18"
         },
         {
@@ -815,7 +815,7 @@
         },
         {
           "line": 28,
-          "cents": 15,
+          "cents": 16,
           "ticker": "KXNFLPASSCOMP-26DEC19CHIBUF-CHICWILLIAMS18-28"
         }
       ],
@@ -843,17 +843,17 @@
         },
         {
           "line": 15,
-          "cents": 67,
+          "cents": 66,
           "ticker": "KXNBAPTS-26DEC19CHIDAL-CHIMBUZELIS14-15"
         },
         {
           "line": 20,
-          "cents": 38,
+          "cents": 37,
           "ticker": "KXNBAPTS-26DEC19CHIDAL-CHIMBUZELIS14-20"
         },
         {
           "line": 25,
-          "cents": 16,
+          "cents": 15,
           "ticker": "KXNBAPTS-26DEC19CHIDAL-CHIMBUZELIS14-25"
         }
       ],
@@ -876,7 +876,7 @@
       "ladder": [
         {
           "line": 2,
-          "cents": 80,
+          "cents": 1,
           "ticker": "KXNHLPTS-26DEC19CGYFLA-CGYMGRIDIN92-2"
         }
       ],
@@ -933,11 +933,11 @@
       "team_verified": true,
       "ticker": "KXNHLPTS-26DEC19CGYFLA-FLASBENNETT9-1",
       "kalshi_yes_ask_cents": 100,
-      "kalshi_no_ask_cents": 4,
+      "kalshi_no_ask_cents": 1,
       "ladder": [
         {
           "line": 2,
-          "cents": 92,
+          "cents": 1,
           "ticker": "KXNHLPTS-26DEC19CGYFLA-FLASBENNETT9-2"
         }
       ],
@@ -997,13 +997,8 @@
       "kalshi_no_ask_cents": 1,
       "ladder": [
         {
-          "line": 2,
-          "cents": 98,
-          "ticker": "KXNHLPTS-26DEC19CGYFLA-FLASREINHART13-2"
-        },
-        {
           "line": 3,
-          "cents": 94,
+          "cents": 1,
           "ticker": "KXNHLPTS-26DEC19CGYFLA-FLASREINHART13-3"
         }
       ],
@@ -1064,7 +1059,7 @@
       "ladder": [
         {
           "line": 3,
-          "cents": 94,
+          "cents": 1,
           "ticker": "KXNHLPTS-26DEC19CGYFLA-FLASJONES3-3"
         }
       ],
