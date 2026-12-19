@@ -1,10 +1,10 @@
 {
-  "generated_at_utc": "2026-12-19T19:03:03.294369+00:00",
+  "generated_at_utc": "2026-12-19T19:39:39.813267+00:00",
   "live_available": true,
   "kalshi": {
     "live_available": true,
-    "last_tried_utc": "2026-12-19T19:03:03.294369+00:00",
-    "open_markets_returned": 1152,
+    "last_tried_utc": "2026-12-19T19:39:39.813267+00:00",
+    "open_markets_returned": 1047,
     "series_fetched": [
       "KXNBAPTS",
       "KXNHLPTS",
@@ -37,10 +37,10 @@
         "error": null
       },
       "KXNHLPTS": {
-        "markets_fetched": 363,
-        "for_todays_games": 195,
-        "priced_in_formula_range": 79,
-        "distinct_players": 79,
+        "markets_fetched": 365,
+        "for_todays_games": 197,
+        "priced_in_formula_range": 80,
+        "distinct_players": 80,
         "error": null
       },
       "KXNFLPASSCOMP": {
@@ -72,52 +72,52 @@
         "error": null
       },
       "KXEPLGOAL": {
-        "markets_fetched": 39,
+        "markets_fetched": 0,
         "for_todays_games": 0,
         "priced_in_formula_range": 0,
         "distinct_players": 0,
         "error": null
       },
       "KXEPLTOTAL": {
-        "markets_fetched": 73,
+        "markets_fetched": 66,
         "for_todays_games": 0,
         "priced_in_formula_range": 0,
         "distinct_players": null,
         "error": null
       },
       "KXEPLGAME": {
-        "markets_fetched": 102,
+        "markets_fetched": 99,
         "for_todays_games": 0,
         "priced_in_formula_range": 0,
         "distinct_players": null,
         "error": null
       },
       "KXLALIGAGOAL": {
-        "markets_fetched": 72,
+        "markets_fetched": 39,
         "for_todays_games": 39,
         "priced_in_formula_range": 20,
         "distinct_players": 20,
         "error": null
       },
       "KXLALIGATOTAL": {
-        "markets_fetched": 52,
+        "markets_fetched": 43,
         "for_todays_games": 7,
         "priced_in_formula_range": 1,
         "distinct_players": null,
         "error": null
       },
       "KXLALIGAGAME": {
-        "markets_fetched": 36,
+        "markets_fetched": 33,
         "for_todays_games": 3,
         "priced_in_formula_range": 2,
         "distinct_players": null,
         "error": null
       },
       "KXSERIEAGOAL": {
-        "markets_fetched": 0,
-        "for_todays_games": 0,
-        "priced_in_formula_range": 0,
-        "distinct_players": 20,
+        "markets_fetched": 30,
+        "for_todays_games": 30,
+        "priced_in_formula_range": 20,
+        "distinct_players": 40,
         "error": null
       },
       "KXSERIEATOTAL": {
@@ -135,21 +135,21 @@
         "error": null
       },
       "KXBUNDESLIGAGOAL": {
-        "markets_fetched": 32,
+        "markets_fetched": 0,
         "for_todays_games": 0,
         "priced_in_formula_range": 0,
-        "distinct_players": 20,
+        "distinct_players": 40,
         "error": null
       },
       "KXBUNDESLIGATOTAL": {
-        "markets_fetched": 26,
+        "markets_fetched": 18,
         "for_todays_games": 0,
         "priced_in_formula_range": 0,
         "distinct_players": null,
         "error": null
       },
       "KXBUNDESLIGAGAME": {
-        "markets_fetched": 12,
+        "markets_fetched": 9,
         "for_todays_games": 0,
         "priced_in_formula_range": 0,
         "distinct_players": null,
@@ -159,7 +159,7 @@
         "markets_fetched": 0,
         "for_todays_games": 0,
         "priced_in_formula_range": 0,
-        "distinct_players": 20,
+        "distinct_players": 40,
         "error": null
       },
       "KXLIGUE1TOTAL": {
@@ -180,7 +180,7 @@
     "note": "Kalshi responded. Prices are real yes-ask (or last-price fallback) values from the public markets endpoint, filtered to the formula series."
   },
   "player_team_check": {
-    "verified": 214,
+    "verified": 215,
     "unverified_kept": 1,
     "dropped_wrong_game": 0
   },
@@ -232,7 +232,7 @@
       "league": "NHL",
       "home": "New Jersey Devils",
       "away": "Boston Bruins",
-      "status": "STATUS_END_PERIOD"
+      "status": "STATUS_IN_PROGRESS"
     },
     {
       "date": "2026-12-19T18:00Z",
@@ -323,7 +323,7 @@
       "league": "Premier League",
       "home": "Liverpool",
       "away": "Tottenham Hotspur",
-      "status": "STATUS_SECOND_HALF"
+      "status": "STATUS_FULL_TIME"
     },
     {
       "date": "2026-12-19T13:00Z",
@@ -344,7 +344,7 @@
       "league": "La Liga",
       "home": "Osasuna",
       "away": "Villarreal",
-      "status": "STATUS_SECOND_HALF"
+      "status": "STATUS_FULL_TIME"
     },
     {
       "date": "2026-12-19T20:00Z",
@@ -407,147 +407,10 @@
       "league": "Bundesliga",
       "home": "RB Leipzig",
       "away": "Borussia Dortmund",
-      "status": "STATUS_SECOND_HALF"
+      "status": "STATUS_FULL_TIME"
     }
   ],
   "top_legs": [
-    {
-      "kind": "player",
-      "player": "Coby White",
-      "league": "NBA",
-      "stat": "points",
-      "line": 10,
-      "line_label": "10+ points",
-      "game": "Portland Trail Blazers @ Charlotte Hornets",
-      "team": "Charlotte Hornets",
-      "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC19PORCHA-CHACWHITE3-10",
-      "kalshi_yes_ask_cents": 93,
-      "kalshi_no_ask_cents": 14,
-      "ladder": [
-        {
-          "line": 10,
-          "cents": 93,
-          "ticker": "KXNBAPTS-26DEC19PORCHA-CHACWHITE3-10"
-        },
-        {
-          "line": 15,
-          "cents": 75,
-          "ticker": "KXNBAPTS-26DEC19PORCHA-CHACWHITE3-15"
-        },
-        {
-          "line": 20,
-          "cents": 48,
-          "ticker": "KXNBAPTS-26DEC19PORCHA-CHACWHITE3-20"
-        },
-        {
-          "line": 25,
-          "cents": 24,
-          "ticker": "KXNBAPTS-26DEC19PORCHA-CHACWHITE3-25"
-        },
-        {
-          "line": 30,
-          "cents": 10,
-          "ticker": "KXNBAPTS-26DEC19PORCHA-CHACWHITE3-30"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Carter Verhaeghe",
-      "league": "NHL",
-      "stat": "points",
-      "line": 1,
-      "line_label": "1+ points",
-      "game": "Calgary Flames @ Florida Panthers",
-      "team": "Florida Panthers",
-      "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC19CGYFLA-FLACVERHAEGHE23-1",
-      "kalshi_yes_ask_cents": 100,
-      "kalshi_no_ask_cents": 1,
-      "ladder": [
-        {
-          "line": 2,
-          "cents": 89,
-          "ticker": "KXNHLPTS-26DEC19CGYFLA-FLACVERHAEGHE23-2"
-        },
-        {
-          "line": 3,
-          "cents": 89,
-          "ticker": "KXNHLPTS-26DEC19CGYFLA-FLACVERHAEGHE23-3"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Joe Milton III",
-      "league": "NFL",
-      "stat": "passing completions",
-      "line": 12,
-      "line_label": "12+ passing completions",
-      "game": "Seattle Seahawks @ Philadelphia Eagles",
-      "team": "Philadelphia Eagles",
-      "team_verified": true,
-      "ticker": "KXNFLPASSCOMP-26DEC19SEAPHI-PHIJMILTON10-12",
-      "kalshi_yes_ask_cents": 83,
-      "kalshi_no_ask_cents": 20,
-      "ladder": [
-        {
-          "line": 12,
-          "cents": 83,
-          "ticker": "KXNFLPASSCOMP-26DEC19SEAPHI-PHIJMILTON10-12"
-        },
-        {
-          "line": 17,
-          "cents": 45,
-          "ticker": "KXNFLPASSCOMP-26DEC19SEAPHI-PHIJMILTON10-17"
-        },
-        {
-          "line": 22,
-          "cents": 15,
-          "ticker": "KXNFLPASSCOMP-26DEC19SEAPHI-PHIJMILTON10-22"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Raphinha",
-      "league": "La Liga",
-      "stat": "goals",
-      "line": 1,
-      "line_label": "1+ goals",
-      "game": "Real Sociedad @ Barcelona",
-      "team": null,
-      "team_verified": false,
-      "ticker": "KXLALIGAGOAL-26DEC19BARRSO-BARRAPH11-1",
-      "kalshi_yes_ask_cents": 69,
-      "kalshi_no_ask_cents": 39,
-      "ladder": [
-        {
-          "line": 1,
-          "cents": 69,
-          "ticker": "KXLALIGAGOAL-26DEC19BARRSO-BARRAPH11-1"
-        },
-        {
-          "line": 2,
-          "cents": 34,
-          "ticker": "KXLALIGAGOAL-26DEC19BARRSO-BARRAPH11-2"
-        },
-        {
-          "line": 3,
-          "cents": 12,
-          "ticker": "KXLALIGAGOAL-26DEC19BARRSO-BARRAPH11-3"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
     {
       "kind": "player",
       "player": "Ja Morant",
@@ -579,12 +442,12 @@
         },
         {
           "line": 25,
-          "cents": 25,
+          "cents": 24,
           "ticker": "KXNBAPTS-26DEC19PORCHA-PORJMORANT1-25"
         },
         {
           "line": 30,
-          "cents": 10,
+          "cents": 9,
           "ticker": "KXNBAPTS-26DEC19PORCHA-PORJMORANT1-30"
         }
       ],
@@ -593,7 +456,7 @@
     },
     {
       "kind": "player",
-      "player": "Sam Bennett",
+      "player": "Carter Verhaeghe",
       "league": "NHL",
       "stat": "points",
       "line": 1,
@@ -601,14 +464,151 @@
       "game": "Calgary Flames @ Florida Panthers",
       "team": "Florida Panthers",
       "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC19CGYFLA-FLASBENNETT9-1",
+      "ticker": "KXNHLPTS-26DEC19CGYFLA-FLACVERHAEGHE23-1",
       "kalshi_yes_ask_cents": 100,
-      "kalshi_no_ask_cents": 4,
+      "kalshi_no_ask_cents": 1,
       "ladder": [
         {
           "line": 2,
-          "cents": 40,
-          "ticker": "KXNHLPTS-26DEC19CGYFLA-FLASBENNETT9-2"
+          "cents": 90,
+          "ticker": "KXNHLPTS-26DEC19CGYFLA-FLACVERHAEGHE23-2"
+        },
+        {
+          "line": 3,
+          "cents": 89,
+          "ticker": "KXNHLPTS-26DEC19CGYFLA-FLACVERHAEGHE23-3"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Joe Milton III",
+      "league": "NFL",
+      "stat": "passing completions",
+      "line": 12,
+      "line_label": "12+ passing completions",
+      "game": "Seattle Seahawks @ Philadelphia Eagles",
+      "team": "Philadelphia Eagles",
+      "team_verified": true,
+      "ticker": "KXNFLPASSCOMP-26DEC19SEAPHI-PHIJMILTON10-12",
+      "kalshi_yes_ask_cents": 84,
+      "kalshi_no_ask_cents": 20,
+      "ladder": [
+        {
+          "line": 12,
+          "cents": 84,
+          "ticker": "KXNFLPASSCOMP-26DEC19SEAPHI-PHIJMILTON10-12"
+        },
+        {
+          "line": 17,
+          "cents": 45,
+          "ticker": "KXNFLPASSCOMP-26DEC19SEAPHI-PHIJMILTON10-17"
+        },
+        {
+          "line": 22,
+          "cents": 15,
+          "ticker": "KXNFLPASSCOMP-26DEC19SEAPHI-PHIJMILTON10-22"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Raphinha",
+      "league": "La Liga",
+      "stat": "goals",
+      "line": 1,
+      "line_label": "1+ goals",
+      "game": "Real Sociedad @ Barcelona",
+      "team": null,
+      "team_verified": false,
+      "ticker": "KXLALIGAGOAL-26DEC19BARRSO-BARRAPH11-1",
+      "kalshi_yes_ask_cents": 70,
+      "kalshi_no_ask_cents": 34,
+      "ladder": [
+        {
+          "line": 1,
+          "cents": 70,
+          "ticker": "KXLALIGAGOAL-26DEC19BARRSO-BARRAPH11-1"
+        },
+        {
+          "line": 2,
+          "cents": 35,
+          "ticker": "KXLALIGAGOAL-26DEC19BARRSO-BARRAPH11-2"
+        },
+        {
+          "line": 3,
+          "cents": 11,
+          "ticker": "KXLALIGAGOAL-26DEC19BARRSO-BARRAPH11-3"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Coby White",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "Portland Trail Blazers @ Charlotte Hornets",
+      "team": "Charlotte Hornets",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-26DEC19PORCHA-CHACWHITE3-10",
+      "kalshi_yes_ask_cents": 92,
+      "kalshi_no_ask_cents": 13,
+      "ladder": [
+        {
+          "line": 10,
+          "cents": 92,
+          "ticker": "KXNBAPTS-26DEC19PORCHA-CHACWHITE3-10"
+        },
+        {
+          "line": 15,
+          "cents": 75,
+          "ticker": "KXNBAPTS-26DEC19PORCHA-CHACWHITE3-15"
+        },
+        {
+          "line": 20,
+          "cents": 48,
+          "ticker": "KXNBAPTS-26DEC19PORCHA-CHACWHITE3-20"
+        },
+        {
+          "line": 25,
+          "cents": 25,
+          "ticker": "KXNBAPTS-26DEC19PORCHA-CHACWHITE3-25"
+        },
+        {
+          "line": 30,
+          "cents": 10,
+          "ticker": "KXNBAPTS-26DEC19PORCHA-CHACWHITE3-30"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Jonathan Huberdeau",
+      "league": "NHL",
+      "stat": "points",
+      "line": 1,
+      "line_label": "1+ points",
+      "game": "Calgary Flames @ Florida Panthers",
+      "team": "Calgary Flames",
+      "team_verified": true,
+      "ticker": "KXNHLPTS-26DEC19CGYFLA-CGYJHUBERDEAU10-1",
+      "kalshi_yes_ask_cents": 100,
+      "kalshi_no_ask_cents": 49,
+      "ladder": [
+        {
+          "line": 2,
+          "cents": 88,
+          "ticker": "KXNHLPTS-26DEC19CGYFLA-CGYJHUBERDEAU10-2"
         }
       ],
       "price_source": "yes_ask",
@@ -649,32 +649,22 @@
     },
     {
       "kind": "player",
-      "player": "Karim Adeyemi",
-      "league": "La Liga",
+      "player": "Donyell Malen",
+      "league": "Serie A",
       "stat": "goals",
       "line": 1,
       "line_label": "1+ goals",
-      "game": "Real Sociedad @ Barcelona",
+      "game": "Juventus @ AS Roma",
       "team": null,
       "team_verified": false,
-      "ticker": "KXLALIGAGOAL-26DEC19BARRSO-BARKADEYE14-1",
-      "kalshi_yes_ask_cents": 40,
-      "kalshi_no_ask_cents": 61,
+      "ticker": "KXSERIEAGOAL-26DEC19ROMJUV-ROMDMALEN14-1",
+      "kalshi_yes_ask_cents": 47,
+      "kalshi_no_ask_cents": 60,
       "ladder": [
         {
           "line": 1,
-          "cents": 40,
-          "ticker": "KXLALIGAGOAL-26DEC19BARRSO-BARKADEYE14-1"
-        },
-        {
-          "line": 2,
-          "cents": 10,
-          "ticker": "KXLALIGAGOAL-26DEC19BARRSO-BARKADEYE14-2"
-        },
-        {
-          "line": 3,
-          "cents": 3,
-          "ticker": "KXLALIGAGOAL-26DEC19BARRSO-BARKADEYE14-3"
+          "cents": 47,
+          "ticker": "KXSERIEAGOAL-26DEC19ROMJUV-ROMDMALEN14-1"
         }
       ],
       "price_source": "yes_ask",
@@ -682,42 +672,42 @@
     },
     {
       "kind": "player",
-      "player": "Brandon Miller",
+      "player": "Desmond Bane",
       "league": "NBA",
       "stat": "points",
       "line": 10,
       "line_label": "10+ points",
-      "game": "Portland Trail Blazers @ Charlotte Hornets",
-      "team": "Charlotte Hornets",
+      "game": "Orlando Magic @ Atlanta Hawks",
+      "team": "Orlando Magic",
       "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC19PORCHA-CHABMILLER24-10",
+      "ticker": "KXNBAPTS-26DEC19ORLATL-ORLDBANE3-10",
       "kalshi_yes_ask_cents": 92,
-      "kalshi_no_ask_cents": 18,
+      "kalshi_no_ask_cents": 10,
       "ladder": [
         {
           "line": 10,
           "cents": 92,
-          "ticker": "KXNBAPTS-26DEC19PORCHA-CHABMILLER24-10"
+          "ticker": "KXNBAPTS-26DEC19ORLATL-ORLDBANE3-10"
         },
         {
           "line": 15,
-          "cents": 72,
-          "ticker": "KXNBAPTS-26DEC19PORCHA-CHABMILLER24-15"
+          "cents": 76,
+          "ticker": "KXNBAPTS-26DEC19ORLATL-ORLDBANE3-15"
         },
         {
           "line": 20,
-          "cents": 48,
-          "ticker": "KXNBAPTS-26DEC19PORCHA-CHABMILLER24-20"
+          "cents": 50,
+          "ticker": "KXNBAPTS-26DEC19ORLATL-ORLDBANE3-20"
         },
         {
           "line": 25,
-          "cents": 27,
-          "ticker": "KXNBAPTS-26DEC19PORCHA-CHABMILLER24-25"
+          "cents": 25,
+          "ticker": "KXNBAPTS-26DEC19ORLATL-ORLDBANE3-25"
         },
         {
           "line": 30,
-          "cents": 14,
-          "ticker": "KXNBAPTS-26DEC19PORCHA-CHABMILLER24-30"
+          "cents": 11,
+          "ticker": "KXNBAPTS-26DEC19ORLATL-ORLDBANE3-30"
         }
       ],
       "price_source": "yes_ask",
@@ -725,27 +715,22 @@
     },
     {
       "kind": "player",
-      "player": "Sam Reinhart",
+      "player": "Matvei Gridin",
       "league": "NHL",
       "stat": "points",
       "line": 1,
       "line_label": "1+ points",
       "game": "Calgary Flames @ Florida Panthers",
-      "team": "Florida Panthers",
+      "team": "Calgary Flames",
       "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC19CGYFLA-FLASREINHART13-1",
+      "ticker": "KXNHLPTS-26DEC19CGYFLA-CGYMGRIDIN92-1",
       "kalshi_yes_ask_cents": 100,
       "kalshi_no_ask_cents": 1,
       "ladder": [
         {
           "line": 2,
-          "cents": 56,
-          "ticker": "KXNHLPTS-26DEC19CGYFLA-FLASREINHART13-2"
-        },
-        {
-          "line": 3,
-          "cents": 21,
-          "ticker": "KXNHLPTS-26DEC19CGYFLA-FLASREINHART13-3"
+          "cents": 88,
+          "ticker": "KXNHLPTS-26DEC19CGYFLA-CGYMGRIDIN92-2"
         }
       ],
       "price_source": "yes_ask",
@@ -786,6 +771,231 @@
     },
     {
       "kind": "player",
+      "player": "Karim Adeyemi",
+      "league": "La Liga",
+      "stat": "goals",
+      "line": 1,
+      "line_label": "1+ goals",
+      "game": "Real Sociedad @ Barcelona",
+      "team": null,
+      "team_verified": false,
+      "ticker": "KXLALIGAGOAL-26DEC19BARRSO-BARKADEYE14-1",
+      "kalshi_yes_ask_cents": 41,
+      "kalshi_no_ask_cents": 60,
+      "ladder": [
+        {
+          "line": 1,
+          "cents": 41,
+          "ticker": "KXLALIGAGOAL-26DEC19BARRSO-BARKADEYE14-1"
+        },
+        {
+          "line": 2,
+          "cents": 11,
+          "ticker": "KXLALIGAGOAL-26DEC19BARRSO-BARKADEYE14-2"
+        },
+        {
+          "line": 3,
+          "cents": 3,
+          "ticker": "KXLALIGAGOAL-26DEC19BARRSO-BARKADEYE14-3"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Brandon Miller",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "Portland Trail Blazers @ Charlotte Hornets",
+      "team": "Charlotte Hornets",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-26DEC19PORCHA-CHABMILLER24-10",
+      "kalshi_yes_ask_cents": 89,
+      "kalshi_no_ask_cents": 15,
+      "ladder": [
+        {
+          "line": 10,
+          "cents": 89,
+          "ticker": "KXNBAPTS-26DEC19PORCHA-CHABMILLER24-10"
+        },
+        {
+          "line": 15,
+          "cents": 72,
+          "ticker": "KXNBAPTS-26DEC19PORCHA-CHABMILLER24-15"
+        },
+        {
+          "line": 20,
+          "cents": 47,
+          "ticker": "KXNBAPTS-26DEC19PORCHA-CHABMILLER24-20"
+        },
+        {
+          "line": 25,
+          "cents": 27,
+          "ticker": "KXNBAPTS-26DEC19PORCHA-CHABMILLER24-25"
+        },
+        {
+          "line": 30,
+          "cents": 11,
+          "ticker": "KXNBAPTS-26DEC19PORCHA-CHABMILLER24-30"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Sam Bennett",
+      "league": "NHL",
+      "stat": "points",
+      "line": 1,
+      "line_label": "1+ points",
+      "game": "Calgary Flames @ Florida Panthers",
+      "team": "Florida Panthers",
+      "team_verified": true,
+      "ticker": "KXNHLPTS-26DEC19CGYFLA-FLASBENNETT9-1",
+      "kalshi_yes_ask_cents": 100,
+      "kalshi_no_ask_cents": 4,
+      "ladder": [],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Caleb Williams",
+      "league": "NFL",
+      "stat": "passing completions",
+      "line": 18,
+      "line_label": "18+ passing completions",
+      "game": "Chicago Bears @ Buffalo Bills",
+      "team": "Chicago Bears",
+      "team_verified": true,
+      "ticker": "KXNFLPASSCOMP-26DEC19CHIBUF-CHICWILLIAMS18-18",
+      "kalshi_yes_ask_cents": 77,
+      "kalshi_no_ask_cents": 25,
+      "ladder": [
+        {
+          "line": 18,
+          "cents": 77,
+          "ticker": "KXNFLPASSCOMP-26DEC19CHIBUF-CHICWILLIAMS18-18"
+        },
+        {
+          "line": 23,
+          "cents": 42,
+          "ticker": "KXNFLPASSCOMP-26DEC19CHIBUF-CHICWILLIAMS18-23"
+        },
+        {
+          "line": 28,
+          "cents": 15,
+          "ticker": "KXNFLPASSCOMP-26DEC19CHIBUF-CHICWILLIAMS18-28"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Fermin Lopez",
+      "league": "La Liga",
+      "stat": "goals",
+      "line": 1,
+      "line_label": "1+ goals",
+      "game": "Real Sociedad @ Barcelona",
+      "team": null,
+      "team_verified": false,
+      "ticker": "KXLALIGAGOAL-26DEC19BARRSO-BARFLOPEZ7-1",
+      "kalshi_yes_ask_cents": 40,
+      "kalshi_no_ask_cents": 62,
+      "ladder": [
+        {
+          "line": 1,
+          "cents": 40,
+          "ticker": "KXLALIGAGOAL-26DEC19BARRSO-BARFLOPEZ7-1"
+        },
+        {
+          "line": 2,
+          "cents": 9,
+          "ticker": "KXLALIGAGOAL-26DEC19BARRSO-BARFLOPEZ7-2"
+        },
+        {
+          "line": 3,
+          "cents": 3,
+          "ticker": "KXLALIGAGOAL-26DEC19BARRSO-BARFLOPEZ7-3"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Matas Buzelis",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "Chicago Bulls @ Dallas Mavericks",
+      "team": "Chicago Bulls",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-26DEC19CHIDAL-CHIMBUZELIS14-10",
+      "kalshi_yes_ask_cents": 88,
+      "kalshi_no_ask_cents": 15,
+      "ladder": [
+        {
+          "line": 10,
+          "cents": 88,
+          "ticker": "KXNBAPTS-26DEC19CHIDAL-CHIMBUZELIS14-10"
+        },
+        {
+          "line": 15,
+          "cents": 67,
+          "ticker": "KXNBAPTS-26DEC19CHIDAL-CHIMBUZELIS14-15"
+        },
+        {
+          "line": 20,
+          "cents": 38,
+          "ticker": "KXNBAPTS-26DEC19CHIDAL-CHIMBUZELIS14-20"
+        },
+        {
+          "line": 25,
+          "cents": 17,
+          "ticker": "KXNBAPTS-26DEC19CHIDAL-CHIMBUZELIS14-25"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Sam Reinhart",
+      "league": "NHL",
+      "stat": "points",
+      "line": 1,
+      "line_label": "1+ points",
+      "game": "Calgary Flames @ Florida Panthers",
+      "team": "Florida Panthers",
+      "team_verified": true,
+      "ticker": "KXNHLPTS-26DEC19CGYFLA-FLASREINHART13-1",
+      "kalshi_yes_ask_cents": 100,
+      "kalshi_no_ask_cents": 1,
+      "ladder": [
+        {
+          "line": 2,
+          "cents": 98,
+          "ticker": "KXNHLPTS-26DEC19CGYFLA-FLASREINHART13-2"
+        },
+        {
+          "line": 3,
+          "cents": 90,
+          "ticker": "KXNHLPTS-26DEC19CGYFLA-FLASREINHART13-3"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
       "player": "Anthony Gordon",
       "league": "La Liga",
       "stat": "goals",
@@ -819,143 +1029,6 @@
     },
     {
       "kind": "player",
-      "player": "Desmond Bane",
-      "league": "NBA",
-      "stat": "points",
-      "line": 10,
-      "line_label": "10+ points",
-      "game": "Orlando Magic @ Atlanta Hawks",
-      "team": "Orlando Magic",
-      "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC19ORLATL-ORLDBANE3-10",
-      "kalshi_yes_ask_cents": 92,
-      "kalshi_no_ask_cents": 10,
-      "ladder": [
-        {
-          "line": 10,
-          "cents": 92,
-          "ticker": "KXNBAPTS-26DEC19ORLATL-ORLDBANE3-10"
-        },
-        {
-          "line": 15,
-          "cents": 75,
-          "ticker": "KXNBAPTS-26DEC19ORLATL-ORLDBANE3-15"
-        },
-        {
-          "line": 20,
-          "cents": 49,
-          "ticker": "KXNBAPTS-26DEC19ORLATL-ORLDBANE3-20"
-        },
-        {
-          "line": 25,
-          "cents": 25,
-          "ticker": "KXNBAPTS-26DEC19ORLATL-ORLDBANE3-25"
-        },
-        {
-          "line": 30,
-          "cents": 11,
-          "ticker": "KXNBAPTS-26DEC19ORLATL-ORLDBANE3-30"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Seth Jones",
-      "league": "NHL",
-      "stat": "points",
-      "line": 1,
-      "line_label": "1+ points",
-      "game": "Calgary Flames @ Florida Panthers",
-      "team": "Florida Panthers",
-      "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC19CGYFLA-FLASJONES3-1",
-      "kalshi_yes_ask_cents": 100,
-      "kalshi_no_ask_cents": 5,
-      "ladder": [
-        {
-          "line": 2,
-          "cents": 91,
-          "ticker": "KXNHLPTS-26DEC19CGYFLA-FLASJONES3-2"
-        },
-        {
-          "line": 3,
-          "cents": 90,
-          "ticker": "KXNHLPTS-26DEC19CGYFLA-FLASJONES3-3"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Caleb Williams",
-      "league": "NFL",
-      "stat": "passing completions",
-      "line": 18,
-      "line_label": "18+ passing completions",
-      "game": "Chicago Bears @ Buffalo Bills",
-      "team": "Chicago Bears",
-      "team_verified": true,
-      "ticker": "KXNFLPASSCOMP-26DEC19CHIBUF-CHICWILLIAMS18-18",
-      "kalshi_yes_ask_cents": 77,
-      "kalshi_no_ask_cents": 24,
-      "ladder": [
-        {
-          "line": 18,
-          "cents": 77,
-          "ticker": "KXNFLPASSCOMP-26DEC19CHIBUF-CHICWILLIAMS18-18"
-        },
-        {
-          "line": 23,
-          "cents": 42,
-          "ticker": "KXNFLPASSCOMP-26DEC19CHIBUF-CHICWILLIAMS18-23"
-        },
-        {
-          "line": 28,
-          "cents": 16,
-          "ticker": "KXNFLPASSCOMP-26DEC19CHIBUF-CHICWILLIAMS18-28"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Fermin Lopez",
-      "league": "La Liga",
-      "stat": "goals",
-      "line": 1,
-      "line_label": "1+ goals",
-      "game": "Real Sociedad @ Barcelona",
-      "team": null,
-      "team_verified": false,
-      "ticker": "KXLALIGAGOAL-26DEC19BARRSO-BARFLOPEZ7-1",
-      "kalshi_yes_ask_cents": 35,
-      "kalshi_no_ask_cents": 68,
-      "ladder": [
-        {
-          "line": 1,
-          "cents": 35,
-          "ticker": "KXLALIGAGOAL-26DEC19BARRSO-BARFLOPEZ7-1"
-        },
-        {
-          "line": 2,
-          "cents": 8,
-          "ticker": "KXLALIGAGOAL-26DEC19BARRSO-BARFLOPEZ7-2"
-        },
-        {
-          "line": 3,
-          "cents": 2,
-          "ticker": "KXLALIGAGOAL-26DEC19BARRSO-BARFLOPEZ7-3"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
       "player": "Jalen Suggs",
       "league": "NBA",
       "stat": "points",
@@ -965,12 +1038,12 @@
       "team": "Orlando Magic",
       "team_verified": true,
       "ticker": "KXNBAPTS-26DEC19ORLATL-ORLJSUGGS4-10",
-      "kalshi_yes_ask_cents": 85,
-      "kalshi_no_ask_cents": 18,
+      "kalshi_yes_ask_cents": 84,
+      "kalshi_no_ask_cents": 17,
       "ladder": [
         {
           "line": 10,
-          "cents": 85,
+          "cents": 84,
           "ticker": "KXNBAPTS-26DEC19ORLATL-ORLJSUGGS4-10"
         },
         {
@@ -987,105 +1060,6 @@
           "line": 25,
           "cents": 14,
           "ticker": "KXNBAPTS-26DEC19ORLATL-ORLJSUGGS4-25"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Brady Tkachuk",
-      "league": "NHL",
-      "stat": "points",
-      "line": 1,
-      "line_label": "1+ points",
-      "game": "Calgary Flames @ Florida Panthers",
-      "team": "Florida Panthers",
-      "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC19CGYFLA-FLABTKACHUK8-1",
-      "kalshi_yes_ask_cents": 99,
-      "kalshi_no_ask_cents": 4,
-      "ladder": [
-        {
-          "line": 2,
-          "cents": 79,
-          "ticker": "KXNHLPTS-26DEC19CGYFLA-FLABTKACHUK8-2"
-        },
-        {
-          "line": 3,
-          "cents": 82,
-          "ticker": "KXNHLPTS-26DEC19CGYFLA-FLABTKACHUK8-3"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Dani Olmo",
-      "league": "La Liga",
-      "stat": "goals",
-      "line": 1,
-      "line_label": "1+ goals",
-      "game": "Real Sociedad @ Barcelona",
-      "team": null,
-      "team_verified": false,
-      "ticker": "KXLALIGAGOAL-26DEC19BARRSO-BARDOLMO20-1",
-      "kalshi_yes_ask_cents": 26,
-      "kalshi_no_ask_cents": 78,
-      "ladder": [
-        {
-          "line": 1,
-          "cents": 26,
-          "ticker": "KXLALIGAGOAL-26DEC19BARRSO-BARDOLMO20-1"
-        },
-        {
-          "line": 2,
-          "cents": 6,
-          "ticker": "KXLALIGAGOAL-26DEC19BARRSO-BARDOLMO20-2"
-        },
-        {
-          "line": 3,
-          "cents": 2,
-          "ticker": "KXLALIGAGOAL-26DEC19BARRSO-BARDOLMO20-3"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Matas Buzelis",
-      "league": "NBA",
-      "stat": "points",
-      "line": 10,
-      "line_label": "10+ points",
-      "game": "Chicago Bulls @ Dallas Mavericks",
-      "team": "Chicago Bulls",
-      "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC19CHIDAL-CHIMBUZELIS14-10",
-      "kalshi_yes_ask_cents": 85,
-      "kalshi_no_ask_cents": 28,
-      "ladder": [
-        {
-          "line": 10,
-          "cents": 85,
-          "ticker": "KXNBAPTS-26DEC19CHIDAL-CHIMBUZELIS14-10"
-        },
-        {
-          "line": 15,
-          "cents": 64,
-          "ticker": "KXNBAPTS-26DEC19CHIDAL-CHIMBUZELIS14-15"
-        },
-        {
-          "line": 20,
-          "cents": 46,
-          "ticker": "KXNBAPTS-26DEC19CHIDAL-CHIMBUZELIS14-20"
-        },
-        {
-          "line": 25,
-          "cents": 29,
-          "ticker": "KXNBAPTS-26DEC19CHIDAL-CHIMBUZELIS14-25"
         }
       ],
       "price_source": "yes_ask",
