@@ -1,10 +1,10 @@
 {
-  "generated_at_utc": "2026-12-19T22:05:36.670448+00:00",
+  "generated_at_utc": "2026-12-19T22:37:06.394571+00:00",
   "live_available": true,
   "kalshi": {
     "live_available": true,
-    "last_tried_utc": "2026-12-19T22:05:36.670448+00:00",
-    "open_markets_returned": 904,
+    "last_tried_utc": "2026-12-19T22:37:06.394571+00:00",
+    "open_markets_returned": 921,
     "series_fetched": [
       "KXNBAPTS",
       "KXNHLPTS",
@@ -30,14 +30,14 @@
     ],
     "series_stats": {
       "KXNBAPTS": {
-        "markets_fetched": 193,
-        "for_todays_games": 193,
-        "priced_in_formula_range": 141,
-        "distinct_players": 52,
+        "markets_fetched": 196,
+        "for_todays_games": 196,
+        "priced_in_formula_range": 144,
+        "distinct_players": 53,
         "error": null
       },
       "KXNHLPTS": {
-        "markets_fetched": 285,
+        "markets_fetched": 299,
         "for_todays_games": 163,
         "priced_in_formula_range": 66,
         "distinct_players": 66,
@@ -180,7 +180,7 @@
     "note": "Kalshi responded. Prices are real yes-ask (or last-price fallback) values from the public markets endpoint, filtered to the formula series."
   },
   "player_team_check": {
-    "verified": 216,
+    "verified": 219,
     "unverified_kept": 1,
     "dropped_wrong_game": 0
   },
@@ -246,7 +246,7 @@
       "league": "NHL",
       "home": "Edmonton Oilers",
       "away": "Utah Mammoth",
-      "status": "STATUS_IN_PROGRESS"
+      "status": "STATUS_END_PERIOD"
     },
     {
       "date": "2026-12-20T00:00Z",
@@ -422,12 +422,12 @@
       "team": "Portland Trail Blazers",
       "team_verified": true,
       "ticker": "KXNBAPTS-26DEC19PORCHA-PORJMORANT1-10",
-      "kalshi_yes_ask_cents": 94,
-      "kalshi_no_ask_cents": 9,
+      "kalshi_yes_ask_cents": 93,
+      "kalshi_no_ask_cents": 10,
       "ladder": [
         {
           "line": 10,
-          "cents": 94,
+          "cents": 93,
           "ticker": "KXNBAPTS-26DEC19PORCHA-PORJMORANT1-10"
         },
         {
@@ -456,32 +456,32 @@
     },
     {
       "kind": "player",
-      "player": "Mikhail Sergachev",
+      "player": "Connor McDavid",
       "league": "NHL",
       "stat": "points",
       "line": 1,
       "line_label": "1+ points",
       "game": "Utah Mammoth @ Edmonton Oilers",
-      "team": "Utah Mammoth",
+      "team": "Edmonton Oilers",
       "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC19UTAEDM-UTAMSERGACHEV98-1",
-      "kalshi_yes_ask_cents": 91,
-      "kalshi_no_ask_cents": 77,
+      "ticker": "KXNHLPTS-26DEC19UTAEDM-EDMCMCDAVID97-1",
+      "kalshi_yes_ask_cents": 100,
+      "kalshi_no_ask_cents": 1,
       "ladder": [
         {
-          "line": 1,
-          "cents": 91,
-          "ticker": "KXNHLPTS-26DEC19UTAEDM-UTAMSERGACHEV98-1"
-        },
-        {
           "line": 2,
-          "cents": 92,
-          "ticker": "KXNHLPTS-26DEC19UTAEDM-UTAMSERGACHEV98-2"
+          "cents": 52,
+          "ticker": "KXNHLPTS-26DEC19UTAEDM-EDMCMCDAVID97-2"
         },
         {
           "line": 3,
-          "cents": 94,
-          "ticker": "KXNHLPTS-26DEC19UTAEDM-UTAMSERGACHEV98-3"
+          "cents": 17,
+          "ticker": "KXNHLPTS-26DEC19UTAEDM-EDMCMCDAVID97-3"
+        },
+        {
+          "line": 4,
+          "cents": 7,
+          "ticker": "KXNHLPTS-26DEC19UTAEDM-EDMCMCDAVID97-4"
         }
       ],
       "price_source": "yes_ask",
@@ -498,137 +498,23 @@
       "team": "Philadelphia Eagles",
       "team_verified": true,
       "ticker": "KXNFLPASSCOMP-26DEC19SEAPHI-PHIJMILTON10-12",
-      "kalshi_yes_ask_cents": 85,
-      "kalshi_no_ask_cents": 16,
+      "kalshi_yes_ask_cents": 96,
+      "kalshi_no_ask_cents": 5,
       "ladder": [
         {
           "line": 12,
-          "cents": 85,
+          "cents": 96,
           "ticker": "KXNFLPASSCOMP-26DEC19SEAPHI-PHIJMILTON10-12"
         },
         {
           "line": 17,
-          "cents": 48,
+          "cents": 50,
           "ticker": "KXNFLPASSCOMP-26DEC19SEAPHI-PHIJMILTON10-17"
         },
         {
           "line": 22,
-          "cents": 15,
+          "cents": 11,
           "ticker": "KXNFLPASSCOMP-26DEC19SEAPHI-PHIJMILTON10-22"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Coby White",
-      "league": "NBA",
-      "stat": "points",
-      "line": 10,
-      "line_label": "10+ points",
-      "game": "Portland Trail Blazers @ Charlotte Hornets",
-      "team": "Charlotte Hornets",
-      "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC19PORCHA-CHACWHITE3-10",
-      "kalshi_yes_ask_cents": 92,
-      "kalshi_no_ask_cents": 12,
-      "ladder": [
-        {
-          "line": 10,
-          "cents": 92,
-          "ticker": "KXNBAPTS-26DEC19PORCHA-CHACWHITE3-10"
-        },
-        {
-          "line": 15,
-          "cents": 74,
-          "ticker": "KXNBAPTS-26DEC19PORCHA-CHACWHITE3-15"
-        },
-        {
-          "line": 20,
-          "cents": 48,
-          "ticker": "KXNBAPTS-26DEC19PORCHA-CHACWHITE3-20"
-        },
-        {
-          "line": 25,
-          "cents": 23,
-          "ticker": "KXNBAPTS-26DEC19PORCHA-CHACWHITE3-25"
-        },
-        {
-          "line": 30,
-          "cents": 10,
-          "ticker": "KXNBAPTS-26DEC19PORCHA-CHACWHITE3-30"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Connor McDavid",
-      "league": "NHL",
-      "stat": "points",
-      "line": 1,
-      "line_label": "1+ points",
-      "game": "Utah Mammoth @ Edmonton Oilers",
-      "team": "Edmonton Oilers",
-      "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC19UTAEDM-EDMCMCDAVID97-1",
-      "kalshi_yes_ask_cents": 70,
-      "kalshi_no_ask_cents": 51,
-      "ladder": [
-        {
-          "line": 1,
-          "cents": 70,
-          "ticker": "KXNHLPTS-26DEC19UTAEDM-EDMCMCDAVID97-1"
-        },
-        {
-          "line": 2,
-          "cents": 30,
-          "ticker": "KXNHLPTS-26DEC19UTAEDM-EDMCMCDAVID97-2"
-        },
-        {
-          "line": 3,
-          "cents": 8,
-          "ticker": "KXNHLPTS-26DEC19UTAEDM-EDMCMCDAVID97-3"
-        },
-        {
-          "line": 4,
-          "cents": 5,
-          "ticker": "KXNHLPTS-26DEC19UTAEDM-EDMCMCDAVID97-4"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Sam Darnold",
-      "league": "NFL",
-      "stat": "passing completions",
-      "line": 13,
-      "line_label": "13+ passing completions",
-      "game": "Seattle Seahawks @ Philadelphia Eagles",
-      "team": "Seattle Seahawks",
-      "team_verified": true,
-      "ticker": "KXNFLPASSCOMP-26DEC19SEAPHI-SEASDARNOLD14-13",
-      "kalshi_yes_ask_cents": 86,
-      "kalshi_no_ask_cents": 15,
-      "ladder": [
-        {
-          "line": 13,
-          "cents": 86,
-          "ticker": "KXNFLPASSCOMP-26DEC19SEAPHI-SEASDARNOLD14-13"
-        },
-        {
-          "line": 18,
-          "cents": 52,
-          "ticker": "KXNFLPASSCOMP-26DEC19SEAPHI-SEASDARNOLD14-18"
-        },
-        {
-          "line": 23,
-          "cents": 16,
-          "ticker": "KXNFLPASSCOMP-26DEC19SEAPHI-SEASDARNOLD14-23"
         }
       ],
       "price_source": "yes_ask",
@@ -665,7 +551,7 @@
         },
         {
           "line": 25,
-          "cents": 25,
+          "cents": 26,
           "ticker": "KXNBAPTS-26DEC19ORLATL-ORLDBANE3-25"
         },
         {
@@ -679,32 +565,136 @@
     },
     {
       "kind": "player",
-      "player": "Matt Boldy",
+      "player": "Evan Bouchard",
       "league": "NHL",
       "stat": "points",
       "line": 1,
       "line_label": "1+ points",
-      "game": "Montreal Canadiens @ Minnesota Wild",
-      "team": "Minnesota Wild",
+      "game": "Utah Mammoth @ Edmonton Oilers",
+      "team": "Edmonton Oilers",
       "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC19MTLMIN-MINMBOLDY12-1",
-      "kalshi_yes_ask_cents": 69,
-      "kalshi_no_ask_cents": 32,
+      "ticker": "KXNHLPTS-26DEC19UTAEDM-EDMEBOUCHARD2-1",
+      "kalshi_yes_ask_cents": 100,
+      "kalshi_no_ask_cents": 1,
       "ladder": [
         {
-          "line": 1,
-          "cents": 69,
-          "ticker": "KXNHLPTS-26DEC19MTLMIN-MINMBOLDY12-1"
-        },
-        {
           "line": 2,
-          "cents": 32,
-          "ticker": "KXNHLPTS-26DEC19MTLMIN-MINMBOLDY12-2"
+          "cents": 39,
+          "ticker": "KXNHLPTS-26DEC19UTAEDM-EDMEBOUCHARD2-2"
         },
         {
           "line": 3,
-          "cents": 12,
-          "ticker": "KXNHLPTS-26DEC19MTLMIN-MINMBOLDY12-3"
+          "cents": 9,
+          "ticker": "KXNHLPTS-26DEC19UTAEDM-EDMEBOUCHARD2-3"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Sam Darnold",
+      "league": "NFL",
+      "stat": "passing completions",
+      "line": 13,
+      "line_label": "13+ passing completions",
+      "game": "Seattle Seahawks @ Philadelphia Eagles",
+      "team": "Seattle Seahawks",
+      "team_verified": true,
+      "ticker": "KXNFLPASSCOMP-26DEC19SEAPHI-SEASDARNOLD14-13",
+      "kalshi_yes_ask_cents": 86,
+      "kalshi_no_ask_cents": 15,
+      "ladder": [
+        {
+          "line": 13,
+          "cents": 86,
+          "ticker": "KXNFLPASSCOMP-26DEC19SEAPHI-SEASDARNOLD14-13"
+        },
+        {
+          "line": 18,
+          "cents": 56,
+          "ticker": "KXNFLPASSCOMP-26DEC19SEAPHI-SEASDARNOLD14-18"
+        },
+        {
+          "line": 23,
+          "cents": 25,
+          "ticker": "KXNFLPASSCOMP-26DEC19SEAPHI-SEASDARNOLD14-23"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Coby White",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "Portland Trail Blazers @ Charlotte Hornets",
+      "team": "Charlotte Hornets",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-26DEC19PORCHA-CHACWHITE3-10",
+      "kalshi_yes_ask_cents": 91,
+      "kalshi_no_ask_cents": 12,
+      "ladder": [
+        {
+          "line": 10,
+          "cents": 91,
+          "ticker": "KXNBAPTS-26DEC19PORCHA-CHACWHITE3-10"
+        },
+        {
+          "line": 15,
+          "cents": 74,
+          "ticker": "KXNBAPTS-26DEC19PORCHA-CHACWHITE3-15"
+        },
+        {
+          "line": 20,
+          "cents": 48,
+          "ticker": "KXNBAPTS-26DEC19PORCHA-CHACWHITE3-20"
+        },
+        {
+          "line": 25,
+          "cents": 24,
+          "ticker": "KXNBAPTS-26DEC19PORCHA-CHACWHITE3-25"
+        },
+        {
+          "line": 30,
+          "cents": 10,
+          "ticker": "KXNBAPTS-26DEC19PORCHA-CHACWHITE3-30"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Leon Draisaitl",
+      "league": "NHL",
+      "stat": "points",
+      "line": 1,
+      "line_label": "1+ points",
+      "game": "Utah Mammoth @ Edmonton Oilers",
+      "team": "Edmonton Oilers",
+      "team_verified": true,
+      "ticker": "KXNHLPTS-26DEC19UTAEDM-EDMLDRAISAITL29-1",
+      "kalshi_yes_ask_cents": 100,
+      "kalshi_no_ask_cents": 1,
+      "ladder": [
+        {
+          "line": 2,
+          "cents": 46,
+          "ticker": "KXNHLPTS-26DEC19UTAEDM-EDMLDRAISAITL29-2"
+        },
+        {
+          "line": 3,
+          "cents": 14,
+          "ticker": "KXNHLPTS-26DEC19UTAEDM-EDMLDRAISAITL29-3"
+        },
+        {
+          "line": 4,
+          "cents": 4,
+          "ticker": "KXNHLPTS-26DEC19UTAEDM-EDMLDRAISAITL29-4"
         }
       ],
       "price_source": "yes_ask",
@@ -764,7 +754,7 @@
         },
         {
           "line": 15,
-          "cents": 72,
+          "cents": 74,
           "ticker": "KXNBAPTS-26DEC19PORCHA-CHABMILLER24-15"
         },
         {
@@ -779,7 +769,7 @@
         },
         {
           "line": 30,
-          "cents": 11,
+          "cents": 10,
           "ticker": "KXNBAPTS-26DEC19PORCHA-CHABMILLER24-30"
         }
       ],
@@ -788,32 +778,32 @@
     },
     {
       "kind": "player",
-      "player": "Mikko Rantanen",
+      "player": "Matt Boldy",
       "league": "NHL",
       "stat": "points",
       "line": 1,
       "line_label": "1+ points",
-      "game": "Dallas Stars @ Winnipeg Jets",
-      "team": "Dallas Stars",
+      "game": "Montreal Canadiens @ Minnesota Wild",
+      "team": "Minnesota Wild",
       "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC19DALWPG-DALMRANTANEN96-1",
-      "kalshi_yes_ask_cents": 67,
-      "kalshi_no_ask_cents": 34,
+      "ticker": "KXNHLPTS-26DEC19MTLMIN-MINMBOLDY12-1",
+      "kalshi_yes_ask_cents": 69,
+      "kalshi_no_ask_cents": 32,
       "ladder": [
         {
           "line": 1,
-          "cents": 67,
-          "ticker": "KXNHLPTS-26DEC19DALWPG-DALMRANTANEN96-1"
+          "cents": 69,
+          "ticker": "KXNHLPTS-26DEC19MTLMIN-MINMBOLDY12-1"
         },
         {
           "line": 2,
-          "cents": 31,
-          "ticker": "KXNHLPTS-26DEC19DALWPG-DALMRANTANEN96-2"
+          "cents": 32,
+          "ticker": "KXNHLPTS-26DEC19MTLMIN-MINMBOLDY12-2"
         },
         {
           "line": 3,
           "cents": 12,
-          "ticker": "KXNHLPTS-26DEC19DALWPG-DALMRANTANEN96-3"
+          "ticker": "KXNHLPTS-26DEC19MTLMIN-MINMBOLDY12-3"
         }
       ],
       "price_source": "yes_ask",
@@ -830,12 +820,12 @@
       "team": "Chicago Bears",
       "team_verified": true,
       "ticker": "KXNFLPASSCOMP-26DEC19CHIBUF-CHICWILLIAMS18-18",
-      "kalshi_yes_ask_cents": 77,
+      "kalshi_yes_ask_cents": 78,
       "kalshi_no_ask_cents": 25,
       "ladder": [
         {
           "line": 18,
-          "cents": 77,
+          "cents": 78,
           "ticker": "KXNFLPASSCOMP-26DEC19CHIBUF-CHICWILLIAMS18-18"
         },
         {
@@ -845,7 +835,7 @@
         },
         {
           "line": 28,
-          "cents": 15,
+          "cents": 16,
           "ticker": "KXNFLPASSCOMP-26DEC19CHIBUF-CHICWILLIAMS18-28"
         }
       ],
@@ -892,6 +882,77 @@
     },
     {
       "kind": "player",
+      "player": "Mikko Rantanen",
+      "league": "NHL",
+      "stat": "points",
+      "line": 1,
+      "line_label": "1+ points",
+      "game": "Dallas Stars @ Winnipeg Jets",
+      "team": "Dallas Stars",
+      "team_verified": true,
+      "ticker": "KXNHLPTS-26DEC19DALWPG-DALMRANTANEN96-1",
+      "kalshi_yes_ask_cents": 67,
+      "kalshi_no_ask_cents": 34,
+      "ladder": [
+        {
+          "line": 1,
+          "cents": 67,
+          "ticker": "KXNHLPTS-26DEC19DALWPG-DALMRANTANEN96-1"
+        },
+        {
+          "line": 2,
+          "cents": 32,
+          "ticker": "KXNHLPTS-26DEC19DALWPG-DALMRANTANEN96-2"
+        },
+        {
+          "line": 3,
+          "cents": 12,
+          "ticker": "KXNHLPTS-26DEC19DALWPG-DALMRANTANEN96-3"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Jalen Suggs",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "Orlando Magic @ Atlanta Hawks",
+      "team": "Orlando Magic",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-26DEC19ORLATL-ORLJSUGGS4-10",
+      "kalshi_yes_ask_cents": 85,
+      "kalshi_no_ask_cents": 17,
+      "ladder": [
+        {
+          "line": 10,
+          "cents": 85,
+          "ticker": "KXNBAPTS-26DEC19ORLATL-ORLJSUGGS4-10"
+        },
+        {
+          "line": 15,
+          "cents": 59,
+          "ticker": "KXNBAPTS-26DEC19ORLATL-ORLJSUGGS4-15"
+        },
+        {
+          "line": 20,
+          "cents": 33,
+          "ticker": "KXNBAPTS-26DEC19ORLATL-ORLJSUGGS4-20"
+        },
+        {
+          "line": 25,
+          "cents": 15,
+          "ticker": "KXNBAPTS-26DEC19ORLATL-ORLJSUGGS4-25"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
       "player": "Jason Robertson",
       "league": "NHL",
       "stat": "points",
@@ -925,37 +986,37 @@
     },
     {
       "kind": "player",
-      "player": "Jalen Suggs",
+      "player": "Quentin Grimes",
       "league": "NBA",
       "stat": "points",
       "line": 10,
       "line_label": "10+ points",
-      "game": "Orlando Magic @ Atlanta Hawks",
-      "team": "Orlando Magic",
+      "game": "Los Angeles Lakers @ Denver Nuggets",
+      "team": "Los Angeles Lakers",
       "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC19ORLATL-ORLJSUGGS4-10",
-      "kalshi_yes_ask_cents": 84,
+      "ticker": "KXNBAPTS-26DEC19LALDEN-LALQGRIMES5-10",
+      "kalshi_yes_ask_cents": 85,
       "kalshi_no_ask_cents": 17,
       "ladder": [
         {
           "line": 10,
-          "cents": 84,
-          "ticker": "KXNBAPTS-26DEC19ORLATL-ORLJSUGGS4-10"
+          "cents": 85,
+          "ticker": "KXNBAPTS-26DEC19LALDEN-LALQGRIMES5-10"
         },
         {
           "line": 15,
-          "cents": 59,
-          "ticker": "KXNBAPTS-26DEC19ORLATL-ORLJSUGGS4-15"
+          "cents": 65,
+          "ticker": "KXNBAPTS-26DEC19LALDEN-LALQGRIMES5-15"
         },
         {
           "line": 20,
-          "cents": 32,
-          "ticker": "KXNBAPTS-26DEC19ORLATL-ORLJSUGGS4-20"
+          "cents": 38,
+          "ticker": "KXNBAPTS-26DEC19LALDEN-LALQGRIMES5-20"
         },
         {
           "line": 25,
-          "cents": 14,
-          "ticker": "KXNBAPTS-26DEC19ORLATL-ORLJSUGGS4-25"
+          "cents": 17,
+          "ticker": "KXNBAPTS-26DEC19LALDEN-LALQGRIMES5-25"
         }
       ],
       "price_source": "yes_ask",
@@ -996,37 +1057,37 @@
     },
     {
       "kind": "player",
-      "player": "Quentin Grimes",
+      "player": "Naz Reid",
       "league": "NBA",
       "stat": "points",
       "line": 10,
       "line_label": "10+ points",
-      "game": "Los Angeles Lakers @ Denver Nuggets",
-      "team": "Los Angeles Lakers",
+      "game": "Portland Trail Blazers @ Charlotte Hornets",
+      "team": "Charlotte Hornets",
       "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC19LALDEN-LALQGRIMES5-10",
-      "kalshi_yes_ask_cents": 84,
-      "kalshi_no_ask_cents": 17,
+      "ticker": "KXNBAPTS-26DEC19PORCHA-CHANREID0-10",
+      "kalshi_yes_ask_cents": 83,
+      "kalshi_no_ask_cents": 18,
       "ladder": [
         {
           "line": 10,
-          "cents": 84,
-          "ticker": "KXNBAPTS-26DEC19LALDEN-LALQGRIMES5-10"
+          "cents": 83,
+          "ticker": "KXNBAPTS-26DEC19PORCHA-CHANREID0-10"
         },
         {
           "line": 15,
-          "cents": 65,
-          "ticker": "KXNBAPTS-26DEC19LALDEN-LALQGRIMES5-15"
+          "cents": 59,
+          "ticker": "KXNBAPTS-26DEC19PORCHA-CHANREID0-15"
         },
         {
           "line": 20,
-          "cents": 36,
-          "ticker": "KXNBAPTS-26DEC19LALDEN-LALQGRIMES5-20"
+          "cents": 28,
+          "ticker": "KXNBAPTS-26DEC19PORCHA-CHANREID0-20"
         },
         {
           "line": 25,
-          "cents": 16,
-          "ticker": "KXNBAPTS-26DEC19LALDEN-LALQGRIMES5-25"
+          "cents": 12,
+          "ticker": "KXNBAPTS-26DEC19PORCHA-CHANREID0-25"
         }
       ],
       "price_source": "yes_ask",
@@ -1060,77 +1121,6 @@
           "line": 3,
           "cents": 9,
           "ticker": "KXNHLPTS-26DEC19DALWPG-WPGMSCHEIFELE55-3"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Naz Reid",
-      "league": "NBA",
-      "stat": "points",
-      "line": 10,
-      "line_label": "10+ points",
-      "game": "Portland Trail Blazers @ Charlotte Hornets",
-      "team": "Charlotte Hornets",
-      "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC19PORCHA-CHANREID0-10",
-      "kalshi_yes_ask_cents": 83,
-      "kalshi_no_ask_cents": 19,
-      "ladder": [
-        {
-          "line": 10,
-          "cents": 83,
-          "ticker": "KXNBAPTS-26DEC19PORCHA-CHANREID0-10"
-        },
-        {
-          "line": 15,
-          "cents": 59,
-          "ticker": "KXNBAPTS-26DEC19PORCHA-CHANREID0-15"
-        },
-        {
-          "line": 20,
-          "cents": 28,
-          "ticker": "KXNBAPTS-26DEC19PORCHA-CHANREID0-20"
-        },
-        {
-          "line": 25,
-          "cents": 12,
-          "ticker": "KXNBAPTS-26DEC19PORCHA-CHANREID0-25"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Kyle Connor",
-      "league": "NHL",
-      "stat": "points",
-      "line": 1,
-      "line_label": "1+ points",
-      "game": "Dallas Stars @ Winnipeg Jets",
-      "team": "Winnipeg Jets",
-      "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC19DALWPG-WPGKCONNOR81-1",
-      "kalshi_yes_ask_cents": 63,
-      "kalshi_no_ask_cents": 38,
-      "ladder": [
-        {
-          "line": 1,
-          "cents": 63,
-          "ticker": "KXNHLPTS-26DEC19DALWPG-WPGKCONNOR81-1"
-        },
-        {
-          "line": 2,
-          "cents": 27,
-          "ticker": "KXNHLPTS-26DEC19DALWPG-WPGKCONNOR81-2"
-        },
-        {
-          "line": 3,
-          "cents": 9,
-          "ticker": "KXNHLPTS-26DEC19DALWPG-WPGKCONNOR81-3"
         }
       ],
       "price_source": "yes_ask",
