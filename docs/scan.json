@@ -1,10 +1,10 @@
 {
-  "generated_at_utc": "2026-12-19T17:19:49.008782+00:00",
+  "generated_at_utc": "2026-12-19T17:50:28.563355+00:00",
   "live_available": true,
   "kalshi": {
     "live_available": true,
-    "last_tried_utc": "2026-12-19T17:19:49.008782+00:00",
-    "open_markets_returned": 1144,
+    "last_tried_utc": "2026-12-19T17:50:28.563355+00:00",
+    "open_markets_returned": 1151,
     "series_fetched": [
       "KXNBAPTS",
       "KXNHLPTS",
@@ -37,10 +37,10 @@
         "error": null
       },
       "KXNHLPTS": {
-        "markets_fetched": 360,
-        "for_todays_games": 193,
-        "priced_in_formula_range": 78,
-        "distinct_players": 78,
+        "markets_fetched": 363,
+        "for_todays_games": 195,
+        "priced_in_formula_range": 79,
+        "distinct_players": 79,
         "error": null
       },
       "KXNFLPASSCOMP": {
@@ -79,7 +79,7 @@
         "error": null
       },
       "KXEPLTOTAL": {
-        "markets_fetched": 66,
+        "markets_fetched": 67,
         "for_todays_games": 0,
         "priced_in_formula_range": 0,
         "distinct_players": null,
@@ -94,22 +94,22 @@
       },
       "KXLALIGAGOAL": {
         "markets_fetched": 34,
-        "for_todays_games": 34,
-        "priced_in_formula_range": 20,
-        "distinct_players": 20,
+        "for_todays_games": 0,
+        "priced_in_formula_range": 0,
+        "distinct_players": 0,
         "error": null
       },
       "KXLALIGATOTAL": {
-        "markets_fetched": 49,
-        "for_todays_games": 13,
-        "priced_in_formula_range": 2,
+        "markets_fetched": 51,
+        "for_todays_games": 7,
+        "priced_in_formula_range": 1,
         "distinct_players": null,
         "error": null
       },
       "KXLALIGAGAME": {
         "markets_fetched": 36,
-        "for_todays_games": 6,
-        "priced_in_formula_range": 4,
+        "for_todays_games": 3,
+        "priced_in_formula_range": 2,
         "distinct_players": null,
         "error": null
       },
@@ -117,7 +117,7 @@
         "markets_fetched": 35,
         "for_todays_games": 0,
         "priced_in_formula_range": 0,
-        "distinct_players": 20,
+        "distinct_players": 0,
         "error": null
       },
       "KXSERIEATOTAL": {
@@ -138,11 +138,11 @@
         "markets_fetched": 34,
         "for_todays_games": 0,
         "priced_in_formula_range": 0,
-        "distinct_players": 20,
+        "distinct_players": 0,
         "error": null
       },
       "KXBUNDESLIGATOTAL": {
-        "markets_fetched": 25,
+        "markets_fetched": 26,
         "for_todays_games": 0,
         "priced_in_formula_range": 0,
         "distinct_players": null,
@@ -159,7 +159,7 @@
         "markets_fetched": 0,
         "for_todays_games": 0,
         "priced_in_formula_range": 0,
-        "distinct_players": 20,
+        "distinct_players": 0,
         "error": null
       },
       "KXLIGUE1TOTAL": {
@@ -180,7 +180,7 @@
     "note": "Kalshi responded. Prices are real yes-ask (or last-price fallback) values from the public markets endpoint, filtered to the formula series."
   },
   "player_team_check": {
-    "verified": 209,
+    "verified": 210,
     "unverified_kept": 1,
     "dropped_wrong_game": 0
   },
@@ -232,7 +232,7 @@
       "league": "NHL",
       "home": "New Jersey Devils",
       "away": "Boston Bruins",
-      "status": "STATUS_IN_PROGRESS"
+      "status": "STATUS_END_PERIOD"
     },
     {
       "date": "2026-12-19T18:00Z",
@@ -323,7 +323,7 @@
       "league": "Premier League",
       "home": "Liverpool",
       "away": "Tottenham Hotspur",
-      "status": "STATUS_SCHEDULED"
+      "status": "STATUS_IN_PROGRESS"
     },
     {
       "date": "2026-12-19T13:00Z",
@@ -344,7 +344,7 @@
       "league": "La Liga",
       "home": "Osasuna",
       "away": "Villarreal",
-      "status": "STATUS_SCHEDULED"
+      "status": "STATUS_FIRST_HALF"
     },
     {
       "date": "2026-12-19T20:00Z",
@@ -407,7 +407,7 @@
       "league": "Bundesliga",
       "home": "RB Leipzig",
       "away": "Borussia Dortmund",
-      "status": "STATUS_SCHEDULED"
+      "status": "STATUS_FIRST_HALF"
     }
   ],
   "top_legs": [
@@ -442,7 +442,7 @@
         },
         {
           "line": 25,
-          "cents": 25,
+          "cents": 24,
           "ticker": "KXNBAPTS-26DEC19PORCHA-PORJMORANT1-25"
         },
         {
@@ -465,12 +465,12 @@
       "team": "Edmonton Oilers",
       "team_verified": true,
       "ticker": "KXNHLPTS-26DEC19UTAEDM-EDMCMCDAVID97-1",
-      "kalshi_yes_ask_cents": 81,
+      "kalshi_yes_ask_cents": 80,
       "kalshi_no_ask_cents": 22,
       "ladder": [
         {
           "line": 1,
-          "cents": 81,
+          "cents": 80,
           "ticker": "KXNHLPTS-26DEC19UTAEDM-EDMCMCDAVID97-1"
         },
         {
@@ -503,12 +503,12 @@
       "team": "Philadelphia Eagles",
       "team_verified": true,
       "ticker": "KXNFLPASSCOMP-26DEC19SEAPHI-PHIJMILTON10-12",
-      "kalshi_yes_ask_cents": 85,
-      "kalshi_no_ask_cents": 19,
+      "kalshi_yes_ask_cents": 84,
+      "kalshi_no_ask_cents": 20,
       "ladder": [
         {
           "line": 12,
-          "cents": 85,
+          "cents": 84,
           "ticker": "KXNFLPASSCOMP-26DEC19SEAPHI-PHIJMILTON10-12"
         },
         {
@@ -518,7 +518,7 @@
         },
         {
           "line": 22,
-          "cents": 17,
+          "cents": 16,
           "ticker": "KXNFLPASSCOMP-26DEC19SEAPHI-PHIJMILTON10-22"
         }
       ],
@@ -526,35 +526,19 @@
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     },
     {
-      "kind": "player",
-      "player": "Ante Budimir",
+      "kind": "game_total",
+      "player": "Match total",
       "league": "La Liga",
-      "stat": "goals",
-      "line": 1,
-      "line_label": "1+ goals",
-      "game": "Villarreal @ Osasuna",
+      "stat": "match total goals",
+      "line": 2.5,
+      "line_label": "Over 2.5 goals",
+      "game": "Real Sociedad @ Barcelona",
       "team": null,
       "team_verified": false,
-      "ticker": "KXLALIGAGOAL-26DEC19OSAVIL-OSAABUDIM17-1",
-      "kalshi_yes_ask_cents": 40,
-      "kalshi_no_ask_cents": 64,
-      "ladder": [
-        {
-          "line": 1,
-          "cents": 40,
-          "ticker": "KXLALIGAGOAL-26DEC19OSAVIL-OSAABUDIM17-1"
-        },
-        {
-          "line": 2,
-          "cents": 10,
-          "ticker": "KXLALIGAGOAL-26DEC19OSAVIL-OSAABUDIM17-2"
-        },
-        {
-          "line": 3,
-          "cents": 3,
-          "ticker": "KXLALIGAGOAL-26DEC19OSAVIL-OSAABUDIM17-3"
-        }
-      ],
+      "ticker": "KXLALIGATOTAL-26DEC19BARRSO-3",
+      "kalshi_yes_ask_cents": 85,
+      "kalshi_no_ask_cents": 16,
+      "ladder": [],
       "price_source": "yes_ask",
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     },
@@ -569,12 +553,12 @@
       "team": "Orlando Magic",
       "team_verified": true,
       "ticker": "KXNBAPTS-26DEC19ORLATL-ORLDBANE3-10",
-      "kalshi_yes_ask_cents": 93,
+      "kalshi_yes_ask_cents": 91,
       "kalshi_no_ask_cents": 10,
       "ladder": [
         {
           "line": 10,
-          "cents": 93,
+          "cents": 91,
           "ticker": "KXNBAPTS-26DEC19ORLATL-ORLDBANE3-10"
         },
         {
@@ -673,35 +657,19 @@
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     },
     {
-      "kind": "player",
-      "player": "Georges Mikautadze",
-      "league": "La Liga",
-      "stat": "goals",
-      "line": 1,
-      "line_label": "1+ goals",
-      "game": "Villarreal @ Osasuna",
+      "kind": "game_total",
+      "player": "Match total",
+      "league": "Serie A",
+      "stat": "match total goals",
+      "line": 2.5,
+      "line_label": "Over 2.5 goals",
+      "game": "Juventus @ AS Roma",
       "team": null,
       "team_verified": false,
-      "ticker": "KXLALIGAGOAL-26DEC19OSAVIL-VILGMIKAU9-1",
-      "kalshi_yes_ask_cents": 38,
-      "kalshi_no_ask_cents": 63,
-      "ladder": [
-        {
-          "line": 1,
-          "cents": 38,
-          "ticker": "KXLALIGAGOAL-26DEC19OSAVIL-VILGMIKAU9-1"
-        },
-        {
-          "line": 2,
-          "cents": 9,
-          "ticker": "KXLALIGAGOAL-26DEC19OSAVIL-VILGMIKAU9-2"
-        },
-        {
-          "line": 3,
-          "cents": 2,
-          "ticker": "KXLALIGAGOAL-26DEC19OSAVIL-VILGMIKAU9-3"
-        }
-      ],
+      "ticker": "KXSERIEATOTAL-26DEC19ROMJUV-3",
+      "kalshi_yes_ask_cents": 58,
+      "kalshi_no_ask_cents": 43,
+      "ladder": [],
       "price_source": "yes_ask",
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     },
@@ -716,12 +684,12 @@
       "team": "Charlotte Hornets",
       "team_verified": true,
       "ticker": "KXNBAPTS-26DEC19PORCHA-CHANREID0-10",
-      "kalshi_yes_ask_cents": 87,
+      "kalshi_yes_ask_cents": 86,
       "kalshi_no_ask_cents": 15,
       "ladder": [
         {
           "line": 10,
-          "cents": 87,
+          "cents": 86,
           "ticker": "KXNBAPTS-26DEC19PORCHA-CHANREID0-10"
         },
         {
@@ -736,7 +704,7 @@
         },
         {
           "line": 25,
-          "cents": 16,
+          "cents": 14,
           "ticker": "KXNBAPTS-26DEC19PORCHA-CHANREID0-25"
         }
       ],
@@ -754,12 +722,12 @@
       "team": "Edmonton Oilers",
       "team_verified": true,
       "ticker": "KXNHLPTS-26DEC19UTAEDM-EDMEBOUCHARD2-1",
-      "kalshi_yes_ask_cents": 71,
-      "kalshi_no_ask_cents": 30,
+      "kalshi_yes_ask_cents": 72,
+      "kalshi_no_ask_cents": 29,
       "ladder": [
         {
           "line": 1,
-          "cents": 71,
+          "cents": 72,
           "ticker": "KXNHLPTS-26DEC19UTAEDM-EDMEBOUCHARD2-1"
         },
         {
@@ -810,35 +778,19 @@
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     },
     {
-      "kind": "player",
-      "player": "Alberto Moleiro",
+      "kind": "game_winner",
+      "player": "Barcelona",
       "league": "La Liga",
-      "stat": "goals",
+      "stat": "match winner",
       "line": 1,
-      "line_label": "1+ goals",
-      "game": "Villarreal @ Osasuna",
+      "line_label": "to win",
+      "game": "Real Sociedad @ Barcelona",
       "team": null,
       "team_verified": false,
-      "ticker": "KXLALIGAGOAL-26DEC19OSAVIL-VILAMOLEI10-1",
-      "kalshi_yes_ask_cents": 20,
-      "kalshi_no_ask_cents": 83,
-      "ladder": [
-        {
-          "line": 1,
-          "cents": 20,
-          "ticker": "KXLALIGAGOAL-26DEC19OSAVIL-VILAMOLEI10-1"
-        },
-        {
-          "line": 2,
-          "cents": 4,
-          "ticker": "KXLALIGAGOAL-26DEC19OSAVIL-VILAMOLEI10-2"
-        },
-        {
-          "line": 3,
-          "cents": 1,
-          "ticker": "KXLALIGAGOAL-26DEC19OSAVIL-VILAMOLEI10-3"
-        }
-      ],
+      "ticker": "KXLALIGAGAME-26DEC19BARRSO-BAR",
+      "kalshi_yes_ask_cents": 87,
+      "kalshi_no_ask_cents": 14,
+      "ladder": [],
       "price_source": "yes_ask",
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     },
@@ -854,7 +806,7 @@
       "team_verified": true,
       "ticker": "KXNBAPTS-26DEC19ORLATL-ORLJSUGGS4-10",
       "kalshi_yes_ask_cents": 84,
-      "kalshi_no_ask_cents": 17,
+      "kalshi_no_ask_cents": 18,
       "ladder": [
         {
           "line": 10,
@@ -882,32 +834,32 @@
     },
     {
       "kind": "player",
-      "player": "Aleksander Barkov",
+      "player": "Matt Boldy",
       "league": "NHL",
       "stat": "points",
       "line": 1,
       "line_label": "1+ points",
-      "game": "Calgary Flames @ Florida Panthers",
-      "team": "Florida Panthers",
+      "game": "Montreal Canadiens @ Minnesota Wild",
+      "team": "Minnesota Wild",
       "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC19CGYFLA-FLAABARKOV16-1",
-      "kalshi_yes_ask_cents": 66,
-      "kalshi_no_ask_cents": 35,
+      "ticker": "KXNHLPTS-26DEC19MTLMIN-MINMBOLDY12-1",
+      "kalshi_yes_ask_cents": 69,
+      "kalshi_no_ask_cents": 34,
       "ladder": [
         {
           "line": 1,
-          "cents": 66,
-          "ticker": "KXNHLPTS-26DEC19CGYFLA-FLAABARKOV16-1"
+          "cents": 69,
+          "ticker": "KXNHLPTS-26DEC19MTLMIN-MINMBOLDY12-1"
         },
         {
           "line": 2,
-          "cents": 28,
-          "ticker": "KXNHLPTS-26DEC19CGYFLA-FLAABARKOV16-2"
+          "cents": 32,
+          "ticker": "KXNHLPTS-26DEC19MTLMIN-MINMBOLDY12-2"
         },
         {
           "line": 3,
-          "cents": 9,
-          "ticker": "KXNHLPTS-26DEC19CGYFLA-FLAABARKOV16-3"
+          "cents": 12,
+          "ticker": "KXNHLPTS-26DEC19MTLMIN-MINMBOLDY12-3"
         }
       ],
       "price_source": "yes_ask",
@@ -934,7 +886,7 @@
         },
         {
           "line": 23,
-          "cents": 43,
+          "cents": 41,
           "ticker": "KXNFLPASSCOMP-26DEC19CHIBUF-CHICWILLIAMS18-23"
         },
         {
@@ -947,25 +899,107 @@
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     },
     {
-      "kind": "player",
-      "player": "Nicolas Pepe",
-      "league": "La Liga",
-      "stat": "goals",
+      "kind": "game_winner",
+      "player": "Roma",
+      "league": "Serie A",
+      "stat": "match winner",
       "line": 1,
-      "line_label": "1+ goals",
-      "game": "Villarreal @ Osasuna",
+      "line_label": "to win",
+      "game": "Juventus @ AS Roma",
       "team": null,
       "team_verified": false,
-      "ticker": "KXLALIGAGOAL-26DEC19OSAVIL-VILNPEPE19-1",
-      "kalshi_yes_ask_cents": 20,
-      "kalshi_no_ask_cents": 82,
+      "ticker": "KXSERIEAGAME-26DEC19ROMJUV-ROM",
+      "kalshi_yes_ask_cents": 46,
+      "kalshi_no_ask_cents": 55,
+      "ladder": [],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Onyeka Okongwu",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "Orlando Magic @ Atlanta Hawks",
+      "team": "Atlanta Hawks",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-26DEC19ORLATL-ATLOOKONGWU17-10",
+      "kalshi_yes_ask_cents": 82,
+      "kalshi_no_ask_cents": 21,
+      "ladder": [
+        {
+          "line": 10,
+          "cents": 82,
+          "ticker": "KXNBAPTS-26DEC19ORLATL-ATLOOKONGWU17-10"
+        },
+        {
+          "line": 15,
+          "cents": 53,
+          "ticker": "KXNBAPTS-26DEC19ORLATL-ATLOOKONGWU17-15"
+        },
+        {
+          "line": 20,
+          "cents": 26,
+          "ticker": "KXNBAPTS-26DEC19ORLATL-ATLOOKONGWU17-20"
+        },
+        {
+          "line": 25,
+          "cents": 10,
+          "ticker": "KXNBAPTS-26DEC19ORLATL-ATLOOKONGWU17-25"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Sam Reinhart",
+      "league": "NHL",
+      "stat": "points",
+      "line": 1,
+      "line_label": "1+ points",
+      "game": "Calgary Flames @ Florida Panthers",
+      "team": "Florida Panthers",
+      "team_verified": true,
+      "ticker": "KXNHLPTS-26DEC19CGYFLA-FLASREINHART13-1",
+      "kalshi_yes_ask_cents": 67,
+      "kalshi_no_ask_cents": 34,
       "ladder": [
         {
           "line": 1,
-          "cents": 20,
-          "ticker": "KXLALIGAGOAL-26DEC19OSAVIL-VILNPEPE19-1"
+          "cents": 67,
+          "ticker": "KXNHLPTS-26DEC19CGYFLA-FLASREINHART13-1"
+        },
+        {
+          "line": 2,
+          "cents": 31,
+          "ticker": "KXNHLPTS-26DEC19CGYFLA-FLASREINHART13-2"
+        },
+        {
+          "line": 3,
+          "cents": 10,
+          "ticker": "KXNHLPTS-26DEC19CGYFLA-FLASREINHART13-3"
         }
       ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "game_winner",
+      "player": "Juventus",
+      "league": "Serie A",
+      "stat": "match winner",
+      "line": 1,
+      "line_label": "to win",
+      "game": "Juventus @ AS Roma",
+      "team": null,
+      "team_verified": false,
+      "ticker": "KXSERIEAGAME-26DEC19ROMJUV-JUV",
+      "kalshi_yes_ask_cents": 26,
+      "kalshi_no_ask_cents": 75,
+      "ladder": [],
       "price_source": "yes_ask",
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     },
@@ -990,7 +1024,7 @@
         },
         {
           "line": 15,
-          "cents": 57,
+          "cents": 56,
           "ticker": "KXNBAPTS-26DEC19CHIDAL-CHIMBUZELIS14-15"
         },
         {
@@ -1002,110 +1036,6 @@
           "line": 25,
           "cents": 11,
           "ticker": "KXNBAPTS-26DEC19CHIDAL-CHIMBUZELIS14-25"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Matt Boldy",
-      "league": "NHL",
-      "stat": "points",
-      "line": 1,
-      "line_label": "1+ points",
-      "game": "Montreal Canadiens @ Minnesota Wild",
-      "team": "Minnesota Wild",
-      "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC19MTLMIN-MINMBOLDY12-1",
-      "kalshi_yes_ask_cents": 66,
-      "kalshi_no_ask_cents": 36,
-      "ladder": [
-        {
-          "line": 1,
-          "cents": 66,
-          "ticker": "KXNHLPTS-26DEC19MTLMIN-MINMBOLDY12-1"
-        },
-        {
-          "line": 2,
-          "cents": 32,
-          "ticker": "KXNHLPTS-26DEC19MTLMIN-MINMBOLDY12-2"
-        },
-        {
-          "line": 3,
-          "cents": 11,
-          "ticker": "KXNHLPTS-26DEC19MTLMIN-MINMBOLDY12-3"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Pape Gueye",
-      "league": "La Liga",
-      "stat": "goals",
-      "line": 1,
-      "line_label": "1+ goals",
-      "game": "Villarreal @ Osasuna",
-      "team": null,
-      "team_verified": false,
-      "ticker": "KXLALIGAGOAL-26DEC19OSAVIL-VILPGUEYE18-1",
-      "kalshi_yes_ask_cents": 14,
-      "kalshi_no_ask_cents": 88,
-      "ladder": [
-        {
-          "line": 1,
-          "cents": 14,
-          "ticker": "KXLALIGAGOAL-26DEC19OSAVIL-VILPGUEYE18-1"
-        },
-        {
-          "line": 2,
-          "cents": 2,
-          "ticker": "KXLALIGAGOAL-26DEC19OSAVIL-VILPGUEYE18-2"
-        },
-        {
-          "line": 3,
-          "cents": 1,
-          "ticker": "KXLALIGAGOAL-26DEC19OSAVIL-VILPGUEYE18-3"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Onyeka Okongwu",
-      "league": "NBA",
-      "stat": "points",
-      "line": 10,
-      "line_label": "10+ points",
-      "game": "Orlando Magic @ Atlanta Hawks",
-      "team": "Atlanta Hawks",
-      "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC19ORLATL-ATLOOKONGWU17-10",
-      "kalshi_yes_ask_cents": 81,
-      "kalshi_no_ask_cents": 21,
-      "ladder": [
-        {
-          "line": 10,
-          "cents": 81,
-          "ticker": "KXNBAPTS-26DEC19ORLATL-ATLOOKONGWU17-10"
-        },
-        {
-          "line": 15,
-          "cents": 53,
-          "ticker": "KXNBAPTS-26DEC19ORLATL-ATLOOKONGWU17-15"
-        },
-        {
-          "line": 20,
-          "cents": 26,
-          "ticker": "KXNBAPTS-26DEC19ORLATL-ATLOOKONGWU17-20"
-        },
-        {
-          "line": 25,
-          "cents": 10,
-          "ticker": "KXNBAPTS-26DEC19ORLATL-ATLOOKONGWU17-25"
         }
       ],
       "price_source": "yes_ask",
