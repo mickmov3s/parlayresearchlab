@@ -1,10 +1,10 @@
 {
-  "generated_at_utc": "2026-12-19T17:50:28.563355+00:00",
+  "generated_at_utc": "2026-12-19T18:16:31.322741+00:00",
   "live_available": true,
   "kalshi": {
     "live_available": true,
-    "last_tried_utc": "2026-12-19T17:50:28.563355+00:00",
-    "open_markets_returned": 1151,
+    "last_tried_utc": "2026-12-19T18:16:31.322741+00:00",
+    "open_markets_returned": 1158,
     "series_fetched": [
       "KXNBAPTS",
       "KXNHLPTS",
@@ -79,7 +79,7 @@
         "error": null
       },
       "KXEPLTOTAL": {
-        "markets_fetched": 67,
+        "markets_fetched": 73,
         "for_todays_games": 0,
         "priced_in_formula_range": 0,
         "distinct_players": null,
@@ -100,7 +100,7 @@
         "error": null
       },
       "KXLALIGATOTAL": {
-        "markets_fetched": 51,
+        "markets_fetched": 52,
         "for_todays_games": 7,
         "priced_in_formula_range": 1,
         "distinct_players": null,
@@ -232,14 +232,14 @@
       "league": "NHL",
       "home": "New Jersey Devils",
       "away": "Boston Bruins",
-      "status": "STATUS_END_PERIOD"
+      "status": "STATUS_IN_PROGRESS"
     },
     {
       "date": "2026-12-19T18:00Z",
       "league": "NHL",
       "home": "Florida Panthers",
       "away": "Calgary Flames",
-      "status": "STATUS_SCHEDULED"
+      "status": "STATUS_IN_PROGRESS"
     },
     {
       "date": "2026-12-19T20:30Z",
@@ -323,7 +323,7 @@
       "league": "Premier League",
       "home": "Liverpool",
       "away": "Tottenham Hotspur",
-      "status": "STATUS_IN_PROGRESS"
+      "status": "STATUS_FIRST_HALF"
     },
     {
       "date": "2026-12-19T13:00Z",
@@ -365,7 +365,7 @@
       "league": "Serie A",
       "home": "AC Milan",
       "away": "Como",
-      "status": "STATUS_FIRST_HALF"
+      "status": "STATUS_SECOND_HALF"
     },
     {
       "date": "2026-12-19T19:45Z",
@@ -447,7 +447,7 @@
         },
         {
           "line": 30,
-          "cents": 10,
+          "cents": 11,
           "ticker": "KXNBAPTS-26DEC19PORCHA-PORJMORANT1-30"
         }
       ],
@@ -456,37 +456,22 @@
     },
     {
       "kind": "player",
-      "player": "Connor McDavid",
+      "player": "Sam Bennett",
       "league": "NHL",
       "stat": "points",
       "line": 1,
       "line_label": "1+ points",
-      "game": "Utah Mammoth @ Edmonton Oilers",
-      "team": "Edmonton Oilers",
+      "game": "Calgary Flames @ Florida Panthers",
+      "team": "Florida Panthers",
       "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC19UTAEDM-EDMCMCDAVID97-1",
-      "kalshi_yes_ask_cents": 80,
-      "kalshi_no_ask_cents": 22,
+      "ticker": "KXNHLPTS-26DEC19CGYFLA-FLASBENNETT9-1",
+      "kalshi_yes_ask_cents": 100,
+      "kalshi_no_ask_cents": 6,
       "ladder": [
         {
-          "line": 1,
-          "cents": 80,
-          "ticker": "KXNHLPTS-26DEC19UTAEDM-EDMCMCDAVID97-1"
-        },
-        {
           "line": 2,
-          "cents": 51,
-          "ticker": "KXNHLPTS-26DEC19UTAEDM-EDMCMCDAVID97-2"
-        },
-        {
-          "line": 3,
-          "cents": 24,
-          "ticker": "KXNHLPTS-26DEC19UTAEDM-EDMCMCDAVID97-3"
-        },
-        {
-          "line": 4,
-          "cents": 11,
-          "ticker": "KXNHLPTS-26DEC19UTAEDM-EDMCMCDAVID97-4"
+          "cents": 76,
+          "ticker": "KXNHLPTS-26DEC19CGYFLA-FLASBENNETT9-2"
         }
       ],
       "price_source": "yes_ask",
@@ -503,22 +488,22 @@
       "team": "Philadelphia Eagles",
       "team_verified": true,
       "ticker": "KXNFLPASSCOMP-26DEC19SEAPHI-PHIJMILTON10-12",
-      "kalshi_yes_ask_cents": 84,
+      "kalshi_yes_ask_cents": 83,
       "kalshi_no_ask_cents": 20,
       "ladder": [
         {
           "line": 12,
-          "cents": 84,
+          "cents": 83,
           "ticker": "KXNFLPASSCOMP-26DEC19SEAPHI-PHIJMILTON10-12"
         },
         {
           "line": 17,
-          "cents": 45,
+          "cents": 44,
           "ticker": "KXNFLPASSCOMP-26DEC19SEAPHI-PHIJMILTON10-17"
         },
         {
           "line": 22,
-          "cents": 16,
+          "cents": 15,
           "ticker": "KXNFLPASSCOMP-26DEC19SEAPHI-PHIJMILTON10-22"
         }
       ],
@@ -536,8 +521,8 @@
       "team": null,
       "team_verified": false,
       "ticker": "KXLALIGATOTAL-26DEC19BARRSO-3",
-      "kalshi_yes_ask_cents": 85,
-      "kalshi_no_ask_cents": 16,
+      "kalshi_yes_ask_cents": 86,
+      "kalshi_no_ask_cents": 15,
       "ladder": [],
       "price_source": "yes_ask",
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
@@ -554,7 +539,7 @@
       "team_verified": true,
       "ticker": "KXNBAPTS-26DEC19ORLATL-ORLDBANE3-10",
       "kalshi_yes_ask_cents": 91,
-      "kalshi_no_ask_cents": 10,
+      "kalshi_no_ask_cents": 11,
       "ladder": [
         {
           "line": 10,
@@ -563,12 +548,12 @@
         },
         {
           "line": 15,
-          "cents": 76,
+          "cents": 75,
           "ticker": "KXNBAPTS-26DEC19ORLATL-ORLDBANE3-15"
         },
         {
           "line": 20,
-          "cents": 51,
+          "cents": 50,
           "ticker": "KXNBAPTS-26DEC19ORLATL-ORLDBANE3-20"
         },
         {
@@ -587,37 +572,32 @@
     },
     {
       "kind": "player",
-      "player": "Leon Draisaitl",
+      "player": "Seth Jones",
       "league": "NHL",
       "stat": "points",
       "line": 1,
       "line_label": "1+ points",
-      "game": "Utah Mammoth @ Edmonton Oilers",
-      "team": "Edmonton Oilers",
+      "game": "Calgary Flames @ Florida Panthers",
+      "team": "Florida Panthers",
       "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC19UTAEDM-EDMLDRAISAITL29-1",
-      "kalshi_yes_ask_cents": 78,
-      "kalshi_no_ask_cents": 25,
+      "ticker": "KXNHLPTS-26DEC19CGYFLA-FLASJONES3-1",
+      "kalshi_yes_ask_cents": 98,
+      "kalshi_no_ask_cents": 6,
       "ladder": [
         {
           "line": 1,
-          "cents": 78,
-          "ticker": "KXNHLPTS-26DEC19UTAEDM-EDMLDRAISAITL29-1"
+          "cents": 98,
+          "ticker": "KXNHLPTS-26DEC19CGYFLA-FLASJONES3-1"
         },
         {
           "line": 2,
-          "cents": 46,
-          "ticker": "KXNHLPTS-26DEC19UTAEDM-EDMLDRAISAITL29-2"
+          "cents": 86,
+          "ticker": "KXNHLPTS-26DEC19CGYFLA-FLASJONES3-2"
         },
         {
           "line": 3,
-          "cents": 20,
-          "ticker": "KXNHLPTS-26DEC19UTAEDM-EDMLDRAISAITL29-3"
-        },
-        {
-          "line": 4,
-          "cents": 10,
-          "ticker": "KXNHLPTS-26DEC19UTAEDM-EDMLDRAISAITL29-4"
+          "cents": 89,
+          "ticker": "KXNHLPTS-26DEC19CGYFLA-FLASJONES3-3"
         }
       ],
       "price_source": "yes_ask",
@@ -713,32 +693,32 @@
     },
     {
       "kind": "player",
-      "player": "Evan Bouchard",
+      "player": "Carter Verhaeghe",
       "league": "NHL",
       "stat": "points",
       "line": 1,
       "line_label": "1+ points",
-      "game": "Utah Mammoth @ Edmonton Oilers",
-      "team": "Edmonton Oilers",
+      "game": "Calgary Flames @ Florida Panthers",
+      "team": "Florida Panthers",
       "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC19UTAEDM-EDMEBOUCHARD2-1",
-      "kalshi_yes_ask_cents": 72,
-      "kalshi_no_ask_cents": 29,
+      "ticker": "KXNHLPTS-26DEC19CGYFLA-FLACVERHAEGHE23-1",
+      "kalshi_yes_ask_cents": 96,
+      "kalshi_no_ask_cents": 78,
       "ladder": [
         {
           "line": 1,
-          "cents": 72,
-          "ticker": "KXNHLPTS-26DEC19UTAEDM-EDMEBOUCHARD2-1"
+          "cents": 96,
+          "ticker": "KXNHLPTS-26DEC19CGYFLA-FLACVERHAEGHE23-1"
         },
         {
           "line": 2,
-          "cents": 33,
-          "ticker": "KXNHLPTS-26DEC19UTAEDM-EDMEBOUCHARD2-2"
+          "cents": 90,
+          "ticker": "KXNHLPTS-26DEC19CGYFLA-FLACVERHAEGHE23-2"
         },
         {
           "line": 3,
-          "cents": 11,
-          "ticker": "KXNHLPTS-26DEC19UTAEDM-EDMEBOUCHARD2-3"
+          "cents": 89,
+          "ticker": "KXNHLPTS-26DEC19CGYFLA-FLACVERHAEGHE23-3"
         }
       ],
       "price_source": "yes_ask",
@@ -806,7 +786,7 @@
       "team_verified": true,
       "ticker": "KXNBAPTS-26DEC19ORLATL-ORLJSUGGS4-10",
       "kalshi_yes_ask_cents": 84,
-      "kalshi_no_ask_cents": 18,
+      "kalshi_no_ask_cents": 19,
       "ladder": [
         {
           "line": 10,
@@ -820,7 +800,7 @@
         },
         {
           "line": 20,
-          "cents": 32,
+          "cents": 33,
           "ticker": "KXNBAPTS-26DEC19ORLATL-ORLJSUGGS4-20"
         },
         {
@@ -834,32 +814,27 @@
     },
     {
       "kind": "player",
-      "player": "Matt Boldy",
+      "player": "Aaron Ekblad",
       "league": "NHL",
       "stat": "points",
       "line": 1,
       "line_label": "1+ points",
-      "game": "Montreal Canadiens @ Minnesota Wild",
-      "team": "Minnesota Wild",
+      "game": "Calgary Flames @ Florida Panthers",
+      "team": "Florida Panthers",
       "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC19MTLMIN-MINMBOLDY12-1",
-      "kalshi_yes_ask_cents": 69,
-      "kalshi_no_ask_cents": 34,
+      "ticker": "KXNHLPTS-26DEC19CGYFLA-FLAAEKBLAD5-1",
+      "kalshi_yes_ask_cents": 93,
+      "kalshi_no_ask_cents": 98,
       "ladder": [
         {
           "line": 1,
-          "cents": 69,
-          "ticker": "KXNHLPTS-26DEC19MTLMIN-MINMBOLDY12-1"
+          "cents": 93,
+          "ticker": "KXNHLPTS-26DEC19CGYFLA-FLAAEKBLAD5-1"
         },
         {
           "line": 2,
-          "cents": 32,
-          "ticker": "KXNHLPTS-26DEC19MTLMIN-MINMBOLDY12-2"
-        },
-        {
-          "line": 3,
-          "cents": 12,
-          "ticker": "KXNHLPTS-26DEC19MTLMIN-MINMBOLDY12-3"
+          "cents": 87,
+          "ticker": "KXNHLPTS-26DEC19CGYFLA-FLAAEKBLAD5-2"
         }
       ],
       "price_source": "yes_ask",
@@ -886,7 +861,7 @@
         },
         {
           "line": 23,
-          "cents": 41,
+          "cents": 42,
           "ticker": "KXNFLPASSCOMP-26DEC19CHIBUF-CHICWILLIAMS18-23"
         },
         {
@@ -927,7 +902,7 @@
       "team_verified": true,
       "ticker": "KXNBAPTS-26DEC19ORLATL-ATLOOKONGWU17-10",
       "kalshi_yes_ask_cents": 82,
-      "kalshi_no_ask_cents": 21,
+      "kalshi_no_ask_cents": 22,
       "ladder": [
         {
           "line": 10,
@@ -955,7 +930,7 @@
     },
     {
       "kind": "player",
-      "player": "Sam Reinhart",
+      "player": "Anton Lundell",
       "league": "NHL",
       "stat": "points",
       "line": 1,
@@ -963,24 +938,19 @@
       "game": "Calgary Flames @ Florida Panthers",
       "team": "Florida Panthers",
       "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC19CGYFLA-FLASREINHART13-1",
-      "kalshi_yes_ask_cents": 67,
-      "kalshi_no_ask_cents": 34,
+      "ticker": "KXNHLPTS-26DEC19CGYFLA-FLAALUNDELL15-1",
+      "kalshi_yes_ask_cents": 93,
+      "kalshi_no_ask_cents": 82,
       "ladder": [
         {
           "line": 1,
-          "cents": 67,
-          "ticker": "KXNHLPTS-26DEC19CGYFLA-FLASREINHART13-1"
+          "cents": 93,
+          "ticker": "KXNHLPTS-26DEC19CGYFLA-FLAALUNDELL15-1"
         },
         {
           "line": 2,
-          "cents": 31,
-          "ticker": "KXNHLPTS-26DEC19CGYFLA-FLASREINHART13-2"
-        },
-        {
-          "line": 3,
-          "cents": 10,
-          "ticker": "KXNHLPTS-26DEC19CGYFLA-FLASREINHART13-3"
+          "cents": 77,
+          "ticker": "KXNHLPTS-26DEC19CGYFLA-FLAALUNDELL15-2"
         }
       ],
       "price_source": "yes_ask",
@@ -1024,12 +994,12 @@
         },
         {
           "line": 15,
-          "cents": 56,
+          "cents": 57,
           "ticker": "KXNBAPTS-26DEC19CHIDAL-CHIMBUZELIS14-15"
         },
         {
           "line": 20,
-          "cents": 29,
+          "cents": 30,
           "ticker": "KXNBAPTS-26DEC19CHIDAL-CHIMBUZELIS14-20"
         },
         {
