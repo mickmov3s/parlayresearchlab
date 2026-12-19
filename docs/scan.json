@@ -1,10 +1,10 @@
 {
-  "generated_at_utc": "2026-12-19T05:28:31.590531+00:00",
+  "generated_at_utc": "2026-12-19T05:59:21.557215+00:00",
   "live_available": true,
   "kalshi": {
     "live_available": true,
-    "last_tried_utc": "2026-12-19T05:28:31.590531+00:00",
-    "open_markets_returned": 603,
+    "last_tried_utc": "2026-12-19T05:59:21.557215+00:00",
+    "open_markets_returned": 642,
     "series_fetched": [
       "KXNBAPTS",
       "KXNHLPTS",
@@ -30,10 +30,10 @@
     ],
     "series_stats": {
       "KXNBAPTS": {
-        "markets_fetched": 29,
-        "for_todays_games": 29,
-        "priced_in_formula_range": 20,
-        "distinct_players": 8,
+        "markets_fetched": 68,
+        "for_todays_games": 68,
+        "priced_in_formula_range": 51,
+        "distinct_players": 20,
         "error": null
       },
       "KXNHLPTS": {
@@ -180,7 +180,7 @@
     "note": "Kalshi responded. Prices are real yes-ask (or last-price fallback) values from the public markets endpoint, filtered to the formula series."
   },
   "player_team_check": {
-    "verified": 30,
+    "verified": 61,
     "unverified_kept": 0,
     "dropped_wrong_game": 0
   },
@@ -413,37 +413,37 @@
   "top_legs": [
     {
       "kind": "player",
-      "player": "Onyeka Okongwu",
+      "player": "Matas Buzelis",
       "league": "NBA",
       "stat": "points",
       "line": 10,
       "line_label": "10+ points",
-      "game": "Orlando Magic @ Atlanta Hawks",
-      "team": "Atlanta Hawks",
+      "game": "Chicago Bulls @ Dallas Mavericks",
+      "team": "Chicago Bulls",
       "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC19ORLATL-ATLOOKONGWU17-10",
-      "kalshi_yes_ask_cents": 85,
-      "kalshi_no_ask_cents": 38,
+      "ticker": "KXNBAPTS-26DEC19CHIDAL-CHIMBUZELIS14-10",
+      "kalshi_yes_ask_cents": 86,
+      "kalshi_no_ask_cents": 37,
       "ladder": [
         {
           "line": 10,
-          "cents": 85,
-          "ticker": "KXNBAPTS-26DEC19ORLATL-ATLOOKONGWU17-10"
+          "cents": 86,
+          "ticker": "KXNBAPTS-26DEC19CHIDAL-CHIMBUZELIS14-10"
         },
         {
           "line": 15,
-          "cents": 58,
-          "ticker": "KXNBAPTS-26DEC19ORLATL-ATLOOKONGWU17-15"
+          "cents": 55,
+          "ticker": "KXNBAPTS-26DEC19CHIDAL-CHIMBUZELIS14-15"
         },
         {
           "line": 20,
-          "cents": 29,
-          "ticker": "KXNBAPTS-26DEC19ORLATL-ATLOOKONGWU17-20"
+          "cents": 31,
+          "ticker": "KXNBAPTS-26DEC19CHIDAL-CHIMBUZELIS14-20"
         },
         {
           "line": 25,
-          "cents": 10,
-          "ticker": "KXNBAPTS-26DEC19ORLATL-ATLOOKONGWU17-25"
+          "cents": 14,
+          "ticker": "KXNBAPTS-26DEC19CHIDAL-CHIMBUZELIS14-25"
         }
       ],
       "price_source": "yes_ask",
@@ -460,12 +460,12 @@
       "team": "Philadelphia Eagles",
       "team_verified": true,
       "ticker": "KXNFLPASSCOMP-26DEC19SEAPHI-PHIJMILTON10-12",
-      "kalshi_yes_ask_cents": 86,
-      "kalshi_no_ask_cents": 19,
+      "kalshi_yes_ask_cents": 87,
+      "kalshi_no_ask_cents": 20,
       "ladder": [
         {
           "line": 12,
-          "cents": 86,
+          "cents": 87,
           "ticker": "KXNFLPASSCOMP-26DEC19SEAPHI-PHIJMILTON10-12"
         },
         {
@@ -475,7 +475,7 @@
         },
         {
           "line": 22,
-          "cents": 17,
+          "cents": 18,
           "ticker": "KXNFLPASSCOMP-26DEC19SEAPHI-PHIJMILTON10-22"
         }
       ],
@@ -501,7 +501,7 @@
     },
     {
       "kind": "player",
-      "player": "Kingston Flemings",
+      "player": "Onyeka Okongwu",
       "league": "NBA",
       "stat": "points",
       "line": 10,
@@ -509,24 +509,29 @@
       "game": "Orlando Magic @ Atlanta Hawks",
       "team": "Atlanta Hawks",
       "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC19ORLATL-ATLKFLEMINGS4-10",
-      "kalshi_yes_ask_cents": 80,
-      "kalshi_no_ask_cents": 36,
+      "ticker": "KXNBAPTS-26DEC19ORLATL-ATLOOKONGWU17-10",
+      "kalshi_yes_ask_cents": 83,
+      "kalshi_no_ask_cents": 23,
       "ladder": [
         {
           "line": 10,
-          "cents": 80,
-          "ticker": "KXNBAPTS-26DEC19ORLATL-ATLKFLEMINGS4-10"
+          "cents": 83,
+          "ticker": "KXNBAPTS-26DEC19ORLATL-ATLOOKONGWU17-10"
         },
         {
           "line": 15,
-          "cents": 46,
-          "ticker": "KXNBAPTS-26DEC19ORLATL-ATLKFLEMINGS4-15"
+          "cents": 52,
+          "ticker": "KXNBAPTS-26DEC19ORLATL-ATLOOKONGWU17-15"
         },
         {
           "line": 20,
-          "cents": 18,
-          "ticker": "KXNBAPTS-26DEC19ORLATL-ATLKFLEMINGS4-20"
+          "cents": 23,
+          "ticker": "KXNBAPTS-26DEC19ORLATL-ATLOOKONGWU17-20"
+        },
+        {
+          "line": 25,
+          "cents": 10,
+          "ticker": "KXNBAPTS-26DEC19ORLATL-ATLOOKONGWU17-25"
         }
       ],
       "price_source": "yes_ask",
@@ -544,7 +549,7 @@
       "team_verified": true,
       "ticker": "KXNFLPASSCOMP-26DEC19SEAPHI-SEASDARNOLD14-13",
       "kalshi_yes_ask_cents": 87,
-      "kalshi_no_ask_cents": 16,
+      "kalshi_no_ask_cents": 17,
       "ladder": [
         {
           "line": 13,
@@ -584,32 +589,32 @@
     },
     {
       "kind": "player",
-      "player": "Corey Kispert",
+      "player": "Daniel Gafford",
       "league": "NBA",
       "stat": "points",
       "line": 10,
       "line_label": "10+ points",
-      "game": "Orlando Magic @ Atlanta Hawks",
-      "team": "Atlanta Hawks",
+      "game": "Chicago Bulls @ Dallas Mavericks",
+      "team": "Dallas Mavericks",
       "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC19ORLATL-ATLCKISPERT24-10",
-      "kalshi_yes_ask_cents": 77,
-      "kalshi_no_ask_cents": 41,
+      "ticker": "KXNBAPTS-26DEC19CHIDAL-DALDGAFFORD21-10",
+      "kalshi_yes_ask_cents": 82,
+      "kalshi_no_ask_cents": 50,
       "ladder": [
         {
           "line": 10,
-          "cents": 77,
-          "ticker": "KXNBAPTS-26DEC19ORLATL-ATLCKISPERT24-10"
+          "cents": 82,
+          "ticker": "KXNBAPTS-26DEC19CHIDAL-DALDGAFFORD21-10"
         },
         {
           "line": 15,
-          "cents": 45,
-          "ticker": "KXNBAPTS-26DEC19ORLATL-ATLCKISPERT24-15"
+          "cents": 52,
+          "ticker": "KXNBAPTS-26DEC19CHIDAL-DALDGAFFORD21-15"
         },
         {
           "line": 20,
-          "cents": 21,
-          "ticker": "KXNBAPTS-26DEC19ORLATL-ATLCKISPERT24-20"
+          "cents": 24,
+          "ticker": "KXNBAPTS-26DEC19CHIDAL-DALDGAFFORD21-20"
         }
       ],
       "price_source": "yes_ask",
@@ -626,17 +631,17 @@
       "team": "Buffalo Bills",
       "team_verified": true,
       "ticker": "KXNFLPASSCOMP-26DEC19CHIBUF-BUFJALLEN17-16",
-      "kalshi_yes_ask_cents": 84,
+      "kalshi_yes_ask_cents": 86,
       "kalshi_no_ask_cents": 19,
       "ladder": [
         {
           "line": 16,
-          "cents": 84,
+          "cents": 86,
           "ticker": "KXNFLPASSCOMP-26DEC19CHIBUF-BUFJALLEN17-16"
         },
         {
           "line": 21,
-          "cents": 47,
+          "cents": 48,
           "ticker": "KXNFLPASSCOMP-26DEC19CHIBUF-BUFJALLEN17-21"
         },
         {
@@ -667,32 +672,32 @@
     },
     {
       "kind": "player",
-      "player": "Luguentz Dort",
+      "player": "Josh Giddey",
       "league": "NBA",
       "stat": "points",
       "line": 10,
       "line_label": "10+ points",
-      "game": "Orlando Magic @ Atlanta Hawks",
-      "team": "Atlanta Hawks",
+      "game": "Chicago Bulls @ Dallas Mavericks",
+      "team": "Chicago Bulls",
       "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC19ORLATL-ATLLDORT0-10",
-      "kalshi_yes_ask_cents": 72,
-      "kalshi_no_ask_cents": 46,
+      "ticker": "KXNBAPTS-26DEC19CHIDAL-CHIJGIDDEY3-10",
+      "kalshi_yes_ask_cents": 75,
+      "kalshi_no_ask_cents": 58,
       "ladder": [
         {
           "line": 10,
-          "cents": 72,
-          "ticker": "KXNBAPTS-26DEC19ORLATL-ATLLDORT0-10"
+          "cents": 75,
+          "ticker": "KXNBAPTS-26DEC19CHIDAL-CHIJGIDDEY3-10"
         },
         {
           "line": 15,
-          "cents": 37,
-          "ticker": "KXNBAPTS-26DEC19ORLATL-ATLLDORT0-15"
+          "cents": 41,
+          "ticker": "KXNBAPTS-26DEC19CHIDAL-CHIJGIDDEY3-15"
         },
         {
           "line": 20,
-          "cents": 14,
-          "ticker": "KXNBAPTS-26DEC19ORLATL-ATLLDORT0-20"
+          "cents": 17,
+          "ticker": "KXNBAPTS-26DEC19CHIDAL-CHIJGIDDEY3-20"
         }
       ],
       "price_source": "yes_ask",
@@ -750,7 +755,7 @@
     },
     {
       "kind": "player",
-      "player": "Dyson Daniels",
+      "player": "Kingston Flemings",
       "league": "NBA",
       "stat": "points",
       "line": 10,
@@ -758,24 +763,24 @@
       "game": "Orlando Magic @ Atlanta Hawks",
       "team": "Atlanta Hawks",
       "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC19ORLATL-ATLDDANIELS5-10",
-      "kalshi_yes_ask_cents": 67,
-      "kalshi_no_ask_cents": 50,
+      "ticker": "KXNBAPTS-26DEC19ORLATL-ATLKFLEMINGS4-10",
+      "kalshi_yes_ask_cents": 75,
+      "kalshi_no_ask_cents": 28,
       "ladder": [
         {
           "line": 10,
-          "cents": 67,
-          "ticker": "KXNBAPTS-26DEC19ORLATL-ATLDDANIELS5-10"
+          "cents": 75,
+          "ticker": "KXNBAPTS-26DEC19ORLATL-ATLKFLEMINGS4-10"
         },
         {
           "line": 15,
-          "cents": 31,
-          "ticker": "KXNBAPTS-26DEC19ORLATL-ATLDDANIELS5-15"
+          "cents": 44,
+          "ticker": "KXNBAPTS-26DEC19ORLATL-ATLKFLEMINGS4-15"
         },
         {
           "line": 20,
-          "cents": 9,
-          "ticker": "KXNBAPTS-26DEC19ORLATL-ATLDDANIELS5-20"
+          "cents": 19,
+          "ticker": "KXNBAPTS-26DEC19ORLATL-ATLKFLEMINGS4-20"
         }
       ],
       "price_source": "yes_ask",
@@ -792,50 +797,40 @@
       "team": null,
       "team_verified": false,
       "ticker": "KXSERIEATOTAL-26DEC19ROMJUV-3",
-      "kalshi_yes_ask_cents": 58,
-      "kalshi_no_ask_cents": 43,
+      "kalshi_yes_ask_cents": 57,
+      "kalshi_no_ask_cents": 44,
       "ladder": [],
       "price_source": "yes_ask",
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     },
     {
       "kind": "player",
-      "player": "Jamal Murray",
+      "player": "Jalen Smith",
       "league": "NBA",
       "stat": "points",
-      "line": 15,
-      "line_label": "15+ points",
-      "game": "Los Angeles Lakers @ Denver Nuggets",
-      "team": "Denver Nuggets",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "Chicago Bulls @ Dallas Mavericks",
+      "team": "Chicago Bulls",
       "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC19LALDEN-DENJMURRAY27-15",
-      "kalshi_yes_ask_cents": 94,
-      "kalshi_no_ask_cents": 22,
+      "ticker": "KXNBAPTS-26DEC19CHIDAL-CHIJSMITH25-10",
+      "kalshi_yes_ask_cents": 73,
+      "kalshi_no_ask_cents": 53,
       "ladder": [
         {
+          "line": 10,
+          "cents": 73,
+          "ticker": "KXNBAPTS-26DEC19CHIDAL-CHIJSMITH25-10"
+        },
+        {
           "line": 15,
-          "cents": 94,
-          "ticker": "KXNBAPTS-26DEC19LALDEN-DENJMURRAY27-15"
+          "cents": 41,
+          "ticker": "KXNBAPTS-26DEC19CHIDAL-CHIJSMITH25-15"
         },
         {
           "line": 20,
-          "cents": 81,
-          "ticker": "KXNBAPTS-26DEC19LALDEN-DENJMURRAY27-20"
-        },
-        {
-          "line": 25,
-          "cents": 53,
-          "ticker": "KXNBAPTS-26DEC19LALDEN-DENJMURRAY27-25"
-        },
-        {
-          "line": 30,
-          "cents": 32,
-          "ticker": "KXNBAPTS-26DEC19LALDEN-DENJMURRAY27-30"
-        },
-        {
-          "line": 35,
-          "cents": 16,
-          "ticker": "KXNBAPTS-26DEC19LALDEN-DENJMURRAY27-35"
+          "cents": 18,
+          "ticker": "KXNBAPTS-26DEC19CHIDAL-CHIJSMITH25-20"
         }
       ],
       "price_source": "yes_ask",
@@ -852,45 +847,40 @@
       "team": null,
       "team_verified": false,
       "ticker": "KXSERIEATOTAL-26DEC19SASPAR-3",
-      "kalshi_yes_ask_cents": 51,
-      "kalshi_no_ask_cents": 50,
+      "kalshi_yes_ask_cents": 52,
+      "kalshi_no_ask_cents": 49,
       "ladder": [],
       "price_source": "yes_ask",
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     },
     {
       "kind": "player",
-      "player": "Nickeil Alexander-Walker",
+      "player": "Cameron Johnson",
       "league": "NBA",
       "stat": "points",
-      "line": 15,
-      "line_label": "15+ points",
-      "game": "Orlando Magic @ Atlanta Hawks",
-      "team": "Atlanta Hawks",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "Los Angeles Lakers @ Denver Nuggets",
+      "team": "Denver Nuggets",
       "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC19ORLATL-ATLNALEXANDERWALKER7-15",
-      "kalshi_yes_ask_cents": 91,
-      "kalshi_no_ask_cents": 27,
+      "ticker": "KXNBAPTS-26DEC19LALDEN-DENCJOHNSON23-10",
+      "kalshi_yes_ask_cents": 71,
+      "kalshi_no_ask_cents": 43,
       "ladder": [
         {
+          "line": 10,
+          "cents": 71,
+          "ticker": "KXNBAPTS-26DEC19LALDEN-DENCJOHNSON23-10"
+        },
+        {
           "line": 15,
-          "cents": 91,
-          "ticker": "KXNBAPTS-26DEC19ORLATL-ATLNALEXANDERWALKER7-15"
+          "cents": 39,
+          "ticker": "KXNBAPTS-26DEC19LALDEN-DENCJOHNSON23-15"
         },
         {
           "line": 20,
-          "cents": 75,
-          "ticker": "KXNBAPTS-26DEC19ORLATL-ATLNALEXANDERWALKER7-20"
-        },
-        {
-          "line": 25,
-          "cents": 52,
-          "ticker": "KXNBAPTS-26DEC19ORLATL-ATLNALEXANDERWALKER7-25"
-        },
-        {
-          "line": 30,
-          "cents": 28,
-          "ticker": "KXNBAPTS-26DEC19ORLATL-ATLNALEXANDERWALKER7-30"
+          "cents": 14,
+          "ticker": "KXNBAPTS-26DEC19LALDEN-DENCJOHNSON23-20"
         }
       ],
       "price_source": "yes_ask",
@@ -915,37 +905,32 @@
     },
     {
       "kind": "player",
-      "player": "Nikola Joki\u0107",
+      "player": "Santi Aldama",
       "league": "NBA",
       "stat": "points",
-      "line": 20,
-      "line_label": "20+ points",
-      "game": "Los Angeles Lakers @ Denver Nuggets",
-      "team": "Denver Nuggets",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "Chicago Bulls @ Dallas Mavericks",
+      "team": "Dallas Mavericks",
       "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC19LALDEN-DENNJOKIC15-20",
-      "kalshi_yes_ask_cents": 85,
-      "kalshi_no_ask_cents": 33,
+      "ticker": "KXNBAPTS-26DEC19CHIDAL-DALSALDAMA34-10",
+      "kalshi_yes_ask_cents": 71,
+      "kalshi_no_ask_cents": 56,
       "ladder": [
         {
-          "line": 20,
-          "cents": 85,
-          "ticker": "KXNBAPTS-26DEC19LALDEN-DENNJOKIC15-20"
+          "line": 10,
+          "cents": 71,
+          "ticker": "KXNBAPTS-26DEC19CHIDAL-DALSALDAMA34-10"
         },
         {
-          "line": 25,
-          "cents": 61,
-          "ticker": "KXNBAPTS-26DEC19LALDEN-DENNJOKIC15-25"
-        },
-        {
-          "line": 30,
+          "line": 15,
           "cents": 38,
-          "ticker": "KXNBAPTS-26DEC19LALDEN-DENNJOKIC15-30"
+          "ticker": "KXNBAPTS-26DEC19CHIDAL-DALSALDAMA34-15"
         },
         {
-          "line": 35,
-          "cents": 18,
-          "ticker": "KXNBAPTS-26DEC19LALDEN-DENNJOKIC15-35"
+          "line": 20,
+          "cents": 16,
+          "ticker": "KXNBAPTS-26DEC19CHIDAL-DALSALDAMA34-20"
         }
       ],
       "price_source": "yes_ask",
