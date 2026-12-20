@@ -1,10 +1,10 @@
 {
-  "generated_at_utc": "2026-12-20T22:06:13.173875+00:00",
+  "generated_at_utc": "2026-12-20T22:50:42.575519+00:00",
   "live_available": true,
   "kalshi": {
     "live_available": true,
-    "last_tried_utc": "2026-12-20T22:06:13.173875+00:00",
-    "open_markets_returned": 1039,
+    "last_tried_utc": "2026-12-20T22:50:42.575519+00:00",
+    "open_markets_returned": 976,
     "series_fetched": [
       "KXNBAPTS",
       "KXNHLPTS",
@@ -30,17 +30,17 @@
     ],
     "series_stats": {
       "KXNBAPTS": {
-        "markets_fetched": 465,
-        "for_todays_games": 279,
-        "priced_in_formula_range": 205,
-        "distinct_players": 77,
+        "markets_fetched": 407,
+        "for_todays_games": 270,
+        "priced_in_formula_range": 194,
+        "distinct_players": 75,
         "error": null
       },
       "KXNHLPTS": {
-        "markets_fetched": 295,
-        "for_todays_games": 171,
-        "priced_in_formula_range": 68,
-        "distinct_players": 68,
+        "markets_fetched": 290,
+        "for_todays_games": 168,
+        "priced_in_formula_range": 67,
+        "distinct_players": 67,
         "error": null
       },
       "KXNFLPASSCOMP": {
@@ -180,7 +180,7 @@
     "note": "Kalshi responded. Prices are real yes-ask (or last-price fallback) values from the public markets endpoint, filtered to the formula series."
   },
   "player_team_check": {
-    "verified": 286,
+    "verified": 274,
     "unverified_kept": 0,
     "dropped_wrong_game": 0
   },
@@ -190,7 +190,7 @@
       "league": "NBA",
       "home": "Brooklyn Nets",
       "away": "Washington Wizards",
-      "status": "STATUS_IN_PROGRESS"
+      "status": "STATUS_FINAL"
     },
     {
       "date": "2026-12-20T20:30Z",
@@ -204,7 +204,7 @@
       "league": "NBA",
       "home": "Memphis Grizzlies",
       "away": "Phoenix Suns",
-      "status": "STATUS_IN_PROGRESS"
+      "status": "STATUS_END_PERIOD"
     },
     {
       "date": "2026-12-20T23:00Z",
@@ -274,7 +274,7 @@
       "league": "NFL",
       "home": "Los Angeles Rams",
       "away": "Dallas Cowboys",
-      "status": "STATUS_IN_PROGRESS"
+      "status": "STATUS_HALFTIME"
     },
     {
       "date": "2026-12-20T18:00Z",
@@ -358,14 +358,14 @@
       "league": "NHL",
       "home": "Detroit Red Wings",
       "away": "Tampa Bay Lightning",
-      "status": "STATUS_SCHEDULED"
+      "status": "STATUS_END_PERIOD"
     },
     {
       "date": "2026-12-20T22:00Z",
       "league": "NHL",
       "home": "Winnipeg Jets",
       "away": "Dallas Stars",
-      "status": "STATUS_SCHEDULED"
+      "status": "STATUS_END_PERIOD"
     },
     {
       "date": "2026-12-20T23:00Z",
@@ -525,7 +525,7 @@
   "top_legs": [
     {
       "kind": "player",
-      "player": "Collin Murray-Boyles",
+      "player": "Ja'Kobe Walter",
       "league": "NBA",
       "stat": "points",
       "line": 10,
@@ -533,19 +533,172 @@
       "game": "Houston Rockets @ Toronto Raptors",
       "team": "Toronto Raptors",
       "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC20HOUTOR-TORCMURRAYBOYLES30-10",
+      "ticker": "KXNBAPTS-26DEC20HOUTOR-TORJWALTER14-10",
+      "kalshi_yes_ask_cents": 100,
+      "kalshi_no_ask_cents": 1,
+      "ladder": [
+        {
+          "line": 20,
+          "cents": 5,
+          "ticker": "KXNBAPTS-26DEC20HOUTOR-TORJWALTER14-20"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Jamie Benn",
+      "league": "NHL",
+      "stat": "points",
+      "line": 1,
+      "line_label": "1+ points",
+      "game": "Dallas Stars @ Winnipeg Jets",
+      "team": "Dallas Stars",
+      "team_verified": true,
+      "ticker": "KXNHLPTS-26DEC20DALWPG-DALJBENN14-1",
+      "kalshi_yes_ask_cents": 100,
+      "kalshi_no_ask_cents": 1,
+      "ladder": [
+        {
+          "line": 2,
+          "cents": 38,
+          "ticker": "KXNHLPTS-26DEC20DALWPG-DALJBENN14-2"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Kedon Slovis",
+      "league": "NFL",
+      "stat": "passing completions",
+      "line": 14,
+      "line_label": "14+ passing completions",
+      "game": "New York Jets @ Arizona Cardinals",
+      "team": "Arizona Cardinals",
+      "team_verified": true,
+      "ticker": "KXNFLPASSCOMP-26DEC20NYJARI-ARIKSLOVIS17-14",
+      "kalshi_yes_ask_cents": 21,
+      "kalshi_no_ask_cents": 92,
+      "ladder": [
+        {
+          "line": 14,
+          "cents": 21,
+          "ticker": "KXNFLPASSCOMP-26DEC20NYJARI-ARIKSLOVIS17-14"
+        },
+        {
+          "line": 19,
+          "cents": 24,
+          "ticker": "KXNFLPASSCOMP-26DEC20NYJARI-ARIKSLOVIS17-19"
+        },
+        {
+          "line": 24,
+          "cents": 26,
+          "ticker": "KXNFLPASSCOMP-26DEC20NYJARI-ARIKSLOVIS17-24"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Jamal Shead",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "Houston Rockets @ Toronto Raptors",
+      "team": "Toronto Raptors",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-26DEC20HOUTOR-TORJSHEAD1-10",
       "kalshi_yes_ask_cents": 100,
       "kalshi_no_ask_cents": 1,
       "ladder": [
         {
           "line": 15,
-          "cents": 74,
-          "ticker": "KXNBAPTS-26DEC20HOUTOR-TORCMURRAYBOYLES30-15"
+          "cents": 12,
+          "ticker": "KXNBAPTS-26DEC20HOUTOR-TORJSHEAD1-15"
         },
         {
           "line": 20,
-          "cents": 29,
-          "ticker": "KXNBAPTS-26DEC20HOUTOR-TORCMURRAYBOYLES30-20"
+          "cents": 12,
+          "ticker": "KXNBAPTS-26DEC20HOUTOR-TORJSHEAD1-20"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Thomas Harley",
+      "league": "NHL",
+      "stat": "points",
+      "line": 1,
+      "line_label": "1+ points",
+      "game": "Dallas Stars @ Winnipeg Jets",
+      "team": "Dallas Stars",
+      "team_verified": true,
+      "ticker": "KXNHLPTS-26DEC20DALWPG-DALTHARLEY55-1",
+      "kalshi_yes_ask_cents": 100,
+      "kalshi_no_ask_cents": 1,
+      "ladder": [
+        {
+          "line": 2,
+          "cents": 34,
+          "ticker": "KXNHLPTS-26DEC20DALWPG-DALTHARLEY55-2"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Matthew Stafford",
+      "league": "NFL",
+      "stat": "passing completions",
+      "line": 15,
+      "line_label": "15+ passing completions",
+      "game": "Dallas Cowboys @ Los Angeles Rams",
+      "team": "Los Angeles Rams",
+      "team_verified": true,
+      "ticker": "KXNFLPASSCOMP-26DEC20DALLAR-LARMSTAFFORD9-15",
+      "kalshi_yes_ask_cents": 99,
+      "kalshi_no_ask_cents": 2,
+      "ladder": [
+        {
+          "line": 20,
+          "cents": 88,
+          "ticker": "KXNFLPASSCOMP-26DEC20DALLAR-LARMSTAFFORD9-20"
+        },
+        {
+          "line": 25,
+          "cents": 42,
+          "ticker": "KXNFLPASSCOMP-26DEC20DALLAR-LARMSTAFFORD9-25"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Jamison Battle",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "Houston Rockets @ Toronto Raptors",
+      "team": "Toronto Raptors",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-26DEC20HOUTOR-TORJBATTLE77-10",
+      "kalshi_yes_ask_cents": 100,
+      "kalshi_no_ask_cents": 1,
+      "ladder": [
+        {
+          "line": 15,
+          "cents": 9,
+          "ticker": "KXNBAPTS-26DEC20HOUTOR-TORJBATTLE77-15"
         }
       ],
       "price_source": "yes_ask",
@@ -563,7 +716,7 @@
       "team_verified": true,
       "ticker": "KXNHLPTS-26DEC20ANAEDM-EDMCMCDAVID97-1",
       "kalshi_yes_ask_cents": 85,
-      "kalshi_no_ask_cents": 17,
+      "kalshi_no_ask_cents": 18,
       "ladder": [
         {
           "line": 1,
@@ -582,12 +735,12 @@
         },
         {
           "line": 4,
-          "cents": 11,
+          "cents": 12,
           "ticker": "KXNHLPTS-26DEC20ANAEDM-EDMCMCDAVID97-4"
         },
         {
           "line": 5,
-          "cents": 5,
+          "cents": 4,
           "ticker": "KXNHLPTS-26DEC20ANAEDM-EDMCMCDAVID97-5"
         }
       ],
@@ -596,32 +749,32 @@
     },
     {
       "kind": "player",
-      "player": "Kedon Slovis",
+      "player": "Geno Smith",
       "league": "NFL",
       "stat": "passing completions",
-      "line": 14,
-      "line_label": "14+ passing completions",
+      "line": 16,
+      "line_label": "16+ passing completions",
       "game": "New York Jets @ Arizona Cardinals",
-      "team": "Arizona Cardinals",
+      "team": "New York Jets",
       "team_verified": true,
-      "ticker": "KXNFLPASSCOMP-26DEC20NYJARI-ARIKSLOVIS17-14",
-      "kalshi_yes_ask_cents": 76,
-      "kalshi_no_ask_cents": 26,
+      "ticker": "KXNFLPASSCOMP-26DEC20NYJARI-NYJGSMITH7-16",
+      "kalshi_yes_ask_cents": 89,
+      "kalshi_no_ask_cents": 42,
       "ladder": [
         {
-          "line": 14,
-          "cents": 76,
-          "ticker": "KXNFLPASSCOMP-26DEC20NYJARI-ARIKSLOVIS17-14"
+          "line": 16,
+          "cents": 89,
+          "ticker": "KXNFLPASSCOMP-26DEC20NYJARI-NYJGSMITH7-16"
         },
         {
-          "line": 19,
-          "cents": 39,
-          "ticker": "KXNFLPASSCOMP-26DEC20NYJARI-ARIKSLOVIS17-19"
+          "line": 21,
+          "cents": 45,
+          "ticker": "KXNFLPASSCOMP-26DEC20NYJARI-NYJGSMITH7-21"
         },
         {
-          "line": 24,
-          "cents": 15,
-          "ticker": "KXNFLPASSCOMP-26DEC20NYJARI-ARIKSLOVIS17-24"
+          "line": 26,
+          "cents": 12,
+          "ticker": "KXNFLPASSCOMP-26DEC20NYJARI-NYJGSMITH7-26"
         }
       ],
       "price_source": "yes_ask",
@@ -629,27 +782,27 @@
     },
     {
       "kind": "player",
-      "player": "Fred VanVleet",
+      "player": "Jordan Goodwin",
       "league": "NBA",
       "stat": "points",
       "line": 10,
       "line_label": "10+ points",
-      "game": "Houston Rockets @ Toronto Raptors",
-      "team": "Houston Rockets",
+      "game": "Phoenix Suns @ Memphis Grizzlies",
+      "team": "Phoenix Suns",
       "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC20HOUTOR-HOUFVANVLEET5-10",
+      "ticker": "KXNBAPTS-26DEC20PHXMEM-PHXJGOODWIN23-10",
       "kalshi_yes_ask_cents": 100,
       "kalshi_no_ask_cents": 1,
       "ladder": [
         {
           "line": 15,
-          "cents": 79,
-          "ticker": "KXNBAPTS-26DEC20HOUTOR-HOUFVANVLEET5-15"
+          "cents": 46,
+          "ticker": "KXNBAPTS-26DEC20PHXMEM-PHXJGOODWIN23-15"
         },
         {
           "line": 20,
-          "cents": 25,
-          "ticker": "KXNBAPTS-26DEC20HOUTOR-HOUFVANVLEET5-20"
+          "cents": 8,
+          "ticker": "KXNBAPTS-26DEC20PHXMEM-PHXJGOODWIN23-20"
         }
       ],
       "price_source": "yes_ask",
@@ -681,211 +834,13 @@
         },
         {
           "line": 3,
-          "cents": 21,
+          "cents": 22,
           "ticker": "KXNHLPTS-26DEC20ANAEDM-EDMLDRAISAITL29-3"
         },
         {
           "line": 4,
           "cents": 8,
           "ticker": "KXNHLPTS-26DEC20ANAEDM-EDMLDRAISAITL29-4"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Matthew Stafford",
-      "league": "NFL",
-      "stat": "passing completions",
-      "line": 15,
-      "line_label": "15+ passing completions",
-      "game": "Dallas Cowboys @ Los Angeles Rams",
-      "team": "Los Angeles Rams",
-      "team_verified": true,
-      "ticker": "KXNFLPASSCOMP-26DEC20DALLAR-LARMSTAFFORD9-15",
-      "kalshi_yes_ask_cents": 98,
-      "kalshi_no_ask_cents": 10,
-      "ladder": [
-        {
-          "line": 15,
-          "cents": 98,
-          "ticker": "KXNFLPASSCOMP-26DEC20DALLAR-LARMSTAFFORD9-15"
-        },
-        {
-          "line": 20,
-          "cents": 74,
-          "ticker": "KXNFLPASSCOMP-26DEC20DALLAR-LARMSTAFFORD9-20"
-        },
-        {
-          "line": 25,
-          "cents": 43,
-          "ticker": "KXNFLPASSCOMP-26DEC20DALLAR-LARMSTAFFORD9-25"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Isaiah Stewart",
-      "league": "NBA",
-      "stat": "points",
-      "line": 10,
-      "line_label": "10+ points",
-      "game": "Phoenix Suns @ Memphis Grizzlies",
-      "team": "Memphis Grizzlies",
-      "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC20PHXMEM-MEMISTEWART28-10",
-      "kalshi_yes_ask_cents": 100,
-      "kalshi_no_ask_cents": 1,
-      "ladder": [
-        {
-          "line": 15,
-          "cents": 90,
-          "ticker": "KXNBAPTS-26DEC20PHXMEM-MEMISTEWART28-15"
-        },
-        {
-          "line": 20,
-          "cents": 48,
-          "ticker": "KXNBAPTS-26DEC20PHXMEM-MEMISTEWART28-20"
-        },
-        {
-          "line": 25,
-          "cents": 22,
-          "ticker": "KXNBAPTS-26DEC20PHXMEM-MEMISTEWART28-25"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Jason Robertson",
-      "league": "NHL",
-      "stat": "points",
-      "line": 1,
-      "line_label": "1+ points",
-      "game": "Dallas Stars @ Winnipeg Jets",
-      "team": "Dallas Stars",
-      "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC20DALWPG-DALJROBERTSON21-1",
-      "kalshi_yes_ask_cents": 72,
-      "kalshi_no_ask_cents": 32,
-      "ladder": [
-        {
-          "line": 1,
-          "cents": 72,
-          "ticker": "KXNHLPTS-26DEC20DALWPG-DALJROBERTSON21-1"
-        },
-        {
-          "line": 2,
-          "cents": 35,
-          "ticker": "KXNHLPTS-26DEC20DALWPG-DALJROBERTSON21-2"
-        },
-        {
-          "line": 3,
-          "cents": 13,
-          "ticker": "KXNHLPTS-26DEC20DALWPG-DALJROBERTSON21-3"
-        },
-        {
-          "line": 4,
-          "cents": 4,
-          "ticker": "KXNHLPTS-26DEC20DALWPG-DALJROBERTSON21-4"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Geno Smith",
-      "league": "NFL",
-      "stat": "passing completions",
-      "line": 16,
-      "line_label": "16+ passing completions",
-      "game": "New York Jets @ Arizona Cardinals",
-      "team": "New York Jets",
-      "team_verified": true,
-      "ticker": "KXNFLPASSCOMP-26DEC20NYJARI-NYJGSMITH7-16",
-      "kalshi_yes_ask_cents": 78,
-      "kalshi_no_ask_cents": 23,
-      "ladder": [
-        {
-          "line": 16,
-          "cents": 78,
-          "ticker": "KXNFLPASSCOMP-26DEC20NYJARI-NYJGSMITH7-16"
-        },
-        {
-          "line": 21,
-          "cents": 25,
-          "ticker": "KXNFLPASSCOMP-26DEC20NYJARI-NYJGSMITH7-21"
-        },
-        {
-          "line": 26,
-          "cents": 6,
-          "ticker": "KXNFLPASSCOMP-26DEC20NYJARI-NYJGSMITH7-26"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Jordan Goodwin",
-      "league": "NBA",
-      "stat": "points",
-      "line": 10,
-      "line_label": "10+ points",
-      "game": "Phoenix Suns @ Memphis Grizzlies",
-      "team": "Phoenix Suns",
-      "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC20PHXMEM-PHXJGOODWIN23-10",
-      "kalshi_yes_ask_cents": 100,
-      "kalshi_no_ask_cents": 1,
-      "ladder": [
-        {
-          "line": 15,
-          "cents": 72,
-          "ticker": "KXNBAPTS-26DEC20PHXMEM-PHXJGOODWIN23-15"
-        },
-        {
-          "line": 20,
-          "cents": 25,
-          "ticker": "KXNBAPTS-26DEC20PHXMEM-PHXJGOODWIN23-20"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Cale Makar",
-      "league": "NHL",
-      "stat": "points",
-      "line": 1,
-      "line_label": "1+ points",
-      "game": "Seattle Kraken @ Colorado Avalanche",
-      "team": "Colorado Avalanche",
-      "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC20SEACOL-COLCMAKAR8-1",
-      "kalshi_yes_ask_cents": 71,
-      "kalshi_no_ask_cents": 30,
-      "ladder": [
-        {
-          "line": 1,
-          "cents": 71,
-          "ticker": "KXNHLPTS-26DEC20SEACOL-COLCMAKAR8-1"
-        },
-        {
-          "line": 2,
-          "cents": 34,
-          "ticker": "KXNHLPTS-26DEC20SEACOL-COLCMAKAR8-2"
-        },
-        {
-          "line": 3,
-          "cents": 12,
-          "ticker": "KXNHLPTS-26DEC20SEACOL-COLCMAKAR8-3"
         }
       ],
       "price_source": "yes_ask",
@@ -940,12 +895,12 @@
       "ladder": [
         {
           "line": 15,
-          "cents": 53,
+          "cents": 28,
           "ticker": "KXNBAPTS-26DEC20HOUTOR-HOUTEASON17-15"
         },
         {
           "line": 20,
-          "cents": 17,
+          "cents": 2,
           "ticker": "KXNBAPTS-26DEC20HOUTOR-HOUTEASON17-20"
         }
       ],
@@ -954,32 +909,32 @@
     },
     {
       "kind": "player",
-      "player": "Evan Bouchard",
+      "player": "Cale Makar",
       "league": "NHL",
       "stat": "points",
       "line": 1,
       "line_label": "1+ points",
-      "game": "Anaheim Ducks @ Edmonton Oilers",
-      "team": "Edmonton Oilers",
+      "game": "Seattle Kraken @ Colorado Avalanche",
+      "team": "Colorado Avalanche",
       "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC20ANAEDM-EDMEBOUCHARD2-1",
-      "kalshi_yes_ask_cents": 69,
-      "kalshi_no_ask_cents": 32,
+      "ticker": "KXNHLPTS-26DEC20SEACOL-COLCMAKAR8-1",
+      "kalshi_yes_ask_cents": 71,
+      "kalshi_no_ask_cents": 31,
       "ladder": [
         {
           "line": 1,
-          "cents": 69,
-          "ticker": "KXNHLPTS-26DEC20ANAEDM-EDMEBOUCHARD2-1"
+          "cents": 71,
+          "ticker": "KXNHLPTS-26DEC20SEACOL-COLCMAKAR8-1"
         },
         {
           "line": 2,
-          "cents": 33,
-          "ticker": "KXNHLPTS-26DEC20ANAEDM-EDMEBOUCHARD2-2"
+          "cents": 34,
+          "ticker": "KXNHLPTS-26DEC20SEACOL-COLCMAKAR8-2"
         },
         {
           "line": 3,
-          "cents": 11,
-          "ticker": "KXNHLPTS-26DEC20ANAEDM-EDMEBOUCHARD2-3"
+          "cents": 12,
+          "ticker": "KXNHLPTS-26DEC20SEACOL-COLCMAKAR8-3"
         }
       ],
       "price_source": "yes_ask",
@@ -1029,17 +984,17 @@
       "team": "Miami Heat",
       "team_verified": true,
       "ticker": "KXNBAPTS-26DEC20SACMIA-MIABADEBAYO13-10",
-      "kalshi_yes_ask_cents": 94,
+      "kalshi_yes_ask_cents": 93,
       "kalshi_no_ask_cents": 9,
       "ladder": [
         {
           "line": 10,
-          "cents": 94,
+          "cents": 93,
           "ticker": "KXNBAPTS-26DEC20SACMIA-MIABADEBAYO13-10"
         },
         {
           "line": 15,
-          "cents": 76,
+          "cents": 77,
           "ticker": "KXNBAPTS-26DEC20SACMIA-MIABADEBAYO13-15"
         },
         {
@@ -1063,37 +1018,32 @@
     },
     {
       "kind": "player",
-      "player": "Martin Necas",
+      "player": "Evan Bouchard",
       "league": "NHL",
       "stat": "points",
       "line": 1,
       "line_label": "1+ points",
-      "game": "Seattle Kraken @ Colorado Avalanche",
-      "team": "Colorado Avalanche",
+      "game": "Anaheim Ducks @ Edmonton Oilers",
+      "team": "Edmonton Oilers",
       "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC20SEACOL-COLMNECAS88-1",
+      "ticker": "KXNHLPTS-26DEC20ANAEDM-EDMEBOUCHARD2-1",
       "kalshi_yes_ask_cents": 69,
       "kalshi_no_ask_cents": 32,
       "ladder": [
         {
           "line": 1,
           "cents": 69,
-          "ticker": "KXNHLPTS-26DEC20SEACOL-COLMNECAS88-1"
+          "ticker": "KXNHLPTS-26DEC20ANAEDM-EDMEBOUCHARD2-1"
         },
         {
           "line": 2,
-          "cents": 33,
-          "ticker": "KXNHLPTS-26DEC20SEACOL-COLMNECAS88-2"
+          "cents": 34,
+          "ticker": "KXNHLPTS-26DEC20ANAEDM-EDMEBOUCHARD2-2"
         },
         {
           "line": 3,
-          "cents": 12,
-          "ticker": "KXNHLPTS-26DEC20SEACOL-COLMNECAS88-3"
-        },
-        {
-          "line": 4,
-          "cents": 5,
-          "ticker": "KXNHLPTS-26DEC20SEACOL-COLMNECAS88-4"
+          "cents": 11,
+          "ticker": "KXNHLPTS-26DEC20ANAEDM-EDMEBOUCHARD2-3"
         }
       ],
       "price_source": "yes_ask",
@@ -1110,17 +1060,17 @@
       "team": "Dallas Cowboys",
       "team_verified": true,
       "ticker": "KXNFLPASSCOMP-26DEC20DALLAR-DALDPRESCOTT4-19",
-      "kalshi_yes_ask_cents": 73,
-      "kalshi_no_ask_cents": 32,
+      "kalshi_yes_ask_cents": 80,
+      "kalshi_no_ask_cents": 21,
       "ladder": [
         {
           "line": 19,
-          "cents": 73,
+          "cents": 80,
           "ticker": "KXNFLPASSCOMP-26DEC20DALLAR-DALDPRESCOTT4-19"
         },
         {
           "line": 24,
-          "cents": 46,
+          "cents": 31,
           "ticker": "KXNFLPASSCOMP-26DEC20DALLAR-DALDPRESCOTT4-24"
         },
         {
@@ -1177,32 +1127,37 @@
     },
     {
       "kind": "player",
-      "player": "Kyle Connor",
+      "player": "Martin Necas",
       "league": "NHL",
       "stat": "points",
       "line": 1,
       "line_label": "1+ points",
-      "game": "Dallas Stars @ Winnipeg Jets",
-      "team": "Winnipeg Jets",
+      "game": "Seattle Kraken @ Colorado Avalanche",
+      "team": "Colorado Avalanche",
       "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC20DALWPG-WPGKCONNOR81-1",
-      "kalshi_yes_ask_cents": 66,
-      "kalshi_no_ask_cents": 39,
+      "ticker": "KXNHLPTS-26DEC20SEACOL-COLMNECAS88-1",
+      "kalshi_yes_ask_cents": 69,
+      "kalshi_no_ask_cents": 34,
       "ladder": [
         {
           "line": 1,
-          "cents": 66,
-          "ticker": "KXNHLPTS-26DEC20DALWPG-WPGKCONNOR81-1"
+          "cents": 69,
+          "ticker": "KXNHLPTS-26DEC20SEACOL-COLMNECAS88-1"
         },
         {
           "line": 2,
-          "cents": 29,
-          "ticker": "KXNHLPTS-26DEC20DALWPG-WPGKCONNOR81-2"
+          "cents": 33,
+          "ticker": "KXNHLPTS-26DEC20SEACOL-COLMNECAS88-2"
         },
         {
           "line": 3,
-          "cents": 11,
-          "ticker": "KXNHLPTS-26DEC20DALWPG-WPGKCONNOR81-3"
+          "cents": 12,
+          "ticker": "KXNHLPTS-26DEC20SEACOL-COLMNECAS88-3"
+        },
+        {
+          "line": 4,
+          "cents": 5,
+          "ticker": "KXNHLPTS-26DEC20SEACOL-COLMNECAS88-4"
         }
       ],
       "price_source": "yes_ask",
