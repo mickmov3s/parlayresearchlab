@@ -20,7 +20,7 @@
      GET /api/prices?tickers=A,B,C      (max 50, 15s cache)
      GET /api/espn?path=<allowlisted>   (30-60s cache, no open proxy)
 */
-export const VERSION = "v37";
+export const VERSION = "v45";
 const KALSHI_BASE = "https://api.elections.kalshi.com/trade-api/v2/markets";
 const ESPN_HOST = "site.api.espn.com";
 const ALLOWED_ORIGINS = new Set(["https://mickmov3s.github.io"]);
