@@ -1,10 +1,10 @@
 {
-  "generated_at_utc": "2026-12-20T02:44:42.453596+00:00",
+  "generated_at_utc": "2026-12-20T03:18:12.384077+00:00",
   "live_available": true,
   "kalshi": {
     "live_available": true,
-    "last_tried_utc": "2026-12-20T02:44:42.453596+00:00",
-    "open_markets_returned": 815,
+    "last_tried_utc": "2026-12-20T03:18:12.384077+00:00",
+    "open_markets_returned": 668,
     "series_fetched": [
       "KXNBAPTS",
       "KXNHLPTS",
@@ -30,17 +30,17 @@
     ],
     "series_stats": {
       "KXNBAPTS": {
-        "markets_fetched": 104,
-        "for_todays_games": 0,
-        "priced_in_formula_range": 0,
-        "distinct_players": 0,
+        "markets_fetched": 129,
+        "for_todays_games": 39,
+        "priced_in_formula_range": 27,
+        "distinct_players": 11,
         "error": null
       },
       "KXNHLPTS": {
-        "markets_fetched": 243,
-        "for_todays_games": 40,
-        "priced_in_formula_range": 16,
-        "distinct_players": 16,
+        "markets_fetched": 71,
+        "for_todays_games": 0,
+        "priced_in_formula_range": 0,
+        "distinct_players": 0,
         "error": null
       },
       "KXNFLPASSCOMP": {
@@ -180,7 +180,7 @@
     "note": "Kalshi responded. Prices are real yes-ask (or last-price fallback) values from the public markets endpoint, filtered to the formula series."
   },
   "player_team_check": {
-    "verified": 47,
+    "verified": 58,
     "unverified_kept": 0,
     "dropped_wrong_game": 0
   },
@@ -525,27 +525,37 @@
   "top_legs": [
     {
       "kind": "player",
-      "player": "Gabriel Vilardi",
-      "league": "NHL",
+      "player": "Cam Spencer",
+      "league": "NBA",
       "stat": "points",
-      "line": 1,
-      "line_label": "1+ points",
-      "game": "Dallas Stars @ Winnipeg Jets",
-      "team": "Winnipeg Jets",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "Phoenix Suns @ Memphis Grizzlies",
+      "team": "Memphis Grizzlies",
       "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC19DALWPG-WPGGVILARDI13-1",
-      "kalshi_yes_ask_cents": 100,
-      "kalshi_no_ask_cents": 1,
+      "ticker": "KXNBAPTS-26DEC20PHXMEM-MEMCSPENCER24-10",
+      "kalshi_yes_ask_cents": 91,
+      "kalshi_no_ask_cents": 26,
       "ladder": [
         {
-          "line": 2,
-          "cents": 80,
-          "ticker": "KXNHLPTS-26DEC19DALWPG-WPGGVILARDI13-2"
+          "line": 10,
+          "cents": 91,
+          "ticker": "KXNBAPTS-26DEC20PHXMEM-MEMCSPENCER24-10"
         },
         {
-          "line": 3,
-          "cents": 85,
-          "ticker": "KXNHLPTS-26DEC19DALWPG-WPGGVILARDI13-3"
+          "line": 15,
+          "cents": 66,
+          "ticker": "KXNBAPTS-26DEC20PHXMEM-MEMCSPENCER24-15"
+        },
+        {
+          "line": 20,
+          "cents": 40,
+          "ticker": "KXNBAPTS-26DEC20PHXMEM-MEMCSPENCER24-20"
+        },
+        {
+          "line": 25,
+          "cents": 21,
+          "ticker": "KXNBAPTS-26DEC20PHXMEM-MEMCSPENCER24-25"
         }
       ],
       "price_source": "yes_ask",
@@ -603,22 +613,37 @@
     },
     {
       "kind": "player",
-      "player": "Jamie Benn",
-      "league": "NHL",
+      "player": "Miles Bridges",
+      "league": "NBA",
       "stat": "points",
-      "line": 1,
-      "line_label": "1+ points",
-      "game": "Dallas Stars @ Winnipeg Jets",
-      "team": "Dallas Stars",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "Phoenix Suns @ Memphis Grizzlies",
+      "team": "Phoenix Suns",
       "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC19DALWPG-DALJBENN14-1",
-      "kalshi_yes_ask_cents": 100,
-      "kalshi_no_ask_cents": 1,
+      "ticker": "KXNBAPTS-26DEC20PHXMEM-PHXMBRIDGES22-10",
+      "kalshi_yes_ask_cents": 90,
+      "kalshi_no_ask_cents": 26,
       "ladder": [
         {
-          "line": 2,
-          "cents": 95,
-          "ticker": "KXNHLPTS-26DEC19DALWPG-DALJBENN14-2"
+          "line": 10,
+          "cents": 90,
+          "ticker": "KXNBAPTS-26DEC20PHXMEM-PHXMBRIDGES22-10"
+        },
+        {
+          "line": 15,
+          "cents": 65,
+          "ticker": "KXNBAPTS-26DEC20PHXMEM-PHXMBRIDGES22-15"
+        },
+        {
+          "line": 20,
+          "cents": 36,
+          "ticker": "KXNBAPTS-26DEC20PHXMEM-PHXMBRIDGES22-20"
+        },
+        {
+          "line": 25,
+          "cents": 18,
+          "ticker": "KXNBAPTS-26DEC20PHXMEM-PHXMBRIDGES22-25"
         }
       ],
       "price_source": "yes_ask",
@@ -676,27 +701,37 @@
     },
     {
       "kind": "player",
-      "player": "Jason Robertson",
-      "league": "NHL",
+      "player": "Dejounte Murray",
+      "league": "NBA",
       "stat": "points",
-      "line": 1,
-      "line_label": "1+ points",
-      "game": "Dallas Stars @ Winnipeg Jets",
-      "team": "Dallas Stars",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "Phoenix Suns @ Memphis Grizzlies",
+      "team": "Phoenix Suns",
       "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC19DALWPG-DALJROBERTSON21-1",
-      "kalshi_yes_ask_cents": 100,
-      "kalshi_no_ask_cents": 1,
+      "ticker": "KXNBAPTS-26DEC20PHXMEM-PHXDMURRAY5-10",
+      "kalshi_yes_ask_cents": 82,
+      "kalshi_no_ask_cents": 34,
       "ladder": [
         {
-          "line": 2,
-          "cents": 95,
-          "ticker": "KXNHLPTS-26DEC19DALWPG-DALJROBERTSON21-2"
+          "line": 10,
+          "cents": 82,
+          "ticker": "KXNBAPTS-26DEC20PHXMEM-PHXDMURRAY5-10"
         },
         {
-          "line": 3,
-          "cents": 80,
-          "ticker": "KXNHLPTS-26DEC19DALWPG-DALJROBERTSON21-3"
+          "line": 15,
+          "cents": 53,
+          "ticker": "KXNBAPTS-26DEC20PHXMEM-PHXDMURRAY5-15"
+        },
+        {
+          "line": 20,
+          "cents": 29,
+          "ticker": "KXNBAPTS-26DEC20PHXMEM-PHXDMURRAY5-20"
+        },
+        {
+          "line": 25,
+          "cents": 13,
+          "ticker": "KXNBAPTS-26DEC20PHXMEM-PHXDMURRAY5-25"
         }
       ],
       "price_source": "yes_ask",
@@ -723,7 +758,7 @@
         },
         {
           "line": 18,
-          "cents": 58,
+          "cents": 59,
           "ticker": "KXNFLPASSCOMP-26DEC20BALPIT-PITMRUDOLPH2-18"
         },
         {
@@ -754,22 +789,32 @@
     },
     {
       "kind": "player",
-      "player": "Josh Morrissey",
-      "league": "NHL",
+      "player": "Jerami Grant",
+      "league": "NBA",
       "stat": "points",
-      "line": 1,
-      "line_label": "1+ points",
-      "game": "Dallas Stars @ Winnipeg Jets",
-      "team": "Winnipeg Jets",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "Phoenix Suns @ Memphis Grizzlies",
+      "team": "Memphis Grizzlies",
       "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC19DALWPG-WPGJMORRISSEY44-1",
-      "kalshi_yes_ask_cents": 100,
-      "kalshi_no_ask_cents": 3,
+      "ticker": "KXNBAPTS-26DEC20PHXMEM-MEMJGRANT9-10",
+      "kalshi_yes_ask_cents": 61,
+      "kalshi_no_ask_cents": 50,
       "ladder": [
         {
-          "line": 2,
-          "cents": 96,
-          "ticker": "KXNHLPTS-26DEC19DALWPG-WPGJMORRISSEY44-2"
+          "line": 10,
+          "cents": 61,
+          "ticker": "KXNBAPTS-26DEC20PHXMEM-MEMJGRANT9-10"
+        },
+        {
+          "line": 15,
+          "cents": 30,
+          "ticker": "KXNBAPTS-26DEC20PHXMEM-MEMJGRANT9-15"
+        },
+        {
+          "line": 20,
+          "cents": 14,
+          "ticker": "KXNBAPTS-26DEC20PHXMEM-MEMJGRANT9-20"
         }
       ],
       "price_source": "yes_ask",
@@ -827,27 +872,32 @@
     },
     {
       "kind": "player",
-      "player": "Kyle Connor",
-      "league": "NHL",
+      "player": "Jaylen Wells",
+      "league": "NBA",
       "stat": "points",
-      "line": 1,
-      "line_label": "1+ points",
-      "game": "Dallas Stars @ Winnipeg Jets",
-      "team": "Winnipeg Jets",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "Phoenix Suns @ Memphis Grizzlies",
+      "team": "Memphis Grizzlies",
       "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC19DALWPG-WPGKCONNOR81-1",
-      "kalshi_yes_ask_cents": 100,
-      "kalshi_no_ask_cents": 1,
+      "ticker": "KXNBAPTS-26DEC20PHXMEM-MEMJWELLS0-10",
+      "kalshi_yes_ask_cents": 57,
+      "kalshi_no_ask_cents": 53,
       "ladder": [
         {
-          "line": 2,
-          "cents": 95,
-          "ticker": "KXNHLPTS-26DEC19DALWPG-WPGKCONNOR81-2"
+          "line": 10,
+          "cents": 57,
+          "ticker": "KXNBAPTS-26DEC20PHXMEM-MEMJWELLS0-10"
         },
         {
-          "line": 3,
-          "cents": 81,
-          "ticker": "KXNHLPTS-26DEC19DALWPG-WPGKCONNOR81-3"
+          "line": 15,
+          "cents": 27,
+          "ticker": "KXNBAPTS-26DEC20PHXMEM-MEMJWELLS0-15"
+        },
+        {
+          "line": 20,
+          "cents": 12,
+          "ticker": "KXNBAPTS-26DEC20PHXMEM-MEMJWELLS0-20"
         }
       ],
       "price_source": "yes_ask",
@@ -905,27 +955,32 @@
     },
     {
       "kind": "player",
-      "player": "Roope Hintz",
-      "league": "NHL",
+      "player": "Khaman Maluach",
+      "league": "NBA",
       "stat": "points",
-      "line": 1,
-      "line_label": "1+ points",
-      "game": "Dallas Stars @ Winnipeg Jets",
-      "team": "Dallas Stars",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "Phoenix Suns @ Memphis Grizzlies",
+      "team": "Phoenix Suns",
       "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC19DALWPG-DALRHINTZ24-1",
-      "kalshi_yes_ask_cents": 100,
-      "kalshi_no_ask_cents": 22,
+      "ticker": "KXNBAPTS-26DEC20PHXMEM-PHXKMALUACH10-10",
+      "kalshi_yes_ask_cents": 54,
+      "kalshi_no_ask_cents": 63,
       "ladder": [
         {
-          "line": 2,
-          "cents": 95,
-          "ticker": "KXNHLPTS-26DEC19DALWPG-DALRHINTZ24-2"
+          "line": 5,
+          "cents": 89,
+          "ticker": "KXNBAPTS-26DEC20PHXMEM-PHXKMALUACH10-5"
         },
         {
-          "line": 3,
-          "cents": 81,
-          "ticker": "KXNHLPTS-26DEC19DALWPG-DALRHINTZ24-3"
+          "line": 10,
+          "cents": 54,
+          "ticker": "KXNBAPTS-26DEC20PHXMEM-PHXKMALUACH10-10"
+        },
+        {
+          "line": 15,
+          "cents": 21,
+          "ticker": "KXNBAPTS-26DEC20PHXMEM-PHXKMALUACH10-15"
         }
       ],
       "price_source": "yes_ask",
@@ -942,12 +997,12 @@
       "team": "Baltimore Ravens",
       "team_verified": true,
       "ticker": "KXNFLPASSCOMP-26DEC20BALPIT-BALJBRISSETT7-16",
-      "kalshi_yes_ask_cents": 89,
+      "kalshi_yes_ask_cents": 88,
       "kalshi_no_ask_cents": 17,
       "ladder": [
         {
           "line": 16,
-          "cents": 89,
+          "cents": 88,
           "ticker": "KXNFLPASSCOMP-26DEC20BALPIT-BALJBRISSETT7-16"
         },
         {
@@ -983,22 +1038,37 @@
     },
     {
       "kind": "player",
-      "player": "Viggo Bjorck",
-      "league": "NHL",
+      "player": "Zach Edey",
+      "league": "NBA",
       "stat": "points",
-      "line": 1,
-      "line_label": "1+ points",
-      "game": "Dallas Stars @ Winnipeg Jets",
-      "team": "Winnipeg Jets",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "Phoenix Suns @ Memphis Grizzlies",
+      "team": "Memphis Grizzlies",
       "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC19DALWPG-WPGVBJORCK61-1",
-      "kalshi_yes_ask_cents": 100,
-      "kalshi_no_ask_cents": 5,
+      "ticker": "KXNBAPTS-26DEC20PHXMEM-MEMZEDEY14-10",
+      "kalshi_yes_ask_cents": 54,
+      "kalshi_no_ask_cents": 53,
       "ladder": [
         {
-          "line": 2,
-          "cents": 94,
-          "ticker": "KXNHLPTS-26DEC19DALWPG-WPGVBJORCK61-2"
+          "line": 5,
+          "cents": 92,
+          "ticker": "KXNBAPTS-26DEC20PHXMEM-MEMZEDEY14-5"
+        },
+        {
+          "line": 10,
+          "cents": 54,
+          "ticker": "KXNBAPTS-26DEC20PHXMEM-MEMZEDEY14-10"
+        },
+        {
+          "line": 15,
+          "cents": 25,
+          "ticker": "KXNBAPTS-26DEC20PHXMEM-MEMZEDEY14-15"
+        },
+        {
+          "line": 20,
+          "cents": 10,
+          "ticker": "KXNBAPTS-26DEC20PHXMEM-MEMZEDEY14-20"
         }
       ],
       "price_source": "yes_ask",
