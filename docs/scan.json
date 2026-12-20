@@ -1,10 +1,10 @@
 {
-  "generated_at_utc": "2026-12-20T19:10:49.871611+00:00",
+  "generated_at_utc": "2026-12-20T19:43:13.345548+00:00",
   "live_available": true,
   "kalshi": {
     "live_available": true,
-    "last_tried_utc": "2026-12-20T19:10:49.871611+00:00",
-    "open_markets_returned": 1272,
+    "last_tried_utc": "2026-12-20T19:43:13.345548+00:00",
+    "open_markets_returned": 1240,
     "series_fetched": [
       "KXNBAPTS",
       "KXNHLPTS",
@@ -30,10 +30,10 @@
     ],
     "series_stats": {
       "KXNBAPTS": {
-        "markets_fetched": 441,
-        "for_todays_games": 259,
-        "priced_in_formula_range": 189,
-        "distinct_players": 71,
+        "markets_fetched": 457,
+        "for_todays_games": 268,
+        "priced_in_formula_range": 197,
+        "distinct_players": 74,
         "error": null
       },
       "KXNHLPTS": {
@@ -44,9 +44,9 @@
         "error": null
       },
       "KXNFLPASSCOMP": {
-        "markets_fetched": 75,
-        "for_todays_games": 42,
-        "priced_in_formula_range": 31,
+        "markets_fetched": 73,
+        "for_todays_games": 41,
+        "priced_in_formula_range": 30,
         "distinct_players": 14,
         "error": null
       },
@@ -93,31 +93,31 @@
         "error": null
       },
       "KXLALIGAGOAL": {
-        "markets_fetched": 78,
+        "markets_fetched": 34,
         "for_todays_games": 34,
         "priced_in_formula_range": 20,
         "distinct_players": 20,
         "error": null
       },
       "KXLALIGATOTAL": {
-        "markets_fetched": 24,
+        "markets_fetched": 12,
         "for_todays_games": 6,
         "priced_in_formula_range": 1,
         "distinct_players": null,
         "error": null
       },
       "KXLALIGAGAME": {
-        "markets_fetched": 39,
+        "markets_fetched": 33,
         "for_todays_games": 3,
         "priced_in_formula_range": 2,
         "distinct_players": null,
         "error": null
       },
       "KXSERIEAGOAL": {
-        "markets_fetched": 15,
-        "for_todays_games": 15,
-        "priced_in_formula_range": 10,
-        "distinct_players": 30,
+        "markets_fetched": 33,
+        "for_todays_games": 33,
+        "priced_in_formula_range": 20,
+        "distinct_players": 40,
         "error": null
       },
       "KXSERIEATOTAL": {
@@ -135,10 +135,10 @@
         "error": null
       },
       "KXBUNDESLIGAGOAL": {
-        "markets_fetched": 32,
+        "markets_fetched": 30,
         "for_todays_games": 0,
         "priced_in_formula_range": 0,
-        "distinct_players": 30,
+        "distinct_players": 40,
         "error": null
       },
       "KXBUNDESLIGATOTAL": {
@@ -159,7 +159,7 @@
         "markets_fetched": 0,
         "for_todays_games": 0,
         "priced_in_formula_range": 0,
-        "distinct_players": 30,
+        "distinct_players": 40,
         "error": null
       },
       "KXLIGUE1TOTAL": {
@@ -180,7 +180,7 @@
     "note": "Kalshi responded. Prices are real yes-ask (or last-price fallback) values from the public markets endpoint, filtered to the formula series."
   },
   "player_team_check": {
-    "verified": 305,
+    "verified": 312,
     "unverified_kept": 0,
     "dropped_wrong_game": 0
   },
@@ -267,7 +267,7 @@
       "league": "NFL",
       "home": "Tennessee Titans",
       "away": "Indianapolis Colts",
-      "status": "STATUS_IN_PROGRESS"
+      "status": "STATUS_HALFTIME"
     },
     {
       "date": "2026-12-20T18:00Z",
@@ -281,7 +281,7 @@
       "league": "NFL",
       "home": "Pittsburgh Steelers",
       "away": "Baltimore Ravens",
-      "status": "STATUS_IN_PROGRESS"
+      "status": "STATUS_HALFTIME"
     },
     {
       "date": "2026-12-20T18:00Z",
@@ -449,14 +449,14 @@
       "league": "La Liga",
       "home": "Alav\u00e9s",
       "away": "Elche",
-      "status": "STATUS_SECOND_HALF"
+      "status": "STATUS_FULL_TIME"
     },
     {
       "date": "2026-12-20T17:30Z",
       "league": "La Liga",
       "home": "Getafe",
       "away": "Levante",
-      "status": "STATUS_SECOND_HALF"
+      "status": "STATUS_FULL_TIME"
     },
     {
       "date": "2026-12-20T20:00Z",
@@ -519,7 +519,7 @@
       "league": "Bundesliga",
       "home": "Schalke 04",
       "away": "Borussia M\u00f6nchengladbach",
-      "status": "STATUS_FIRST_HALF"
+      "status": "STATUS_SECOND_HALF"
     }
   ],
   "top_legs": [
@@ -535,7 +535,7 @@
       "team_verified": true,
       "ticker": "KXNBAPTS-26DEC20SACMIA-MIABADEBAYO13-10",
       "kalshi_yes_ask_cents": 94,
-      "kalshi_no_ask_cents": 8,
+      "kalshi_no_ask_cents": 7,
       "ladder": [
         {
           "line": 10,
@@ -549,7 +549,7 @@
         },
         {
           "line": 20,
-          "cents": 50,
+          "cents": 49,
           "ticker": "KXNBAPTS-26DEC20SACMIA-MIABADEBAYO13-20"
         },
         {
@@ -559,7 +559,7 @@
         },
         {
           "line": 30,
-          "cents": 10,
+          "cents": 9,
           "ticker": "KXNBAPTS-26DEC20SACMIA-MIABADEBAYO13-30"
         }
       ],
@@ -582,7 +582,7 @@
       "ladder": [
         {
           "line": 2,
-          "cents": 41,
+          "cents": 23,
           "ticker": "KXNHLPTS-26DEC20PHIBOS-BOSCMITTELSTADT11-2"
         }
       ],
@@ -600,22 +600,22 @@
       "team": "Indianapolis Colts",
       "team_verified": true,
       "ticker": "KXNFLPASSCOMP-26DEC20INDTEN-INDARICHARDSON5-12",
-      "kalshi_yes_ask_cents": 88,
-      "kalshi_no_ask_cents": 16,
+      "kalshi_yes_ask_cents": 94,
+      "kalshi_no_ask_cents": 7,
       "ladder": [
         {
           "line": 12,
-          "cents": 88,
+          "cents": 94,
           "ticker": "KXNFLPASSCOMP-26DEC20INDTEN-INDARICHARDSON5-12"
         },
         {
           "line": 17,
-          "cents": 58,
+          "cents": 51,
           "ticker": "KXNFLPASSCOMP-26DEC20INDTEN-INDARICHARDSON5-17"
         },
         {
           "line": 22,
-          "cents": 22,
+          "cents": 13,
           "ticker": "KXNFLPASSCOMP-26DEC20INDTEN-INDARICHARDSON5-22"
         }
       ],
@@ -634,7 +634,7 @@
       "team_verified": false,
       "ticker": "KXLALIGAGOAL-26DEC20DEPRMA-RMAKMBAPP9-1",
       "kalshi_yes_ask_cents": 68,
-      "kalshi_no_ask_cents": 40,
+      "kalshi_no_ask_cents": 33,
       "ladder": [
         {
           "line": 1,
@@ -643,12 +643,12 @@
         },
         {
           "line": 2,
-          "cents": 33,
+          "cents": 37,
           "ticker": "KXLALIGAGOAL-26DEC20DEPRMA-RMAKMBAPP9-2"
         },
         {
           "line": 3,
-          "cents": 12,
+          "cents": 13,
           "ticker": "KXLALIGAGOAL-26DEC20DEPRMA-RMAKMBAPP9-3"
         }
       ],
@@ -681,7 +681,7 @@
         },
         {
           "line": 20,
-          "cents": 52,
+          "cents": 51,
           "ticker": "KXNBAPTS-26DEC20INDLAC-LACBINGRAM7-20"
         },
         {
@@ -691,7 +691,7 @@
         },
         {
           "line": 30,
-          "cents": 13,
+          "cents": 12,
           "ticker": "KXNBAPTS-26DEC20INDLAC-LACBINGRAM7-30"
         }
       ],
@@ -714,7 +714,7 @@
       "ladder": [
         {
           "line": 2,
-          "cents": 51,
+          "cents": 34,
           "ticker": "KXNHLPTS-26DEC20PHIBOS-BOSCMCAVOY73-2"
         }
       ],
@@ -732,17 +732,17 @@
       "team": "New York Giants",
       "team_verified": true,
       "ticker": "KXNFLPASSCOMP-26DEC20CLENYG-NYGJMCCARTHY9-12",
-      "kalshi_yes_ask_cents": 86,
-      "kalshi_no_ask_cents": 91,
+      "kalshi_yes_ask_cents": 83,
+      "kalshi_no_ask_cents": 40,
       "ladder": [
         {
           "line": 12,
-          "cents": 86,
+          "cents": 83,
           "ticker": "KXNFLPASSCOMP-26DEC20CLENYG-NYGJMCCARTHY9-12"
         },
         {
           "line": 17,
-          "cents": 48,
+          "cents": 34,
           "ticker": "KXNFLPASSCOMP-26DEC20CLENYG-NYGJMCCARTHY9-17"
         },
         {
@@ -756,32 +756,32 @@
     },
     {
       "kind": "player",
-      "player": "Nikola Krstovic",
-      "league": "Serie A",
+      "player": "Jude Bellingham",
+      "league": "La Liga",
       "stat": "goals",
       "line": 1,
       "line_label": "1+ goals",
-      "game": "Napoli @ Atalanta",
+      "game": "Real Madrid @ Deportivo",
       "team": null,
       "team_verified": false,
-      "ticker": "KXSERIEAGOAL-26DEC20ATANAP-ATANKRSTO90-1",
-      "kalshi_yes_ask_cents": 39,
+      "ticker": "KXLALIGAGOAL-26DEC20DEPRMA-RMAJBELLI5-1",
+      "kalshi_yes_ask_cents": 38,
       "kalshi_no_ask_cents": 64,
       "ladder": [
         {
           "line": 1,
-          "cents": 39,
-          "ticker": "KXSERIEAGOAL-26DEC20ATANAP-ATANKRSTO90-1"
+          "cents": 38,
+          "ticker": "KXLALIGAGOAL-26DEC20DEPRMA-RMAJBELLI5-1"
         },
         {
           "line": 2,
-          "cents": 10,
-          "ticker": "KXSERIEAGOAL-26DEC20ATANAP-ATANKRSTO90-2"
+          "cents": 8,
+          "ticker": "KXLALIGAGOAL-26DEC20DEPRMA-RMAJBELLI5-2"
         },
         {
           "line": 3,
           "cents": 2,
-          "ticker": "KXSERIEAGOAL-26DEC20ATANAP-ATANKRSTO90-3"
+          "ticker": "KXLALIGAGOAL-26DEC20DEPRMA-RMAJBELLI5-3"
         }
       ],
       "price_source": "yes_ask",
@@ -799,7 +799,7 @@
       "team_verified": true,
       "ticker": "KXNBAPTS-26DEC20HOUTOR-TORIQUICKLEY5-10",
       "kalshi_yes_ask_cents": 92,
-      "kalshi_no_ask_cents": 10,
+      "kalshi_no_ask_cents": 9,
       "ladder": [
         {
           "line": 10,
@@ -808,7 +808,7 @@
         },
         {
           "line": 15,
-          "cents": 75,
+          "cents": 76,
           "ticker": "KXNBAPTS-26DEC20HOUTOR-TORIQUICKLEY5-15"
         },
         {
@@ -823,7 +823,7 @@
         },
         {
           "line": 30,
-          "cents": 11,
+          "cents": 10,
           "ticker": "KXNBAPTS-26DEC20HOUTOR-TORIQUICKLEY5-30"
         }
       ],
@@ -832,7 +832,7 @@
     },
     {
       "kind": "player",
-      "player": "Jamie Drysdale",
+      "player": "Christian Dvorak",
       "league": "NHL",
       "stat": "points",
       "line": 1,
@@ -840,14 +840,14 @@
       "game": "Philadelphia Flyers @ Boston Bruins",
       "team": "Philadelphia Flyers",
       "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC20PHIBOS-PHIJDRYSDALE9-1",
+      "ticker": "KXNHLPTS-26DEC20PHIBOS-PHICDVORAK22-1",
       "kalshi_yes_ask_cents": 100,
       "kalshi_no_ask_cents": 1,
       "ladder": [
         {
           "line": 2,
-          "cents": 42,
-          "ticker": "KXNHLPTS-26DEC20PHIBOS-PHIJDRYSDALE9-2"
+          "cents": 27,
+          "ticker": "KXNHLPTS-26DEC20PHIBOS-PHICDVORAK22-2"
         }
       ],
       "price_source": "yes_ask",
@@ -864,22 +864,17 @@
       "team": "Pittsburgh Steelers",
       "team_verified": true,
       "ticker": "KXNFLPASSCOMP-26DEC20BALPIT-PITMRUDOLPH2-13",
-      "kalshi_yes_ask_cents": 96,
-      "kalshi_no_ask_cents": 5,
+      "kalshi_yes_ask_cents": 99,
+      "kalshi_no_ask_cents": 2,
       "ladder": [
         {
-          "line": 13,
-          "cents": 96,
-          "ticker": "KXNFLPASSCOMP-26DEC20BALPIT-PITMRUDOLPH2-13"
-        },
-        {
           "line": 18,
-          "cents": 82,
+          "cents": 86,
           "ticker": "KXNFLPASSCOMP-26DEC20BALPIT-PITMRUDOLPH2-18"
         },
         {
           "line": 23,
-          "cents": 36,
+          "cents": 30,
           "ticker": "KXNFLPASSCOMP-26DEC20BALPIT-PITMRUDOLPH2-23"
         }
       ],
@@ -888,32 +883,32 @@
     },
     {
       "kind": "player",
-      "player": "Jude Bellingham",
-      "league": "La Liga",
+      "player": "Nikola Krstovic",
+      "league": "Serie A",
       "stat": "goals",
       "line": 1,
       "line_label": "1+ goals",
-      "game": "Real Madrid @ Deportivo",
+      "game": "Napoli @ Atalanta",
       "team": null,
       "team_verified": false,
-      "ticker": "KXLALIGAGOAL-26DEC20DEPRMA-RMAJBELLI5-1",
-      "kalshi_yes_ask_cents": 35,
-      "kalshi_no_ask_cents": 71,
+      "ticker": "KXSERIEAGOAL-26DEC20ATANAP-ATANKRSTO90-1",
+      "kalshi_yes_ask_cents": 38,
+      "kalshi_no_ask_cents": 64,
       "ladder": [
         {
           "line": 1,
-          "cents": 35,
-          "ticker": "KXLALIGAGOAL-26DEC20DEPRMA-RMAJBELLI5-1"
+          "cents": 38,
+          "ticker": "KXSERIEAGOAL-26DEC20ATANAP-ATANKRSTO90-1"
         },
         {
           "line": 2,
-          "cents": 6,
-          "ticker": "KXLALIGAGOAL-26DEC20DEPRMA-RMAJBELLI5-2"
+          "cents": 10,
+          "ticker": "KXSERIEAGOAL-26DEC20ATANAP-ATANKRSTO90-2"
         },
         {
           "line": 3,
-          "cents": 2,
-          "ticker": "KXLALIGAGOAL-26DEC20DEPRMA-RMAJBELLI5-3"
+          "cents": 3,
+          "ticker": "KXSERIEAGOAL-26DEC20ATANAP-ATANKRSTO90-3"
         }
       ],
       "price_source": "yes_ask",
@@ -959,7 +954,7 @@
     },
     {
       "kind": "player",
-      "player": "Noah Cates",
+      "player": "Jamie Drysdale",
       "league": "NHL",
       "stat": "points",
       "line": 1,
@@ -967,14 +962,14 @@
       "game": "Philadelphia Flyers @ Boston Bruins",
       "team": "Philadelphia Flyers",
       "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC20PHIBOS-PHINCATES27-1",
+      "ticker": "KXNHLPTS-26DEC20PHIBOS-PHIJDRYSDALE9-1",
       "kalshi_yes_ask_cents": 100,
       "kalshi_no_ask_cents": 1,
       "ladder": [
         {
-          "line": 3,
-          "cents": 32,
-          "ticker": "KXNHLPTS-26DEC20PHIBOS-PHINCATES27-3"
+          "line": 2,
+          "cents": 23,
+          "ticker": "KXNHLPTS-26DEC20PHIBOS-PHIJDRYSDALE9-2"
         }
       ],
       "price_source": "yes_ask",
@@ -991,12 +986,12 @@
       "team": "Arizona Cardinals",
       "team_verified": true,
       "ticker": "KXNFLPASSCOMP-26DEC20NYJARI-ARIKSLOVIS17-14",
-      "kalshi_yes_ask_cents": 87,
+      "kalshi_yes_ask_cents": 88,
       "kalshi_no_ask_cents": 15,
       "ladder": [
         {
           "line": 14,
-          "cents": 87,
+          "cents": 88,
           "ticker": "KXNFLPASSCOMP-26DEC20NYJARI-ARIKSLOVIS17-14"
         },
         {
@@ -1015,32 +1010,32 @@
     },
     {
       "kind": "player",
-      "player": "Arda Guler",
-      "league": "La Liga",
+      "player": "Rasmus Hojlund",
+      "league": "Serie A",
       "stat": "goals",
       "line": 1,
       "line_label": "1+ goals",
-      "game": "Real Madrid @ Deportivo",
+      "game": "Napoli @ Atalanta",
       "team": null,
       "team_verified": false,
-      "ticker": "KXLALIGAGOAL-26DEC20DEPRMA-RMAAGULER15-1",
-      "kalshi_yes_ask_cents": 26,
-      "kalshi_no_ask_cents": 80,
+      "ticker": "KXSERIEAGOAL-26DEC20ATANAP-NAPRHOJLU19-1",
+      "kalshi_yes_ask_cents": 35,
+      "kalshi_no_ask_cents": 68,
       "ladder": [
         {
           "line": 1,
-          "cents": 26,
-          "ticker": "KXLALIGAGOAL-26DEC20DEPRMA-RMAAGULER15-1"
+          "cents": 35,
+          "ticker": "KXSERIEAGOAL-26DEC20ATANAP-NAPRHOJLU19-1"
         },
         {
           "line": 2,
-          "cents": 5,
-          "ticker": "KXLALIGAGOAL-26DEC20DEPRMA-RMAAGULER15-2"
+          "cents": 8,
+          "ticker": "KXSERIEAGOAL-26DEC20ATANAP-NAPRHOJLU19-2"
         },
         {
           "line": 3,
           "cents": 2,
-          "ticker": "KXLALIGAGOAL-26DEC20DEPRMA-RMAAGULER15-3"
+          "ticker": "KXSERIEAGOAL-26DEC20ATANAP-NAPRHOJLU19-3"
         }
       ],
       "price_source": "yes_ask",
@@ -1048,37 +1043,37 @@
     },
     {
       "kind": "player",
-      "player": "Cam Spencer",
+      "player": "Jared McCain",
       "league": "NBA",
       "stat": "points",
       "line": 10,
       "line_label": "10+ points",
-      "game": "Phoenix Suns @ Memphis Grizzlies",
-      "team": "Memphis Grizzlies",
+      "game": "Oklahoma City Thunder @ Atlanta Hawks",
+      "team": "Oklahoma City Thunder",
       "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC20PHXMEM-MEMCSPENCER24-10",
+      "ticker": "KXNBAPTS-26DEC20OKCATL-OKCJMCCAIN3-10",
       "kalshi_yes_ask_cents": 88,
       "kalshi_no_ask_cents": 13,
       "ladder": [
         {
           "line": 10,
           "cents": 88,
-          "ticker": "KXNBAPTS-26DEC20PHXMEM-MEMCSPENCER24-10"
+          "ticker": "KXNBAPTS-26DEC20OKCATL-OKCJMCCAIN3-10"
         },
         {
           "line": 15,
-          "cents": 64,
-          "ticker": "KXNBAPTS-26DEC20PHXMEM-MEMCSPENCER24-15"
+          "cents": 63,
+          "ticker": "KXNBAPTS-26DEC20OKCATL-OKCJMCCAIN3-15"
         },
         {
           "line": 20,
-          "cents": 37,
-          "ticker": "KXNBAPTS-26DEC20PHXMEM-MEMCSPENCER24-20"
+          "cents": 35,
+          "ticker": "KXNBAPTS-26DEC20OKCATL-OKCJMCCAIN3-20"
         },
         {
           "line": 25,
-          "cents": 16,
-          "ticker": "KXNBAPTS-26DEC20PHXMEM-MEMCSPENCER24-25"
+          "cents": 14,
+          "ticker": "KXNBAPTS-26DEC20OKCATL-OKCJMCCAIN3-25"
         }
       ],
       "price_source": "yes_ask",
@@ -1086,42 +1081,22 @@
     },
     {
       "kind": "player",
-      "player": "Connor McDavid",
+      "player": "Noah Cates",
       "league": "NHL",
       "stat": "points",
       "line": 1,
       "line_label": "1+ points",
-      "game": "Anaheim Ducks @ Edmonton Oilers",
-      "team": "Edmonton Oilers",
+      "game": "Philadelphia Flyers @ Boston Bruins",
+      "team": "Philadelphia Flyers",
       "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC20ANAEDM-EDMCMCDAVID97-1",
-      "kalshi_yes_ask_cents": 84,
-      "kalshi_no_ask_cents": 19,
+      "ticker": "KXNHLPTS-26DEC20PHIBOS-PHINCATES27-1",
+      "kalshi_yes_ask_cents": 100,
+      "kalshi_no_ask_cents": 1,
       "ladder": [
         {
-          "line": 1,
-          "cents": 84,
-          "ticker": "KXNHLPTS-26DEC20ANAEDM-EDMCMCDAVID97-1"
-        },
-        {
-          "line": 2,
-          "cents": 54,
-          "ticker": "KXNHLPTS-26DEC20ANAEDM-EDMCMCDAVID97-2"
-        },
-        {
           "line": 3,
-          "cents": 26,
-          "ticker": "KXNHLPTS-26DEC20ANAEDM-EDMCMCDAVID97-3"
-        },
-        {
-          "line": 4,
-          "cents": 11,
-          "ticker": "KXNHLPTS-26DEC20ANAEDM-EDMCMCDAVID97-4"
-        },
-        {
-          "line": 5,
-          "cents": 4,
-          "ticker": "KXNHLPTS-26DEC20ANAEDM-EDMCMCDAVID97-5"
+          "cents": 27,
+          "ticker": "KXNHLPTS-26DEC20PHIBOS-PHINCATES27-3"
         }
       ],
       "price_source": "yes_ask",
@@ -1138,17 +1113,17 @@
       "team": "Los Angeles Rams",
       "team_verified": true,
       "ticker": "KXNFLPASSCOMP-26DEC20DALLAR-LARMSTAFFORD9-15",
-      "kalshi_yes_ask_cents": 87,
+      "kalshi_yes_ask_cents": 85,
       "kalshi_no_ask_cents": 17,
       "ladder": [
         {
           "line": 15,
-          "cents": 87,
+          "cents": 85,
           "ticker": "KXNFLPASSCOMP-26DEC20DALLAR-LARMSTAFFORD9-15"
         },
         {
           "line": 20,
-          "cents": 51,
+          "cents": 50,
           "ticker": "KXNFLPASSCOMP-26DEC20DALLAR-LARMSTAFFORD9-20"
         },
         {
@@ -1162,7 +1137,7 @@
     },
     {
       "kind": "player",
-      "player": "Yan Diomande",
+      "player": "Arda Guler",
       "league": "La Liga",
       "stat": "goals",
       "line": 1,
@@ -1170,24 +1145,24 @@
       "game": "Real Madrid @ Deportivo",
       "team": null,
       "team_verified": false,
-      "ticker": "KXLALIGAGOAL-26DEC20DEPRMA-RMAYDIOMA49-1",
-      "kalshi_yes_ask_cents": 25,
-      "kalshi_no_ask_cents": 90,
+      "ticker": "KXLALIGAGOAL-26DEC20DEPRMA-RMAAGULER15-1",
+      "kalshi_yes_ask_cents": 28,
+      "kalshi_no_ask_cents": 73,
       "ladder": [
         {
           "line": 1,
-          "cents": 25,
-          "ticker": "KXLALIGAGOAL-26DEC20DEPRMA-RMAYDIOMA49-1"
+          "cents": 28,
+          "ticker": "KXLALIGAGOAL-26DEC20DEPRMA-RMAAGULER15-1"
         },
         {
           "line": 2,
-          "cents": 4,
-          "ticker": "KXLALIGAGOAL-26DEC20DEPRMA-RMAYDIOMA49-2"
+          "cents": 5,
+          "ticker": "KXLALIGAGOAL-26DEC20DEPRMA-RMAAGULER15-2"
         },
         {
           "line": 3,
-          "cents": 2,
-          "ticker": "KXLALIGAGOAL-26DEC20DEPRMA-RMAYDIOMA49-3"
+          "cents": 1,
+          "ticker": "KXLALIGAGOAL-26DEC20DEPRMA-RMAAGULER15-3"
         }
       ],
       "price_source": "yes_ask",
