@@ -1,10 +1,10 @@
 {
-  "generated_at_utc": "2026-12-21T05:23:58.231369+00:00",
+  "generated_at_utc": "2026-12-21T06:21:27.805245+00:00",
   "live_available": true,
   "kalshi": {
     "live_available": true,
-    "last_tried_utc": "2026-12-21T05:23:58.231369+00:00",
-    "open_markets_returned": 377,
+    "last_tried_utc": "2026-12-21T06:21:27.805245+00:00",
+    "open_markets_returned": 339,
     "series_fetched": [
       "KXNBAPTS",
       "KXNHLPTS",
@@ -30,9 +30,9 @@
     ],
     "series_stats": {
       "KXNBAPTS": {
-        "markets_fetched": 119,
-        "for_todays_games": 76,
-        "priced_in_formula_range": 54,
+        "markets_fetched": 81,
+        "for_todays_games": 81,
+        "priced_in_formula_range": 55,
         "distinct_players": 21,
         "error": null
       },
@@ -180,7 +180,7 @@
     "note": "Kalshi responded. Prices are real yes-ask (or last-price fallback) values from the public markets endpoint, filtered to the formula series."
   },
   "player_team_check": {
-    "verified": 54,
+    "verified": 55,
     "unverified_kept": 0,
     "dropped_wrong_game": 0
   },
@@ -315,44 +315,6 @@
   "top_legs": [
     {
       "kind": "player",
-      "player": "Ayo Dosunmu",
-      "league": "NBA",
-      "stat": "points",
-      "line": 10,
-      "line_label": "10+ points",
-      "game": "Phoenix Suns @ Minnesota Timberwolves",
-      "team": "Minnesota Timberwolves",
-      "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC21PHXMIN-MINADOSUNMU13-10",
-      "kalshi_yes_ask_cents": 95,
-      "kalshi_no_ask_cents": 18,
-      "ladder": [
-        {
-          "line": 10,
-          "cents": 95,
-          "ticker": "KXNBAPTS-26DEC21PHXMIN-MINADOSUNMU13-10"
-        },
-        {
-          "line": 15,
-          "cents": 78,
-          "ticker": "KXNBAPTS-26DEC21PHXMIN-MINADOSUNMU13-15"
-        },
-        {
-          "line": 20,
-          "cents": 47,
-          "ticker": "KXNBAPTS-26DEC21PHXMIN-MINADOSUNMU13-20"
-        },
-        {
-          "line": 25,
-          "cents": 22,
-          "ticker": "KXNBAPTS-26DEC21PHXMIN-MINADOSUNMU13-25"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
       "player": "Bam Adebayo",
       "league": "NBA",
       "stat": "points",
@@ -363,7 +325,7 @@
       "team_verified": true,
       "ticker": "KXNBAPTS-26DEC21CHIMIA-MIABADEBAYO13-10",
       "kalshi_yes_ask_cents": 94,
-      "kalshi_no_ask_cents": 13,
+      "kalshi_no_ask_cents": 7,
       "ladder": [
         {
           "line": 10,
@@ -396,6 +358,44 @@
     },
     {
       "kind": "player",
+      "player": "Ayo Dosunmu",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "Phoenix Suns @ Minnesota Timberwolves",
+      "team": "Minnesota Timberwolves",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-26DEC21PHXMIN-MINADOSUNMU13-10",
+      "kalshi_yes_ask_cents": 92,
+      "kalshi_no_ask_cents": 16,
+      "ladder": [
+        {
+          "line": 10,
+          "cents": 92,
+          "ticker": "KXNBAPTS-26DEC21PHXMIN-MINADOSUNMU13-10"
+        },
+        {
+          "line": 15,
+          "cents": 73,
+          "ticker": "KXNBAPTS-26DEC21PHXMIN-MINADOSUNMU13-15"
+        },
+        {
+          "line": 20,
+          "cents": 46,
+          "ticker": "KXNBAPTS-26DEC21PHXMIN-MINADOSUNMU13-20"
+        },
+        {
+          "line": 25,
+          "cents": 19,
+          "ticker": "KXNBAPTS-26DEC21PHXMIN-MINADOSUNMU13-25"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
       "player": "Jaden McDaniels",
       "league": "NBA",
       "stat": "points",
@@ -405,66 +405,28 @@
       "team": "Minnesota Timberwolves",
       "team_verified": true,
       "ticker": "KXNBAPTS-26DEC21PHXMIN-MINJMCDANIELS3-10",
-      "kalshi_yes_ask_cents": 90,
-      "kalshi_no_ask_cents": 14,
+      "kalshi_yes_ask_cents": 88,
+      "kalshi_no_ask_cents": 13,
       "ladder": [
         {
           "line": 10,
-          "cents": 90,
+          "cents": 88,
           "ticker": "KXNBAPTS-26DEC21PHXMIN-MINJMCDANIELS3-10"
         },
         {
           "line": 15,
-          "cents": 68,
+          "cents": 64,
           "ticker": "KXNBAPTS-26DEC21PHXMIN-MINJMCDANIELS3-15"
         },
         {
           "line": 20,
-          "cents": 36,
+          "cents": 34,
           "ticker": "KXNBAPTS-26DEC21PHXMIN-MINJMCDANIELS3-20"
         },
         {
           "line": 25,
-          "cents": 15,
+          "cents": 13,
           "ticker": "KXNBAPTS-26DEC21PHXMIN-MINJMCDANIELS3-25"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Miles Bridges",
-      "league": "NBA",
-      "stat": "points",
-      "line": 10,
-      "line_label": "10+ points",
-      "game": "Phoenix Suns @ Minnesota Timberwolves",
-      "team": "Phoenix Suns",
-      "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC21PHXMIN-PHXMBRIDGES22-10",
-      "kalshi_yes_ask_cents": 85,
-      "kalshi_no_ask_cents": 32,
-      "ladder": [
-        {
-          "line": 10,
-          "cents": 85,
-          "ticker": "KXNBAPTS-26DEC21PHXMIN-PHXMBRIDGES22-10"
-        },
-        {
-          "line": 15,
-          "cents": 53,
-          "ticker": "KXNBAPTS-26DEC21PHXMIN-PHXMBRIDGES22-15"
-        },
-        {
-          "line": 20,
-          "cents": 29,
-          "ticker": "KXNBAPTS-26DEC21PHXMIN-PHXMBRIDGES22-20"
-        },
-        {
-          "line": 25,
-          "cents": 12,
-          "ticker": "KXNBAPTS-26DEC21PHXMIN-PHXMBRIDGES22-25"
         }
       ],
       "price_source": "yes_ask",
@@ -482,7 +444,7 @@
       "team_verified": true,
       "ticker": "KXNBAPTS-26DEC21PHXMIN-MINJKUMINGA0-10",
       "kalshi_yes_ask_cents": 84,
-      "kalshi_no_ask_cents": 27,
+      "kalshi_no_ask_cents": 22,
       "ladder": [
         {
           "line": 10,
@@ -491,12 +453,12 @@
         },
         {
           "line": 15,
-          "cents": 58,
+          "cents": 55,
           "ticker": "KXNBAPTS-26DEC21PHXMIN-MINJKUMINGA0-15"
         },
         {
           "line": 20,
-          "cents": 30,
+          "cents": 26,
           "ticker": "KXNBAPTS-26DEC21PHXMIN-MINJKUMINGA0-20"
         },
         {
@@ -548,6 +510,44 @@
     },
     {
       "kind": "player",
+      "player": "Miles Bridges",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "Phoenix Suns @ Minnesota Timberwolves",
+      "team": "Phoenix Suns",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-26DEC21PHXMIN-PHXMBRIDGES22-10",
+      "kalshi_yes_ask_cents": 82,
+      "kalshi_no_ask_cents": 24,
+      "ladder": [
+        {
+          "line": 10,
+          "cents": 82,
+          "ticker": "KXNBAPTS-26DEC21PHXMIN-PHXMBRIDGES22-10"
+        },
+        {
+          "line": 15,
+          "cents": 51,
+          "ticker": "KXNBAPTS-26DEC21PHXMIN-PHXMBRIDGES22-15"
+        },
+        {
+          "line": 20,
+          "cents": 24,
+          "ticker": "KXNBAPTS-26DEC21PHXMIN-PHXMBRIDGES22-20"
+        },
+        {
+          "line": 25,
+          "cents": 10,
+          "ticker": "KXNBAPTS-26DEC21PHXMIN-PHXMBRIDGES22-25"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
       "player": "Davion Mitchell",
       "league": "NBA",
       "stat": "points",
@@ -572,46 +572,13 @@
         },
         {
           "line": 20,
-          "cents": 18,
+          "cents": 19,
           "ticker": "KXNBAPTS-26DEC21CHIMIA-MIADMITCHELL2-20"
         },
         {
           "line": 25,
           "cents": 6,
           "ticker": "KXNBAPTS-26DEC21CHIMIA-MIADMITCHELL2-25"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Dejounte Murray",
-      "league": "NBA",
-      "stat": "points",
-      "line": 10,
-      "line_label": "10+ points",
-      "game": "Phoenix Suns @ Minnesota Timberwolves",
-      "team": "Phoenix Suns",
-      "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC21PHXMIN-PHXDMURRAY5-10",
-      "kalshi_yes_ask_cents": 76,
-      "kalshi_no_ask_cents": 44,
-      "ladder": [
-        {
-          "line": 10,
-          "cents": 76,
-          "ticker": "KXNBAPTS-26DEC21PHXMIN-PHXDMURRAY5-10"
-        },
-        {
-          "line": 15,
-          "cents": 44,
-          "ticker": "KXNBAPTS-26DEC21PHXMIN-PHXDMURRAY5-15"
-        },
-        {
-          "line": 20,
-          "cents": 17,
-          "ticker": "KXNBAPTS-26DEC21PHXMIN-PHXDMURRAY5-20"
         }
       ],
       "price_source": "yes_ask",
@@ -629,7 +596,7 @@
       "team_verified": true,
       "ticker": "KXNBAPTS-26DEC21CHIMIA-MIAKTHOMPSON11-10",
       "kalshi_yes_ask_cents": 75,
-      "kalshi_no_ask_cents": 32,
+      "kalshi_no_ask_cents": 31,
       "ladder": [
         {
           "line": 10,
@@ -638,13 +605,18 @@
         },
         {
           "line": 15,
-          "cents": 45,
+          "cents": 46,
           "ticker": "KXNBAPTS-26DEC21CHIMIA-MIAKTHOMPSON11-15"
         },
         {
           "line": 20,
           "cents": 20,
           "ticker": "KXNBAPTS-26DEC21CHIMIA-MIAKTHOMPSON11-20"
+        },
+        {
+          "line": 25,
+          "cents": 7,
+          "ticker": "KXNBAPTS-26DEC21CHIMIA-MIAKTHOMPSON11-25"
         }
       ],
       "price_source": "yes_ask",
@@ -661,12 +633,12 @@
       "team": "Chicago Bulls",
       "team_verified": true,
       "ticker": "KXNBAPTS-26DEC21CHIMIA-CHITJONES30-10",
-      "kalshi_yes_ask_cents": 69,
+      "kalshi_yes_ask_cents": 70,
       "kalshi_no_ask_cents": 37,
       "ladder": [
         {
           "line": 10,
-          "cents": 69,
+          "cents": 70,
           "ticker": "KXNBAPTS-26DEC21CHIMIA-CHITJONES30-10"
         },
         {
@@ -685,32 +657,32 @@
     },
     {
       "kind": "player",
-      "player": "Pelle Larsson",
+      "player": "Dejounte Murray",
       "league": "NBA",
       "stat": "points",
       "line": 10,
       "line_label": "10+ points",
-      "game": "Chicago Bulls @ Miami Heat",
-      "team": "Miami Heat",
+      "game": "Phoenix Suns @ Minnesota Timberwolves",
+      "team": "Phoenix Suns",
       "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC21CHIMIA-MIAPLARSSON9-10",
-      "kalshi_yes_ask_cents": 63,
-      "kalshi_no_ask_cents": 45,
+      "ticker": "KXNBAPTS-26DEC21PHXMIN-PHXDMURRAY5-10",
+      "kalshi_yes_ask_cents": 69,
+      "kalshi_no_ask_cents": 34,
       "ladder": [
         {
           "line": 10,
-          "cents": 63,
-          "ticker": "KXNBAPTS-26DEC21CHIMIA-MIAPLARSSON9-10"
+          "cents": 69,
+          "ticker": "KXNBAPTS-26DEC21PHXMIN-PHXDMURRAY5-10"
         },
         {
           "line": 15,
-          "cents": 27,
-          "ticker": "KXNBAPTS-26DEC21CHIMIA-MIAPLARSSON9-15"
+          "cents": 37,
+          "ticker": "KXNBAPTS-26DEC21PHXMIN-PHXDMURRAY5-15"
         },
         {
           "line": 20,
-          "cents": 10,
-          "ticker": "KXNBAPTS-26DEC21CHIMIA-MIAPLARSSON9-20"
+          "cents": 12,
+          "ticker": "KXNBAPTS-26DEC21PHXMIN-PHXDMURRAY5-20"
         }
       ],
       "price_source": "yes_ask",
@@ -751,6 +723,39 @@
     },
     {
       "kind": "player",
+      "player": "Pelle Larsson",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "Chicago Bulls @ Miami Heat",
+      "team": "Miami Heat",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-26DEC21CHIMIA-MIAPLARSSON9-10",
+      "kalshi_yes_ask_cents": 62,
+      "kalshi_no_ask_cents": 45,
+      "ladder": [
+        {
+          "line": 10,
+          "cents": 62,
+          "ticker": "KXNBAPTS-26DEC21CHIMIA-MIAPLARSSON9-10"
+        },
+        {
+          "line": 15,
+          "cents": 27,
+          "ticker": "KXNBAPTS-26DEC21CHIMIA-MIAPLARSSON9-15"
+        },
+        {
+          "line": 20,
+          "cents": 10,
+          "ticker": "KXNBAPTS-26DEC21CHIMIA-MIAPLARSSON9-20"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
       "player": "Rudy Gobert",
       "league": "NBA",
       "stat": "points",
@@ -760,22 +765,27 @@
       "team": "Minnesota Timberwolves",
       "team_verified": true,
       "ticker": "KXNBAPTS-26DEC21PHXMIN-MINRGOBERT27-10",
-      "kalshi_yes_ask_cents": 54,
-      "kalshi_no_ask_cents": 48,
+      "kalshi_yes_ask_cents": 56,
+      "kalshi_no_ask_cents": 46,
       "ladder": [
         {
+          "line": 5,
+          "cents": 90,
+          "ticker": "KXNBAPTS-26DEC21PHXMIN-MINRGOBERT27-5"
+        },
+        {
           "line": 10,
-          "cents": 54,
+          "cents": 56,
           "ticker": "KXNBAPTS-26DEC21PHXMIN-MINRGOBERT27-10"
         },
         {
           "line": 15,
-          "cents": 24,
+          "cents": 20,
           "ticker": "KXNBAPTS-26DEC21PHXMIN-MINRGOBERT27-15"
         },
         {
           "line": 20,
-          "cents": 8,
+          "cents": 5,
           "ticker": "KXNBAPTS-26DEC21PHXMIN-MINRGOBERT27-20"
         }
       ],
@@ -822,39 +832,6 @@
     },
     {
       "kind": "player",
-      "player": "Khaman Maluach",
-      "league": "NBA",
-      "stat": "points",
-      "line": 10,
-      "line_label": "10+ points",
-      "game": "Phoenix Suns @ Minnesota Timberwolves",
-      "team": "Phoenix Suns",
-      "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC21PHXMIN-PHXKMALUACH10-10",
-      "kalshi_yes_ask_cents": 46,
-      "kalshi_no_ask_cents": 73,
-      "ladder": [
-        {
-          "line": 5,
-          "cents": 86,
-          "ticker": "KXNBAPTS-26DEC21PHXMIN-PHXKMALUACH10-5"
-        },
-        {
-          "line": 10,
-          "cents": 46,
-          "ticker": "KXNBAPTS-26DEC21PHXMIN-PHXKMALUACH10-10"
-        },
-        {
-          "line": 15,
-          "cents": 16,
-          "ticker": "KXNBAPTS-26DEC21PHXMIN-PHXKMALUACH10-15"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
       "player": "Ryan Conwell",
       "league": "NBA",
       "stat": "points",
@@ -865,7 +842,7 @@
       "team_verified": true,
       "ticker": "KXNBAPTS-26DEC21CHIMIA-MIARCONWELL4-10",
       "kalshi_yes_ask_cents": 46,
-      "kalshi_no_ask_cents": 60,
+      "kalshi_no_ask_cents": 59,
       "ladder": [
         {
           "line": 5,
@@ -881,6 +858,44 @@
           "line": 15,
           "cents": 19,
           "ticker": "KXNBAPTS-26DEC21CHIMIA-MIARCONWELL4-15"
+        },
+        {
+          "line": 20,
+          "cents": 7,
+          "ticker": "KXNBAPTS-26DEC21CHIMIA-MIARCONWELL4-20"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Khaman Maluach",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "Phoenix Suns @ Minnesota Timberwolves",
+      "team": "Phoenix Suns",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-26DEC21PHXMIN-PHXKMALUACH10-10",
+      "kalshi_yes_ask_cents": 43,
+      "kalshi_no_ask_cents": 62,
+      "ladder": [
+        {
+          "line": 5,
+          "cents": 84,
+          "ticker": "KXNBAPTS-26DEC21PHXMIN-PHXKMALUACH10-5"
+        },
+        {
+          "line": 10,
+          "cents": 43,
+          "ticker": "KXNBAPTS-26DEC21PHXMIN-PHXKMALUACH10-10"
+        },
+        {
+          "line": 15,
+          "cents": 12,
+          "ticker": "KXNBAPTS-26DEC21PHXMIN-PHXKMALUACH10-15"
         }
       ],
       "price_source": "yes_ask",
@@ -912,46 +927,8 @@
         },
         {
           "line": 15,
-          "cents": 8,
+          "cents": 7,
           "ticker": "KXNBAPTS-26DEC21CHIMIA-CHIPWILLIAMS44-15"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "LaMelo Ball",
-      "league": "NBA",
-      "stat": "points",
-      "line": 15,
-      "line_label": "15+ points",
-      "game": "Phoenix Suns @ Minnesota Timberwolves",
-      "team": "Minnesota Timberwolves",
-      "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC21PHXMIN-MINLBALL1-15",
-      "kalshi_yes_ask_cents": 84,
-      "kalshi_no_ask_cents": 27,
-      "ladder": [
-        {
-          "line": 15,
-          "cents": 84,
-          "ticker": "KXNBAPTS-26DEC21PHXMIN-MINLBALL1-15"
-        },
-        {
-          "line": 20,
-          "cents": 65,
-          "ticker": "KXNBAPTS-26DEC21PHXMIN-MINLBALL1-20"
-        },
-        {
-          "line": 25,
-          "cents": 38,
-          "ticker": "KXNBAPTS-26DEC21PHXMIN-MINLBALL1-25"
-        },
-        {
-          "line": 30,
-          "cents": 17,
-          "ticker": "KXNBAPTS-26DEC21PHXMIN-MINLBALL1-30"
         }
       ],
       "price_source": "yes_ask",
@@ -997,37 +974,80 @@
     },
     {
       "kind": "player",
-      "player": "Devin Booker",
+      "player": "LaMelo Ball",
+      "league": "NBA",
+      "stat": "points",
+      "line": 15,
+      "line_label": "15+ points",
+      "game": "Phoenix Suns @ Minnesota Timberwolves",
+      "team": "Minnesota Timberwolves",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-26DEC21PHXMIN-MINLBALL1-15",
+      "kalshi_yes_ask_cents": 82,
+      "kalshi_no_ask_cents": 26,
+      "ladder": [
+        {
+          "line": 15,
+          "cents": 82,
+          "ticker": "KXNBAPTS-26DEC21PHXMIN-MINLBALL1-15"
+        },
+        {
+          "line": 20,
+          "cents": 60,
+          "ticker": "KXNBAPTS-26DEC21PHXMIN-MINLBALL1-20"
+        },
+        {
+          "line": 25,
+          "cents": 34,
+          "ticker": "KXNBAPTS-26DEC21PHXMIN-MINLBALL1-25"
+        },
+        {
+          "line": 30,
+          "cents": 17,
+          "ticker": "KXNBAPTS-26DEC21PHXMIN-MINLBALL1-30"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Giannis Antetokounmpo",
       "league": "NBA",
       "stat": "points",
       "line": 20,
       "line_label": "20+ points",
-      "game": "Phoenix Suns @ Minnesota Timberwolves",
-      "team": "Phoenix Suns",
+      "game": "Chicago Bulls @ Miami Heat",
+      "team": "Miami Heat",
       "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC21PHXMIN-PHXDBOOKER15-20",
+      "ticker": "KXNBAPTS-26DEC21CHIMIA-MIAGANTETOKOUNMPO7-20",
       "kalshi_yes_ask_cents": 88,
-      "kalshi_no_ask_cents": 16,
+      "kalshi_no_ask_cents": 14,
       "ladder": [
         {
           "line": 20,
           "cents": 88,
-          "ticker": "KXNBAPTS-26DEC21PHXMIN-PHXDBOOKER15-20"
+          "ticker": "KXNBAPTS-26DEC21CHIMIA-MIAGANTETOKOUNMPO7-20"
         },
         {
           "line": 25,
           "cents": 72,
-          "ticker": "KXNBAPTS-26DEC21PHXMIN-PHXDBOOKER15-25"
+          "ticker": "KXNBAPTS-26DEC21CHIMIA-MIAGANTETOKOUNMPO7-25"
         },
         {
           "line": 30,
-          "cents": 49,
-          "ticker": "KXNBAPTS-26DEC21PHXMIN-PHXDBOOKER15-30"
+          "cents": 50,
+          "ticker": "KXNBAPTS-26DEC21CHIMIA-MIAGANTETOKOUNMPO7-30"
         },
         {
           "line": 35,
-          "cents": 29,
-          "ticker": "KXNBAPTS-26DEC21PHXMIN-PHXDBOOKER15-35"
+          "cents": 26,
+          "ticker": "KXNBAPTS-26DEC21CHIMIA-MIAGANTETOKOUNMPO7-35"
+        },
+        {
+          "line": 40,
+          "cents": 11,
+          "ticker": "KXNBAPTS-26DEC21CHIMIA-MIAGANTETOKOUNMPO7-40"
         }
       ],
       "price_source": "yes_ask",
