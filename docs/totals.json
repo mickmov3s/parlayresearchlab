@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-21T04:55:40.986215+00:00",
+  "generated_at_utc": "2026-12-21T05:56:30.260563+00:00",
   "dates_covered_utc": [
     "20261220",
     "20261221",
@@ -264,7 +264,7 @@
       "altitude": {
         "venue_elev_ft": 2182,
         "away_home_city": "Malaga",
-        "away_home_elev_ft": null,
+        "away_home_elev_ft": 72,
         "away_from_low_altitude": false,
         "away_recent_altitude": false,
         "note": "Venue 2,182 ft."
@@ -393,10 +393,10 @@
         "away": {
           "games_last_4_days": 2,
           "road_streak": 1,
-          "miles_last_3_moves": 3607,
-          "tz_changes": 1,
+          "miles_last_3_moves": 0,
+          "tz_changes": 0,
           "rest_days": 2,
-          "fatigued": true,
+          "fatigued": false,
           "rested": false,
           "home_city": "Ottawa"
         }
@@ -617,14 +617,20 @@
         "indoor": false,
         "elevation_ft": 151,
         "altitude": "Low altitude",
-        "forecast": null,
-        "forecast_note": "Weather not loaded."
+        "forecast": {
+          "time": "2026-12-21T00:00",
+          "temp_f": 43.3,
+          "wind_mph": 6.0,
+          "precip_chance_pct": 0,
+          "description": "Partly cloudy"
+        },
+        "forecast_note": null
       },
       "travel": {
         "home": {
           "games_last_4_days": 1,
           "road_streak": 0,
-          "miles_last_3_moves": 128,
+          "miles_last_3_moves": 290,
           "tz_changes": 0,
           "rest_days": 7,
           "fatigued": false,
@@ -646,7 +652,7 @@
       "altitude": {
         "venue_elev_ft": 151,
         "away_home_city": "Liverpool",
-        "away_home_elev_ft": 98,
+        "away_home_elev_ft": null,
         "away_from_low_altitude": false,
         "away_recent_altitude": false,
         "note": "Venue 151 ft."
@@ -745,7 +751,7 @@
         "home": {
           "games_last_4_days": 1,
           "road_streak": 0,
-          "miles_last_3_moves": 92,
+          "miles_last_3_moves": 214,
           "tz_changes": 0,
           "rest_days": 7,
           "fatigued": false,
@@ -755,7 +761,7 @@
         "away": {
           "games_last_4_days": 1,
           "road_streak": 1,
-          "miles_last_3_moves": 202,
+          "miles_last_3_moves": 442,
           "tz_changes": 0,
           "rest_days": 7,
           "fatigued": false,
@@ -861,20 +867,7 @@
         "home_back_to_back": false,
         "away_back_to_back": false
       },
-      "weather": {
-        "city": "Torino",
-        "indoor": false,
-        "elevation_ft": 784,
-        "altitude": "Low altitude",
-        "forecast": {
-          "time": "2026-12-21T00:00",
-          "temp_f": 41.9,
-          "wind_mph": 1.7,
-          "precip_chance_pct": 8,
-          "description": "Overcast"
-        },
-        "forecast_note": null
-      },
+      "weather": null,
       "travel": {
         "home": {
           "games_last_4_days": 1,
@@ -901,7 +894,7 @@
       "altitude": {
         "venue_elev_ft": 784,
         "away_home_city": "Cagliari",
-        "away_home_elev_ft": 20,
+        "away_home_elev_ft": null,
         "away_from_low_altitude": false,
         "away_recent_altitude": false,
         "note": "Venue 784 ft."
@@ -1349,7 +1342,20 @@
         "home_back_to_back": false,
         "away_back_to_back": false
       },
-      "weather": null,
+      "weather": {
+        "city": "Berlin",
+        "indoor": false,
+        "elevation_ft": 243,
+        "altitude": "Low altitude",
+        "forecast": {
+          "time": "2026-12-21T00:00",
+          "temp_f": 40.6,
+          "wind_mph": 5.2,
+          "precip_chance_pct": 0,
+          "description": "Overcast"
+        },
+        "forecast_note": null
+      },
       "travel": {
         "home": {
           "games_last_4_days": 1,
@@ -1740,7 +1746,7 @@
         "away": {
           "games_last_4_days": 1,
           "road_streak": 1,
-          "miles_last_3_moves": 609,
+          "miles_last_3_moves": 449,
           "tz_changes": 0,
           "rest_days": 22,
           "fatigued": false,
@@ -1833,20 +1839,7 @@
         "home_back_to_back": false,
         "away_back_to_back": false
       },
-      "weather": {
-        "city": "Getafe",
-        "indoor": false,
-        "elevation_ft": 2044,
-        "altitude": "Low altitude",
-        "forecast": {
-          "time": "2026-12-21T00:00",
-          "temp_f": 42.5,
-          "wind_mph": 7.2,
-          "precip_chance_pct": 0,
-          "description": "Clear sky"
-        },
-        "forecast_note": null
-      },
+      "weather": null,
       "travel": {
         "home": {
           "games_last_4_days": 1,
@@ -1873,7 +1866,7 @@
       "altitude": {
         "venue_elev_ft": 2044,
         "away_home_city": "Manises",
-        "away_home_elev_ft": null,
+        "away_home_elev_ft": 180,
         "away_from_low_altitude": false,
         "away_recent_altitude": false,
         "note": "Venue 2,044 ft."
@@ -1919,7 +1912,14 @@
         "home_back_to_back": false,
         "away_back_to_back": false
       },
-      "weather": null,
+      "weather": {
+        "city": "Jacksonville",
+        "indoor": true,
+        "elevation_ft": 16,
+        "altitude": "Low altitude",
+        "forecast": null,
+        "forecast_note": "Indoor venue \u2014 weather does not affect play."
+      },
       "travel": {
         "home": {
           "games_last_4_days": 2,
@@ -2016,10 +2016,10 @@
         "home": {
           "games_last_4_days": 1,
           "road_streak": 0,
-          "miles_last_3_moves": 2688,
+          "miles_last_3_moves": 1766,
           "tz_changes": 1,
           "rest_days": 6,
-          "fatigued": true,
+          "fatigued": false,
           "rested": true,
           "home_city": "Green Bay"
         },
@@ -2040,8 +2040,8 @@
         "away_home_city": "Miami Gardens",
         "away_home_elev_ft": 7,
         "away_from_low_altitude": false,
-        "away_recent_altitude": false,
-        "note": "Venue 591 ft."
+        "away_recent_altitude": true,
+        "note": "Venue 591 ft. Visitors played at altitude in their last 3 games \u2014 more acclimated."
       },
       "summary": {
         "injuries": [
@@ -2425,7 +2425,7 @@
       "altitude": {
         "venue_elev_ft": 79,
         "away_home_city": "Cleveland",
-        "away_home_elev_ft": 653,
+        "away_home_elev_ft": null,
         "away_from_low_altitude": false,
         "away_recent_altitude": false,
         "note": "Venue 79 ft."
@@ -2807,25 +2807,12 @@
         "home_back_to_back": false,
         "away_back_to_back": false
       },
-      "weather": {
-        "city": "Tampa",
-        "indoor": false,
-        "elevation_ft": 3,
-        "altitude": "Low altitude",
-        "forecast": {
-          "time": "2026-12-21T00:00",
-          "temp_f": 60.7,
-          "wind_mph": 4.0,
-          "precip_chance_pct": 0,
-          "description": "Overcast"
-        },
-        "forecast_note": null
-      },
+      "weather": null,
       "travel": {
         "home": {
           "games_last_4_days": 1,
           "road_streak": 0,
-          "miles_last_3_moves": 0,
+          "miles_last_3_moves": 1704,
           "tz_changes": 0,
           "rest_days": 7,
           "fatigued": false,
@@ -2835,8 +2822,8 @@
         "away": {
           "games_last_4_days": 1,
           "road_streak": 2,
-          "miles_last_3_moves": 1357,
-          "tz_changes": 1,
+          "miles_last_3_moves": 849,
+          "tz_changes": 0,
           "rest_days": 7,
           "fatigued": false,
           "rested": false,
@@ -3005,22 +2992,35 @@
         "home_back_to_back": false,
         "away_back_to_back": false
       },
-      "weather": null,
+      "weather": {
+        "city": "Landover",
+        "indoor": false,
+        "elevation_ft": 56,
+        "altitude": "Low altitude",
+        "forecast": {
+          "time": "2026-12-21T00:00",
+          "temp_f": 41.5,
+          "wind_mph": 4.0,
+          "precip_chance_pct": 1,
+          "description": "Partly cloudy"
+        },
+        "forecast_note": null
+      },
       "travel": {
         "home": {
           "games_last_4_days": 1,
           "road_streak": 0,
-          "miles_last_3_moves": 2021,
-          "tz_changes": 2,
+          "miles_last_3_moves": 1447,
+          "tz_changes": 1,
           "rest_days": 7,
-          "fatigued": true,
+          "fatigued": false,
           "rested": true,
           "home_city": "Landover"
         },
         "away": {
           "games_last_4_days": 1,
           "road_streak": 2,
-          "miles_last_3_moves": 1772,
+          "miles_last_3_moves": 1463,
           "tz_changes": 1,
           "rest_days": 7,
           "fatigued": false,
@@ -3173,10 +3173,10 @@
         "home": {
           "games_last_4_days": 1,
           "road_streak": 0,
-          "miles_last_3_moves": 939,
+          "miles_last_3_moves": 2257,
           "tz_changes": 1,
           "rest_days": 7,
-          "fatigued": false,
+          "fatigued": true,
           "rested": true,
           "home_city": "Charlotte"
         },
@@ -3391,7 +3391,7 @@
         "home": {
           "games_last_4_days": 1,
           "road_streak": 0,
-          "miles_last_3_moves": 2558,
+          "miles_last_3_moves": 2274,
           "tz_changes": 1,
           "rest_days": 7,
           "fatigued": true,
@@ -3596,7 +3596,7 @@
         "home": {
           "games_last_4_days": 4,
           "road_streak": 0,
-          "miles_last_3_moves": 0,
+          "miles_last_3_moves": 392,
           "tz_changes": 0,
           "rest_days": 1,
           "fatigued": true,
@@ -3666,13 +3666,6 @@
             "status": "Injured Reserve",
             "date": "2026-12-07T16:44Z",
             "detail": "IR"
-          },
-          {
-            "team": "Philadelphia Flyers",
-            "player": "Nikita Grebenkin",
-            "status": "Injured Reserve",
-            "date": "2026-10-10T16:58Z",
-            "detail": "IR"
           }
         ],
         "season_series": "Series tied 1-1",
@@ -3738,7 +3731,7 @@
         "home": {
           "games_last_4_days": 1,
           "road_streak": 0,
-          "miles_last_3_moves": 243,
+          "miles_last_3_moves": 174,
           "tz_changes": 0,
           "rest_days": 9,
           "fatigued": false,
@@ -3894,7 +3887,7 @@
       "altitude": {
         "venue_elev_ft": 817,
         "away_home_city": "Napoli",
-        "away_home_elev_ft": null,
+        "away_home_elev_ft": 89,
         "away_from_low_altitude": false,
         "away_recent_altitude": false,
         "note": "Venue 817 ft."
@@ -4031,8 +4024,8 @@
         "home": {
           "games_last_4_days": 1,
           "road_streak": 0,
-          "miles_last_3_moves": null,
-          "tz_changes": 1,
+          "miles_last_3_moves": 0,
+          "tz_changes": 0,
           "rest_days": 7,
           "fatigued": false,
           "rested": true,
@@ -4519,7 +4512,7 @@
         "home": {
           "games_last_4_days": 2,
           "road_streak": 0,
-          "miles_last_3_moves": 344,
+          "miles_last_3_moves": 214,
           "tz_changes": 0,
           "rest_days": 2,
           "fatigued": false,
@@ -4615,7 +4608,7 @@
         "away": {
           "games_last_4_days": 1,
           "road_streak": 1,
-          "miles_last_3_moves": 646,
+          "miles_last_3_moves": 778,
           "tz_changes": 0,
           "rest_days": 7,
           "fatigued": false,
@@ -4915,8 +4908,8 @@
         "home": {
           "games_last_4_days": 1,
           "road_streak": 0,
-          "miles_last_3_moves": 1051,
-          "tz_changes": 1,
+          "miles_last_3_moves": 0,
+          "tz_changes": 0,
           "rest_days": 14,
           "fatigued": false,
           "rested": true,
@@ -5155,10 +5148,10 @@
       "altitude": {
         "venue_elev_ft": 2001,
         "away_home_city": "Denver",
-        "away_home_elev_ft": null,
+        "away_home_elev_ft": 5279,
         "away_from_low_altitude": false,
-        "away_recent_altitude": false,
-        "note": "Venue 2,001 ft."
+        "away_recent_altitude": true,
+        "note": "Venue 2,001 ft. Visitors played at altitude in their last 3 games \u2014 more acclimated."
       },
       "summary": {
         "injuries": [
@@ -5524,7 +5517,7 @@
         "away": {
           "games_last_4_days": 4,
           "road_streak": 2,
-          "miles_last_3_moves": 430,
+          "miles_last_3_moves": 2179,
           "tz_changes": 2,
           "rest_days": 0,
           "fatigued": true,
@@ -5566,16 +5559,16 @@
           },
           {
             "team": "Tampa Bay Lightning",
-            "player": "Yanni Gourde",
-            "status": "Out",
-            "date": "2026-12-19T22:18Z",
-            "detail": "OUT"
+            "player": "Andrei Vasilevskiy",
+            "status": "Day-To-Day",
+            "date": "2026-12-21T05:17Z",
+            "detail": "Day-To-Day"
           },
           {
             "team": "Tampa Bay Lightning",
-            "player": "Andrei Vasilevskiy",
+            "player": "Yanni Gourde",
             "status": "Out",
-            "date": "2026-12-19T17:00Z",
+            "date": "2026-12-19T22:18Z",
             "detail": "OUT"
           },
           {
@@ -5802,18 +5795,11 @@
             "detail": "IR"
           },
           {
-            "team": "Winnipeg Jets",
-            "player": "Nick Bjugstad",
-            "status": "Injured Reserve",
-            "date": "2026-10-23T16:48Z",
-            "detail": "IR-LT"
-          },
-          {
             "team": "Dallas Stars",
             "player": "Tyler Myers",
-            "status": "Out",
-            "date": "2026-12-20T21:53Z",
-            "detail": "OUT"
+            "status": "Day-To-Day",
+            "date": "2026-12-21T05:17Z",
+            "detail": "Day-To-Day"
           },
           {
             "team": "Dallas Stars",
@@ -6128,7 +6114,7 @@
         "away": {
           "games_last_4_days": 3,
           "road_streak": 3,
-          "miles_last_3_moves": 2581,
+          "miles_last_3_moves": 2562,
           "tz_changes": 2,
           "rest_days": 1,
           "fatigued": true,
@@ -6274,8 +6260,8 @@
         "home": {
           "games_last_4_days": 3,
           "road_streak": 0,
-          "miles_last_3_moves": 235,
-          "tz_changes": 1,
+          "miles_last_3_moves": 0,
+          "tz_changes": 0,
           "rest_days": 1,
           "fatigued": true,
           "rested": false,
@@ -6486,7 +6472,7 @@
       "altitude": {
         "venue_elev_ft": 1050,
         "away_home_city": "Oklahoma City",
-        "away_home_elev_ft": null,
+        "away_home_elev_ft": 1201,
         "away_from_low_altitude": false,
         "away_recent_altitude": false,
         "note": "Venue 1,050 ft."
@@ -6701,8 +6687,8 @@
         "home": {
           "games_last_4_days": 3,
           "road_streak": 0,
-          "miles_last_3_moves": 1669,
-          "tz_changes": 1,
+          "miles_last_3_moves": 0,
+          "tz_changes": 0,
           "rest_days": 2,
           "fatigued": true,
           "rested": false,
@@ -6711,7 +6697,7 @@
         "away": {
           "games_last_4_days": 3,
           "road_streak": 1,
-          "miles_last_3_moves": 2137,
+          "miles_last_3_moves": 1630,
           "tz_changes": 2,
           "rest_days": 2,
           "fatigued": true,
@@ -6882,7 +6868,7 @@
         "away": {
           "games_last_4_days": 2,
           "road_streak": 2,
-          "miles_last_3_moves": 2729,
+          "miles_last_3_moves": 2738,
           "tz_changes": 2,
           "rest_days": 2,
           "fatigued": true,
@@ -7057,7 +7043,7 @@
         "away": {
           "games_last_4_days": 3,
           "road_streak": 1,
-          "miles_last_3_moves": 96,
+          "miles_last_3_moves": 171,
           "tz_changes": 0,
           "rest_days": 2,
           "fatigued": true,
@@ -7120,13 +7106,6 @@
           },
           {
             "team": "New York Rangers",
-            "player": "Oliver Bjorkstrand",
-            "status": "Injured Reserve",
-            "date": "2026-11-21T16:33Z",
-            "detail": "IR"
-          },
-          {
-            "team": "New York Rangers",
             "player": "Alberts Smits",
             "status": "Injured Reserve",
             "date": "2026-11-21T16:18Z",
@@ -7134,17 +7113,10 @@
           },
           {
             "team": "New York Rangers",
-            "player": "Joe Veleno",
+            "player": "Aidan Thompson",
             "status": "Injured Reserve",
-            "date": "2026-11-20T16:23Z",
-            "detail": "IR-LT"
-          },
-          {
-            "team": "New York Rangers",
-            "player": "Igor Shesterkin",
-            "status": "Injured Reserve",
-            "date": "2026-10-11T21:06Z",
-            "detail": "IR-LT"
+            "date": "2026-09-29T16:39Z",
+            "detail": "IR-NR"
           }
         ],
         "season_series": "Series tied 1-1",
@@ -7313,7 +7285,7 @@
       "altitude": {
         "venue_elev_ft": 2192,
         "away_home_city": "Anaheim",
-        "away_home_elev_ft": 157,
+        "away_home_elev_ft": null,
         "away_from_low_altitude": false,
         "away_recent_altitude": false,
         "note": "Venue 2,192 ft."
@@ -7323,9 +7295,9 @@
           {
             "team": "Edmonton Oilers",
             "player": "Shakir Mukhamadullin",
-            "status": "Out",
-            "date": "2026-12-20T23:44Z",
-            "detail": "OUT"
+            "status": "Day-To-Day",
+            "date": "2026-12-21T05:17Z",
+            "detail": "Day-To-Day"
           },
           {
             "team": "Edmonton Oilers",
@@ -7476,7 +7448,7 @@
         "home": {
           "games_last_4_days": 2,
           "road_streak": 0,
-          "miles_last_3_moves": 632,
+          "miles_last_3_moves": 201,
           "tz_changes": 1,
           "rest_days": 3,
           "fatigued": false,
@@ -7525,7 +7497,7 @@
       "away_record": "16-12",
       "status": "STATUS_FINAL",
       "status_detail": "Final",
-      "clock": "0.0",
+      "clock": "12:00",
       "venue": {
         "name": "TD Garden",
         "city": "Boston",
@@ -7800,7 +7772,14 @@
         "home_back_to_back": false,
         "away_back_to_back": false
       },
-      "weather": null,
+      "weather": {
+        "city": "Milwaukee",
+        "indoor": true,
+        "elevation_ft": 617,
+        "altitude": "Low altitude",
+        "forecast": null,
+        "forecast_note": "Indoor venue \u2014 weather does not affect play."
+      },
       "travel": {
         "home": {
           "games_last_4_days": 3,
@@ -8047,8 +8026,8 @@
         "away_home_city": "Seattle",
         "away_home_elev_ft": null,
         "away_from_low_altitude": false,
-        "away_recent_altitude": false,
-        "note": "Venue 5,279 ft."
+        "away_recent_altitude": true,
+        "note": "Venue 5,279 ft. Visitors played at altitude in their last 3 games \u2014 more acclimated."
       },
       "summary": {
         "injuries": [
@@ -8275,17 +8254,17 @@
           },
           {
             "team": "Detroit Lions",
-            "player": "Christian Izien",
+            "player": "Amon-Ra St. Brown",
             "status": "Questionable",
-            "date": "2026-12-21T03:46Z",
+            "date": "2026-12-21T05:03Z",
             "detail": "QUESTIONABLE"
           },
           {
             "team": "Detroit Lions",
-            "player": "Amon-Ra St. Brown",
-            "status": "Out",
-            "date": "2026-12-21T03:26Z",
-            "detail": "OUT"
+            "player": "Christian Izien",
+            "status": "Questionable",
+            "date": "2026-12-21T03:46Z",
+            "detail": "QUESTIONABLE"
           },
           {
             "team": "Detroit Lions",
@@ -8325,11 +8304,11 @@
       "sport_path": "basketball/nba",
       "home_abbr": "LAC",
       "away_abbr": "IND",
-      "home_record": "5-21",
-      "away_record": "11-16",
-      "status": "STATUS_END_PERIOD",
-      "status_detail": "End of 3rd Quarter",
-      "clock": "0.0",
+      "home_record": "5-22",
+      "away_record": "12-16",
+      "status": "STATUS_FINAL",
+      "status_detail": "Final",
+      "clock": "12:00",
       "venue": {
         "name": "Intuit Dome",
         "city": "Inglewood",
@@ -8337,8 +8316,8 @@
         "country": null,
         "indoor": true
       },
-      "home_score": 98.0,
-      "away_score": 105.0,
+      "home_score": 124.0,
+      "away_score": 132.0,
       "total": null,
       "odds_details": null,
       "odds_provider": null,
@@ -8500,7 +8479,7 @@
             "detail": "OUT"
           }
         ],
-        "season_series": "",
+        "season_series": "IND leads series 1-0",
         "source": "ESPN game summary / injury report",
         "verified": true
       }
@@ -8532,12 +8511,12 @@
       "away_score": 0.0,
       "total": 51.5,
       "odds_details": "APP -7",
-      "odds_provider": "DraftKings",
+      "odds_provider": "Draft Kings",
       "dk": {
         "over": {
           "close": {
             "line": 51.5,
-            "odds": -115
+            "odds": -110
           },
           "open": {
             "line": 53.5,
@@ -8547,7 +8526,7 @@
         "under": {
           "close": {
             "line": 51.5,
-            "odds": -105
+            "odds": -110
           },
           "open": {
             "line": 53.5,
@@ -8577,8 +8556,8 @@
         "altitude": "Low altitude",
         "forecast": {
           "time": "2026-12-21T16:00",
-          "temp_f": 54.6,
-          "wind_mph": 6.3,
+          "temp_f": 54.1,
+          "wind_mph": 5.9,
           "precip_chance_pct": 0,
           "description": "Clear sky"
         },
@@ -8649,7 +8628,7 @@
       "away_score": 0.0,
       "total": 151.5,
       "odds_details": "MIA -41.5",
-      "odds_provider": "DraftKings",
+      "odds_provider": "Draft Kings",
       "dk": {
         "over": {
           "close": {
@@ -8790,14 +8769,7 @@
         "home_back_to_back": false,
         "away_back_to_back": false
       },
-      "weather": {
-        "city": "Coral Gables",
-        "indoor": true,
-        "elevation_ft": 10,
-        "altitude": "Low altitude",
-        "forecast": null,
-        "forecast_note": "Indoor venue \u2014 weather does not affect play."
-      },
+      "weather": null,
       "travel": {
         "home": {
           "games_last_4_days": 2,
@@ -8824,7 +8796,7 @@
       "altitude": {
         "venue_elev_ft": 10,
         "away_home_city": "Spartanburg",
-        "away_home_elev_ft": 807,
+        "away_home_elev_ft": null,
         "away_from_low_altitude": false,
         "away_recent_altitude": false,
         "note": "Venue 10 ft."
@@ -8861,14 +8833,14 @@
       },
       "home_score": 0.0,
       "away_score": 0.0,
-      "total": 179.5,
-      "odds_details": "TA&M -31.5",
-      "odds_provider": "DraftKings",
+      "total": 180.5,
+      "odds_details": "TA&M -32.5",
+      "odds_provider": "Draft Kings",
       "dk": {
         "over": {
           "close": {
-            "line": 179.5,
-            "odds": -113
+            "line": 180.5,
+            "odds": -107
           },
           "open": {
             "line": 179.5,
@@ -8877,8 +8849,8 @@
         },
         "under": {
           "close": {
-            "line": 179.5,
-            "odds": -107
+            "line": 180.5,
+            "odds": -113
           },
           "open": {
             "line": 179.5,
@@ -8886,9 +8858,9 @@
           }
         },
         "open_total": 179.5,
-        "close_total": 179.5,
-        "total_move": 0.0,
-        "steam": false
+        "close_total": 180.5,
+        "total_move": 1.0,
+        "steam": true
       },
       "buildable": true,
       "last10": {
@@ -8990,7 +8962,7 @@
         "combined_under20": 22,
         "combined_last10_avg": 166.8,
         "projection": 166.8,
-        "gap": -12.7,
+        "gap": -13.7,
         "lean": "Under",
         "lean_label": "Under \u2014 safer lean"
       },
@@ -9076,7 +9048,7 @@
       "away_score": 0.0,
       "total": 6.5,
       "odds_details": "WSH -148",
-      "odds_provider": "DraftKings",
+      "odds_provider": "Draft Kings",
       "dk": {
         "over": {
           "close": {
@@ -9303,8 +9275,8 @@
         "home": {
           "games_last_4_days": 3,
           "road_streak": 0,
-          "miles_last_3_moves": 683,
-          "tz_changes": 1,
+          "miles_last_3_moves": 1333,
+          "tz_changes": 2,
           "rest_days": 1,
           "fatigued": true,
           "rested": false,
@@ -9341,13 +9313,6 @@
           },
           {
             "team": "Toronto Maple Leafs",
-            "player": "Miles Wood",
-            "status": "Injured Reserve",
-            "date": "2026-10-29T00:11Z",
-            "detail": "IR-LT"
-          },
-          {
-            "team": "Toronto Maple Leafs",
             "player": "Marshall Rifai",
             "status": "Injured Reserve",
             "date": "2026-10-23T02:22Z",
@@ -9355,16 +9320,23 @@
           },
           {
             "team": "Toronto Maple Leafs",
-            "player": "Max Domi",
+            "player": "Cade Webber",
             "status": "Injured Reserve",
-            "date": "2026-09-30T18:51Z",
+            "date": "2026-09-29T14:55Z",
+            "detail": "IR-NR"
+          },
+          {
+            "team": "Toronto Maple Leafs",
+            "player": "Elvis Merzlikins",
+            "status": "Injured Reserve",
+            "date": "2026-09-29T14:24Z",
             "detail": "IR-LT"
           },
           {
             "team": "Toronto Maple Leafs",
-            "player": "Cade Webber",
+            "player": "William Villeneuve",
             "status": "Injured Reserve",
-            "date": "2026-09-29T14:55Z",
+            "date": "2026-09-29T04:30Z",
             "detail": "IR-NR"
           },
           {
@@ -9414,7 +9386,7 @@
       "away_score": 0.0,
       "total": 56.5,
       "odds_details": "TXST -13.5",
-      "odds_provider": "DraftKings",
+      "odds_provider": "Draft Kings",
       "dk": {
         "over": {
           "close": {
@@ -9460,7 +9432,7 @@
         "forecast": {
           "time": "2026-12-21T19:00",
           "temp_f": 36.7,
-          "wind_mph": 13.1,
+          "wind_mph": 13.4,
           "precip_chance_pct": 2,
           "description": "Overcast"
         },
@@ -9617,7 +9589,20 @@
         "home_back_to_back": false,
         "away_back_to_back": false
       },
-      "weather": null,
+      "weather": {
+        "city": "Bilbao",
+        "indoor": false,
+        "elevation_ft": 66,
+        "altitude": "Low altitude",
+        "forecast": {
+          "time": "2026-12-21T20:00",
+          "temp_f": 53.6,
+          "wind_mph": 7.3,
+          "precip_chance_pct": 95,
+          "description": "Light rain"
+        },
+        "forecast_note": null
+      },
       "travel": {
         "home": {
           "games_last_4_days": 1,
@@ -9682,7 +9667,7 @@
         "over": {
           "close": {
             "line": 3.5,
-            "odds": 130
+            "odds": 125
           },
           "open": {
             "line": 3.5,
@@ -9692,7 +9677,7 @@
         "under": {
           "close": {
             "line": 3.5,
-            "odds": -160
+            "odds": -155
           },
           "open": {
             "line": 3.5,
@@ -9836,7 +9821,7 @@
       "away_score": 0.0,
       "total": 156.5,
       "odds_details": "VAN -32.5",
-      "odds_provider": "DraftKings",
+      "odds_provider": "Draft Kings",
       "dk": {
         "over": {
           "close": {
@@ -10048,7 +10033,7 @@
       "away_score": 0.0,
       "total": 157.5,
       "odds_details": "USU -9.5",
-      "odds_provider": "DraftKings",
+      "odds_provider": "Draft Kings",
       "dk": {
         "over": {
           "close": {
@@ -10199,7 +10184,7 @@
         "home": {
           "games_last_4_days": 2,
           "road_streak": 0,
-          "miles_last_3_moves": 1458,
+          "miles_last_3_moves": 1172,
           "tz_changes": 1,
           "rest_days": 2,
           "fatigued": false,
@@ -10260,7 +10245,7 @@
       "away_score": 0.0,
       "total": 141.5,
       "odds_details": "DUKE -3.5",
-      "odds_provider": "DraftKings",
+      "odds_provider": "Draft Kings",
       "dk": {
         "over": {
           "close": {
@@ -10470,7 +10455,7 @@
       "away_score": 0.0,
       "total": 147.5,
       "odds_details": "FLA -48.5",
-      "odds_provider": "DraftKings",
+      "odds_provider": "Draft Kings",
       "dk": {
         "over": {
           "close": {
@@ -10716,7 +10701,7 @@
       "away_score": 0.0,
       "total": 136.5,
       "odds_details": "WVU -36.5",
-      "odds_provider": "DraftKings",
+      "odds_provider": "Draft Kings",
       "dk": {
         "over": {
           "close": {
@@ -10868,7 +10853,7 @@
         "home": {
           "games_last_4_days": 2,
           "road_streak": 0,
-          "miles_last_3_moves": 492,
+          "miles_last_3_moves": 0,
           "tz_changes": 0,
           "rest_days": 3,
           "fatigued": false,
@@ -10878,7 +10863,7 @@
         "away": {
           "games_last_4_days": 2,
           "road_streak": 4,
-          "miles_last_3_moves": 2134,
+          "miles_last_3_moves": 1188,
           "tz_changes": 1,
           "rest_days": 3,
           "fatigued": true,
@@ -10927,14 +10912,14 @@
       },
       "home_score": 0.0,
       "away_score": 0.0,
-      "total": 212.5,
+      "total": 213.5,
       "odds_details": "PHI -1.5",
-      "odds_provider": "DraftKings",
+      "odds_provider": "Draft Kings",
       "dk": {
         "over": {
           "close": {
-            "line": 212.5,
-            "odds": -112
+            "line": 213.5,
+            "odds": -105
           },
           "open": {
             "line": 209.5,
@@ -10943,8 +10928,8 @@
         },
         "under": {
           "close": {
-            "line": 212.5,
-            "odds": -108
+            "line": 213.5,
+            "odds": -115
           },
           "open": {
             "line": 209.5,
@@ -10952,8 +10937,8 @@
           }
         },
         "open_total": 209.5,
-        "close_total": 212.5,
-        "total_move": 3.0,
+        "close_total": 213.5,
+        "total_move": 4.0,
         "steam": true
       },
       "buildable": true,
@@ -11070,7 +11055,7 @@
         "combined_under20": 12,
         "combined_last10_avg": 214.3,
         "projection": 214.3,
-        "gap": 1.8,
+        "gap": 0.8,
         "lean": "Pass",
         "lean_label": "Pass \u2014 no lean"
       },
@@ -11090,7 +11075,7 @@
             "total": 213.0,
             "completed": true,
             "winner": "Philadelphia 76ers",
-            "vs_today_total": "Over"
+            "vs_today_total": "Under"
           },
           {
             "date": "2024-12-21T00:00Z",
@@ -11150,7 +11135,7 @@
         "home_h2h_avg": 103.8,
         "away_h2h_avg": 111.0,
         "avg_total": 214.8,
-        "over_vs_today": 3,
+        "over_vs_today": 2,
         "home_under": {
           "diff": -5.0,
           "underperforms": true,
@@ -11161,7 +11146,7 @@
           "underperforms": false,
           "overperforms": true
         },
-        "take": "Philadelphia 76ers won 5 of the last 5, Charlotte Hornets won 0. Totals went Over today's line in 3 of 5 (avg total 214.8 vs today's line 212.5). Charlotte Hornets underperforms in this matchup \u2014 averages -5.0 points vs its last-10 scoring average. Philadelphia 76ers scores more vs this opponent than usual (+7.0 vs its last-10 scoring average)."
+        "take": "Philadelphia 76ers won 5 of the last 5, Charlotte Hornets won 0. Totals went Over today's line in 2 of 5 (avg total 214.8 vs today's line 213.5). Charlotte Hornets underperforms in this matchup \u2014 averages -5.0 points vs its last-10 scoring average. Philadelphia 76ers scores more vs this opponent than usual (+7.0 vs its last-10 scoring average)."
       },
       "h2h_note": null,
       "rest": {
@@ -11279,7 +11264,7 @@
       "away_score": 0.0,
       "total": 219.5,
       "odds_details": "CLE -2.5",
-      "odds_provider": "DraftKings",
+      "odds_provider": "Draft Kings",
       "dk": {
         "over": {
           "close": {
@@ -11542,7 +11527,7 @@
         "away": {
           "games_last_4_days": 2,
           "road_streak": 6,
-          "miles_last_3_moves": 1587,
+          "miles_last_3_moves": 1523,
           "tz_changes": 1,
           "rest_days": 3,
           "fatigued": true,
@@ -11636,7 +11621,7 @@
       "away_score": 0.0,
       "total": 218.5,
       "odds_details": "ORL -10.5",
-      "odds_provider": "DraftKings",
+      "odds_provider": "Draft Kings",
       "dk": {
         "over": {
           "close": {
@@ -11851,14 +11836,7 @@
         "home_back_to_back": false,
         "away_back_to_back": false
       },
-      "weather": {
-        "city": "Orlando",
-        "indoor": true,
-        "elevation_ft": 98,
-        "altitude": "Low altitude",
-        "forecast": null,
-        "forecast_note": "Indoor venue \u2014 weather does not affect play."
-      },
+      "weather": null,
       "travel": {
         "home": {
           "games_last_4_days": 3,
@@ -11873,7 +11851,7 @@
         "away": {
           "games_last_4_days": 3,
           "road_streak": 4,
-          "miles_last_3_moves": 1449,
+          "miles_last_3_moves": 1430,
           "tz_changes": 1,
           "rest_days": 2,
           "fatigued": true,
@@ -11974,7 +11952,7 @@
       "away_score": 0.0,
       "total": 6.5,
       "odds_details": "FLA -205",
-      "odds_provider": "DraftKings",
+      "odds_provider": "Draft Kings",
       "dk": {
         "over": {
           "close": {
@@ -12231,13 +12209,6 @@
       "summary": {
         "injuries": [
           {
-            "team": "Florida Panthers",
-            "player": "Jonah Gadjovich",
-            "status": "Injured Reserve",
-            "date": "2026-11-19T16:20Z",
-            "detail": "IR-LT"
-          },
-          {
             "team": "St. Louis Blues",
             "player": "Pavel Buchnevich",
             "status": "Day-To-Day",
@@ -12257,13 +12228,6 @@
             "status": "Injured Reserve",
             "date": "2026-12-07T18:05Z",
             "detail": "IR"
-          },
-          {
-            "team": "St. Louis Blues",
-            "player": "Torey Krug",
-            "status": "Injured Reserve",
-            "date": "2026-10-13T01:42Z",
-            "detail": "IR-LT"
           }
         ],
         "season_series": "FLA leads series 1-0",
@@ -12298,7 +12262,7 @@
       "away_score": 0.0,
       "total": 5.5,
       "odds_details": "CBJ -115",
-      "odds_provider": "DraftKings",
+      "odds_provider": "Draft Kings",
       "dk": {
         "over": {
           "close": {
@@ -12593,13 +12557,6 @@
             "status": "Injured Reserve",
             "date": "2026-12-07T16:44Z",
             "detail": "IR"
-          },
-          {
-            "team": "Philadelphia Flyers",
-            "player": "Nikita Grebenkin",
-            "status": "Injured Reserve",
-            "date": "2026-10-10T16:58Z",
-            "detail": "IR"
           }
         ],
         "season_series": "Series tied 1-1",
@@ -12634,7 +12591,7 @@
       "away_score": 0.0,
       "total": 221.5,
       "odds_details": "POR -6.5",
-      "odds_provider": "DraftKings",
+      "odds_provider": "Draft Kings",
       "dk": {
         "over": {
           "close": {
@@ -12870,7 +12827,7 @@
       "altitude": {
         "venue_elev_ft": 49,
         "away_home_city": "Portland",
-        "away_home_elev_ft": null,
+        "away_home_elev_ft": 39,
         "away_from_low_altitude": false,
         "away_recent_altitude": false,
         "note": "Venue 49 ft."
@@ -12945,7 +12902,7 @@
       "away_score": 0.0,
       "total": 234.5,
       "odds_details": "MIA -7.5",
-      "odds_provider": "DraftKings",
+      "odds_provider": "Draft Kings",
       "dk": {
         "over": {
           "close": {
@@ -13282,7 +13239,7 @@
       "away_score": 0.0,
       "total": 149.5,
       "odds_details": "TEX -38.5",
-      "odds_provider": "DraftKings",
+      "odds_provider": "Draft Kings",
       "dk": {
         "over": {
           "close": {
@@ -13420,12 +13377,19 @@
         "home_back_to_back": false,
         "away_back_to_back": false
       },
-      "weather": null,
+      "weather": {
+        "city": "Austin",
+        "indoor": true,
+        "elevation_ft": 489,
+        "altitude": "Low altitude",
+        "forecast": null,
+        "forecast_note": "Indoor venue \u2014 weather does not affect play."
+      },
       "travel": {
         "home": {
           "games_last_4_days": 1,
           "road_streak": 0,
-          "miles_last_3_moves": 294,
+          "miles_last_3_moves": 0,
           "tz_changes": 0,
           "rest_days": 5,
           "fatigued": false,
@@ -13435,7 +13399,7 @@
         "away": {
           "games_last_4_days": 1,
           "road_streak": 1,
-          "miles_last_3_moves": 1496,
+          "miles_last_3_moves": 1390,
           "tz_changes": 1,
           "rest_days": 7,
           "fatigued": false,
@@ -13484,13 +13448,13 @@
       },
       "home_score": 0.0,
       "away_score": 0.0,
-      "total": 222.5,
+      "total": 221.5,
       "odds_details": "MIN -9.5",
-      "odds_provider": "DraftKings",
+      "odds_provider": "Draft Kings",
       "dk": {
         "over": {
           "close": {
-            "line": 222.5,
+            "line": 221.5,
             "odds": -110
           },
           "open": {
@@ -13500,7 +13464,7 @@
         },
         "under": {
           "close": {
-            "line": 222.5,
+            "line": 221.5,
             "odds": -110
           },
           "open": {
@@ -13509,8 +13473,8 @@
           }
         },
         "open_total": 223.5,
-        "close_total": 222.5,
-        "total_move": -1.0,
+        "close_total": 221.5,
+        "total_move": -2.0,
         "steam": true
       },
       "buildable": true,
@@ -13618,16 +13582,16 @@
         "combined_over": 12,
         "combined_n10": 20,
         "home_over20": 10,
-        "away_over20": 10,
+        "away_over20": 12,
         "home_n20": 20,
         "away_n20": 20,
-        "combined_over20": 20,
+        "combined_over20": 22,
         "combined_n20": 40,
         "combined_under": 8,
-        "combined_under20": 20,
+        "combined_under20": 18,
         "combined_last10_avg": 226.2,
         "projection": 226.2,
-        "gap": 3.7,
+        "gap": 4.7,
         "lean": "Over",
         "lean_label": "Over lean"
       },
@@ -13718,7 +13682,7 @@
           "underperforms": false,
           "overperforms": false
         },
-        "take": "Phoenix Suns won 0 of the last 5, Minnesota Timberwolves won 5. Totals went Over today's line in 4 of 5 (avg total 233.6 vs today's line 222.5). Minnesota Timberwolves scores more vs this opponent than usual (+6.7 vs its last-10 scoring average)."
+        "take": "Phoenix Suns won 0 of the last 5, Minnesota Timberwolves won 5. Totals went Over today's line in 4 of 5 (avg total 233.6 vs today's line 221.5). Minnesota Timberwolves scores more vs this opponent than usual (+6.7 vs its last-10 scoring average)."
       },
       "h2h_note": null,
       "rest": {
@@ -13862,14 +13826,14 @@
       },
       "home_score": 0.0,
       "away_score": 0.0,
-      "total": 228.5,
+      "total": 227.5,
       "odds_details": "MEM -3.5",
-      "odds_provider": "DraftKings",
+      "odds_provider": "Draft Kings",
       "dk": {
         "over": {
           "close": {
-            "line": 228.5,
-            "odds": -105
+            "line": 227.5,
+            "odds": -114
           },
           "open": {
             "line": 229.5,
@@ -13878,8 +13842,8 @@
         },
         "under": {
           "close": {
-            "line": 228.5,
-            "odds": -115
+            "line": 227.5,
+            "odds": -106
           },
           "open": {
             "line": 229.5,
@@ -13887,8 +13851,8 @@
           }
         },
         "open_total": 229.5,
-        "close_total": 228.5,
-        "total_move": -1.0,
+        "close_total": 227.5,
+        "total_move": -2.0,
         "steam": true
       },
       "buildable": true,
@@ -13996,16 +13960,16 @@
         "combined_over": 8,
         "combined_n10": 20,
         "home_over20": 10,
-        "away_over20": 8,
+        "away_over20": 9,
         "home_n20": 20,
         "away_n20": 20,
-        "combined_over20": 18,
+        "combined_over20": 19,
         "combined_n20": 40,
         "combined_under": 12,
-        "combined_under20": 22,
+        "combined_under20": 21,
         "combined_last10_avg": 220.6,
         "projection": 220.6,
-        "gap": -7.9,
+        "gap": -6.9,
         "lean": "Under",
         "lean_label": "Under \u2014 safer lean"
       },
@@ -14096,7 +14060,7 @@
           "underperforms": false,
           "overperforms": true
         },
-        "take": "Memphis Grizzlies won 4 of the last 5, New Orleans Pelicans won 1. Totals went Over today's line in 4 of 5 (avg total 250.8 vs today's line 228.5). New Orleans Pelicans scores more vs this opponent than usual (+7.4 vs its last-10 scoring average). Memphis Grizzlies scores more vs this opponent than usual (+25.0 vs its last-10 scoring average). New Orleans Pelicans is on a back-to-back (played yesterday)."
+        "take": "Memphis Grizzlies won 4 of the last 5, New Orleans Pelicans won 1. Totals went Over today's line in 4 of 5 (avg total 250.8 vs today's line 227.5). New Orleans Pelicans scores more vs this opponent than usual (+7.4 vs its last-10 scoring average). Memphis Grizzlies scores more vs this opponent than usual (+25.0 vs its last-10 scoring average). New Orleans Pelicans is on a back-to-back (played yesterday)."
       },
       "h2h_note": null,
       "rest": {
@@ -14120,7 +14084,7 @@
         "away": {
           "games_last_4_days": 3,
           "road_streak": 1,
-          "miles_last_3_moves": 359,
+          "miles_last_3_moves": 0,
           "tz_changes": 0,
           "rest_days": 2,
           "fatigued": true,
@@ -14233,13 +14197,154 @@
       },
       "home_score": 0.0,
       "away_score": 0.0,
-      "total": null,
-      "odds_details": null,
-      "odds_provider": null,
-      "dk": {},
+      "total": 226.5,
+      "odds_details": "SA -15.5",
+      "odds_provider": "Draft Kings",
+      "dk": {
+        "over": {
+          "close": {
+            "line": 226.5,
+            "odds": -111
+          },
+          "open": {
+            "line": 226.5,
+            "odds": -110
+          }
+        },
+        "under": {
+          "close": {
+            "line": 226.5,
+            "odds": -109
+          },
+          "open": {
+            "line": 226.5,
+            "odds": -110
+          }
+        },
+        "open_total": 226.5,
+        "close_total": 226.5,
+        "total_move": 0.0,
+        "steam": false
+      },
       "buildable": true,
-      "last10": null,
-      "last10_note": "No posted total, so no lean can be calculated.",
+      "last10": {
+        "home": {
+          "ppg": 111.7,
+          "opp": 106.7,
+          "last10_totals": [
+            205.0,
+            218.0,
+            199.0,
+            230.0,
+            217.0,
+            178.0,
+            200.0,
+            251.0,
+            229.0,
+            257.0
+          ],
+          "last10_avg": 218.4,
+          "games": 10,
+          "last20_totals": [
+            205.0,
+            218.0,
+            199.0,
+            230.0,
+            217.0,
+            178.0,
+            200.0,
+            251.0,
+            229.0,
+            257.0,
+            231.0,
+            195.0,
+            227.0,
+            230.0,
+            205.0,
+            236.0,
+            198.0,
+            212.0,
+            208.0,
+            243.0
+          ],
+          "last20_avg": 218.4,
+          "last20_games": 20,
+          "wins": 7,
+          "home_ppg": 112.7,
+          "home_opp": 108.7,
+          "home_games": 3,
+          "away_ppg": 111.3,
+          "away_opp": 105.9,
+          "away_games": 7
+        },
+        "away": {
+          "ppg": 112.5,
+          "opp": 121.7,
+          "last10_totals": [
+            217.0,
+            232.0,
+            233.0,
+            223.0,
+            239.0,
+            249.0,
+            245.0,
+            217.0,
+            257.0,
+            230.0
+          ],
+          "last10_avg": 234.2,
+          "games": 10,
+          "last20_totals": [
+            217.0,
+            232.0,
+            233.0,
+            223.0,
+            239.0,
+            249.0,
+            245.0,
+            217.0,
+            257.0,
+            230.0,
+            211.0,
+            201.0,
+            227.0,
+            261.0,
+            238.0,
+            267.0,
+            219.0,
+            206.0,
+            235.0,
+            202.0
+          ],
+          "last20_avg": 230.4,
+          "last20_games": 20,
+          "wins": 3,
+          "home_ppg": 116.3,
+          "home_opp": 117.3,
+          "home_games": 6,
+          "away_ppg": 106.8,
+          "away_opp": 128.2,
+          "away_games": 4
+        },
+        "home_over": 4,
+        "away_over": 7,
+        "combined_over": 11,
+        "combined_n10": 20,
+        "home_over20": 9,
+        "away_over20": 12,
+        "home_n20": 20,
+        "away_n20": 20,
+        "combined_over20": 21,
+        "combined_n20": 40,
+        "combined_under": 9,
+        "combined_under20": 19,
+        "combined_last10_avg": 226.3,
+        "projection": 226.3,
+        "gap": -0.2,
+        "lean": "Pass",
+        "lean_label": "Pass \u2014 no lean"
+      },
+      "last10_note": null,
       "h2h": {
         "meetings": 3,
         "rivalry": "Have met 3 times in the last two seasons.",
@@ -14255,7 +14360,7 @@
             "total": 257.0,
             "completed": true,
             "winner": "Milwaukee Bucks",
-            "vs_today_total": null
+            "vs_today_total": "Over"
           },
           {
             "date": "2025-02-01T01:00Z",
@@ -14268,7 +14373,7 @@
             "total": 262.0,
             "completed": true,
             "winner": "San Antonio Spurs",
-            "vs_today_total": null
+            "vs_today_total": "Over"
           },
           {
             "date": "2025-01-09T02:30Z",
@@ -14281,7 +14386,7 @@
             "total": 226.0,
             "completed": true,
             "winner": "Milwaukee Bucks",
-            "vs_today_total": null
+            "vs_today_total": "Under"
           }
         ],
         "home_wins": 1,
@@ -14289,18 +14394,18 @@
         "home_h2h_avg": 124.7,
         "away_h2h_avg": 123.7,
         "avg_total": 248.3,
-        "over_vs_today": null,
+        "over_vs_today": 2,
         "home_under": {
-          "diff": null,
+          "diff": 13.0,
           "underperforms": false,
-          "overperforms": false
+          "overperforms": true
         },
         "away_under": {
-          "diff": null,
+          "diff": 11.2,
           "underperforms": false,
-          "overperforms": false
+          "overperforms": true
         },
-        "take": "Milwaukee Bucks won 2 of the last 3, San Antonio Spurs won 1. No clear rivalry edge \u2014 both teams score about their usual amount against each other. San Antonio Spurs is on a back-to-back (played yesterday). Milwaukee Bucks is on a back-to-back (played yesterday)."
+        "take": "Milwaukee Bucks won 2 of the last 3, San Antonio Spurs won 1. Totals went Over today's line in 2 of 3 (avg total 248.3 vs today's line 226.5). San Antonio Spurs scores more vs this opponent than usual (+13.0 vs its last-10 scoring average). Milwaukee Bucks scores more vs this opponent than usual (+11.2 vs its last-10 scoring average). San Antonio Spurs is on a back-to-back (played yesterday). Milwaukee Bucks is on a back-to-back (played yesterday)."
       },
       "h2h_note": null,
       "rest": {
@@ -14321,7 +14426,7 @@
         "home": {
           "games_last_4_days": 3,
           "road_streak": 0,
-          "miles_last_3_moves": 2454,
+          "miles_last_3_moves": 1440,
           "tz_changes": 1,
           "rest_days": 1,
           "fatigued": true,
@@ -14437,14 +14542,14 @@
       },
       "home_score": 0.0,
       "away_score": 0.0,
-      "total": 36.5,
+      "total": 37.5,
       "odds_details": "KC -10.5",
-      "odds_provider": "DraftKings",
+      "odds_provider": "Draft Kings",
       "dk": {
         "over": {
           "close": {
-            "line": 36.5,
-            "odds": -116
+            "line": 37.5,
+            "odds": -101
           },
           "open": {
             "line": 45.5,
@@ -14453,8 +14558,8 @@
         },
         "under": {
           "close": {
-            "line": 36.5,
-            "odds": -103
+            "line": 37.5,
+            "odds": -119
           },
           "open": {
             "line": 45.5,
@@ -14462,8 +14567,8 @@
           }
         },
         "open_total": 45.5,
-        "close_total": 36.5,
-        "total_move": -9.0,
+        "close_total": 37.5,
+        "total_move": -8.0,
         "steam": true
       },
       "buildable": true,
@@ -14566,7 +14671,7 @@
         "combined_under20": 8,
         "combined_last10_avg": 44.3,
         "projection": 44.3,
-        "gap": 7.8,
+        "gap": 6.8,
         "lean": "Over",
         "lean_label": "Over \u2014 safer lean"
       },
@@ -14597,8 +14702,8 @@
         "home": {
           "games_last_4_days": 1,
           "road_streak": 0,
-          "miles_last_3_moves": 4648,
-          "tz_changes": 2,
+          "miles_last_3_moves": 4109,
+          "tz_changes": 1,
           "rest_days": 9,
           "fatigued": true,
           "rested": true,
@@ -14607,8 +14712,8 @@
         "away": {
           "games_last_4_days": 1,
           "road_streak": 1,
-          "miles_last_3_moves": 3828,
-          "tz_changes": 2,
+          "miles_last_3_moves": 2591,
+          "tz_changes": 1,
           "rest_days": 11,
           "fatigued": true,
           "rested": false,
@@ -14729,12 +14834,12 @@
       "away_score": 0.0,
       "total": 151.5,
       "odds_details": "ARIZ -26.5",
-      "odds_provider": "DraftKings",
+      "odds_provider": "Draft Kings",
       "dk": {
         "over": {
           "close": {
             "line": 151.5,
-            "odds": -105
+            "odds": -113
           },
           "open": {
             "line": 150.5,
@@ -14744,7 +14849,7 @@
         "under": {
           "close": {
             "line": 151.5,
-            "odds": -115
+            "odds": -107
           },
           "open": {
             "line": 150.5,
@@ -14902,7 +15007,7 @@
       "altitude": {
         "venue_elev_ft": 2490,
         "away_home_city": "Dekalb",
-        "away_home_elev_ft": 879,
+        "away_home_elev_ft": null,
         "away_from_low_altitude": false,
         "away_recent_altitude": false,
         "note": "Venue 2,490 ft."
@@ -14941,7 +15046,7 @@
       "away_score": 0.0,
       "total": 6.5,
       "odds_details": "UTAH -278",
-      "odds_provider": "DraftKings",
+      "odds_provider": "Draft Kings",
       "dk": {
         "over": {
           "close": {
@@ -15181,8 +15286,8 @@
         "home": {
           "games_last_4_days": 2,
           "road_streak": 0,
-          "miles_last_3_moves": 330,
-          "tz_changes": 0,
+          "miles_last_3_moves": 1428,
+          "tz_changes": 1,
           "rest_days": 2,
           "fatigued": false,
           "rested": false,
@@ -15191,8 +15296,8 @@
         "away": {
           "games_last_4_days": 2,
           "road_streak": 2,
-          "miles_last_3_moves": 1258,
-          "tz_changes": 1,
+          "miles_last_3_moves": 1769,
+          "tz_changes": 2,
           "rest_days": 3,
           "fatigued": false,
           "rested": false,
@@ -15205,8 +15310,8 @@
         "away_home_city": "Salt Lake City",
         "away_home_elev_ft": 4262,
         "away_from_low_altitude": false,
-        "away_recent_altitude": false,
-        "note": "Venue 230 ft."
+        "away_recent_altitude": true,
+        "note": "Venue 230 ft. Visitors played at altitude in their last 3 games \u2014 more acclimated."
       },
       "summary": {
         "injuries": [
@@ -15284,7 +15389,7 @@
       "home_abbr": "LAL",
       "away_abbr": "IND",
       "home_record": "22-6",
-      "away_record": "11-16",
+      "away_record": "12-16",
       "status": "STATUS_SCHEDULED",
       "status_detail": "Mon, December 21st at 10:00 PM EST",
       "clock": "0.0",
@@ -15299,7 +15404,7 @@
       "away_score": 0.0,
       "total": 228.5,
       "odds_details": "LAL -10.5",
-      "odds_provider": "DraftKings",
+      "odds_provider": "Draft Kings",
       "dk": {
         "over": {
           "close": {
@@ -15378,10 +15483,10 @@
           "away_games": 8
         },
         "away": {
-          "ppg": 114.4,
-          "opp": 108.1,
+          "ppg": 117.1,
+          "opp": 110.7,
           "last10_totals": [
-            203.0,
+            256.0,
             208.0,
             235.0,
             230.0,
@@ -15392,10 +15497,10 @@
             215.0,
             198.0
           ],
-          "last10_avg": 222.5,
+          "last10_avg": 227.8,
           "games": 10,
           "last20_totals": [
-            203.0,
+            256.0,
             208.0,
             235.0,
             230.0,
@@ -15416,33 +15521,33 @@
             216.0,
             210.0
           ],
-          "last20_avg": 225.6,
+          "last20_avg": 228.2,
           "last20_games": 20,
-          "wins": 5,
+          "wins": 6,
           "home_ppg": 115.2,
           "home_opp": 108.6,
           "home_games": 5,
-          "away_ppg": 113.6,
-          "away_opp": 107.6,
+          "away_ppg": 119.0,
+          "away_opp": 112.8,
           "away_games": 5
         },
         "home_over": 5,
-        "away_over": 5,
-        "combined_over": 10,
+        "away_over": 6,
+        "combined_over": 11,
         "combined_n10": 20,
         "home_over20": 11,
-        "away_over20": 9,
+        "away_over20": 10,
         "home_n20": 20,
         "away_n20": 20,
-        "combined_over20": 20,
+        "combined_over20": 21,
         "combined_n20": 40,
-        "combined_under": 10,
-        "combined_under20": 20,
-        "combined_last10_avg": 223.7,
-        "projection": 223.7,
-        "gap": -4.8,
-        "lean": "Under",
-        "lean_label": "Under lean"
+        "combined_under": 9,
+        "combined_under20": 19,
+        "combined_last10_avg": 226.4,
+        "projection": 226.3,
+        "gap": -2.2,
+        "lean": "Pass",
+        "lean_label": "Pass \u2014 no lean"
       },
       "last10_note": null,
       "h2h": {
@@ -15488,7 +15593,7 @@
           "overperforms": true
         },
         "away_under": {
-          "diff": 3.6,
+          "diff": 0.9,
           "underperforms": false,
           "overperforms": false
         },
@@ -15617,7 +15722,7 @@
       "away_score": 0.0,
       "total": 6.5,
       "odds_details": "CAR -162",
-      "odds_provider": "DraftKings",
+      "odds_provider": "Draft Kings",
       "dk": {
         "over": {
           "close": {
@@ -15855,8 +15960,8 @@
         "away_home_city": "Raleigh",
         "away_home_elev_ft": 315,
         "away_from_low_altitude": false,
-        "away_recent_altitude": false,
-        "note": "Venue 2,001 ft."
+        "away_recent_altitude": true,
+        "note": "Venue 2,001 ft. Visitors played at altitude in their last 3 games \u2014 more acclimated."
       },
       "summary": {
         "injuries": [
@@ -15884,7 +15989,7 @@
       "sport_path": "basketball/nba",
       "home_abbr": "LAC",
       "away_abbr": "DEN",
-      "home_record": "5-21",
+      "home_record": "5-22",
       "away_record": "14-12",
       "status": "STATUS_SCHEDULED",
       "status_detail": "Mon, December 21st at 10:30 PM EST",
@@ -15900,7 +16005,7 @@
       "away_score": 0.0,
       "total": 228.5,
       "odds_details": "DEN -8.5",
-      "odds_provider": "DraftKings",
+      "odds_provider": "Draft Kings",
       "dk": {
         "over": {
           "close": {
@@ -15930,10 +16035,10 @@
       "buildable": true,
       "last10": {
         "home": {
-          "ppg": 104.6,
-          "opp": 110.2,
+          "ppg": 107.2,
+          "opp": 112.9,
           "last10_totals": [
-            203.0,
+            256.0,
             223.0,
             195.0,
             217.0,
@@ -15944,10 +16049,10 @@
             208.0,
             209.0
           ],
-          "last10_avg": 214.8,
+          "last10_avg": 220.1,
           "games": 10,
           "last20_totals": [
-            203.0,
+            256.0,
             223.0,
             195.0,
             217.0,
@@ -15968,11 +16073,11 @@
             262.0,
             233.0
           ],
-          "last20_avg": 222.3,
+          "last20_avg": 224.9,
           "last20_games": 20,
           "wins": 1,
-          "home_ppg": 109.2,
-          "home_opp": 115.2,
+          "home_ppg": 115.8,
+          "home_opp": 122.0,
           "home_games": 4,
           "away_ppg": 101.5,
           "away_opp": 106.8,
@@ -16027,23 +16132,23 @@
           "away_opp": 118.9,
           "away_games": 7
         },
-        "home_over": 2,
+        "home_over": 3,
         "away_over": 4,
-        "combined_over": 6,
+        "combined_over": 7,
         "combined_n10": 20,
-        "home_over20": 7,
+        "home_over20": 8,
         "away_over20": 8,
         "home_n20": 20,
         "away_n20": 20,
-        "combined_over20": 15,
+        "combined_over20": 16,
         "combined_n20": 40,
-        "combined_under": 14,
-        "combined_under20": 25,
-        "combined_last10_avg": 222.8,
-        "projection": 222.8,
-        "gap": -5.7,
+        "combined_under": 13,
+        "combined_under20": 24,
+        "combined_last10_avg": 225.4,
+        "projection": 225.4,
+        "gap": -3.1,
         "lean": "Under",
-        "lean_label": "Under \u2014 safer lean"
+        "lean_label": "Under lean"
       },
       "last10_note": null,
       "h2h": {
@@ -16110,7 +16215,7 @@
         "avg_total": 227.0,
         "over_vs_today": 2,
         "home_under": {
-          "diff": 4.4,
+          "diff": 1.8,
           "underperforms": false,
           "overperforms": false
         },
@@ -16155,10 +16260,10 @@
       "altitude": {
         "venue_elev_ft": 131,
         "away_home_city": "Denver",
-        "away_home_elev_ft": null,
+        "away_home_elev_ft": 5279,
         "away_from_low_altitude": false,
-        "away_recent_altitude": false,
-        "note": "Venue 131 ft."
+        "away_recent_altitude": true,
+        "note": "Venue 131 ft. Visitors played at altitude in their last 3 games \u2014 more acclimated."
       },
       "summary": {
         "injuries": [
@@ -16237,7 +16342,7 @@
       "away_score": 0.0,
       "total": 55.5,
       "odds_details": "DEL -2.5",
-      "odds_provider": "DraftKings",
+      "odds_provider": "Draft Kings",
       "dk": {
         "over": {
           "close": {
@@ -16275,7 +16380,20 @@
         "home_back_to_back": false,
         "away_back_to_back": false
       },
-      "weather": null,
+      "weather": {
+        "city": "Bayamon",
+        "indoor": false,
+        "elevation_ft": 52,
+        "altitude": "Low altitude",
+        "forecast": {
+          "time": "2026-12-22T18:00",
+          "temp_f": 87.9,
+          "wind_mph": 7.5,
+          "precip_chance_pct": 6,
+          "description": "Overcast"
+        },
+        "forecast_note": null
+      },
       "travel": {
         "home": {
           "games_last_4_days": 1,
@@ -16497,7 +16615,7 @@
         "away": {
           "games_last_4_days": 2,
           "road_streak": 1,
-          "miles_last_3_moves": 69,
+          "miles_last_3_moves": 258,
           "tz_changes": 0,
           "rest_days": 3,
           "fatigued": false,
@@ -16548,7 +16666,7 @@
       "away_score": 0.0,
       "total": 53.5,
       "odds_details": "GASO -10.5",
-      "odds_provider": "DraftKings",
+      "odds_provider": "Draft Kings",
       "dk": {
         "over": {
           "close": {
@@ -16586,20 +16704,7 @@
         "home_back_to_back": false,
         "away_back_to_back": false
       },
-      "weather": {
-        "city": "Orlando",
-        "indoor": false,
-        "elevation_ft": 98,
-        "altitude": "Low altitude",
-        "forecast": {
-          "time": "2026-12-22T22:00",
-          "temp_f": 68.6,
-          "wind_mph": 6.0,
-          "precip_chance_pct": 14,
-          "description": "Overcast"
-        },
-        "forecast_note": null
-      },
+      "weather": null,
       "travel": {
         "home": {
           "games_last_4_days": 1,
@@ -16713,14 +16818,7 @@
         "home_back_to_back": false,
         "away_back_to_back": false
       },
-      "weather": {
-        "city": "East Lansing",
-        "indoor": true,
-        "elevation_ft": 856,
-        "altitude": "Low altitude",
-        "forecast": null,
-        "forecast_note": "Indoor venue \u2014 weather does not affect play."
-      },
+      "weather": null,
       "travel": {
         "home": {
           "games_last_4_days": 2,
@@ -16811,7 +16909,7 @@
         "home": {
           "games_last_4_days": 2,
           "road_streak": 0,
-          "miles_last_3_moves": 508,
+          "miles_last_3_moves": 0,
           "tz_changes": 0,
           "rest_days": 3,
           "fatigued": false,
@@ -16821,7 +16919,7 @@
         "away": {
           "games_last_4_days": 2,
           "road_streak": 1,
-          "miles_last_3_moves": 522,
+          "miles_last_3_moves": 470,
           "tz_changes": 0,
           "rest_days": 3,
           "fatigued": false,
@@ -16833,7 +16931,7 @@
       "altitude": {
         "venue_elev_ft": 46,
         "away_home_city": "Lafayette",
-        "away_home_elev_ft": null,
+        "away_home_elev_ft": 36,
         "away_from_low_altitude": false,
         "away_recent_altitude": false,
         "note": "Venue 46 ft."
@@ -16897,10 +16995,10 @@
         "home": {
           "games_last_4_days": 2,
           "road_streak": 0,
-          "miles_last_3_moves": 2433,
+          "miles_last_3_moves": 1248,
           "tz_changes": 1,
           "rest_days": 3,
-          "fatigued": true,
+          "fatigued": false,
           "rested": true,
           "home_city": "Lawrence"
         },
@@ -17144,7 +17242,14 @@
         "home_back_to_back": false,
         "away_back_to_back": false
       },
-      "weather": null,
+      "weather": {
+        "city": "Washington",
+        "indoor": true,
+        "elevation_ft": 23,
+        "altitude": "Low altitude",
+        "forecast": null,
+        "forecast_note": "Indoor venue \u2014 weather does not affect play."
+      },
       "travel": {
         "home": {
           "games_last_4_days": 3,
@@ -17341,20 +17446,13 @@
         "home_back_to_back": false,
         "away_back_to_back": false
       },
-      "weather": {
-        "city": "Tampa",
-        "indoor": true,
-        "elevation_ft": 3,
-        "altitude": "Low altitude",
-        "forecast": null,
-        "forecast_note": "Indoor venue \u2014 weather does not affect play."
-      },
+      "weather": null,
       "travel": {
         "home": {
           "games_last_4_days": 3,
           "road_streak": 0,
-          "miles_last_3_moves": 206,
-          "tz_changes": 1,
+          "miles_last_3_moves": 2299,
+          "tz_changes": 2,
           "rest_days": 3,
           "fatigued": true,
           "rested": true,
@@ -17363,7 +17461,7 @@
         "away": {
           "games_last_4_days": 2,
           "road_streak": 3,
-          "miles_last_3_moves": 1430,
+          "miles_last_3_moves": 2248,
           "tz_changes": 1,
           "rest_days": 3,
           "fatigued": true,
@@ -17384,16 +17482,16 @@
         "injuries": [
           {
             "team": "Tampa Bay Lightning",
-            "player": "Yanni Gourde",
-            "status": "Out",
-            "date": "2026-12-19T22:18Z",
-            "detail": "OUT"
+            "player": "Andrei Vasilevskiy",
+            "status": "Day-To-Day",
+            "date": "2026-12-21T05:17Z",
+            "detail": "Day-To-Day"
           },
           {
             "team": "Tampa Bay Lightning",
-            "player": "Andrei Vasilevskiy",
+            "player": "Yanni Gourde",
             "status": "Out",
-            "date": "2026-12-19T17:00Z",
+            "date": "2026-12-19T22:18Z",
             "detail": "OUT"
           },
           {
@@ -17437,13 +17535,6 @@
             "status": "Injured Reserve",
             "date": "2026-12-07T18:05Z",
             "detail": "IR"
-          },
-          {
-            "team": "St. Louis Blues",
-            "player": "Torey Krug",
-            "status": "Injured Reserve",
-            "date": "2026-10-13T01:42Z",
-            "detail": "IR-LT"
           }
         ],
         "season_series": "TB leads series 1-0",
@@ -17574,7 +17665,7 @@
         "away": {
           "games_last_4_days": 3,
           "road_streak": 1,
-          "miles_last_3_moves": 179,
+          "miles_last_3_moves": 571,
           "tz_changes": 0,
           "rest_days": 3,
           "fatigued": true,
@@ -17811,7 +17902,7 @@
         "away": {
           "games_last_4_days": 3,
           "road_streak": 1,
-          "miles_last_3_moves": 0,
+          "miles_last_3_moves": 9,
           "tz_changes": 0,
           "rest_days": 2,
           "fatigued": true,
@@ -17839,13 +17930,6 @@
           },
           {
             "team": "New York Rangers",
-            "player": "Oliver Bjorkstrand",
-            "status": "Injured Reserve",
-            "date": "2026-11-21T16:33Z",
-            "detail": "IR"
-          },
-          {
-            "team": "New York Rangers",
             "player": "Alberts Smits",
             "status": "Injured Reserve",
             "date": "2026-11-21T16:18Z",
@@ -17853,17 +17937,10 @@
           },
           {
             "team": "New York Rangers",
-            "player": "Joe Veleno",
+            "player": "Aidan Thompson",
             "status": "Injured Reserve",
-            "date": "2026-11-20T16:23Z",
-            "detail": "IR-LT"
-          },
-          {
-            "team": "New York Rangers",
-            "player": "Igor Shesterkin",
-            "status": "Injured Reserve",
-            "date": "2026-10-11T21:06Z",
-            "detail": "IR-LT"
+            "date": "2026-09-29T16:39Z",
+            "detail": "IR-NR"
           },
           {
             "team": "New Jersey Devils",
@@ -18226,14 +18303,7 @@
         "home_back_to_back": false,
         "away_back_to_back": false
       },
-      "weather": {
-        "city": "Columbus",
-        "indoor": true,
-        "elevation_ft": 771,
-        "altitude": "Low altitude",
-        "forecast": null,
-        "forecast_note": "Indoor venue \u2014 weather does not affect play."
-      },
+      "weather": null,
       "travel": {
         "home": {
           "games_last_4_days": 2,
@@ -18430,8 +18500,8 @@
         "away": {
           "games_last_4_days": 2,
           "road_streak": 1,
-          "miles_last_3_moves": 889,
-          "tz_changes": 2,
+          "miles_last_3_moves": 1539,
+          "tz_changes": 3,
           "rest_days": 3,
           "fatigued": false,
           "rested": false,
@@ -18479,13 +18549,6 @@
           },
           {
             "team": "Toronto Maple Leafs",
-            "player": "Miles Wood",
-            "status": "Injured Reserve",
-            "date": "2026-10-29T00:11Z",
-            "detail": "IR-LT"
-          },
-          {
-            "team": "Toronto Maple Leafs",
             "player": "Marshall Rifai",
             "status": "Injured Reserve",
             "date": "2026-10-23T02:22Z",
@@ -18493,16 +18556,23 @@
           },
           {
             "team": "Toronto Maple Leafs",
-            "player": "Max Domi",
+            "player": "Cade Webber",
             "status": "Injured Reserve",
-            "date": "2026-09-30T18:51Z",
+            "date": "2026-09-29T14:55Z",
+            "detail": "IR-NR"
+          },
+          {
+            "team": "Toronto Maple Leafs",
+            "player": "Elvis Merzlikins",
+            "status": "Injured Reserve",
+            "date": "2026-09-29T14:24Z",
             "detail": "IR-LT"
           },
           {
             "team": "Toronto Maple Leafs",
-            "player": "Cade Webber",
+            "player": "William Villeneuve",
             "status": "Injured Reserve",
-            "date": "2026-09-29T14:55Z",
+            "date": "2026-09-29T04:30Z",
             "detail": "IR-NR"
           }
         ],
@@ -18815,7 +18885,7 @@
         "home": {
           "games_last_4_days": 3,
           "road_streak": 0,
-          "miles_last_3_moves": 1518,
+          "miles_last_3_moves": 1519,
           "tz_changes": 1,
           "rest_days": 2,
           "fatigued": true,
@@ -18871,13 +18941,6 @@
             "status": "Injured Reserve",
             "date": "2026-12-10T16:38Z",
             "detail": "IR"
-          },
-          {
-            "team": "Winnipeg Jets",
-            "player": "Nick Bjugstad",
-            "status": "Injured Reserve",
-            "date": "2026-10-23T16:48Z",
-            "detail": "IR-LT"
           }
         ],
         "season_series": "Series starts 12/22",
@@ -19008,7 +19071,7 @@
         "away": {
           "games_last_4_days": 2,
           "road_streak": 5,
-          "miles_last_3_moves": 2263,
+          "miles_last_3_moves": 2345,
           "tz_changes": 1,
           "rest_days": 4,
           "fatigued": true,
@@ -19030,9 +19093,9 @@
           {
             "team": "Dallas Stars",
             "player": "Tyler Myers",
-            "status": "Out",
-            "date": "2026-12-20T21:53Z",
-            "detail": "OUT"
+            "status": "Day-To-Day",
+            "date": "2026-12-21T05:17Z",
+            "detail": "Day-To-Day"
           },
           {
             "team": "Dallas Stars",
@@ -19291,7 +19354,7 @@
       "away_score": 0.0,
       "total": 49.5,
       "odds_details": "WASH -9.5",
-      "odds_provider": "DraftKings",
+      "odds_provider": "Draft Kings",
       "dk": {
         "over": {
           "close": {
@@ -19336,10 +19399,10 @@
         "altitude": "Low altitude",
         "forecast": {
           "time": "2026-12-23T01:00",
-          "temp_f": 62.6,
-          "wind_mph": 8.2,
+          "temp_f": 63.4,
+          "wind_mph": 12.0,
           "precip_chance_pct": 96,
-          "description": "Overcast"
+          "description": "Light drizzle"
         },
         "forecast_note": null
       },
@@ -19421,14 +19484,7 @@
         "home_back_to_back": false,
         "away_back_to_back": false
       },
-      "weather": {
-        "city": "Provo",
-        "indoor": true,
-        "elevation_ft": 4551,
-        "altitude": "Moderate altitude",
-        "forecast": null,
-        "forecast_note": "Indoor venue \u2014 weather does not affect play."
-      },
+      "weather": null,
       "travel": {
         "home": {
           "games_last_4_days": 2,
@@ -19443,10 +19499,10 @@
         "away": {
           "games_last_4_days": 2,
           "road_streak": 1,
-          "miles_last_3_moves": 2105,
+          "miles_last_3_moves": 1980,
           "tz_changes": 1,
           "rest_days": 4,
-          "fatigued": true,
+          "fatigued": false,
           "rested": false,
           "home_city": "Philadelphia"
         }
@@ -19803,7 +19859,14 @@
         "home_back_to_back": false,
         "away_back_to_back": false
       },
-      "weather": null,
+      "weather": {
+        "city": "Seattle",
+        "indoor": true,
+        "elevation_ft": 184,
+        "altitude": "Low altitude",
+        "forecast": null,
+        "forecast_note": "Indoor venue \u2014 weather does not affect play."
+      },
       "travel": {
         "home": {
           "games_last_4_days": 3,
@@ -19818,8 +19881,8 @@
         "away": {
           "games_last_4_days": 2,
           "road_streak": 3,
-          "miles_last_3_moves": 1254,
-          "tz_changes": 0,
+          "miles_last_3_moves": 1491,
+          "tz_changes": 1,
           "rest_days": 3,
           "fatigued": true,
           "rested": false,
@@ -19828,12 +19891,12 @@
       },
       "travel_note": null,
       "altitude": {
-        "venue_elev_ft": null,
+        "venue_elev_ft": 184,
         "away_home_city": "San Jose",
         "away_home_elev_ft": 85,
         "away_from_low_altitude": false,
         "away_recent_altitude": false,
-        "note": "Venue elevation not loaded."
+        "note": "Venue 184 ft."
       },
       "summary": {
         "injuries": [
@@ -20209,12 +20272,12 @@
       }
     }
   ],
-  "with_total": 31,
-  "with_last10": 24,
+  "with_total": 32,
+  "with_last10": 25,
   "league_stats": {
     "NBA": {
       "games": 23,
-      "with_total": 9,
+      "with_total": 10,
       "error": null
     },
     "NHL": {
