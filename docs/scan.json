@@ -1,10 +1,10 @@
 {
-  "generated_at_utc": "2026-12-21T22:27:10.148862+00:00",
+  "generated_at_utc": "2026-12-21T23:00:17.563751+00:00",
   "live_available": true,
   "kalshi": {
     "live_available": true,
-    "last_tried_utc": "2026-12-21T22:27:10.148862+00:00",
-    "open_markets_returned": 898,
+    "last_tried_utc": "2026-12-21T23:00:17.563751+00:00",
+    "open_markets_returned": 904,
     "series_fetched": [
       "KXNBAPTS",
       "KXNHLPTS",
@@ -30,10 +30,10 @@
     ],
     "series_stats": {
       "KXNBAPTS": {
-        "markets_fetched": 460,
-        "for_todays_games": 331,
-        "priced_in_formula_range": 234,
-        "distinct_players": 89,
+        "markets_fetched": 466,
+        "for_todays_games": 334,
+        "priced_in_formula_range": 237,
+        "distinct_players": 90,
         "error": null
       },
       "KXNHLPTS": {
@@ -180,7 +180,7 @@
     "note": "Kalshi responded. Prices are real yes-ask (or last-price fallback) values from the public markets endpoint, filtered to the formula series."
   },
   "player_team_check": {
-    "verified": 319,
+    "verified": 322,
     "unverified_kept": 0,
     "dropped_wrong_game": 0
   },
@@ -315,42 +315,42 @@
   "top_legs": [
     {
       "kind": "player",
-      "player": "Ja Morant",
+      "player": "Ayo Dosunmu",
       "league": "NBA",
       "stat": "points",
       "line": 10,
       "line_label": "10+ points",
-      "game": "Portland Trail Blazers @ Brooklyn Nets",
-      "team": "Portland Trail Blazers",
+      "game": "Phoenix Suns @ Minnesota Timberwolves",
+      "team": "Minnesota Timberwolves",
       "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC21PORBKN-PORJMORANT1-10",
-      "kalshi_yes_ask_cents": 94,
-      "kalshi_no_ask_cents": 8,
+      "ticker": "KXNBAPTS-26DEC21PHXMIN-MINADOSUNMU13-10",
+      "kalshi_yes_ask_cents": 93,
+      "kalshi_no_ask_cents": 9,
       "ladder": [
         {
           "line": 10,
-          "cents": 94,
-          "ticker": "KXNBAPTS-26DEC21PORBKN-PORJMORANT1-10"
+          "cents": 93,
+          "ticker": "KXNBAPTS-26DEC21PHXMIN-MINADOSUNMU13-10"
         },
         {
           "line": 15,
-          "cents": 77,
-          "ticker": "KXNBAPTS-26DEC21PORBKN-PORJMORANT1-15"
+          "cents": 74,
+          "ticker": "KXNBAPTS-26DEC21PHXMIN-MINADOSUNMU13-15"
         },
         {
           "line": 20,
-          "cents": 51,
-          "ticker": "KXNBAPTS-26DEC21PORBKN-PORJMORANT1-20"
+          "cents": 48,
+          "ticker": "KXNBAPTS-26DEC21PHXMIN-MINADOSUNMU13-20"
         },
         {
           "line": 25,
-          "cents": 24,
-          "ticker": "KXNBAPTS-26DEC21PORBKN-PORJMORANT1-25"
+          "cents": 22,
+          "ticker": "KXNBAPTS-26DEC21PHXMIN-MINADOSUNMU13-25"
         },
         {
           "line": 30,
-          "cents": 10,
-          "ticker": "KXNBAPTS-26DEC21PORBKN-PORJMORANT1-30"
+          "cents": 8,
+          "ticker": "KXNBAPTS-26DEC21PHXMIN-MINADOSUNMU13-30"
         }
       ],
       "price_source": "yes_ask",
@@ -377,7 +377,7 @@
         },
         {
           "line": 2,
-          "cents": 36,
+          "cents": 37,
           "ticker": "KXNHLPTS-26DEC21UTAVAN-UTACKELLER9-2"
         },
         {
@@ -389,82 +389,6 @@
           "line": 4,
           "cents": 6,
           "ticker": "KXNHLPTS-26DEC21UTAVAN-UTACKELLER9-4"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Ayo Dosunmu",
-      "league": "NBA",
-      "stat": "points",
-      "line": 10,
-      "line_label": "10+ points",
-      "game": "Phoenix Suns @ Minnesota Timberwolves",
-      "team": "Minnesota Timberwolves",
-      "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC21PHXMIN-MINADOSUNMU13-10",
-      "kalshi_yes_ask_cents": 93,
-      "kalshi_no_ask_cents": 10,
-      "ladder": [
-        {
-          "line": 10,
-          "cents": 93,
-          "ticker": "KXNBAPTS-26DEC21PHXMIN-MINADOSUNMU13-10"
-        },
-        {
-          "line": 15,
-          "cents": 74,
-          "ticker": "KXNBAPTS-26DEC21PHXMIN-MINADOSUNMU13-15"
-        },
-        {
-          "line": 20,
-          "cents": 48,
-          "ticker": "KXNBAPTS-26DEC21PHXMIN-MINADOSUNMU13-20"
-        },
-        {
-          "line": 25,
-          "cents": 23,
-          "ticker": "KXNBAPTS-26DEC21PHXMIN-MINADOSUNMU13-25"
-        },
-        {
-          "line": 30,
-          "cents": 8,
-          "ticker": "KXNBAPTS-26DEC21PHXMIN-MINADOSUNMU13-30"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Matthew Tkachuk",
-      "league": "NHL",
-      "stat": "points",
-      "line": 1,
-      "line_label": "1+ points",
-      "game": "St. Louis Blues @ Florida Panthers",
-      "team": "Florida Panthers",
-      "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC21STLFLA-FLAMTKACHUK19-1",
-      "kalshi_yes_ask_cents": 69,
-      "kalshi_no_ask_cents": 33,
-      "ladder": [
-        {
-          "line": 1,
-          "cents": 69,
-          "ticker": "KXNHLPTS-26DEC21STLFLA-FLAMTKACHUK19-1"
-        },
-        {
-          "line": 2,
-          "cents": 34,
-          "ticker": "KXNHLPTS-26DEC21STLFLA-FLAMTKACHUK19-2"
-        },
-        {
-          "line": 3,
-          "cents": 12,
-          "ticker": "KXNHLPTS-26DEC21STLFLA-FLAMTKACHUK19-3"
         }
       ],
       "price_source": "yes_ask",
@@ -496,7 +420,7 @@
         },
         {
           "line": 20,
-          "cents": 54,
+          "cents": 53,
           "ticker": "KXNBAPTS-26DEC21CHIMIA-MIABADEBAYO13-20"
         },
         {
@@ -515,32 +439,32 @@
     },
     {
       "kind": "player",
-      "player": "Jack Eichel",
+      "player": "Matthew Tkachuk",
       "league": "NHL",
       "stat": "points",
       "line": 1,
       "line_label": "1+ points",
-      "game": "Carolina Hurricanes @ Vegas Golden Knights",
-      "team": "Vegas Golden Knights",
+      "game": "St. Louis Blues @ Florida Panthers",
+      "team": "Florida Panthers",
       "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC21CARVGK-VGKJEICHEL9-1",
-      "kalshi_yes_ask_cents": 67,
-      "kalshi_no_ask_cents": 38,
+      "ticker": "KXNHLPTS-26DEC21STLFLA-FLAMTKACHUK19-1",
+      "kalshi_yes_ask_cents": 69,
+      "kalshi_no_ask_cents": 32,
       "ladder": [
         {
           "line": 1,
-          "cents": 67,
-          "ticker": "KXNHLPTS-26DEC21CARVGK-VGKJEICHEL9-1"
+          "cents": 69,
+          "ticker": "KXNHLPTS-26DEC21STLFLA-FLAMTKACHUK19-1"
         },
         {
           "line": 2,
-          "cents": 31,
-          "ticker": "KXNHLPTS-26DEC21CARVGK-VGKJEICHEL9-2"
+          "cents": 33,
+          "ticker": "KXNHLPTS-26DEC21STLFLA-FLAMTKACHUK19-2"
         },
         {
           "line": 3,
           "cents": 12,
-          "ticker": "KXNHLPTS-26DEC21CARVGK-VGKJEICHEL9-3"
+          "ticker": "KXNHLPTS-26DEC21STLFLA-FLAMTKACHUK19-3"
         }
       ],
       "price_source": "yes_ask",
@@ -584,6 +508,82 @@
           "line": 30,
           "cents": 10,
           "ticker": "KXNBAPTS-26DEC21DENLAC-LACBINGRAM7-30"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Jack Eichel",
+      "league": "NHL",
+      "stat": "points",
+      "line": 1,
+      "line_label": "1+ points",
+      "game": "Carolina Hurricanes @ Vegas Golden Knights",
+      "team": "Vegas Golden Knights",
+      "team_verified": true,
+      "ticker": "KXNHLPTS-26DEC21CARVGK-VGKJEICHEL9-1",
+      "kalshi_yes_ask_cents": 67,
+      "kalshi_no_ask_cents": 38,
+      "ladder": [
+        {
+          "line": 1,
+          "cents": 67,
+          "ticker": "KXNHLPTS-26DEC21CARVGK-VGKJEICHEL9-1"
+        },
+        {
+          "line": 2,
+          "cents": 31,
+          "ticker": "KXNHLPTS-26DEC21CARVGK-VGKJEICHEL9-2"
+        },
+        {
+          "line": 3,
+          "cents": 12,
+          "ticker": "KXNHLPTS-26DEC21CARVGK-VGKJEICHEL9-3"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Ja Morant",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "Portland Trail Blazers @ Brooklyn Nets",
+      "team": "Portland Trail Blazers",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-26DEC21PORBKN-PORJMORANT1-10",
+      "kalshi_yes_ask_cents": 93,
+      "kalshi_no_ask_cents": 9,
+      "ladder": [
+        {
+          "line": 10,
+          "cents": 93,
+          "ticker": "KXNBAPTS-26DEC21PORBKN-PORJMORANT1-10"
+        },
+        {
+          "line": 15,
+          "cents": 75,
+          "ticker": "KXNBAPTS-26DEC21PORBKN-PORJMORANT1-15"
+        },
+        {
+          "line": 20,
+          "cents": 47,
+          "ticker": "KXNBAPTS-26DEC21PORBKN-PORJMORANT1-20"
+        },
+        {
+          "line": 25,
+          "cents": 24,
+          "ticker": "KXNBAPTS-26DEC21PORBKN-PORJMORANT1-25"
+        },
+        {
+          "line": 30,
+          "cents": 10,
+          "ticker": "KXNBAPTS-26DEC21PORBKN-PORJMORANT1-30"
         }
       ],
       "price_source": "yes_ask",
@@ -686,7 +686,7 @@
         },
         {
           "line": 2,
-          "cents": 28,
+          "cents": 29,
           "ticker": "KXNHLPTS-26DEC21STLFLA-FLAABARKOV16-2"
         },
         {
@@ -785,12 +785,12 @@
       "team": "Philadelphia 76ers",
       "team_verified": true,
       "ticker": "KXNBAPTS-26DEC21PHICHA-PHIJBROWN7-10",
-      "kalshi_yes_ask_cents": 91,
-      "kalshi_no_ask_cents": 11,
+      "kalshi_yes_ask_cents": 92,
+      "kalshi_no_ask_cents": 10,
       "ladder": [
         {
           "line": 10,
-          "cents": 91,
+          "cents": 92,
           "ticker": "KXNBAPTS-26DEC21PHICHA-PHIJBROWN7-10"
         },
         {
@@ -871,12 +871,12 @@
         },
         {
           "line": 15,
-          "cents": 69,
+          "cents": 70,
           "ticker": "KXNBAPTS-26DEC21PHICHA-PHILJAMES23-15"
         },
         {
           "line": 20,
-          "cents": 40,
+          "cents": 39,
           "ticker": "KXNBAPTS-26DEC21PHICHA-PHILJAMES23-20"
         },
         {
@@ -909,7 +909,7 @@
         },
         {
           "line": 2,
-          "cents": 27,
+          "cents": 28,
           "ticker": "KXNHLPTS-26DEC21STLFLA-FLABTKACHUK8-2"
         },
         {
@@ -933,7 +933,7 @@
       "team_verified": true,
       "ticker": "KXNBAPTS-26DEC21PHXMIN-MINJMCDANIELS3-10",
       "kalshi_yes_ask_cents": 89,
-      "kalshi_no_ask_cents": 13,
+      "kalshi_no_ask_cents": 12,
       "ladder": [
         {
           "line": 10,
@@ -942,7 +942,7 @@
         },
         {
           "line": 15,
-          "cents": 65,
+          "cents": 66,
           "ticker": "KXNBAPTS-26DEC21PHXMIN-MINJMCDANIELS3-15"
         },
         {
@@ -971,7 +971,7 @@
       "team_verified": true,
       "ticker": "KXNHLPTS-26DEC21UTAVAN-UTANSCHMALTZ8-1",
       "kalshi_yes_ask_cents": 64,
-      "kalshi_no_ask_cents": 38,
+      "kalshi_no_ask_cents": 37,
       "ladder": [
         {
           "line": 1,
@@ -1013,7 +1013,7 @@
         },
         {
           "line": 15,
-          "cents": 68,
+          "cents": 67,
           "ticker": "KXNBAPTS-26DEC21SACORL-ORLJSUGGS4-15"
         },
         {
