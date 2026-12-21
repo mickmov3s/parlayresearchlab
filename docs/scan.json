@@ -1,10 +1,10 @@
 {
-  "generated_at_utc": "2026-12-21T17:27:11.711532+00:00",
+  "generated_at_utc": "2026-12-21T18:03:23.200903+00:00",
   "live_available": true,
   "kalshi": {
     "live_available": true,
-    "last_tried_utc": "2026-12-21T17:27:11.711532+00:00",
-    "open_markets_returned": 889,
+    "last_tried_utc": "2026-12-21T18:03:23.200903+00:00",
+    "open_markets_returned": 908,
     "series_fetched": [
       "KXNBAPTS",
       "KXNHLPTS",
@@ -37,10 +37,10 @@
         "error": null
       },
       "KXNHLPTS": {
-        "markets_fetched": 224,
-        "for_todays_games": 224,
-        "priced_in_formula_range": 93,
-        "distinct_players": 93,
+        "markets_fetched": 243,
+        "for_todays_games": 243,
+        "priced_in_formula_range": 104,
+        "distinct_players": 104,
         "error": null
       },
       "KXNFLPASSCOMP": {
@@ -180,7 +180,7 @@
     "note": "Kalshi responded. Prices are real yes-ask (or last-price fallback) values from the public markets endpoint, filtered to the formula series."
   },
   "player_team_check": {
-    "verified": 306,
+    "verified": 317,
     "unverified_kept": 0,
     "dropped_wrong_game": 0
   },
@@ -344,7 +344,7 @@
         },
         {
           "line": 25,
-          "cents": 24,
+          "cents": 25,
           "ticker": "KXNBAPTS-26DEC21PORBKN-PORJMORANT1-25"
         },
         {
@@ -358,7 +358,7 @@
     },
     {
       "kind": "player",
-      "player": "Dmitri Simashev",
+      "player": "Clayton Keller",
       "league": "NHL",
       "stat": "points",
       "line": 1,
@@ -366,19 +366,29 @@
       "game": "Utah Mammoth @ Vancouver Canucks",
       "team": "Utah Mammoth",
       "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC21UTAVAN-UTADSIMASHEV26-1",
-      "kalshi_yes_ask_cents": 83,
-      "kalshi_no_ask_cents": 64,
+      "ticker": "KXNHLPTS-26DEC21UTAVAN-UTACKELLER9-1",
+      "kalshi_yes_ask_cents": 72,
+      "kalshi_no_ask_cents": 31,
       "ladder": [
         {
           "line": 1,
-          "cents": 83,
-          "ticker": "KXNHLPTS-26DEC21UTAVAN-UTADSIMASHEV26-1"
+          "cents": 72,
+          "ticker": "KXNHLPTS-26DEC21UTAVAN-UTACKELLER9-1"
         },
         {
           "line": 2,
-          "cents": 22,
-          "ticker": "KXNHLPTS-26DEC21UTAVAN-UTADSIMASHEV26-2"
+          "cents": 38,
+          "ticker": "KXNHLPTS-26DEC21UTAVAN-UTACKELLER9-2"
+        },
+        {
+          "line": 3,
+          "cents": 15,
+          "ticker": "KXNHLPTS-26DEC21UTAVAN-UTACKELLER9-3"
+        },
+        {
+          "line": 4,
+          "cents": 6,
+          "ticker": "KXNHLPTS-26DEC21UTAVAN-UTACKELLER9-4"
         }
       ],
       "price_source": "yes_ask",
@@ -429,37 +439,32 @@
     },
     {
       "kind": "player",
-      "player": "Clayton Keller",
+      "player": "Auston Matthews",
       "league": "NHL",
       "stat": "points",
       "line": 1,
       "line_label": "1+ points",
-      "game": "Utah Mammoth @ Vancouver Canucks",
-      "team": "Utah Mammoth",
+      "game": "Washington Capitals @ Toronto Maple Leafs",
+      "team": "Toronto Maple Leafs",
       "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC21UTAVAN-UTACKELLER9-1",
-      "kalshi_yes_ask_cents": 72,
-      "kalshi_no_ask_cents": 31,
+      "ticker": "KXNHLPTS-26DEC21WSHTOR-TORAMATTHEWS34-1",
+      "kalshi_yes_ask_cents": 67,
+      "kalshi_no_ask_cents": 34,
       "ladder": [
         {
           "line": 1,
-          "cents": 72,
-          "ticker": "KXNHLPTS-26DEC21UTAVAN-UTACKELLER9-1"
+          "cents": 67,
+          "ticker": "KXNHLPTS-26DEC21WSHTOR-TORAMATTHEWS34-1"
         },
         {
           "line": 2,
-          "cents": 38,
-          "ticker": "KXNHLPTS-26DEC21UTAVAN-UTACKELLER9-2"
+          "cents": 31,
+          "ticker": "KXNHLPTS-26DEC21WSHTOR-TORAMATTHEWS34-2"
         },
         {
           "line": 3,
-          "cents": 17,
-          "ticker": "KXNHLPTS-26DEC21UTAVAN-UTACKELLER9-3"
-        },
-        {
-          "line": 4,
-          "cents": 7,
-          "ticker": "KXNHLPTS-26DEC21UTAVAN-UTACKELLER9-4"
+          "cents": 11,
+          "ticker": "KXNHLPTS-26DEC21WSHTOR-TORAMATTHEWS34-3"
         }
       ],
       "price_source": "yes_ask",
@@ -510,32 +515,32 @@
     },
     {
       "kind": "player",
-      "player": "Auston Matthews",
+      "player": "Jack Eichel",
       "league": "NHL",
       "stat": "points",
       "line": 1,
       "line_label": "1+ points",
-      "game": "Washington Capitals @ Toronto Maple Leafs",
-      "team": "Toronto Maple Leafs",
+      "game": "Carolina Hurricanes @ Vegas Golden Knights",
+      "team": "Vegas Golden Knights",
       "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC21WSHTOR-TORAMATTHEWS34-1",
+      "ticker": "KXNHLPTS-26DEC21CARVGK-VGKJEICHEL9-1",
       "kalshi_yes_ask_cents": 66,
-      "kalshi_no_ask_cents": 35,
+      "kalshi_no_ask_cents": 38,
       "ladder": [
         {
           "line": 1,
           "cents": 66,
-          "ticker": "KXNHLPTS-26DEC21WSHTOR-TORAMATTHEWS34-1"
+          "ticker": "KXNHLPTS-26DEC21CARVGK-VGKJEICHEL9-1"
         },
         {
           "line": 2,
-          "cents": 31,
-          "ticker": "KXNHLPTS-26DEC21WSHTOR-TORAMATTHEWS34-2"
+          "cents": 33,
+          "ticker": "KXNHLPTS-26DEC21CARVGK-VGKJEICHEL9-2"
         },
         {
           "line": 3,
           "cents": 12,
-          "ticker": "KXNHLPTS-26DEC21WSHTOR-TORAMATTHEWS34-3"
+          "ticker": "KXNHLPTS-26DEC21CARVGK-VGKJEICHEL9-3"
         }
       ],
       "price_source": "yes_ask",
@@ -586,32 +591,108 @@
     },
     {
       "kind": "player",
-      "player": "Jack Eichel",
+      "player": "Logan Cooley",
       "league": "NHL",
       "stat": "points",
       "line": 1,
       "line_label": "1+ points",
-      "game": "Carolina Hurricanes @ Vegas Golden Knights",
-      "team": "Vegas Golden Knights",
+      "game": "Utah Mammoth @ Vancouver Canucks",
+      "team": "Utah Mammoth",
       "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC21CARVGK-VGKJEICHEL9-1",
+      "ticker": "KXNHLPTS-26DEC21UTAVAN-UTALCOOLEY92-1",
       "kalshi_yes_ask_cents": 66,
-      "kalshi_no_ask_cents": 38,
+      "kalshi_no_ask_cents": 36,
       "ladder": [
         {
           "line": 1,
           "cents": 66,
-          "ticker": "KXNHLPTS-26DEC21CARVGK-VGKJEICHEL9-1"
+          "ticker": "KXNHLPTS-26DEC21UTAVAN-UTALCOOLEY92-1"
         },
         {
           "line": 2,
-          "cents": 33,
-          "ticker": "KXNHLPTS-26DEC21CARVGK-VGKJEICHEL9-2"
+          "cents": 29,
+          "ticker": "KXNHLPTS-26DEC21UTAVAN-UTALCOOLEY92-2"
+        },
+        {
+          "line": 3,
+          "cents": 10,
+          "ticker": "KXNHLPTS-26DEC21UTAVAN-UTALCOOLEY92-3"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Jaylen Brown",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "Philadelphia 76ers @ Charlotte Hornets",
+      "team": "Philadelphia 76ers",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-26DEC21PHICHA-PHIJBROWN7-10",
+      "kalshi_yes_ask_cents": 92,
+      "kalshi_no_ask_cents": 10,
+      "ladder": [
+        {
+          "line": 10,
+          "cents": 92,
+          "ticker": "KXNBAPTS-26DEC21PHICHA-PHIJBROWN7-10"
+        },
+        {
+          "line": 15,
+          "cents": 72,
+          "ticker": "KXNBAPTS-26DEC21PHICHA-PHIJBROWN7-15"
+        },
+        {
+          "line": 20,
+          "cents": 46,
+          "ticker": "KXNBAPTS-26DEC21PHICHA-PHIJBROWN7-20"
+        },
+        {
+          "line": 25,
+          "cents": 24,
+          "ticker": "KXNBAPTS-26DEC21PHICHA-PHIJBROWN7-25"
+        },
+        {
+          "line": 30,
+          "cents": 10,
+          "ticker": "KXNBAPTS-26DEC21PHICHA-PHIJBROWN7-30"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Matthew Tkachuk",
+      "league": "NHL",
+      "stat": "points",
+      "line": 1,
+      "line_label": "1+ points",
+      "game": "St. Louis Blues @ Florida Panthers",
+      "team": "Florida Panthers",
+      "team_verified": true,
+      "ticker": "KXNHLPTS-26DEC21STLFLA-FLAMTKACHUK19-1",
+      "kalshi_yes_ask_cents": 66,
+      "kalshi_no_ask_cents": 35,
+      "ladder": [
+        {
+          "line": 1,
+          "cents": 66,
+          "ticker": "KXNHLPTS-26DEC21STLFLA-FLAMTKACHUK19-1"
+        },
+        {
+          "line": 2,
+          "cents": 31,
+          "ticker": "KXNHLPTS-26DEC21STLFLA-FLAMTKACHUK19-2"
         },
         {
           "line": 3,
           "cents": 12,
-          "ticker": "KXNHLPTS-26DEC21CARVGK-VGKJEICHEL9-3"
+          "ticker": "KXNHLPTS-26DEC21STLFLA-FLAMTKACHUK19-3"
         }
       ],
       "price_source": "yes_ask",
@@ -657,148 +738,6 @@
     },
     {
       "kind": "player",
-      "player": "Logan Cooley",
-      "league": "NHL",
-      "stat": "points",
-      "line": 1,
-      "line_label": "1+ points",
-      "game": "Utah Mammoth @ Vancouver Canucks",
-      "team": "Utah Mammoth",
-      "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC21UTAVAN-UTALCOOLEY92-1",
-      "kalshi_yes_ask_cents": 66,
-      "kalshi_no_ask_cents": 36,
-      "ladder": [
-        {
-          "line": 1,
-          "cents": 66,
-          "ticker": "KXNHLPTS-26DEC21UTAVAN-UTALCOOLEY92-1"
-        },
-        {
-          "line": 2,
-          "cents": 29,
-          "ticker": "KXNHLPTS-26DEC21UTAVAN-UTALCOOLEY92-2"
-        },
-        {
-          "line": 3,
-          "cents": 10,
-          "ticker": "KXNHLPTS-26DEC21UTAVAN-UTALCOOLEY92-3"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Brandon Ingram",
-      "league": "NBA",
-      "stat": "points",
-      "line": 10,
-      "line_label": "10+ points",
-      "game": "Denver Nuggets @ LA Clippers",
-      "team": "LA Clippers",
-      "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC21DENLAC-LACBINGRAM7-10",
-      "kalshi_yes_ask_cents": 90,
-      "kalshi_no_ask_cents": 11,
-      "ladder": [
-        {
-          "line": 10,
-          "cents": 90,
-          "ticker": "KXNBAPTS-26DEC21DENLAC-LACBINGRAM7-10"
-        },
-        {
-          "line": 15,
-          "cents": 71,
-          "ticker": "KXNBAPTS-26DEC21DENLAC-LACBINGRAM7-15"
-        },
-        {
-          "line": 20,
-          "cents": 44,
-          "ticker": "KXNBAPTS-26DEC21DENLAC-LACBINGRAM7-20"
-        },
-        {
-          "line": 25,
-          "cents": 21,
-          "ticker": "KXNBAPTS-26DEC21DENLAC-LACBINGRAM7-25"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Matthew Tkachuk",
-      "league": "NHL",
-      "stat": "points",
-      "line": 1,
-      "line_label": "1+ points",
-      "game": "St. Louis Blues @ Florida Panthers",
-      "team": "Florida Panthers",
-      "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC21STLFLA-FLAMTKACHUK19-1",
-      "kalshi_yes_ask_cents": 66,
-      "kalshi_no_ask_cents": 36,
-      "ladder": [
-        {
-          "line": 1,
-          "cents": 66,
-          "ticker": "KXNHLPTS-26DEC21STLFLA-FLAMTKACHUK19-1"
-        },
-        {
-          "line": 2,
-          "cents": 30,
-          "ticker": "KXNHLPTS-26DEC21STLFLA-FLAMTKACHUK19-2"
-        },
-        {
-          "line": 3,
-          "cents": 12,
-          "ticker": "KXNHLPTS-26DEC21STLFLA-FLAMTKACHUK19-3"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Darius Garland",
-      "league": "NBA",
-      "stat": "points",
-      "line": 10,
-      "line_label": "10+ points",
-      "game": "Denver Nuggets @ LA Clippers",
-      "team": "LA Clippers",
-      "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC21DENLAC-LACDGARLAND10-10",
-      "kalshi_yes_ask_cents": 90,
-      "kalshi_no_ask_cents": 11,
-      "ladder": [
-        {
-          "line": 10,
-          "cents": 90,
-          "ticker": "KXNBAPTS-26DEC21DENLAC-LACDGARLAND10-10"
-        },
-        {
-          "line": 15,
-          "cents": 71,
-          "ticker": "KXNBAPTS-26DEC21DENLAC-LACDGARLAND10-15"
-        },
-        {
-          "line": 20,
-          "cents": 43,
-          "ticker": "KXNBAPTS-26DEC21DENLAC-LACDGARLAND10-20"
-        },
-        {
-          "line": 25,
-          "cents": 20,
-          "ticker": "KXNBAPTS-26DEC21DENLAC-LACDGARLAND10-25"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
       "player": "Dylan Guenther",
       "league": "NHL",
       "stat": "points",
@@ -832,42 +771,37 @@
     },
     {
       "kind": "player",
-      "player": "Jaylen Brown",
+      "player": "Brandon Ingram",
       "league": "NBA",
       "stat": "points",
       "line": 10,
       "line_label": "10+ points",
-      "game": "Philadelphia 76ers @ Charlotte Hornets",
-      "team": "Philadelphia 76ers",
+      "game": "Denver Nuggets @ LA Clippers",
+      "team": "LA Clippers",
       "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC21PHICHA-PHIJBROWN7-10",
+      "ticker": "KXNBAPTS-26DEC21DENLAC-LACBINGRAM7-10",
       "kalshi_yes_ask_cents": 90,
       "kalshi_no_ask_cents": 11,
       "ladder": [
         {
           "line": 10,
           "cents": 90,
-          "ticker": "KXNBAPTS-26DEC21PHICHA-PHIJBROWN7-10"
+          "ticker": "KXNBAPTS-26DEC21DENLAC-LACBINGRAM7-10"
         },
         {
           "line": 15,
-          "cents": 73,
-          "ticker": "KXNBAPTS-26DEC21PHICHA-PHIJBROWN7-15"
+          "cents": 71,
+          "ticker": "KXNBAPTS-26DEC21DENLAC-LACBINGRAM7-15"
         },
         {
           "line": 20,
-          "cents": 46,
-          "ticker": "KXNBAPTS-26DEC21PHICHA-PHIJBROWN7-20"
+          "cents": 45,
+          "ticker": "KXNBAPTS-26DEC21DENLAC-LACBINGRAM7-20"
         },
         {
           "line": 25,
-          "cents": 24,
-          "ticker": "KXNBAPTS-26DEC21PHICHA-PHIJBROWN7-25"
-        },
-        {
-          "line": 30,
-          "cents": 10,
-          "ticker": "KXNBAPTS-26DEC21PHICHA-PHIJBROWN7-30"
+          "cents": 22,
+          "ticker": "KXNBAPTS-26DEC21DENLAC-LACBINGRAM7-25"
         }
       ],
       "price_source": "yes_ask",
@@ -908,37 +842,37 @@
     },
     {
       "kind": "player",
-      "player": "Jaden McDaniels",
+      "player": "Darius Garland",
       "league": "NBA",
       "stat": "points",
       "line": 10,
       "line_label": "10+ points",
-      "game": "Phoenix Suns @ Minnesota Timberwolves",
-      "team": "Minnesota Timberwolves",
+      "game": "Denver Nuggets @ LA Clippers",
+      "team": "LA Clippers",
       "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC21PHXMIN-MINJMCDANIELS3-10",
-      "kalshi_yes_ask_cents": 89,
-      "kalshi_no_ask_cents": 14,
+      "ticker": "KXNBAPTS-26DEC21DENLAC-LACDGARLAND10-10",
+      "kalshi_yes_ask_cents": 90,
+      "kalshi_no_ask_cents": 11,
       "ladder": [
         {
           "line": 10,
-          "cents": 89,
-          "ticker": "KXNBAPTS-26DEC21PHXMIN-MINJMCDANIELS3-10"
+          "cents": 90,
+          "ticker": "KXNBAPTS-26DEC21DENLAC-LACDGARLAND10-10"
         },
         {
           "line": 15,
-          "cents": 64,
-          "ticker": "KXNBAPTS-26DEC21PHXMIN-MINJMCDANIELS3-15"
+          "cents": 71,
+          "ticker": "KXNBAPTS-26DEC21DENLAC-LACDGARLAND10-15"
         },
         {
           "line": 20,
-          "cents": 34,
-          "ticker": "KXNBAPTS-26DEC21PHXMIN-MINJMCDANIELS3-20"
+          "cents": 43,
+          "ticker": "KXNBAPTS-26DEC21DENLAC-LACDGARLAND10-20"
         },
         {
           "line": 25,
-          "cents": 13,
-          "ticker": "KXNBAPTS-26DEC21PHXMIN-MINJMCDANIELS3-25"
+          "cents": 20,
+          "ticker": "KXNBAPTS-26DEC21DENLAC-LACDGARLAND10-25"
         }
       ],
       "price_source": "yes_ask",
@@ -988,17 +922,17 @@
       "team": "Philadelphia 76ers",
       "team_verified": true,
       "ticker": "KXNBAPTS-26DEC21PHICHA-PHILJAMES23-10",
-      "kalshi_yes_ask_cents": 89,
-      "kalshi_no_ask_cents": 12,
+      "kalshi_yes_ask_cents": 90,
+      "kalshi_no_ask_cents": 11,
       "ladder": [
         {
           "line": 10,
-          "cents": 89,
+          "cents": 90,
           "ticker": "KXNBAPTS-26DEC21PHICHA-PHILJAMES23-10"
         },
         {
           "line": 15,
-          "cents": 67,
+          "cents": 66,
           "ticker": "KXNBAPTS-26DEC21PHICHA-PHILJAMES23-15"
         },
         {
@@ -1043,6 +977,77 @@
           "line": 3,
           "cents": 8,
           "ticker": "KXNHLPTS-26DEC21STLFLA-FLAABARKOV16-3"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Jaden McDaniels",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "Phoenix Suns @ Minnesota Timberwolves",
+      "team": "Minnesota Timberwolves",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-26DEC21PHXMIN-MINJMCDANIELS3-10",
+      "kalshi_yes_ask_cents": 89,
+      "kalshi_no_ask_cents": 14,
+      "ladder": [
+        {
+          "line": 10,
+          "cents": 89,
+          "ticker": "KXNBAPTS-26DEC21PHXMIN-MINJMCDANIELS3-10"
+        },
+        {
+          "line": 15,
+          "cents": 64,
+          "ticker": "KXNBAPTS-26DEC21PHXMIN-MINJMCDANIELS3-15"
+        },
+        {
+          "line": 20,
+          "cents": 34,
+          "ticker": "KXNBAPTS-26DEC21PHXMIN-MINJMCDANIELS3-20"
+        },
+        {
+          "line": 25,
+          "cents": 13,
+          "ticker": "KXNBAPTS-26DEC21PHXMIN-MINJMCDANIELS3-25"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Mitch Marner",
+      "league": "NHL",
+      "stat": "points",
+      "line": 1,
+      "line_label": "1+ points",
+      "game": "Carolina Hurricanes @ Vegas Golden Knights",
+      "team": "Vegas Golden Knights",
+      "team_verified": true,
+      "ticker": "KXNHLPTS-26DEC21CARVGK-VGKMMARNER93-1",
+      "kalshi_yes_ask_cents": 63,
+      "kalshi_no_ask_cents": 39,
+      "ladder": [
+        {
+          "line": 1,
+          "cents": 63,
+          "ticker": "KXNHLPTS-26DEC21CARVGK-VGKMMARNER93-1"
+        },
+        {
+          "line": 2,
+          "cents": 27,
+          "ticker": "KXNHLPTS-26DEC21CARVGK-VGKMMARNER93-2"
+        },
+        {
+          "line": 3,
+          "cents": 9,
+          "ticker": "KXNHLPTS-26DEC21CARVGK-VGKMMARNER93-3"
         }
       ],
       "price_source": "yes_ask",
