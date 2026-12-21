@@ -1,10 +1,10 @@
 {
-  "generated_at_utc": "2026-12-21T19:32:40.407687+00:00",
+  "generated_at_utc": "2026-12-21T20:17:28.210868+00:00",
   "live_available": true,
   "kalshi": {
     "live_available": true,
-    "last_tried_utc": "2026-12-21T19:32:40.407687+00:00",
-    "open_markets_returned": 980,
+    "last_tried_utc": "2026-12-21T20:17:28.210868+00:00",
+    "open_markets_returned": 991,
     "series_fetched": [
       "KXNBAPTS",
       "KXNHLPTS",
@@ -30,10 +30,10 @@
     ],
     "series_stats": {
       "KXNBAPTS": {
-        "markets_fetched": 411,
-        "for_todays_games": 302,
-        "priced_in_formula_range": 215,
-        "distinct_players": 81,
+        "markets_fetched": 420,
+        "for_todays_games": 306,
+        "priced_in_formula_range": 217,
+        "distinct_players": 82,
         "error": null
       },
       "KXNHLPTS": {
@@ -79,7 +79,7 @@
         "error": null
       },
       "KXEPLTOTAL": {
-        "markets_fetched": 66,
+        "markets_fetched": 67,
         "for_todays_games": 0,
         "priced_in_formula_range": 0,
         "distinct_players": null,
@@ -100,7 +100,7 @@
         "error": null
       },
       "KXLALIGATOTAL": {
-        "markets_fetched": 6,
+        "markets_fetched": 7,
         "for_todays_games": 0,
         "priced_in_formula_range": 0,
         "distinct_players": null,
@@ -180,7 +180,7 @@
     "note": "Kalshi responded. Prices are real yes-ask (or last-price fallback) values from the public markets endpoint, filtered to the formula series."
   },
   "player_team_check": {
-    "verified": 321,
+    "verified": 323,
     "unverified_kept": 0,
     "dropped_wrong_game": 0
   },
@@ -302,14 +302,14 @@
       "league": "Premier League",
       "home": "Chelsea",
       "away": "Aston Villa",
-      "status": "STATUS_SCHEDULED"
+      "status": "STATUS_FIRST_HALF"
     },
     {
       "date": "2026-12-21T20:00Z",
       "league": "La Liga",
       "home": "Athletic Club",
       "away": "Real Betis",
-      "status": "STATUS_SCHEDULED"
+      "status": "STATUS_FIRST_HALF"
     }
   ],
   "top_legs": [
@@ -344,7 +344,7 @@
         },
         {
           "line": 25,
-          "cents": 25,
+          "cents": 24,
           "ticker": "KXNBAPTS-26DEC21PORBKN-PORJMORANT1-25"
         },
         {
@@ -358,37 +358,27 @@
     },
     {
       "kind": "player",
-      "player": "Clayton Keller",
+      "player": "Ryan Leonard",
       "league": "NHL",
       "stat": "points",
       "line": 1,
       "line_label": "1+ points",
-      "game": "Utah Mammoth @ Vancouver Canucks",
-      "team": "Utah Mammoth",
+      "game": "Washington Capitals @ Toronto Maple Leafs",
+      "team": "Washington Capitals",
       "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC21UTAVAN-UTACKELLER9-1",
-      "kalshi_yes_ask_cents": 72,
-      "kalshi_no_ask_cents": 31,
+      "ticker": "KXNHLPTS-26DEC21WSHTOR-WSHRLEONARD9-1",
+      "kalshi_yes_ask_cents": 100,
+      "kalshi_no_ask_cents": 1,
       "ladder": [
         {
-          "line": 1,
-          "cents": 72,
-          "ticker": "KXNHLPTS-26DEC21UTAVAN-UTACKELLER9-1"
-        },
-        {
           "line": 2,
-          "cents": 37,
-          "ticker": "KXNHLPTS-26DEC21UTAVAN-UTACKELLER9-2"
+          "cents": 47,
+          "ticker": "KXNHLPTS-26DEC21WSHTOR-WSHRLEONARD9-2"
         },
         {
           "line": 3,
-          "cents": 15,
-          "ticker": "KXNHLPTS-26DEC21UTAVAN-UTACKELLER9-3"
-        },
-        {
-          "line": 4,
-          "cents": 6,
-          "ticker": "KXNHLPTS-26DEC21UTAVAN-UTACKELLER9-4"
+          "cents": 9,
+          "ticker": "KXNHLPTS-26DEC21WSHTOR-WSHRLEONARD9-3"
         }
       ],
       "price_source": "yes_ask",
@@ -439,32 +429,27 @@
     },
     {
       "kind": "player",
-      "player": "Matthew Tkachuk",
+      "player": "Morgan Rielly",
       "league": "NHL",
       "stat": "points",
       "line": 1,
       "line_label": "1+ points",
-      "game": "St. Louis Blues @ Florida Panthers",
-      "team": "Florida Panthers",
+      "game": "Washington Capitals @ Toronto Maple Leafs",
+      "team": "Toronto Maple Leafs",
       "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC21STLFLA-FLAMTKACHUK19-1",
-      "kalshi_yes_ask_cents": 68,
-      "kalshi_no_ask_cents": 34,
+      "ticker": "KXNHLPTS-26DEC21WSHTOR-TORMRIELLY44-1",
+      "kalshi_yes_ask_cents": 93,
+      "kalshi_no_ask_cents": 95,
       "ladder": [
         {
           "line": 1,
-          "cents": 68,
-          "ticker": "KXNHLPTS-26DEC21STLFLA-FLAMTKACHUK19-1"
+          "cents": 93,
+          "ticker": "KXNHLPTS-26DEC21WSHTOR-TORMRIELLY44-1"
         },
         {
           "line": 2,
-          "cents": 32,
-          "ticker": "KXNHLPTS-26DEC21STLFLA-FLAMTKACHUK19-2"
-        },
-        {
-          "line": 3,
-          "cents": 12,
-          "ticker": "KXNHLPTS-26DEC21STLFLA-FLAMTKACHUK19-3"
+          "cents": 89,
+          "ticker": "KXNHLPTS-26DEC21WSHTOR-TORMRIELLY44-2"
         }
       ],
       "price_source": "yes_ask",
@@ -515,32 +500,37 @@
     },
     {
       "kind": "player",
-      "player": "Jack Eichel",
+      "player": "Clayton Keller",
       "league": "NHL",
       "stat": "points",
       "line": 1,
       "line_label": "1+ points",
-      "game": "Carolina Hurricanes @ Vegas Golden Knights",
-      "team": "Vegas Golden Knights",
+      "game": "Utah Mammoth @ Vancouver Canucks",
+      "team": "Utah Mammoth",
       "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC21CARVGK-VGKJEICHEL9-1",
-      "kalshi_yes_ask_cents": 66,
-      "kalshi_no_ask_cents": 39,
+      "ticker": "KXNHLPTS-26DEC21UTAVAN-UTACKELLER9-1",
+      "kalshi_yes_ask_cents": 72,
+      "kalshi_no_ask_cents": 30,
       "ladder": [
         {
           "line": 1,
-          "cents": 66,
-          "ticker": "KXNHLPTS-26DEC21CARVGK-VGKJEICHEL9-1"
+          "cents": 72,
+          "ticker": "KXNHLPTS-26DEC21UTAVAN-UTACKELLER9-1"
         },
         {
           "line": 2,
-          "cents": 33,
-          "ticker": "KXNHLPTS-26DEC21CARVGK-VGKJEICHEL9-2"
+          "cents": 37,
+          "ticker": "KXNHLPTS-26DEC21UTAVAN-UTACKELLER9-2"
         },
         {
           "line": 3,
-          "cents": 12,
-          "ticker": "KXNHLPTS-26DEC21CARVGK-VGKJEICHEL9-3"
+          "cents": 15,
+          "ticker": "KXNHLPTS-26DEC21UTAVAN-UTACKELLER9-3"
+        },
+        {
+          "line": 4,
+          "cents": 6,
+          "ticker": "KXNHLPTS-26DEC21UTAVAN-UTACKELLER9-4"
         }
       ],
       "price_source": "yes_ask",
@@ -591,32 +581,32 @@
     },
     {
       "kind": "player",
-      "player": "Logan Cooley",
+      "player": "Matthew Tkachuk",
       "league": "NHL",
       "stat": "points",
       "line": 1,
       "line_label": "1+ points",
-      "game": "Utah Mammoth @ Vancouver Canucks",
-      "team": "Utah Mammoth",
+      "game": "St. Louis Blues @ Florida Panthers",
+      "team": "Florida Panthers",
       "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC21UTAVAN-UTALCOOLEY92-1",
-      "kalshi_yes_ask_cents": 66,
-      "kalshi_no_ask_cents": 36,
+      "ticker": "KXNHLPTS-26DEC21STLFLA-FLAMTKACHUK19-1",
+      "kalshi_yes_ask_cents": 68,
+      "kalshi_no_ask_cents": 33,
       "ladder": [
         {
           "line": 1,
-          "cents": 66,
-          "ticker": "KXNHLPTS-26DEC21UTAVAN-UTALCOOLEY92-1"
+          "cents": 68,
+          "ticker": "KXNHLPTS-26DEC21STLFLA-FLAMTKACHUK19-1"
         },
         {
           "line": 2,
-          "cents": 29,
-          "ticker": "KXNHLPTS-26DEC21UTAVAN-UTALCOOLEY92-2"
+          "cents": 32,
+          "ticker": "KXNHLPTS-26DEC21STLFLA-FLAMTKACHUK19-2"
         },
         {
           "line": 3,
-          "cents": 10,
-          "ticker": "KXNHLPTS-26DEC21UTAVAN-UTALCOOLEY92-3"
+          "cents": 12,
+          "ticker": "KXNHLPTS-26DEC21STLFLA-FLAMTKACHUK19-3"
         }
       ],
       "price_source": "yes_ask",
@@ -667,32 +657,32 @@
     },
     {
       "kind": "player",
-      "player": "Dylan Guenther",
+      "player": "Jack Eichel",
       "league": "NHL",
       "stat": "points",
       "line": 1,
       "line_label": "1+ points",
-      "game": "Utah Mammoth @ Vancouver Canucks",
-      "team": "Utah Mammoth",
+      "game": "Carolina Hurricanes @ Vegas Golden Knights",
+      "team": "Vegas Golden Knights",
       "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC21UTAVAN-UTADGUENTHER11-1",
-      "kalshi_yes_ask_cents": 65,
-      "kalshi_no_ask_cents": 37,
+      "ticker": "KXNHLPTS-26DEC21CARVGK-VGKJEICHEL9-1",
+      "kalshi_yes_ask_cents": 66,
+      "kalshi_no_ask_cents": 38,
       "ladder": [
         {
           "line": 1,
-          "cents": 65,
-          "ticker": "KXNHLPTS-26DEC21UTAVAN-UTADGUENTHER11-1"
+          "cents": 66,
+          "ticker": "KXNHLPTS-26DEC21CARVGK-VGKJEICHEL9-1"
         },
         {
           "line": 2,
-          "cents": 29,
-          "ticker": "KXNHLPTS-26DEC21UTAVAN-UTADGUENTHER11-2"
+          "cents": 32,
+          "ticker": "KXNHLPTS-26DEC21CARVGK-VGKJEICHEL9-2"
         },
         {
           "line": 3,
-          "cents": 10,
-          "ticker": "KXNHLPTS-26DEC21UTAVAN-UTADGUENTHER11-3"
+          "cents": 12,
+          "ticker": "KXNHLPTS-26DEC21CARVGK-VGKJEICHEL9-3"
         }
       ],
       "price_source": "yes_ask",
@@ -743,32 +733,32 @@
     },
     {
       "kind": "player",
-      "player": "Brady Tkachuk",
+      "player": "Logan Cooley",
       "league": "NHL",
       "stat": "points",
       "line": 1,
       "line_label": "1+ points",
-      "game": "St. Louis Blues @ Florida Panthers",
-      "team": "Florida Panthers",
+      "game": "Utah Mammoth @ Vancouver Canucks",
+      "team": "Utah Mammoth",
       "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC21STLFLA-FLABTKACHUK8-1",
-      "kalshi_yes_ask_cents": 64,
-      "kalshi_no_ask_cents": 40,
+      "ticker": "KXNHLPTS-26DEC21UTAVAN-UTALCOOLEY92-1",
+      "kalshi_yes_ask_cents": 66,
+      "kalshi_no_ask_cents": 36,
       "ladder": [
         {
           "line": 1,
-          "cents": 64,
-          "ticker": "KXNHLPTS-26DEC21STLFLA-FLABTKACHUK8-1"
+          "cents": 66,
+          "ticker": "KXNHLPTS-26DEC21UTAVAN-UTALCOOLEY92-1"
         },
         {
           "line": 2,
-          "cents": 27,
-          "ticker": "KXNHLPTS-26DEC21STLFLA-FLABTKACHUK8-2"
+          "cents": 29,
+          "ticker": "KXNHLPTS-26DEC21UTAVAN-UTALCOOLEY92-2"
         },
         {
           "line": 3,
-          "cents": 8,
-          "ticker": "KXNHLPTS-26DEC21STLFLA-FLABTKACHUK8-3"
+          "cents": 10,
+          "ticker": "KXNHLPTS-26DEC21UTAVAN-UTALCOOLEY92-3"
         }
       ],
       "price_source": "yes_ask",
@@ -814,7 +804,7 @@
     },
     {
       "kind": "player",
-      "player": "Nick Schmaltz",
+      "player": "Dylan Guenther",
       "league": "NHL",
       "stat": "points",
       "line": 1,
@@ -822,24 +812,24 @@
       "game": "Utah Mammoth @ Vancouver Canucks",
       "team": "Utah Mammoth",
       "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC21UTAVAN-UTANSCHMALTZ8-1",
-      "kalshi_yes_ask_cents": 64,
-      "kalshi_no_ask_cents": 38,
+      "ticker": "KXNHLPTS-26DEC21UTAVAN-UTADGUENTHER11-1",
+      "kalshi_yes_ask_cents": 65,
+      "kalshi_no_ask_cents": 37,
       "ladder": [
         {
           "line": 1,
-          "cents": 64,
-          "ticker": "KXNHLPTS-26DEC21UTAVAN-UTANSCHMALTZ8-1"
+          "cents": 65,
+          "ticker": "KXNHLPTS-26DEC21UTAVAN-UTADGUENTHER11-1"
         },
         {
           "line": 2,
-          "cents": 28,
-          "ticker": "KXNHLPTS-26DEC21UTAVAN-UTANSCHMALTZ8-2"
+          "cents": 29,
+          "ticker": "KXNHLPTS-26DEC21UTAVAN-UTADGUENTHER11-2"
         },
         {
           "line": 3,
-          "cents": 9,
-          "ticker": "KXNHLPTS-26DEC21UTAVAN-UTANSCHMALTZ8-3"
+          "cents": 10,
+          "ticker": "KXNHLPTS-26DEC21UTAVAN-UTADGUENTHER11-3"
         }
       ],
       "price_source": "yes_ask",
@@ -894,12 +884,12 @@
       "team": "Florida Panthers",
       "team_verified": true,
       "ticker": "KXNHLPTS-26DEC21STLFLA-FLAABARKOV16-1",
-      "kalshi_yes_ask_cents": 63,
-      "kalshi_no_ask_cents": 38,
+      "kalshi_yes_ask_cents": 64,
+      "kalshi_no_ask_cents": 37,
       "ladder": [
         {
           "line": 1,
-          "cents": 63,
+          "cents": 64,
           "ticker": "KXNHLPTS-26DEC21STLFLA-FLAABARKOV16-1"
         },
         {
@@ -909,7 +899,7 @@
         },
         {
           "line": 3,
-          "cents": 8,
+          "cents": 9,
           "ticker": "KXNHLPTS-26DEC21STLFLA-FLAABARKOV16-3"
         }
       ],
@@ -956,32 +946,32 @@
     },
     {
       "kind": "player",
-      "player": "Auston Matthews",
+      "player": "Nick Schmaltz",
       "league": "NHL",
       "stat": "points",
       "line": 1,
       "line_label": "1+ points",
-      "game": "Washington Capitals @ Toronto Maple Leafs",
-      "team": "Toronto Maple Leafs",
+      "game": "Utah Mammoth @ Vancouver Canucks",
+      "team": "Utah Mammoth",
       "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC21WSHTOR-TORAMATTHEWS34-1",
-      "kalshi_yes_ask_cents": 63,
-      "kalshi_no_ask_cents": 63,
+      "ticker": "KXNHLPTS-26DEC21UTAVAN-UTANSCHMALTZ8-1",
+      "kalshi_yes_ask_cents": 64,
+      "kalshi_no_ask_cents": 38,
       "ladder": [
         {
           "line": 1,
-          "cents": 63,
-          "ticker": "KXNHLPTS-26DEC21WSHTOR-TORAMATTHEWS34-1"
+          "cents": 64,
+          "ticker": "KXNHLPTS-26DEC21UTAVAN-UTANSCHMALTZ8-1"
         },
         {
           "line": 2,
-          "cents": 27,
-          "ticker": "KXNHLPTS-26DEC21WSHTOR-TORAMATTHEWS34-2"
+          "cents": 29,
+          "ticker": "KXNHLPTS-26DEC21UTAVAN-UTANSCHMALTZ8-2"
         },
         {
           "line": 3,
-          "cents": 10,
-          "ticker": "KXNHLPTS-26DEC21WSHTOR-TORAMATTHEWS34-3"
+          "cents": 11,
+          "ticker": "KXNHLPTS-26DEC21UTAVAN-UTANSCHMALTZ8-3"
         }
       ],
       "price_source": "yes_ask",
@@ -1008,7 +998,7 @@
         },
         {
           "line": 15,
-          "cents": 66,
+          "cents": 67,
           "ticker": "KXNBAPTS-26DEC21PHICHA-PHILJAMES23-15"
         },
         {
@@ -1027,32 +1017,32 @@
     },
     {
       "kind": "player",
-      "player": "Mitch Marner",
+      "player": "Sam Reinhart",
       "league": "NHL",
       "stat": "points",
       "line": 1,
       "line_label": "1+ points",
-      "game": "Carolina Hurricanes @ Vegas Golden Knights",
-      "team": "Vegas Golden Knights",
+      "game": "St. Louis Blues @ Florida Panthers",
+      "team": "Florida Panthers",
       "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC21CARVGK-VGKMMARNER93-1",
-      "kalshi_yes_ask_cents": 63,
-      "kalshi_no_ask_cents": 39,
+      "ticker": "KXNHLPTS-26DEC21STLFLA-FLASREINHART13-1",
+      "kalshi_yes_ask_cents": 64,
+      "kalshi_no_ask_cents": 38,
       "ladder": [
         {
           "line": 1,
-          "cents": 63,
-          "ticker": "KXNHLPTS-26DEC21CARVGK-VGKMMARNER93-1"
+          "cents": 64,
+          "ticker": "KXNHLPTS-26DEC21STLFLA-FLASREINHART13-1"
         },
         {
           "line": 2,
-          "cents": 26,
-          "ticker": "KXNHLPTS-26DEC21CARVGK-VGKMMARNER93-2"
+          "cents": 28,
+          "ticker": "KXNHLPTS-26DEC21STLFLA-FLASREINHART13-2"
         },
         {
           "line": 3,
           "cents": 9,
-          "ticker": "KXNHLPTS-26DEC21CARVGK-VGKMMARNER93-3"
+          "ticker": "KXNHLPTS-26DEC21STLFLA-FLASREINHART13-3"
         }
       ],
       "price_source": "yes_ask",
