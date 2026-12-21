@@ -1,10 +1,10 @@
 {
-  "generated_at_utc": "2026-12-21T04:23:59.926007+00:00",
-  "live_available": false,
+  "generated_at_utc": "2026-12-21T05:23:58.231369+00:00",
+  "live_available": true,
   "kalshi": {
-    "live_available": false,
-    "last_tried_utc": "2026-12-21T04:23:59.926007+00:00",
-    "open_markets_returned": 310,
+    "live_available": true,
+    "last_tried_utc": "2026-12-21T05:23:58.231369+00:00",
+    "open_markets_returned": 377,
     "series_fetched": [
       "KXNBAPTS",
       "KXNHLPTS",
@@ -30,10 +30,10 @@
     ],
     "series_stats": {
       "KXNBAPTS": {
-        "markets_fetched": 52,
-        "for_todays_games": 0,
-        "priced_in_formula_range": 0,
-        "distinct_players": 0,
+        "markets_fetched": 119,
+        "for_todays_games": 76,
+        "priced_in_formula_range": 54,
+        "distinct_players": 21,
         "error": null
       },
       "KXNHLPTS": {
@@ -177,10 +177,10 @@
         "error": null
       }
     },
-    "note": "Kalshi responded, but no priced leg was found for today's games. top_legs is empty on purpose; no prices are invented."
+    "note": "Kalshi responded. Prices are real yes-ask (or last-price fallback) values from the public markets endpoint, filtered to the formula series."
   },
   "player_team_check": {
-    "verified": 0,
+    "verified": 54,
     "unverified_kept": 0,
     "dropped_wrong_game": 0
   },
@@ -312,7 +312,728 @@
       "status": "STATUS_SCHEDULED"
     }
   ],
-  "top_legs": [],
-  "top_legs_note": "No priced leg for today's games. Either no market is listed for today's games yet, or the listed ones have no Kalshi price. No legs or prices are made up to fill this.",
+  "top_legs": [
+    {
+      "kind": "player",
+      "player": "Ayo Dosunmu",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "Phoenix Suns @ Minnesota Timberwolves",
+      "team": "Minnesota Timberwolves",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-26DEC21PHXMIN-MINADOSUNMU13-10",
+      "kalshi_yes_ask_cents": 95,
+      "kalshi_no_ask_cents": 18,
+      "ladder": [
+        {
+          "line": 10,
+          "cents": 95,
+          "ticker": "KXNBAPTS-26DEC21PHXMIN-MINADOSUNMU13-10"
+        },
+        {
+          "line": 15,
+          "cents": 78,
+          "ticker": "KXNBAPTS-26DEC21PHXMIN-MINADOSUNMU13-15"
+        },
+        {
+          "line": 20,
+          "cents": 47,
+          "ticker": "KXNBAPTS-26DEC21PHXMIN-MINADOSUNMU13-20"
+        },
+        {
+          "line": 25,
+          "cents": 22,
+          "ticker": "KXNBAPTS-26DEC21PHXMIN-MINADOSUNMU13-25"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Bam Adebayo",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "Chicago Bulls @ Miami Heat",
+      "team": "Miami Heat",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-26DEC21CHIMIA-MIABADEBAYO13-10",
+      "kalshi_yes_ask_cents": 94,
+      "kalshi_no_ask_cents": 13,
+      "ladder": [
+        {
+          "line": 10,
+          "cents": 94,
+          "ticker": "KXNBAPTS-26DEC21CHIMIA-MIABADEBAYO13-10"
+        },
+        {
+          "line": 15,
+          "cents": 79,
+          "ticker": "KXNBAPTS-26DEC21CHIMIA-MIABADEBAYO13-15"
+        },
+        {
+          "line": 20,
+          "cents": 54,
+          "ticker": "KXNBAPTS-26DEC21CHIMIA-MIABADEBAYO13-20"
+        },
+        {
+          "line": 25,
+          "cents": 26,
+          "ticker": "KXNBAPTS-26DEC21CHIMIA-MIABADEBAYO13-25"
+        },
+        {
+          "line": 30,
+          "cents": 10,
+          "ticker": "KXNBAPTS-26DEC21CHIMIA-MIABADEBAYO13-30"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Jaden McDaniels",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "Phoenix Suns @ Minnesota Timberwolves",
+      "team": "Minnesota Timberwolves",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-26DEC21PHXMIN-MINJMCDANIELS3-10",
+      "kalshi_yes_ask_cents": 90,
+      "kalshi_no_ask_cents": 14,
+      "ladder": [
+        {
+          "line": 10,
+          "cents": 90,
+          "ticker": "KXNBAPTS-26DEC21PHXMIN-MINJMCDANIELS3-10"
+        },
+        {
+          "line": 15,
+          "cents": 68,
+          "ticker": "KXNBAPTS-26DEC21PHXMIN-MINJMCDANIELS3-15"
+        },
+        {
+          "line": 20,
+          "cents": 36,
+          "ticker": "KXNBAPTS-26DEC21PHXMIN-MINJMCDANIELS3-20"
+        },
+        {
+          "line": 25,
+          "cents": 15,
+          "ticker": "KXNBAPTS-26DEC21PHXMIN-MINJMCDANIELS3-25"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Miles Bridges",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "Phoenix Suns @ Minnesota Timberwolves",
+      "team": "Phoenix Suns",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-26DEC21PHXMIN-PHXMBRIDGES22-10",
+      "kalshi_yes_ask_cents": 85,
+      "kalshi_no_ask_cents": 32,
+      "ladder": [
+        {
+          "line": 10,
+          "cents": 85,
+          "ticker": "KXNBAPTS-26DEC21PHXMIN-PHXMBRIDGES22-10"
+        },
+        {
+          "line": 15,
+          "cents": 53,
+          "ticker": "KXNBAPTS-26DEC21PHXMIN-PHXMBRIDGES22-15"
+        },
+        {
+          "line": 20,
+          "cents": 29,
+          "ticker": "KXNBAPTS-26DEC21PHXMIN-PHXMBRIDGES22-20"
+        },
+        {
+          "line": 25,
+          "cents": 12,
+          "ticker": "KXNBAPTS-26DEC21PHXMIN-PHXMBRIDGES22-25"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Jonathan Kuminga",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "Phoenix Suns @ Minnesota Timberwolves",
+      "team": "Minnesota Timberwolves",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-26DEC21PHXMIN-MINJKUMINGA0-10",
+      "kalshi_yes_ask_cents": 84,
+      "kalshi_no_ask_cents": 27,
+      "ladder": [
+        {
+          "line": 10,
+          "cents": 84,
+          "ticker": "KXNBAPTS-26DEC21PHXMIN-MINJKUMINGA0-10"
+        },
+        {
+          "line": 15,
+          "cents": 58,
+          "ticker": "KXNBAPTS-26DEC21PHXMIN-MINJKUMINGA0-15"
+        },
+        {
+          "line": 20,
+          "cents": 30,
+          "ticker": "KXNBAPTS-26DEC21PHXMIN-MINJKUMINGA0-20"
+        },
+        {
+          "line": 25,
+          "cents": 10,
+          "ticker": "KXNBAPTS-26DEC21PHXMIN-MINJKUMINGA0-25"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Matas Buzelis",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "Chicago Bulls @ Miami Heat",
+      "team": "Chicago Bulls",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-26DEC21CHIMIA-CHIMBUZELIS14-10",
+      "kalshi_yes_ask_cents": 83,
+      "kalshi_no_ask_cents": 19,
+      "ladder": [
+        {
+          "line": 10,
+          "cents": 83,
+          "ticker": "KXNBAPTS-26DEC21CHIMIA-CHIMBUZELIS14-10"
+        },
+        {
+          "line": 15,
+          "cents": 58,
+          "ticker": "KXNBAPTS-26DEC21CHIMIA-CHIMBUZELIS14-15"
+        },
+        {
+          "line": 20,
+          "cents": 29,
+          "ticker": "KXNBAPTS-26DEC21CHIMIA-CHIMBUZELIS14-20"
+        },
+        {
+          "line": 25,
+          "cents": 10,
+          "ticker": "KXNBAPTS-26DEC21CHIMIA-CHIMBUZELIS14-25"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Davion Mitchell",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "Chicago Bulls @ Miami Heat",
+      "team": "Miami Heat",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-26DEC21CHIMIA-MIADMITCHELL2-10",
+      "kalshi_yes_ask_cents": 78,
+      "kalshi_no_ask_cents": 25,
+      "ladder": [
+        {
+          "line": 10,
+          "cents": 78,
+          "ticker": "KXNBAPTS-26DEC21CHIMIA-MIADMITCHELL2-10"
+        },
+        {
+          "line": 15,
+          "cents": 46,
+          "ticker": "KXNBAPTS-26DEC21CHIMIA-MIADMITCHELL2-15"
+        },
+        {
+          "line": 20,
+          "cents": 18,
+          "ticker": "KXNBAPTS-26DEC21CHIMIA-MIADMITCHELL2-20"
+        },
+        {
+          "line": 25,
+          "cents": 6,
+          "ticker": "KXNBAPTS-26DEC21CHIMIA-MIADMITCHELL2-25"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Dejounte Murray",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "Phoenix Suns @ Minnesota Timberwolves",
+      "team": "Phoenix Suns",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-26DEC21PHXMIN-PHXDMURRAY5-10",
+      "kalshi_yes_ask_cents": 76,
+      "kalshi_no_ask_cents": 44,
+      "ladder": [
+        {
+          "line": 10,
+          "cents": 76,
+          "ticker": "KXNBAPTS-26DEC21PHXMIN-PHXDMURRAY5-10"
+        },
+        {
+          "line": 15,
+          "cents": 44,
+          "ticker": "KXNBAPTS-26DEC21PHXMIN-PHXDMURRAY5-15"
+        },
+        {
+          "line": 20,
+          "cents": 17,
+          "ticker": "KXNBAPTS-26DEC21PHXMIN-PHXDMURRAY5-20"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Klay Thompson",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "Chicago Bulls @ Miami Heat",
+      "team": "Miami Heat",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-26DEC21CHIMIA-MIAKTHOMPSON11-10",
+      "kalshi_yes_ask_cents": 75,
+      "kalshi_no_ask_cents": 32,
+      "ladder": [
+        {
+          "line": 10,
+          "cents": 75,
+          "ticker": "KXNBAPTS-26DEC21CHIMIA-MIAKTHOMPSON11-10"
+        },
+        {
+          "line": 15,
+          "cents": 45,
+          "ticker": "KXNBAPTS-26DEC21CHIMIA-MIAKTHOMPSON11-15"
+        },
+        {
+          "line": 20,
+          "cents": 20,
+          "ticker": "KXNBAPTS-26DEC21CHIMIA-MIAKTHOMPSON11-20"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Tre Jones",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "Chicago Bulls @ Miami Heat",
+      "team": "Chicago Bulls",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-26DEC21CHIMIA-CHITJONES30-10",
+      "kalshi_yes_ask_cents": 69,
+      "kalshi_no_ask_cents": 37,
+      "ladder": [
+        {
+          "line": 10,
+          "cents": 69,
+          "ticker": "KXNBAPTS-26DEC21CHIMIA-CHITJONES30-10"
+        },
+        {
+          "line": 15,
+          "cents": 37,
+          "ticker": "KXNBAPTS-26DEC21CHIMIA-CHITJONES30-15"
+        },
+        {
+          "line": 20,
+          "cents": 13,
+          "ticker": "KXNBAPTS-26DEC21CHIMIA-CHITJONES30-20"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Pelle Larsson",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "Chicago Bulls @ Miami Heat",
+      "team": "Miami Heat",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-26DEC21CHIMIA-MIAPLARSSON9-10",
+      "kalshi_yes_ask_cents": 63,
+      "kalshi_no_ask_cents": 45,
+      "ladder": [
+        {
+          "line": 10,
+          "cents": 63,
+          "ticker": "KXNBAPTS-26DEC21CHIMIA-MIAPLARSSON9-10"
+        },
+        {
+          "line": 15,
+          "cents": 27,
+          "ticker": "KXNBAPTS-26DEC21CHIMIA-MIAPLARSSON9-15"
+        },
+        {
+          "line": 20,
+          "cents": 10,
+          "ticker": "KXNBAPTS-26DEC21CHIMIA-MIAPLARSSON9-20"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Josh Giddey",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "Chicago Bulls @ Miami Heat",
+      "team": "Chicago Bulls",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-26DEC21CHIMIA-CHIJGIDDEY3-10",
+      "kalshi_yes_ask_cents": 62,
+      "kalshi_no_ask_cents": 40,
+      "ladder": [
+        {
+          "line": 10,
+          "cents": 62,
+          "ticker": "KXNBAPTS-26DEC21CHIMIA-CHIJGIDDEY3-10"
+        },
+        {
+          "line": 15,
+          "cents": 27,
+          "ticker": "KXNBAPTS-26DEC21CHIMIA-CHIJGIDDEY3-15"
+        },
+        {
+          "line": 20,
+          "cents": 8,
+          "ticker": "KXNBAPTS-26DEC21CHIMIA-CHIJGIDDEY3-20"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Rudy Gobert",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "Phoenix Suns @ Minnesota Timberwolves",
+      "team": "Minnesota Timberwolves",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-26DEC21PHXMIN-MINRGOBERT27-10",
+      "kalshi_yes_ask_cents": 54,
+      "kalshi_no_ask_cents": 48,
+      "ladder": [
+        {
+          "line": 10,
+          "cents": 54,
+          "ticker": "KXNBAPTS-26DEC21PHXMIN-MINRGOBERT27-10"
+        },
+        {
+          "line": 15,
+          "cents": 24,
+          "ticker": "KXNBAPTS-26DEC21PHXMIN-MINRGOBERT27-15"
+        },
+        {
+          "line": 20,
+          "cents": 8,
+          "ticker": "KXNBAPTS-26DEC21PHXMIN-MINRGOBERT27-20"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Isaac Okoro",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "Chicago Bulls @ Miami Heat",
+      "team": "Chicago Bulls",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-26DEC21CHIMIA-CHIIOKORO35-10",
+      "kalshi_yes_ask_cents": 46,
+      "kalshi_no_ask_cents": 57,
+      "ladder": [
+        {
+          "line": 5,
+          "cents": 83,
+          "ticker": "KXNBAPTS-26DEC21CHIMIA-CHIIOKORO35-5"
+        },
+        {
+          "line": 10,
+          "cents": 46,
+          "ticker": "KXNBAPTS-26DEC21CHIMIA-CHIIOKORO35-10"
+        },
+        {
+          "line": 15,
+          "cents": 17,
+          "ticker": "KXNBAPTS-26DEC21CHIMIA-CHIIOKORO35-15"
+        },
+        {
+          "line": 20,
+          "cents": 6,
+          "ticker": "KXNBAPTS-26DEC21CHIMIA-CHIIOKORO35-20"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Khaman Maluach",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "Phoenix Suns @ Minnesota Timberwolves",
+      "team": "Phoenix Suns",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-26DEC21PHXMIN-PHXKMALUACH10-10",
+      "kalshi_yes_ask_cents": 46,
+      "kalshi_no_ask_cents": 73,
+      "ladder": [
+        {
+          "line": 5,
+          "cents": 86,
+          "ticker": "KXNBAPTS-26DEC21PHXMIN-PHXKMALUACH10-5"
+        },
+        {
+          "line": 10,
+          "cents": 46,
+          "ticker": "KXNBAPTS-26DEC21PHXMIN-PHXKMALUACH10-10"
+        },
+        {
+          "line": 15,
+          "cents": 16,
+          "ticker": "KXNBAPTS-26DEC21PHXMIN-PHXKMALUACH10-15"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Ryan Conwell",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "Chicago Bulls @ Miami Heat",
+      "team": "Miami Heat",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-26DEC21CHIMIA-MIARCONWELL4-10",
+      "kalshi_yes_ask_cents": 46,
+      "kalshi_no_ask_cents": 60,
+      "ladder": [
+        {
+          "line": 5,
+          "cents": 83,
+          "ticker": "KXNBAPTS-26DEC21CHIMIA-MIARCONWELL4-5"
+        },
+        {
+          "line": 10,
+          "cents": 46,
+          "ticker": "KXNBAPTS-26DEC21CHIMIA-MIARCONWELL4-10"
+        },
+        {
+          "line": 15,
+          "cents": 19,
+          "ticker": "KXNBAPTS-26DEC21CHIMIA-MIARCONWELL4-15"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Patrick Williams",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "Chicago Bulls @ Miami Heat",
+      "team": "Chicago Bulls",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-26DEC21CHIMIA-CHIPWILLIAMS44-10",
+      "kalshi_yes_ask_cents": 26,
+      "kalshi_no_ask_cents": 75,
+      "ladder": [
+        {
+          "line": 5,
+          "cents": 70,
+          "ticker": "KXNBAPTS-26DEC21CHIMIA-CHIPWILLIAMS44-5"
+        },
+        {
+          "line": 10,
+          "cents": 26,
+          "ticker": "KXNBAPTS-26DEC21CHIMIA-CHIPWILLIAMS44-10"
+        },
+        {
+          "line": 15,
+          "cents": 8,
+          "ticker": "KXNBAPTS-26DEC21CHIMIA-CHIPWILLIAMS44-15"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "LaMelo Ball",
+      "league": "NBA",
+      "stat": "points",
+      "line": 15,
+      "line_label": "15+ points",
+      "game": "Phoenix Suns @ Minnesota Timberwolves",
+      "team": "Minnesota Timberwolves",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-26DEC21PHXMIN-MINLBALL1-15",
+      "kalshi_yes_ask_cents": 84,
+      "kalshi_no_ask_cents": 27,
+      "ladder": [
+        {
+          "line": 15,
+          "cents": 84,
+          "ticker": "KXNBAPTS-26DEC21PHXMIN-MINLBALL1-15"
+        },
+        {
+          "line": 20,
+          "cents": 65,
+          "ticker": "KXNBAPTS-26DEC21PHXMIN-MINLBALL1-20"
+        },
+        {
+          "line": 25,
+          "cents": 38,
+          "ticker": "KXNBAPTS-26DEC21PHXMIN-MINLBALL1-25"
+        },
+        {
+          "line": 30,
+          "cents": 17,
+          "ticker": "KXNBAPTS-26DEC21PHXMIN-MINLBALL1-30"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Norman Powell",
+      "league": "NBA",
+      "stat": "points",
+      "line": 15,
+      "line_label": "15+ points",
+      "game": "Chicago Bulls @ Miami Heat",
+      "team": "Chicago Bulls",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-26DEC21CHIMIA-CHINPOWELL24-15",
+      "kalshi_yes_ask_cents": 84,
+      "kalshi_no_ask_cents": 21,
+      "ladder": [
+        {
+          "line": 15,
+          "cents": 84,
+          "ticker": "KXNBAPTS-26DEC21CHIMIA-CHINPOWELL24-15"
+        },
+        {
+          "line": 20,
+          "cents": 64,
+          "ticker": "KXNBAPTS-26DEC21CHIMIA-CHINPOWELL24-20"
+        },
+        {
+          "line": 25,
+          "cents": 39,
+          "ticker": "KXNBAPTS-26DEC21CHIMIA-CHINPOWELL24-25"
+        },
+        {
+          "line": 30,
+          "cents": 17,
+          "ticker": "KXNBAPTS-26DEC21CHIMIA-CHINPOWELL24-30"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Devin Booker",
+      "league": "NBA",
+      "stat": "points",
+      "line": 20,
+      "line_label": "20+ points",
+      "game": "Phoenix Suns @ Minnesota Timberwolves",
+      "team": "Phoenix Suns",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-26DEC21PHXMIN-PHXDBOOKER15-20",
+      "kalshi_yes_ask_cents": 88,
+      "kalshi_no_ask_cents": 16,
+      "ladder": [
+        {
+          "line": 20,
+          "cents": 88,
+          "ticker": "KXNBAPTS-26DEC21PHXMIN-PHXDBOOKER15-20"
+        },
+        {
+          "line": 25,
+          "cents": 72,
+          "ticker": "KXNBAPTS-26DEC21PHXMIN-PHXDBOOKER15-25"
+        },
+        {
+          "line": 30,
+          "cents": 49,
+          "ticker": "KXNBAPTS-26DEC21PHXMIN-PHXDBOOKER15-30"
+        },
+        {
+          "line": 35,
+          "cents": 29,
+          "ticker": "KXNBAPTS-26DEC21PHXMIN-PHXDBOOKER15-35"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    }
+  ],
+  "top_legs_note": "Top 20 priced legs for today's games. Ranked lowest line first within each sport, then highest Kalshi yes-ask; sports interleaved round-robin (NBA, NHL, NFL, Soccer; soccer capped at 8 unless only soccer is priced). NBA points 10-20 only, NHL 1+ point only, NFL passing completions 12-24 only, soccer anytime goalscorer 1+ goals, then match total Over 2.5 goals, then match winner; no assists/rebounds. No soccer team-total series exists on Kalshi, so team totals are not offered. Prices are Kalshi yes-ask in cents.",
   "note": "Public scan feed for Parlay Research Lab. Games come from ESPN scoreboards. Kalshi prices are only included when the public endpoint actually returns them; otherwise live_available is false and no price is shown. Each leg's game is checked against the player's team on ESPN rosters (team_verified=true); a leg whose verified team is not playing today is dropped, never published under the wrong game."
 }
