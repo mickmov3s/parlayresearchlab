@@ -350,7 +350,7 @@ check("site tries worker then falls back to scan.json",
   html.includes("Live price server not loaded — showing the GitHub scan.json fallback"));
 check("worker label shows age, stale labelled", html.includes("Live price server: generated") && html.includes("showing the last good copy"));
 const workerSrc = fs.readFileSync(path.join(__dirname, "..", "worker", "index.js"), "utf8");
-check("worker has no secrets/keys", !/api[_-]?key|secret|password|bearer/i.test(workerSrc.replace(/no secrets|no API keys|keyless/gi, "")));
+check("worker has no hardcoded secrets/keys", !/(AQ\.|AIza[0-9A-Za-z_-]{10,}|gsk_[0-9A-Za-z]{10,})/.test(workerSrc) && workerSrc.includes("env.GEMINI_API_KEY"));
 const wctx = { console, URL, URLSearchParams, Request, Response, Headers, Intl, Date, Math, JSON, Map, Set, Promise };
 vm.createContext(wctx);
 vm.runInContext(
@@ -475,7 +475,7 @@ function mockCache() {
     new Request("https://parlaylab-api.example.workers.dev/health"),
     { fetch: mockFetchFactory(false), cache: mockCache() });
   const health = await rHealth.json();
-  check("worker health", health.ok === true && health.version === "v45" && !!health.time);
+  check("worker health", health.ok === true && health.version === "v58" && !!health.time);
 
 
 // 18. v18 Phase 2 scaffold: sync merge, config-empty disabled, RLS, no master key
@@ -577,7 +577,7 @@ check("best combo one leg per game", new Set(bc.legs.map(l=>l.game)).size===bc.l
 check("best combo drops weak + unresearched legs", !bc.legs.some(l=>l.player==="C"||l.player==="D"));
 check("best combo honest hit prob", bc.hitProb>0 && bc.hitProb<1 && !!bc.weakest);
 check("combo hit prob missing leg = null", ctx.prlComboHitProb([{hitRate:0.8},{hitRate:null}])===null);
-check("v26 notes kept under v33 stamp", html.includes("v26 — DAILY COMBOS") && html.includes("sw.js?v=57") && html.includes("v25 — EQUATIONS"));
+check("v26 notes kept under v33 stamp", html.includes("v26 — DAILY COMBOS") && html.includes("sw.js?v=58") && html.includes("v25 — EQUATIONS"));
 
 // v24 accuracy: calibration / blend / context / minutes / gate / closing / correlation
 const calPicks=Array.from({length:25},(_,i)=>({result:i<15?"won":"lost",modelPct:75}));
@@ -708,7 +708,7 @@ check("daily presets never pad on empty slate",
 check("v26 wiring present", html.includes("renderDailyCombos") && html.includes("Daily Combos")
   && html.includes("STRETCH — lower hit %, bigger payout") && html.includes("prlDailyPresets(cand"));
 // v27 speed + equation library
-check("v27 notes kept under v33 stamp", html.includes("v27 — SPEED + EQUATION LIBRARY") && html.includes("sw.js?v=57") && html.includes("v26 — DAILY COMBOS"));
+check("v27 notes kept under v33 stamp", html.includes("v27 — SPEED + EQUATION LIBRARY") && html.includes("sw.js?v=58") && html.includes("v26 — DAILY COMBOS"));
 let memoCalls=0; const memo=ctx.prlMemoize((k,v)=>{memoCalls++;return v*2;});
 check("memoize caches by key", memo("a",21)===42 && memo("a",99)===42 && memoCalls===1 && memo.size()===1);
 memo.clear(); check("memoize clear recomputes", memo("a",5)===10 && memoCalls===2);
@@ -727,7 +727,7 @@ check("pace labelled not in feed", allEq.some(e=>/Pace/.test(e.name)&&/not in fe
 check("v27 wiring present", html.includes('data-view="equations"') && html.includes("renderEquations") && html.includes("prlMemoize") && html.includes("ouShowMore") && html.includes("scanShowMore") && html.includes("perfStamp") && html.includes("No equation guarantees beating the market"));
 
 // v28 most recommended phone fix
-check("v28 notes kept under v33 stamp", html.includes("v28 — MOST RECOMMENDED PHONE FIX") && html.includes("sw.js?v=57") && html.includes("v27 — SPEED + EQUATION LIBRARY"));
+check("v28 notes kept under v33 stamp", html.includes("v28 — MOST RECOMMENDED PHONE FIX") && html.includes("sw.js?v=58") && html.includes("v27 — SPEED + EQUATION LIBRARY"));
 const recGames=[{league:"NBA",away:"Washington Wizards",home:"Boston Celtics"},{league:"College Basketball",away:"Northern Arizona Lumberjacks",home:"West Virginia Mountaineers"},{league:"NHL",away:"A",home:"B"}];
 check("NBA filter excludes college game", ctx.prlOuLeagueFilter(recGames,"NBA").length===1 && ctx.prlOuLeagueFilter(recGames,"NBA")[0].league==="NBA");
 check("Combine All includes every sport", ctx.prlOuLeagueFilter(recGames,"All").length===3 && ctx.prlOuLeagueFilter(recGames,null).length===3);
@@ -744,7 +744,7 @@ check("v28 wiring: jump link, heading id, filter applied, section above calculat
   && html.includes("totalsTried"));
 
 // v29 declutter + most recommended first
-check("v29 notes kept under v33 stamp", html.includes("v57 \u00b7 tap for notes") && html.includes("v29 \u2014 DECLUTTER + MOST RECOMMENDED FIRST") && html.includes("v28 \u2014 MOST RECOMMENDED PHONE FIX") && html.includes("sw.js?v=57"));
+check("v29 notes kept under v33 stamp", html.includes("v58 \u00b7 tap for notes") && html.includes("v29 \u2014 DECLUTTER + MOST RECOMMENDED FIRST") && html.includes("v28 \u2014 MOST RECOMMENDED PHONE FIX") && html.includes("sw.js?v=58"));
 check("most recommended above OU board + calculator + home",
   html.indexOf('id="ouFilters"') < html.indexOf('id="mostRecommended"')
   && html.indexOf('id="mostRecommended"') < html.indexOf('id="ouList"')
@@ -761,7 +761,7 @@ check("sw update toast wiring", html.includes('id="updateToast"') && html.includ
   && html.includes("updatefound") && html.includes("prl-skip-waiting") && ctx.prlUpdateToastText()==="Update needed \u2014 new version available, tap Update");
 
 // v30 combined ranking + collapsible filters + prop types
-check("v30 notes kept under v33 stamp", html.includes("v57 \u00b7 tap for notes") && html.includes("v30 \u2014 COMBINED RANKING + COLLAPSIBLE FILTERS") && html.includes("v29 \u2014 DECLUTTER") && html.includes("sw.js?v=57"));
+check("v30 notes kept under v33 stamp", html.includes("v58 \u00b7 tap for notes") && html.includes("v30 \u2014 COMBINED RANKING + COLLAPSIBLE FILTERS") && html.includes("v29 \u2014 DECLUTTER") && html.includes("sw.js?v=58"));
 check("default filters combined collapsed", (()=>{ const d=ctx.prlDefaultFilters();
   return d.league==="All"&&d.market==="both"&&d.minGap===0&&d.open===false&&d.propType==="All"; })());
 check("filter summary slim bar", ctx.prlFilterSummary(ctx.prlDefaultFilters())==="Filters \u00b7 All sports \u00b7 Totals+Props \u25be"
@@ -793,7 +793,7 @@ check("v30 wiring collapsed panel + props section in flow",
 
 
 // v31 props filter fix (Mike: hockey props filter showed hockey OU, no props)
-check("v31 notes kept under v33 stamp", html.includes("v57 \u00b7 tap for notes") && html.includes("v31 \u2014 PROPS FILTER FIX") && html.includes("sw.js?v=57"));
+check("v31 notes kept under v33 stamp", html.includes("v58 \u00b7 tap for notes") && html.includes("v31 \u2014 PROPS FILTER FIX") && html.includes("sw.js?v=58"));
 check("props-only hides totals board/calc/best guesses", html.includes('id="totalsBoardSection"')
   && html.indexOf('id="totalsBoardSection"') < html.indexOf('id="ouList"')
   && html.indexOf("Best Guesses Tonight") < html.indexOf('id="homeDash"')
@@ -832,8 +832,8 @@ check("no-side: missing/arb-sum excluded", ctx.prlKalshiOppositeDecimal({kalshi_
   &&ctx.prlKalshiOppositeDecimal({kalshi_yes_ask_cents:40,kalshi_no_ask_cents:40})===null
   &&ctx.prlKalshiOppositeDecimal(null)===null);
 check("no-side: Shin via NO ask is no-vig", ctx.prlShinProb(100/87,ctx.prlKalshiOppositeDecimal({kalshi_yes_ask_cents:87,kalshi_no_ask_cents:14})).method==="Shin no-vig");
-check("v33 stamp + wiring", html.includes("v57 \u00b7 tap for notes")&&html.includes("v33 \u2014 NO-SIDE NO-VIG")
-  &&html.includes("prlKalshiOppositeDecimal(l)")&&html.includes("sw.js?v=57"));
+check("v33 stamp + wiring", html.includes("v58 \u00b7 tap for notes")&&html.includes("v33 \u2014 NO-SIDE NO-VIG")
+  &&html.includes("prlKalshiOppositeDecimal(l)")&&html.includes("sw.js?v=58"));
 
 check("social boosts: only verified edge/promo, expired dropped", (()=>{ const now=Date.parse("2026-12-17T12:00:00Z");
   const r=ctx.prlSocialBoosts([
@@ -848,6 +848,8 @@ check("social boosts: honest empty, totals-first order", /No verified promo toda
 check("v57 pace possessions", (()=>{const e=ctx.prlPaceEquation({league:"NBA",projection:220,total:221.5,home:{fga:88,fta:24,orb:11,tov:14,pts:115,fouls:20},away:{fga:86,fta:22,orb:10,tov:15,pts:110,fouls:21}});return e.loaded&&Math.abs(e.homePoss-101.6)<0.01&&Math.abs(e.adjPts)<=3;})());
 check("v57 pace missing no vote", ctx.prlPaceEquation({home:{fga:88},away:{}}).loaded===false);
 check("v57 pace OU card + stamp", html.includes('data-pace=')&&html.includes("PACE EQUATION"));
+check("v58 gemini coach UI + endpoint wiring", html.includes('id="geminiCoachBtn"')&&html.includes("Ask Gemini second opinion")&&html.includes('PRICE_API_BASE+"/api/coach"')&&html.includes("coachSnapshot()")&&html.includes("GEMINI COACH"));
+check("v58 worker coach rules + model + rate limit", workerSrc.includes('"/api/coach"')&&workerSrc.includes("gemini-3.5-flash-lite")&&workerSrc.includes("NO NHL Under")&&workerSrc.includes("edge is at least 4")&&workerSrc.includes("Mountain Time")&&workerSrc.includes("coachRateLimited")&&workerSrc.includes("GEMINI_API_KEY secret is missing"));
   console.log("\\n" + pass + " passed, " + fail + " failed");
   process.exit(fail ? 1 : 0);
 })().catch((e) => { console.error("FAIL: worker async tests crashed: " + (e && e.stack || e)); process.exit(1); });
