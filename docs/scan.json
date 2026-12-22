@@ -1,10 +1,10 @@
 {
-  "generated_at_utc": "2026-12-22T17:12:26.539716+00:00",
+  "generated_at_utc": "2026-12-22T17:50:45.792071+00:00",
   "live_available": true,
   "kalshi": {
     "live_available": true,
-    "last_tried_utc": "2026-12-22T17:12:26.539716+00:00",
-    "open_markets_returned": 821,
+    "last_tried_utc": "2026-12-22T17:50:45.792071+00:00",
+    "open_markets_returned": 828,
     "series_fetched": [
       "KXNBAPTS",
       "KXNHLPTS",
@@ -30,17 +30,17 @@
     ],
     "series_stats": {
       "KXNBAPTS": {
-        "markets_fetched": 146,
+        "markets_fetched": 147,
         "for_todays_games": 59,
         "priced_in_formula_range": 42,
         "distinct_players": 15,
         "error": null
       },
       "KXNHLPTS": {
-        "markets_fetched": 408,
-        "for_todays_games": 241,
-        "priced_in_formula_range": 92,
-        "distinct_players": 92,
+        "markets_fetched": 414,
+        "for_todays_games": 249,
+        "priced_in_formula_range": 97,
+        "distinct_players": 97,
         "error": null
       },
       "KXNFLPASSCOMP": {
@@ -180,7 +180,7 @@
     "note": "Kalshi responded. Prices are real yes-ask (or last-price fallback) values from the public markets endpoint, filtered to the formula series."
   },
   "player_team_check": {
-    "verified": 133,
+    "verified": 138,
     "unverified_kept": 1,
     "dropped_wrong_game": 0
   },
@@ -296,22 +296,22 @@
       "team": "Detroit Pistons",
       "team_verified": true,
       "ticker": "KXNBAPTS-26DEC22DETOKC-DETDJENKINS24-10",
-      "kalshi_yes_ask_cents": 83,
+      "kalshi_yes_ask_cents": 84,
       "kalshi_no_ask_cents": 20,
       "ladder": [
         {
           "line": 10,
-          "cents": 83,
+          "cents": 84,
           "ticker": "KXNBAPTS-26DEC22DETOKC-DETDJENKINS24-10"
         },
         {
           "line": 15,
-          "cents": 56,
+          "cents": 57,
           "ticker": "KXNBAPTS-26DEC22DETOKC-DETDJENKINS24-15"
         },
         {
           "line": 20,
-          "cents": 28,
+          "cents": 29,
           "ticker": "KXNBAPTS-26DEC22DETOKC-DETDJENKINS24-20"
         },
         {
@@ -349,7 +349,7 @@
         },
         {
           "line": 3,
-          "cents": 16,
+          "cents": 17,
           "ticker": "KXNHLPTS-26DEC22CGYDAL-DALJROBERTSON21-3"
         },
         {
@@ -387,12 +387,12 @@
         },
         {
           "line": 20,
-          "cents": 31,
+          "cents": 33,
           "ticker": "KXNBAPTS-26DEC22DETOKC-OKCJMCCAIN3-20"
         },
         {
           "line": 25,
-          "cents": 13,
+          "cents": 12,
           "ticker": "KXNBAPTS-26DEC22DETOKC-OKCJMCCAIN3-25"
         }
       ],
@@ -449,7 +449,7 @@
       "team_verified": true,
       "ticker": "KXNBAPTS-26DEC22DETOKC-DETIJOESF-10",
       "kalshi_yes_ask_cents": 77,
-      "kalshi_no_ask_cents": 26,
+      "kalshi_no_ask_cents": 25,
       "ladder": [
         {
           "line": 10,
@@ -458,12 +458,12 @@
         },
         {
           "line": 15,
-          "cents": 49,
+          "cents": 50,
           "ticker": "KXNBAPTS-26DEC22DETOKC-DETIJOESF-15"
         },
         {
           "line": 20,
-          "cents": 24,
+          "cents": 23,
           "ticker": "KXNBAPTS-26DEC22DETOKC-DETIJOESF-20"
         },
         {
@@ -515,82 +515,6 @@
     },
     {
       "kind": "player",
-      "player": "John Collins",
-      "league": "NBA",
-      "stat": "points",
-      "line": 10,
-      "line_label": "10+ points",
-      "game": "Detroit Pistons @ Oklahoma City Thunder",
-      "team": "Detroit Pistons",
-      "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC22DETOKC-DETJCOLLINS20-10",
-      "kalshi_yes_ask_cents": 76,
-      "kalshi_no_ask_cents": 26,
-      "ladder": [
-        {
-          "line": 10,
-          "cents": 76,
-          "ticker": "KXNBAPTS-26DEC22DETOKC-DETJCOLLINS20-10"
-        },
-        {
-          "line": 15,
-          "cents": 45,
-          "ticker": "KXNBAPTS-26DEC22DETOKC-DETJCOLLINS20-15"
-        },
-        {
-          "line": 20,
-          "cents": 20,
-          "ticker": "KXNBAPTS-26DEC22DETOKC-DETJCOLLINS20-20"
-        },
-        {
-          "line": 25,
-          "cents": 7,
-          "ticker": "KXNBAPTS-26DEC22DETOKC-DETJCOLLINS20-25"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Tage Thompson",
-      "league": "NHL",
-      "stat": "points",
-      "line": 1,
-      "line_label": "1+ points",
-      "game": "Buffalo Sabres @ Pittsburgh Penguins",
-      "team": "Buffalo Sabres",
-      "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC22BUFPIT-BUFTTHOMPSON72-1",
-      "kalshi_yes_ask_cents": 69,
-      "kalshi_no_ask_cents": 32,
-      "ladder": [
-        {
-          "line": 1,
-          "cents": 69,
-          "ticker": "KXNHLPTS-26DEC22BUFPIT-BUFTTHOMPSON72-1"
-        },
-        {
-          "line": 2,
-          "cents": 35,
-          "ticker": "KXNHLPTS-26DEC22BUFPIT-BUFTTHOMPSON72-2"
-        },
-        {
-          "line": 3,
-          "cents": 13,
-          "ticker": "KXNHLPTS-26DEC22BUFPIT-BUFTTHOMPSON72-3"
-        },
-        {
-          "line": 4,
-          "cents": 4,
-          "ticker": "KXNHLPTS-26DEC22BUFPIT-BUFTTHOMPSON72-4"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
       "player": "Duncan Robinson",
       "league": "NBA",
       "stat": "points",
@@ -615,13 +539,89 @@
         },
         {
           "line": 20,
-          "cents": 21,
+          "cents": 19,
           "ticker": "KXNBAPTS-26DEC22DETOKC-DETDROBINSON55-20"
         },
         {
           "line": 25,
-          "cents": 7,
+          "cents": 8,
           "ticker": "KXNBAPTS-26DEC22DETOKC-DETDROBINSON55-25"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Tage Thompson",
+      "league": "NHL",
+      "stat": "points",
+      "line": 1,
+      "line_label": "1+ points",
+      "game": "Buffalo Sabres @ Pittsburgh Penguins",
+      "team": "Buffalo Sabres",
+      "team_verified": true,
+      "ticker": "KXNHLPTS-26DEC22BUFPIT-BUFTTHOMPSON72-1",
+      "kalshi_yes_ask_cents": 69,
+      "kalshi_no_ask_cents": 33,
+      "ladder": [
+        {
+          "line": 1,
+          "cents": 69,
+          "ticker": "KXNHLPTS-26DEC22BUFPIT-BUFTTHOMPSON72-1"
+        },
+        {
+          "line": 2,
+          "cents": 34,
+          "ticker": "KXNHLPTS-26DEC22BUFPIT-BUFTTHOMPSON72-2"
+        },
+        {
+          "line": 3,
+          "cents": 13,
+          "ticker": "KXNHLPTS-26DEC22BUFPIT-BUFTTHOMPSON72-3"
+        },
+        {
+          "line": 4,
+          "cents": 4,
+          "ticker": "KXNHLPTS-26DEC22BUFPIT-BUFTTHOMPSON72-4"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "John Collins",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "Detroit Pistons @ Oklahoma City Thunder",
+      "team": "Detroit Pistons",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-26DEC22DETOKC-DETJCOLLINS20-10",
+      "kalshi_yes_ask_cents": 75,
+      "kalshi_no_ask_cents": 27,
+      "ladder": [
+        {
+          "line": 10,
+          "cents": 75,
+          "ticker": "KXNBAPTS-26DEC22DETOKC-DETJCOLLINS20-10"
+        },
+        {
+          "line": 15,
+          "cents": 45,
+          "ticker": "KXNBAPTS-26DEC22DETOKC-DETJCOLLINS20-15"
+        },
+        {
+          "line": 20,
+          "cents": 18,
+          "ticker": "KXNBAPTS-26DEC22DETOKC-DETJCOLLINS20-20"
+        },
+        {
+          "line": 25,
+          "cents": 7,
+          "ticker": "KXNBAPTS-26DEC22DETOKC-DETJCOLLINS20-25"
         }
       ],
       "price_source": "yes_ask",
@@ -823,7 +823,7 @@
         },
         {
           "line": 15,
-          "cents": 23,
+          "cents": 24,
           "ticker": "KXNBAPTS-26DEC22DETOKC-OKCBSTIRTZ14-15"
         },
         {
@@ -870,6 +870,77 @@
     },
     {
       "kind": "player",
+      "player": "Kenrich Williams",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "Detroit Pistons @ Oklahoma City Thunder",
+      "team": "Oklahoma City Thunder",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-26DEC22DETOKC-OKCKWILLIAMSSF-10",
+      "kalshi_yes_ask_cents": 52,
+      "kalshi_no_ask_cents": 49,
+      "ladder": [
+        {
+          "line": 5,
+          "cents": 86,
+          "ticker": "KXNBAPTS-26DEC22DETOKC-OKCKWILLIAMSSF-5"
+        },
+        {
+          "line": 10,
+          "cents": 52,
+          "ticker": "KXNBAPTS-26DEC22DETOKC-OKCKWILLIAMSSF-10"
+        },
+        {
+          "line": 15,
+          "cents": 19,
+          "ticker": "KXNBAPTS-26DEC22DETOKC-OKCKWILLIAMSSF-15"
+        },
+        {
+          "line": 20,
+          "cents": 6,
+          "ticker": "KXNBAPTS-26DEC22DETOKC-OKCKWILLIAMSSF-20"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Roope Hintz",
+      "league": "NHL",
+      "stat": "points",
+      "line": 1,
+      "line_label": "1+ points",
+      "game": "Calgary Flames @ Dallas Stars",
+      "team": "Dallas Stars",
+      "team_verified": true,
+      "ticker": "KXNHLPTS-26DEC22CGYDAL-DALRHINTZ24-1",
+      "kalshi_yes_ask_cents": 66,
+      "kalshi_no_ask_cents": 35,
+      "ladder": [
+        {
+          "line": 1,
+          "cents": 66,
+          "ticker": "KXNHLPTS-26DEC22CGYDAL-DALRHINTZ24-1"
+        },
+        {
+          "line": 2,
+          "cents": 30,
+          "ticker": "KXNHLPTS-26DEC22CGYDAL-DALRHINTZ24-2"
+        },
+        {
+          "line": 3,
+          "cents": 9,
+          "ticker": "KXNHLPTS-26DEC22CGYDAL-DALRHINTZ24-3"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
       "player": "Kevin Huerter",
       "league": "NBA",
       "stat": "points",
@@ -879,8 +950,8 @@
       "team": "Detroit Pistons",
       "team_verified": true,
       "ticker": "KXNBAPTS-26DEC22DETOKC-DETKHUERTERSF-10",
-      "kalshi_yes_ask_cents": 54,
-      "kalshi_no_ask_cents": 49,
+      "kalshi_yes_ask_cents": 52,
+      "kalshi_no_ask_cents": 50,
       "ladder": [
         {
           "line": 5,
@@ -889,17 +960,17 @@
         },
         {
           "line": 10,
-          "cents": 54,
+          "cents": 52,
           "ticker": "KXNBAPTS-26DEC22DETOKC-DETKHUERTERSF-10"
         },
         {
           "line": 15,
-          "cents": 22,
+          "cents": 21,
           "ticker": "KXNBAPTS-26DEC22DETOKC-DETKHUERTERSF-15"
         },
         {
           "line": 20,
-          "cents": 7,
+          "cents": 6,
           "ticker": "KXNBAPTS-26DEC22DETOKC-DETKHUERTERSF-20"
         }
       ],
@@ -934,77 +1005,6 @@
           "line": 3,
           "cents": 10,
           "ticker": "KXNHLPTS-26DEC22WPGNSH-NSHFFORSBERG9-3"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Kenrich Williams",
-      "league": "NBA",
-      "stat": "points",
-      "line": 10,
-      "line_label": "10+ points",
-      "game": "Detroit Pistons @ Oklahoma City Thunder",
-      "team": "Oklahoma City Thunder",
-      "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC22DETOKC-OKCKWILLIAMSSF-10",
-      "kalshi_yes_ask_cents": 52,
-      "kalshi_no_ask_cents": 51,
-      "ladder": [
-        {
-          "line": 5,
-          "cents": 86,
-          "ticker": "KXNBAPTS-26DEC22DETOKC-OKCKWILLIAMSSF-5"
-        },
-        {
-          "line": 10,
-          "cents": 52,
-          "ticker": "KXNBAPTS-26DEC22DETOKC-OKCKWILLIAMSSF-10"
-        },
-        {
-          "line": 15,
-          "cents": 19,
-          "ticker": "KXNBAPTS-26DEC22DETOKC-OKCKWILLIAMSSF-15"
-        },
-        {
-          "line": 20,
-          "cents": 7,
-          "ticker": "KXNBAPTS-26DEC22DETOKC-OKCKWILLIAMSSF-20"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Kyle Connor",
-      "league": "NHL",
-      "stat": "points",
-      "line": 1,
-      "line_label": "1+ points",
-      "game": "Winnipeg Jets @ Nashville Predators",
-      "team": "Winnipeg Jets",
-      "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC22WPGNSH-WPGKCONNOR81-1",
-      "kalshi_yes_ask_cents": 65,
-      "kalshi_no_ask_cents": 36,
-      "ladder": [
-        {
-          "line": 1,
-          "cents": 65,
-          "ticker": "KXNHLPTS-26DEC22WPGNSH-WPGKCONNOR81-1"
-        },
-        {
-          "line": 2,
-          "cents": 29,
-          "ticker": "KXNHLPTS-26DEC22WPGNSH-WPGKCONNOR81-2"
-        },
-        {
-          "line": 3,
-          "cents": 9,
-          "ticker": "KXNHLPTS-26DEC22WPGNSH-WPGKCONNOR81-3"
         }
       ],
       "price_source": "yes_ask",
