@@ -1,5 +1,6 @@
 /* Parlay Research Lab — Phase 1 free Cloudflare Worker price server.
-   Plain JS module, no build step, no secrets, no API keys.
+   Plain JS module, no build step. Kalshi needs no key; the Gemini
+   Coach key lives only as the Worker secret GEMINI_API_KEY (never in code).
    Kalshi public REST market data needs no key; fetching it here
    (server-side) avoids the browser 403 that forces the GitHub site
    onto the 15-minute scan.json feed.
@@ -19,8 +20,10 @@
      GET /api/scan                      (scan.json shape, 30s cache)
      GET /api/prices?tickers=A,B,C      (max 50, 15s cache)
      GET /api/espn?path=<allowlisted>   (30-60s cache, no open proxy)
+     POST /api/coach                    (Gemini second opinion, rate-limited)
 */
-export const VERSION = "v45";
+export const VERSION = "v58";
+export const GEMINI_MODEL = "gemini-3.5-flash-lite";
 const KALSHI_BASE = "https://api.elections.kalshi.com/trade-api/v2/markets";
 const ESPN_HOST = "site.api.espn.com";
 const ALLOWED_ORIGINS = new Set(["https://mickmov3s.github.io"]);
@@ -454,6 +457,71 @@ export async function buildPrices(fetchFn, tickers) {
   return { generated_at_utc: new Date().toISOString(), source: "cloudflare-worker", stale: false, prices };
 }
 
+
+/* ---------- v58 Gemini Coach (second opinion only) ---------- */
+export function coachPrompt(context, question) {
+  return [
+    "You are the Gemini second-opinion coach inside Parlay Research Lab.",
+    "Use ONLY the lab snapshot below. Never invent prices, stats, injuries, lineups, model %, edge, or results. If data is missing, say plainly it did not load.",
+    "Rules: research over favorites; last-10/20 and opponent context when present; only recommend a leg if its shown edge is at least 4 points, otherwise say pass/trim; NO NHL Under legs ever (NHL totals only low alternate Overs if shown); full player and team names; all times Mountain Time; totals ahead of props; no same-game correlation; Quarter Kelly capped at 2% if stake is discussed.",
+    "Answer short: weakest leg first, why, then one clear call: build it, trim it, or pass. This is research, not a guarantee.",
+    "",
+    "LAB SNAPSHOT:",
+    String(context || "No lab data loaded.").slice(0, 9000),
+    "",
+    "QUESTION: " + String(question || "Grade these legs and give a second opinion.").slice(0, 500),
+  ].join("\n");
+}
+const coachHits = new Map(); // ip -> [timestamps], per-isolate basic limit
+export function coachRateLimited(ip, nowMs) {
+  const key = ip || "unknown", now = nowMs || Date.now();
+  const hits = (coachHits.get(key) || []).filter((t) => now - t < 60000);
+  if (hits.length >= 6) { coachHits.set(key, hits); return true; }
+  hits.push(now); coachHits.set(key, hits);
+  if (coachHits.size > 500) coachHits.clear();
+  return false;
+}
+export async function handleCoach(request, deps, origin) {
+  const env = (deps && deps.env) || {};
+  if (!env.GEMINI_API_KEY) {
+    return jsonResponse({ error: "Gemini coach not set up — GEMINI_API_KEY secret is missing on the Worker." }, 503, origin, 0);
+  }
+  const ip = request.headers.get("CF-Connecting-IP") || request.headers.get("X-Forwarded-For") || "unknown";
+  if (coachRateLimited(ip, deps && deps.nowMs)) {
+    return jsonResponse({ error: "Gemini coach rate limit — wait a minute and try again." }, 429, origin, 0);
+  }
+  let raw = "";
+  try { raw = await request.text(); } catch (e) { raw = ""; }
+  if (raw.length > 14000) return jsonResponse({ error: "Coach snapshot too large." }, 413, origin, 0);
+  let body = {};
+  try { body = raw ? JSON.parse(raw) : {}; } catch (e) { return jsonResponse({ error: "Coach request must be JSON." }, 400, origin, 0); }
+  const fetchFn = (deps && deps.fetch) || fetch;
+  let r;
+  try {
+    r = await fetchFn("https://generativelanguage.googleapis.com/v1beta/models/" + GEMINI_MODEL + ":generateContent", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "x-goog-api-key": env.GEMINI_API_KEY },
+      body: JSON.stringify({
+        contents: [{ role: "user", parts: [{ text: coachPrompt(body.context, body.question) }] }],
+        generationConfig: { temperature: 0.3, maxOutputTokens: 700 },
+      }),
+    });
+  } catch (e) {
+    return jsonResponse({ error: "Gemini coach could not reach Google — try again." }, 502, origin, 0);
+  }
+  let data = null;
+  try { data = await r.json(); } catch (e) { data = null; }
+  if (!r.ok) {
+    const msg = r.status === 429 ? "Gemini free quota/rate limit hit — wait and try again."
+      : "Gemini coach failed (Google returned " + r.status + "). Key/model may need checking in AI Studio.";
+    return jsonResponse({ error: msg, upstreamStatus: r.status }, r.status === 429 ? 429 : 502, origin, 0);
+  }
+  const parts = data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts;
+  const answer = Array.isArray(parts) ? parts.map((x) => x && x.text || "").join("").trim() : "";
+  if (!answer) return jsonResponse({ error: "Gemini answered with nothing readable — try again." }, 502, origin, 0);
+  return jsonResponse({ ok: true, model: GEMINI_MODEL, answer, generated_at_utc: new Date().toISOString() }, 200, origin, 0);
+}
+
 /* ---------- HTTP layer ---------- */
 function jsonResponse(body, status, origin, cacheSeconds) {
   const headers = { "Content-Type": "application/json; charset=utf-8" };
@@ -506,9 +574,14 @@ export async function handleRequest(request, deps) {
   const url = new URL(request.url);
   const origin = corsOrigin(request.headers.get("Origin"));
   if (request.method === "OPTIONS") {
-    const headers = { "Access-Control-Allow-Methods": "GET, OPTIONS", "Access-Control-Max-Age": "86400" };
+    const headers = { "Access-Control-Allow-Methods": "GET, POST, OPTIONS", "Access-Control-Allow-Headers": "Content-Type", "Access-Control-Max-Age": "86400" };
     if (origin) { headers["Access-Control-Allow-Origin"] = origin; headers["Vary"] = "Origin"; }
     return new Response(null, { status: 204, headers });
+  }
+  if (url.pathname === "/api/coach") {
+    if (request.method !== "POST") return jsonResponse({ error: "method not allowed" }, 405, origin, 0);
+    if (request.headers.get("Origin") && !origin) return jsonResponse({ error: "origin not allowed" }, 403, null, 0);
+    return handleCoach(request, deps, origin);
   }
   if (request.method !== "GET") return jsonResponse({ error: "method not allowed" }, 405, origin, 0);
 
@@ -543,6 +616,7 @@ export default {
     try { cache = caches.default; } catch (e) { cache = null; }
     return handleRequest(request, {
       fetch,
+      env,
       cache,
       waitUntil: ctx && ctx.waitUntil ? (p) => ctx.waitUntil(p) : null,
     });
