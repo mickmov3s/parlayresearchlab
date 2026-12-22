@@ -1,10 +1,10 @@
 {
-  "generated_at_utc": "2026-12-22T20:49:19.305294+00:00",
+  "generated_at_utc": "2026-12-22T21:23:39.014661+00:00",
   "live_available": true,
   "kalshi": {
     "live_available": true,
-    "last_tried_utc": "2026-12-22T20:49:19.305294+00:00",
-    "open_markets_returned": 891,
+    "last_tried_utc": "2026-12-22T21:23:39.014661+00:00",
+    "open_markets_returned": 908,
     "series_fetched": [
       "KXNBAPTS",
       "KXNHLPTS",
@@ -37,10 +37,10 @@
         "error": null
       },
       "KXNHLPTS": {
-        "markets_fetched": 460,
-        "for_todays_games": 277,
-        "priced_in_formula_range": 111,
-        "distinct_players": 111,
+        "markets_fetched": 471,
+        "for_todays_games": 287,
+        "priced_in_formula_range": 116,
+        "distinct_players": 116,
         "error": null
       },
       "KXNFLPASSCOMP": {
@@ -79,7 +79,7 @@
         "error": null
       },
       "KXEPLTOTAL": {
-        "markets_fetched": 72,
+        "markets_fetched": 78,
         "for_todays_games": 0,
         "priced_in_formula_range": 0,
         "distinct_players": null,
@@ -180,7 +180,7 @@
     "note": "Kalshi responded. Prices are real yes-ask (or last-price fallback) values from the public markets endpoint, filtered to the formula series."
   },
   "player_team_check": {
-    "verified": 153,
+    "verified": 158,
     "unverified_kept": 1,
     "dropped_wrong_game": 0
   },
@@ -325,37 +325,37 @@
     },
     {
       "kind": "player",
-      "player": "Jack Eichel",
+      "player": "Jason Robertson",
       "league": "NHL",
       "stat": "points",
       "line": 1,
       "line_label": "1+ points",
-      "game": "Vegas Golden Knights @ Anaheim Ducks",
-      "team": "Vegas Golden Knights",
+      "game": "Calgary Flames @ Dallas Stars",
+      "team": "Dallas Stars",
       "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC22VGKANA-VGKJEICHEL9-1",
-      "kalshi_yes_ask_cents": 72,
-      "kalshi_no_ask_cents": 31,
+      "ticker": "KXNHLPTS-26DEC22CGYDAL-DALJROBERTSON21-1",
+      "kalshi_yes_ask_cents": 73,
+      "kalshi_no_ask_cents": 28,
       "ladder": [
         {
           "line": 1,
-          "cents": 72,
-          "ticker": "KXNHLPTS-26DEC22VGKANA-VGKJEICHEL9-1"
+          "cents": 73,
+          "ticker": "KXNHLPTS-26DEC22CGYDAL-DALJROBERTSON21-1"
         },
         {
           "line": 2,
-          "cents": 38,
-          "ticker": "KXNHLPTS-26DEC22VGKANA-VGKJEICHEL9-2"
+          "cents": 40,
+          "ticker": "KXNHLPTS-26DEC22CGYDAL-DALJROBERTSON21-2"
         },
         {
           "line": 3,
-          "cents": 14,
-          "ticker": "KXNHLPTS-26DEC22VGKANA-VGKJEICHEL9-3"
+          "cents": 16,
+          "ticker": "KXNHLPTS-26DEC22CGYDAL-DALJROBERTSON21-3"
         },
         {
           "line": 4,
           "cents": 6,
-          "ticker": "KXNHLPTS-26DEC22VGKANA-VGKJEICHEL9-4"
+          "ticker": "KXNHLPTS-26DEC22CGYDAL-DALJROBERTSON21-4"
         }
       ],
       "price_source": "yes_ask",
@@ -392,7 +392,7 @@
         },
         {
           "line": 25,
-          "cents": 13,
+          "cents": 12,
           "ticker": "KXNBAPTS-26DEC22DETOKC-OKCJMCCAIN3-25"
         }
       ],
@@ -401,37 +401,37 @@
     },
     {
       "kind": "player",
-      "player": "Jason Robertson",
+      "player": "Jack Eichel",
       "league": "NHL",
       "stat": "points",
       "line": 1,
       "line_label": "1+ points",
-      "game": "Calgary Flames @ Dallas Stars",
-      "team": "Dallas Stars",
+      "game": "Vegas Golden Knights @ Anaheim Ducks",
+      "team": "Vegas Golden Knights",
       "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC22CGYDAL-DALJROBERTSON21-1",
+      "ticker": "KXNHLPTS-26DEC22VGKANA-VGKJEICHEL9-1",
       "kalshi_yes_ask_cents": 72,
       "kalshi_no_ask_cents": 30,
       "ladder": [
         {
           "line": 1,
           "cents": 72,
-          "ticker": "KXNHLPTS-26DEC22CGYDAL-DALJROBERTSON21-1"
+          "ticker": "KXNHLPTS-26DEC22VGKANA-VGKJEICHEL9-1"
         },
         {
           "line": 2,
-          "cents": 40,
-          "ticker": "KXNHLPTS-26DEC22CGYDAL-DALJROBERTSON21-2"
+          "cents": 38,
+          "ticker": "KXNHLPTS-26DEC22VGKANA-VGKJEICHEL9-2"
         },
         {
           "line": 3,
-          "cents": 15,
-          "ticker": "KXNHLPTS-26DEC22CGYDAL-DALJROBERTSON21-3"
+          "cents": 14,
+          "ticker": "KXNHLPTS-26DEC22VGKANA-VGKJEICHEL9-3"
         },
         {
           "line": 4,
-          "cents": 6,
-          "ticker": "KXNHLPTS-26DEC22CGYDAL-DALJROBERTSON21-4"
+          "cents": 5,
+          "ticker": "KXNHLPTS-26DEC22VGKANA-VGKJEICHEL9-4"
         }
       ],
       "price_source": "yes_ask",
@@ -544,7 +544,7 @@
         },
         {
           "line": 25,
-          "cents": 7,
+          "cents": 8,
           "ticker": "KXNBAPTS-26DEC22DETOKC-DETDROBINSON55-25"
         }
       ],
@@ -601,7 +601,7 @@
       "team_verified": true,
       "ticker": "KXNBAPTS-26DEC22DETOKC-DETJCOLLINS20-10",
       "kalshi_yes_ask_cents": 70,
-      "kalshi_no_ask_cents": 32,
+      "kalshi_no_ask_cents": 31,
       "ladder": [
         {
           "line": 10,
@@ -610,7 +610,7 @@
         },
         {
           "line": 15,
-          "cents": 38,
+          "cents": 37,
           "ticker": "KXNBAPTS-26DEC22DETOKC-DETJCOLLINS20-15"
         },
         {
@@ -620,7 +620,7 @@
         },
         {
           "line": 25,
-          "cents": 5,
+          "cents": 4,
           "ticker": "KXNBAPTS-26DEC22DETOKC-DETJCOLLINS20-25"
         }
       ],
@@ -658,7 +658,7 @@
         },
         {
           "line": 4,
-          "cents": 6,
+          "cents": 5,
           "ticker": "KXNHLPTS-26DEC22CGYDAL-DALWJOHNSTON53-4"
         }
       ],
@@ -677,7 +677,7 @@
       "team_verified": true,
       "ticker": "KXNBAPTS-26DEC22DETOKC-OKCAMARA15-10",
       "kalshi_yes_ask_cents": 69,
-      "kalshi_no_ask_cents": 32,
+      "kalshi_no_ask_cents": 33,
       "ladder": [
         {
           "line": 10,
@@ -823,12 +823,12 @@
         },
         {
           "line": 15,
-          "cents": 33,
+          "cents": 35,
           "ticker": "KXNBAPTS-26DEC22DETOKC-DETPREED7-15"
         },
         {
           "line": 20,
-          "cents": 14,
+          "cents": 13,
           "ticker": "KXNBAPTS-26DEC22DETOKC-DETPREED7-20"
         }
       ],
@@ -880,7 +880,7 @@
       "team_verified": true,
       "ticker": "KXNBAPTS-26DEC22DETOKC-OKCBSTIRTZ14-10",
       "kalshi_yes_ask_cents": 55,
-      "kalshi_no_ask_cents": 47,
+      "kalshi_no_ask_cents": 46,
       "ladder": [
         {
           "line": 5,
@@ -894,7 +894,7 @@
         },
         {
           "line": 15,
-          "cents": 24,
+          "cents": 23,
           "ticker": "KXNBAPTS-26DEC22DETOKC-OKCBSTIRTZ14-15"
         },
         {
@@ -970,7 +970,7 @@
         },
         {
           "line": 20,
-          "cents": 8,
+          "cents": 6,
           "ticker": "KXNBAPTS-26DEC22DETOKC-DETKHUERTERSF-20"
         }
       ],
