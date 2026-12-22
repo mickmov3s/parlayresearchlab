@@ -1,10 +1,10 @@
 {
-  "generated_at_utc": "2026-12-22T19:24:40.082631+00:00",
+  "generated_at_utc": "2026-12-22T20:08:34.116423+00:00",
   "live_available": true,
   "kalshi": {
     "live_available": true,
-    "last_tried_utc": "2026-12-22T19:24:40.082631+00:00",
-    "open_markets_returned": 855,
+    "last_tried_utc": "2026-12-22T20:08:34.116423+00:00",
+    "open_markets_returned": 896,
     "series_fetched": [
       "KXNBAPTS",
       "KXNHLPTS",
@@ -30,17 +30,17 @@
     ],
     "series_stats": {
       "KXNBAPTS": {
-        "markets_fetched": 148,
+        "markets_fetched": 151,
         "for_todays_games": 60,
         "priced_in_formula_range": 43,
         "distinct_players": 15,
         "error": null
       },
       "KXNHLPTS": {
-        "markets_fetched": 434,
-        "for_todays_games": 265,
-        "priced_in_formula_range": 105,
-        "distinct_players": 105,
+        "markets_fetched": 460,
+        "for_todays_games": 277,
+        "priced_in_formula_range": 111,
+        "distinct_players": 111,
         "error": null
       },
       "KXNFLPASSCOMP": {
@@ -79,7 +79,7 @@
         "error": null
       },
       "KXEPLTOTAL": {
-        "markets_fetched": 60,
+        "markets_fetched": 72,
         "for_todays_games": 0,
         "priced_in_formula_range": 0,
         "distinct_players": null,
@@ -180,7 +180,7 @@
     "note": "Kalshi responded. Prices are real yes-ask (or last-price fallback) values from the public markets endpoint, filtered to the formula series."
   },
   "player_team_check": {
-    "verified": 147,
+    "verified": 153,
     "unverified_kept": 1,
     "dropped_wrong_game": 0
   },
@@ -296,27 +296,27 @@
       "team": "Detroit Pistons",
       "team_verified": true,
       "ticker": "KXNBAPTS-26DEC22DETOKC-DETDJENKINS24-10",
-      "kalshi_yes_ask_cents": 85,
-      "kalshi_no_ask_cents": 16,
+      "kalshi_yes_ask_cents": 84,
+      "kalshi_no_ask_cents": 17,
       "ladder": [
         {
           "line": 10,
-          "cents": 85,
+          "cents": 84,
           "ticker": "KXNBAPTS-26DEC22DETOKC-DETDJENKINS24-10"
         },
         {
           "line": 15,
-          "cents": 60,
+          "cents": 59,
           "ticker": "KXNBAPTS-26DEC22DETOKC-DETDJENKINS24-15"
         },
         {
           "line": 20,
-          "cents": 31,
+          "cents": 30,
           "ticker": "KXNBAPTS-26DEC22DETOKC-DETDJENKINS24-20"
         },
         {
           "line": 25,
-          "cents": 11,
+          "cents": 10,
           "ticker": "KXNBAPTS-26DEC22DETOKC-DETDJENKINS24-25"
         }
       ],
@@ -439,7 +439,7 @@
     },
     {
       "kind": "player",
-      "player": "Duncan Robinson",
+      "player": "Isaiah Joe",
       "league": "NBA",
       "stat": "points",
       "line": 10,
@@ -447,29 +447,29 @@
       "game": "Detroit Pistons @ Oklahoma City Thunder",
       "team": "Detroit Pistons",
       "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC22DETOKC-DETDROBINSON55-10",
+      "ticker": "KXNBAPTS-26DEC22DETOKC-DETIJOESF-10",
       "kalshi_yes_ask_cents": 77,
-      "kalshi_no_ask_cents": 25,
+      "kalshi_no_ask_cents": 24,
       "ladder": [
         {
           "line": 10,
           "cents": 77,
-          "ticker": "KXNBAPTS-26DEC22DETOKC-DETDROBINSON55-10"
+          "ticker": "KXNBAPTS-26DEC22DETOKC-DETIJOESF-10"
         },
         {
           "line": 15,
-          "cents": 48,
-          "ticker": "KXNBAPTS-26DEC22DETOKC-DETDROBINSON55-15"
+          "cents": 52,
+          "ticker": "KXNBAPTS-26DEC22DETOKC-DETIJOESF-15"
         },
         {
           "line": 20,
-          "cents": 20,
-          "ticker": "KXNBAPTS-26DEC22DETOKC-DETDROBINSON55-20"
+          "cents": 24,
+          "ticker": "KXNBAPTS-26DEC22DETOKC-DETIJOESF-20"
         },
         {
           "line": 25,
-          "cents": 7,
-          "ticker": "KXNBAPTS-26DEC22DETOKC-DETDROBINSON55-25"
+          "cents": 9,
+          "ticker": "KXNBAPTS-26DEC22DETOKC-DETIJOESF-25"
         }
       ],
       "price_source": "yes_ask",
@@ -487,7 +487,7 @@
       "team_verified": true,
       "ticker": "KXNHLPTS-26DEC22BOSNYI-BOSDPASTRNAK88-1",
       "kalshi_yes_ask_cents": 71,
-      "kalshi_no_ask_cents": 31,
+      "kalshi_no_ask_cents": 30,
       "ladder": [
         {
           "line": 1,
@@ -515,7 +515,7 @@
     },
     {
       "kind": "player",
-      "player": "Isaiah Joe",
+      "player": "Duncan Robinson",
       "league": "NBA",
       "stat": "points",
       "line": 10,
@@ -523,29 +523,29 @@
       "game": "Detroit Pistons @ Oklahoma City Thunder",
       "team": "Detroit Pistons",
       "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC22DETOKC-DETIJOESF-10",
-      "kalshi_yes_ask_cents": 77,
-      "kalshi_no_ask_cents": 24,
+      "ticker": "KXNBAPTS-26DEC22DETOKC-DETDROBINSON55-10",
+      "kalshi_yes_ask_cents": 76,
+      "kalshi_no_ask_cents": 25,
       "ladder": [
         {
           "line": 10,
-          "cents": 77,
-          "ticker": "KXNBAPTS-26DEC22DETOKC-DETIJOESF-10"
+          "cents": 76,
+          "ticker": "KXNBAPTS-26DEC22DETOKC-DETDROBINSON55-10"
         },
         {
           "line": 15,
-          "cents": 52,
-          "ticker": "KXNBAPTS-26DEC22DETOKC-DETIJOESF-15"
+          "cents": 47,
+          "ticker": "KXNBAPTS-26DEC22DETOKC-DETDROBINSON55-15"
         },
         {
           "line": 20,
-          "cents": 25,
-          "ticker": "KXNBAPTS-26DEC22DETOKC-DETIJOESF-20"
+          "cents": 20,
+          "ticker": "KXNBAPTS-26DEC22DETOKC-DETDROBINSON55-20"
         },
         {
           "line": 25,
-          "cents": 10,
-          "ticker": "KXNBAPTS-26DEC22DETOKC-DETIJOESF-25"
+          "cents": 7,
+          "ticker": "KXNBAPTS-26DEC22DETOKC-DETDROBINSON55-25"
         }
       ],
       "price_source": "yes_ask",
@@ -562,12 +562,12 @@
       "team": "Buffalo Sabres",
       "team_verified": true,
       "ticker": "KXNHLPTS-26DEC22BUFPIT-BUFTTHOMPSON72-1",
-      "kalshi_yes_ask_cents": 69,
-      "kalshi_no_ask_cents": 32,
+      "kalshi_yes_ask_cents": 70,
+      "kalshi_no_ask_cents": 31,
       "ladder": [
         {
           "line": 1,
-          "cents": 69,
+          "cents": 70,
           "ticker": "KXNHLPTS-26DEC22BUFPIT-BUFTTHOMPSON72-1"
         },
         {
@@ -600,22 +600,22 @@
       "team": "Detroit Pistons",
       "team_verified": true,
       "ticker": "KXNBAPTS-26DEC22DETOKC-DETJCOLLINS20-10",
-      "kalshi_yes_ask_cents": 74,
-      "kalshi_no_ask_cents": 27,
+      "kalshi_yes_ask_cents": 71,
+      "kalshi_no_ask_cents": 31,
       "ladder": [
         {
           "line": 10,
-          "cents": 74,
+          "cents": 71,
           "ticker": "KXNBAPTS-26DEC22DETOKC-DETJCOLLINS20-10"
         },
         {
           "line": 15,
-          "cents": 44,
+          "cents": 39,
           "ticker": "KXNBAPTS-26DEC22DETOKC-DETJCOLLINS20-15"
         },
         {
           "line": 20,
-          "cents": 18,
+          "cents": 15,
           "ticker": "KXNBAPTS-26DEC22DETOKC-DETJCOLLINS20-20"
         },
         {
@@ -776,7 +776,7 @@
       "team_verified": true,
       "ticker": "KXNHLPTS-26DEC22VGKANA-ANACGAUTHIER61-1",
       "kalshi_yes_ask_cents": 67,
-      "kalshi_no_ask_cents": 35,
+      "kalshi_no_ask_cents": 34,
       "ladder": [
         {
           "line": 1,
@@ -808,28 +808,99 @@
       "team": "Detroit Pistons",
       "team_verified": true,
       "ticker": "KXNBAPTS-26DEC22DETOKC-DETPREED7-10",
-      "kalshi_yes_ask_cents": 60,
-      "kalshi_no_ask_cents": 42,
+      "kalshi_yes_ask_cents": 64,
+      "kalshi_no_ask_cents": 37,
       "ladder": [
         {
           "line": 5,
-          "cents": 88,
+          "cents": 89,
           "ticker": "KXNBAPTS-26DEC22DETOKC-DETPREED7-5"
         },
         {
           "line": 10,
-          "cents": 60,
+          "cents": 64,
           "ticker": "KXNBAPTS-26DEC22DETOKC-DETPREED7-10"
         },
         {
           "line": 15,
-          "cents": 29,
+          "cents": 33,
           "ticker": "KXNBAPTS-26DEC22DETOKC-DETPREED7-15"
         },
         {
           "line": 20,
-          "cents": 11,
+          "cents": 12,
           "ticker": "KXNBAPTS-26DEC22DETOKC-DETPREED7-20"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Nick Suzuki",
+      "league": "NHL",
+      "stat": "points",
+      "line": 1,
+      "line_label": "1+ points",
+      "game": "Montreal Canadiens @ Columbus Blue Jackets",
+      "team": "Montreal Canadiens",
+      "team_verified": true,
+      "ticker": "KXNHLPTS-26DEC22MTLCBJ-MTLNSUZUKI14-1",
+      "kalshi_yes_ask_cents": 67,
+      "kalshi_no_ask_cents": 34,
+      "ladder": [
+        {
+          "line": 1,
+          "cents": 67,
+          "ticker": "KXNHLPTS-26DEC22MTLCBJ-MTLNSUZUKI14-1"
+        },
+        {
+          "line": 2,
+          "cents": 30,
+          "ticker": "KXNHLPTS-26DEC22MTLCBJ-MTLNSUZUKI14-2"
+        },
+        {
+          "line": 3,
+          "cents": 10,
+          "ticker": "KXNHLPTS-26DEC22MTLCBJ-MTLNSUZUKI14-3"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Bennett Stirtz",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "Detroit Pistons @ Oklahoma City Thunder",
+      "team": "Oklahoma City Thunder",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-26DEC22DETOKC-OKCBSTIRTZ14-10",
+      "kalshi_yes_ask_cents": 56,
+      "kalshi_no_ask_cents": 47,
+      "ladder": [
+        {
+          "line": 5,
+          "cents": 87,
+          "ticker": "KXNBAPTS-26DEC22DETOKC-OKCBSTIRTZ14-5"
+        },
+        {
+          "line": 10,
+          "cents": 56,
+          "ticker": "KXNBAPTS-26DEC22DETOKC-OKCBSTIRTZ14-10"
+        },
+        {
+          "line": 15,
+          "cents": 23,
+          "ticker": "KXNBAPTS-26DEC22DETOKC-OKCBSTIRTZ14-15"
+        },
+        {
+          "line": 20,
+          "cents": 7,
+          "ticker": "KXNBAPTS-26DEC22DETOKC-OKCBSTIRTZ14-20"
         }
       ],
       "price_source": "yes_ask",
@@ -870,77 +941,6 @@
     },
     {
       "kind": "player",
-      "player": "Bennett Stirtz",
-      "league": "NBA",
-      "stat": "points",
-      "line": 10,
-      "line_label": "10+ points",
-      "game": "Detroit Pistons @ Oklahoma City Thunder",
-      "team": "Oklahoma City Thunder",
-      "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC22DETOKC-OKCBSTIRTZ14-10",
-      "kalshi_yes_ask_cents": 56,
-      "kalshi_no_ask_cents": 45,
-      "ladder": [
-        {
-          "line": 5,
-          "cents": 87,
-          "ticker": "KXNBAPTS-26DEC22DETOKC-OKCBSTIRTZ14-5"
-        },
-        {
-          "line": 10,
-          "cents": 56,
-          "ticker": "KXNBAPTS-26DEC22DETOKC-OKCBSTIRTZ14-10"
-        },
-        {
-          "line": 15,
-          "cents": 23,
-          "ticker": "KXNBAPTS-26DEC22DETOKC-OKCBSTIRTZ14-15"
-        },
-        {
-          "line": 20,
-          "cents": 7,
-          "ticker": "KXNBAPTS-26DEC22DETOKC-OKCBSTIRTZ14-20"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Nick Suzuki",
-      "league": "NHL",
-      "stat": "points",
-      "line": 1,
-      "line_label": "1+ points",
-      "game": "Montreal Canadiens @ Columbus Blue Jackets",
-      "team": "Montreal Canadiens",
-      "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC22MTLCBJ-MTLNSUZUKI14-1",
-      "kalshi_yes_ask_cents": 66,
-      "kalshi_no_ask_cents": 35,
-      "ladder": [
-        {
-          "line": 1,
-          "cents": 66,
-          "ticker": "KXNHLPTS-26DEC22MTLCBJ-MTLNSUZUKI14-1"
-        },
-        {
-          "line": 2,
-          "cents": 30,
-          "ticker": "KXNHLPTS-26DEC22MTLCBJ-MTLNSUZUKI14-2"
-        },
-        {
-          "line": 3,
-          "cents": 10,
-          "ticker": "KXNHLPTS-26DEC22MTLCBJ-MTLNSUZUKI14-3"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
       "player": "Kevin Huerter",
       "league": "NBA",
       "stat": "points",
@@ -965,12 +965,12 @@
         },
         {
           "line": 15,
-          "cents": 23,
+          "cents": 22,
           "ticker": "KXNBAPTS-26DEC22DETOKC-DETKHUERTERSF-15"
         },
         {
           "line": 20,
-          "cents": 7,
+          "cents": 6,
           "ticker": "KXNBAPTS-26DEC22DETOKC-DETKHUERTERSF-20"
         }
       ],
