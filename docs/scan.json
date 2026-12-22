@@ -1,10 +1,10 @@
 {
-  "generated_at_utc": "2026-12-22T21:59:33.527017+00:00",
+  "generated_at_utc": "2026-12-22T22:31:56.390362+00:00",
   "live_available": true,
   "kalshi": {
     "live_available": true,
-    "last_tried_utc": "2026-12-22T21:59:33.527017+00:00",
-    "open_markets_returned": 914,
+    "last_tried_utc": "2026-12-22T22:31:56.390362+00:00",
+    "open_markets_returned": 923,
     "series_fetched": [
       "KXNBAPTS",
       "KXNHLPTS",
@@ -30,7 +30,7 @@
     ],
     "series_stats": {
       "KXNBAPTS": {
-        "markets_fetched": 146,
+        "markets_fetched": 149,
         "for_todays_games": 60,
         "priced_in_formula_range": 43,
         "distinct_players": 15,
@@ -44,7 +44,7 @@
         "error": null
       },
       "KXNFLPASSCOMP": {
-        "markets_fetched": 12,
+        "markets_fetched": 18,
         "for_todays_games": 0,
         "priced_in_formula_range": 0,
         "distinct_players": 0,
@@ -287,6 +287,82 @@
   "top_legs": [
     {
       "kind": "player",
+      "player": "Jared McCain",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "Detroit Pistons @ Oklahoma City Thunder",
+      "team": "Oklahoma City Thunder",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-26DEC22DETOKC-OKCJMCCAIN3-10",
+      "kalshi_yes_ask_cents": 85,
+      "kalshi_no_ask_cents": 17,
+      "ladder": [
+        {
+          "line": 10,
+          "cents": 85,
+          "ticker": "KXNBAPTS-26DEC22DETOKC-OKCJMCCAIN3-10"
+        },
+        {
+          "line": 15,
+          "cents": 59,
+          "ticker": "KXNBAPTS-26DEC22DETOKC-OKCJMCCAIN3-15"
+        },
+        {
+          "line": 20,
+          "cents": 32,
+          "ticker": "KXNBAPTS-26DEC22DETOKC-OKCJMCCAIN3-20"
+        },
+        {
+          "line": 25,
+          "cents": 12,
+          "ticker": "KXNBAPTS-26DEC22DETOKC-OKCJMCCAIN3-25"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Jack Eichel",
+      "league": "NHL",
+      "stat": "points",
+      "line": 1,
+      "line_label": "1+ points",
+      "game": "Vegas Golden Knights @ Anaheim Ducks",
+      "team": "Vegas Golden Knights",
+      "team_verified": true,
+      "ticker": "KXNHLPTS-26DEC22VGKANA-VGKJEICHEL9-1",
+      "kalshi_yes_ask_cents": 73,
+      "kalshi_no_ask_cents": 28,
+      "ladder": [
+        {
+          "line": 1,
+          "cents": 73,
+          "ticker": "KXNHLPTS-26DEC22VGKANA-VGKJEICHEL9-1"
+        },
+        {
+          "line": 2,
+          "cents": 37,
+          "ticker": "KXNHLPTS-26DEC22VGKANA-VGKJEICHEL9-2"
+        },
+        {
+          "line": 3,
+          "cents": 14,
+          "ticker": "KXNHLPTS-26DEC22VGKANA-VGKJEICHEL9-3"
+        },
+        {
+          "line": 4,
+          "cents": 4,
+          "ticker": "KXNHLPTS-26DEC22VGKANA-VGKJEICHEL9-4"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
       "player": "Daniss Jenkins",
       "league": "NBA",
       "stat": "points",
@@ -316,7 +392,7 @@
         },
         {
           "line": 25,
-          "cents": 9,
+          "cents": 10,
           "ticker": "KXNBAPTS-26DEC22DETOKC-DETDJENKINS24-25"
         }
       ],
@@ -363,82 +439,6 @@
     },
     {
       "kind": "player",
-      "player": "Jared McCain",
-      "league": "NBA",
-      "stat": "points",
-      "line": 10,
-      "line_label": "10+ points",
-      "game": "Detroit Pistons @ Oklahoma City Thunder",
-      "team": "Oklahoma City Thunder",
-      "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC22DETOKC-OKCJMCCAIN3-10",
-      "kalshi_yes_ask_cents": 84,
-      "kalshi_no_ask_cents": 18,
-      "ladder": [
-        {
-          "line": 10,
-          "cents": 84,
-          "ticker": "KXNBAPTS-26DEC22DETOKC-OKCJMCCAIN3-10"
-        },
-        {
-          "line": 15,
-          "cents": 60,
-          "ticker": "KXNBAPTS-26DEC22DETOKC-OKCJMCCAIN3-15"
-        },
-        {
-          "line": 20,
-          "cents": 32,
-          "ticker": "KXNBAPTS-26DEC22DETOKC-OKCJMCCAIN3-20"
-        },
-        {
-          "line": 25,
-          "cents": 13,
-          "ticker": "KXNBAPTS-26DEC22DETOKC-OKCJMCCAIN3-25"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Jack Eichel",
-      "league": "NHL",
-      "stat": "points",
-      "line": 1,
-      "line_label": "1+ points",
-      "game": "Vegas Golden Knights @ Anaheim Ducks",
-      "team": "Vegas Golden Knights",
-      "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC22VGKANA-VGKJEICHEL9-1",
-      "kalshi_yes_ask_cents": 72,
-      "kalshi_no_ask_cents": 29,
-      "ladder": [
-        {
-          "line": 1,
-          "cents": 72,
-          "ticker": "KXNHLPTS-26DEC22VGKANA-VGKJEICHEL9-1"
-        },
-        {
-          "line": 2,
-          "cents": 38,
-          "ticker": "KXNHLPTS-26DEC22VGKANA-VGKJEICHEL9-2"
-        },
-        {
-          "line": 3,
-          "cents": 14,
-          "ticker": "KXNHLPTS-26DEC22VGKANA-VGKJEICHEL9-3"
-        },
-        {
-          "line": 4,
-          "cents": 5,
-          "ticker": "KXNHLPTS-26DEC22VGKANA-VGKJEICHEL9-4"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
       "player": "Isaiah Joe",
       "league": "NBA",
       "stat": "points",
@@ -458,7 +458,7 @@
         },
         {
           "line": 15,
-          "cents": 52,
+          "cents": 51,
           "ticker": "KXNBAPTS-26DEC22DETOKC-DETIJOESF-15"
         },
         {
@@ -600,12 +600,12 @@
       "team": "Detroit Pistons",
       "team_verified": true,
       "ticker": "KXNBAPTS-26DEC22DETOKC-DETJCOLLINS20-10",
-      "kalshi_yes_ask_cents": 70,
-      "kalshi_no_ask_cents": 32,
+      "kalshi_yes_ask_cents": 69,
+      "kalshi_no_ask_cents": 33,
       "ladder": [
         {
           "line": 10,
-          "cents": 70,
+          "cents": 69,
           "ticker": "KXNBAPTS-26DEC22DETOKC-DETJCOLLINS20-10"
         },
         {
@@ -676,12 +676,12 @@
       "team": "Oklahoma City Thunder",
       "team_verified": true,
       "ticker": "KXNBAPTS-26DEC22DETOKC-OKCAMARA15-10",
-      "kalshi_yes_ask_cents": 69,
-      "kalshi_no_ask_cents": 32,
+      "kalshi_yes_ask_cents": 68,
+      "kalshi_no_ask_cents": 33,
       "ladder": [
         {
           "line": 10,
-          "cents": 69,
+          "cents": 68,
           "ticker": "KXNBAPTS-26DEC22DETOKC-OKCAMARA15-10"
         },
         {
@@ -719,7 +719,7 @@
         },
         {
           "line": 2,
-          "cents": 34,
+          "cents": 33,
           "ticker": "KXNHLPTS-26DEC22VGKANA-VGKMMARNER93-2"
         },
         {
@@ -785,7 +785,7 @@
         },
         {
           "line": 2,
-          "cents": 31,
+          "cents": 30,
           "ticker": "KXNHLPTS-26DEC22MTLCBJ-MTLNSUZUKI14-2"
         },
         {
@@ -808,7 +808,7 @@
       "team": "Detroit Pistons",
       "team_verified": true,
       "ticker": "KXNBAPTS-26DEC22DETOKC-DETPREED7-10",
-      "kalshi_yes_ask_cents": 64,
+      "kalshi_yes_ask_cents": 65,
       "kalshi_no_ask_cents": 37,
       "ladder": [
         {
@@ -818,17 +818,17 @@
         },
         {
           "line": 10,
-          "cents": 64,
+          "cents": 65,
           "ticker": "KXNBAPTS-26DEC22DETOKC-DETPREED7-10"
         },
         {
           "line": 15,
-          "cents": 35,
+          "cents": 33,
           "ticker": "KXNBAPTS-26DEC22DETOKC-DETPREED7-15"
         },
         {
           "line": 20,
-          "cents": 13,
+          "cents": 12,
           "ticker": "KXNBAPTS-26DEC22DETOKC-DETPREED7-20"
         }
       ],
@@ -951,7 +951,7 @@
       "team_verified": true,
       "ticker": "KXNBAPTS-26DEC22DETOKC-OKCKWILLIAMSSF-10",
       "kalshi_yes_ask_cents": 53,
-      "kalshi_no_ask_cents": 49,
+      "kalshi_no_ask_cents": 48,
       "ladder": [
         {
           "line": 5,
