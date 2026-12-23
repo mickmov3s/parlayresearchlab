@@ -1,10 +1,10 @@
 {
-  "generated_at_utc": "2026-12-23T00:15:18.202086+00:00",
+  "generated_at_utc": "2026-12-23T01:18:34.730387+00:00",
   "live_available": true,
   "kalshi": {
     "live_available": true,
-    "last_tried_utc": "2026-12-23T00:15:18.202086+00:00",
-    "open_markets_returned": 936,
+    "last_tried_utc": "2026-12-23T01:18:34.730387+00:00",
+    "open_markets_returned": 994,
     "series_fetched": [
       "KXNBAPTS",
       "KXNHLPTS",
@@ -30,14 +30,14 @@
     ],
     "series_stats": {
       "KXNBAPTS": {
-        "markets_fetched": 150,
-        "for_todays_games": 0,
-        "priced_in_formula_range": 0,
-        "distinct_players": 0,
+        "markets_fetched": 172,
+        "for_todays_games": 24,
+        "priced_in_formula_range": 15,
+        "distinct_players": 7,
         "error": null
       },
       "KXNHLPTS": {
-        "markets_fetched": 489,
+        "markets_fetched": 498,
         "for_todays_games": 0,
         "priced_in_formula_range": 0,
         "distinct_players": 0,
@@ -86,7 +86,7 @@
         "error": null
       },
       "KXEPLGAME": {
-        "markets_fetched": 105,
+        "markets_fetched": 117,
         "for_todays_games": 0,
         "priced_in_formula_range": 0,
         "distinct_players": null,
@@ -128,7 +128,7 @@
         "error": null
       },
       "KXSERIEAGAME": {
-        "markets_fetched": 39,
+        "markets_fetched": 54,
         "for_todays_games": 0,
         "priced_in_formula_range": 0,
         "distinct_players": null,
@@ -180,7 +180,7 @@
     "note": "Kalshi responded. Prices are real yes-ask (or last-price fallback) values from the public markets endpoint, filtered to the formula series."
   },
   "player_team_check": {
-    "verified": 0,
+    "verified": 15,
     "unverified_kept": 5,
     "dropped_wrong_game": 0
   },
@@ -294,6 +294,44 @@
   "top_legs": [
     {
       "kind": "player",
+      "player": "VJ Edgecombe",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "Houston Rockets @ Philadelphia 76ers",
+      "team": "Philadelphia 76ers",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-26DEC23HOUPHI-PHIVEDGECOMBE77-10",
+      "kalshi_yes_ask_cents": 84,
+      "kalshi_no_ask_cents": 21,
+      "ladder": [
+        {
+          "line": 10,
+          "cents": 84,
+          "ticker": "KXNBAPTS-26DEC23HOUPHI-PHIVEDGECOMBE77-10"
+        },
+        {
+          "line": 15,
+          "cents": 56,
+          "ticker": "KXNBAPTS-26DEC23HOUPHI-PHIVEDGECOMBE77-15"
+        },
+        {
+          "line": 20,
+          "cents": 28,
+          "ticker": "KXNBAPTS-26DEC23HOUPHI-PHIVEDGECOMBE77-20"
+        },
+        {
+          "line": 25,
+          "cents": 12,
+          "ticker": "KXNBAPTS-26DEC23HOUPHI-PHIVEDGECOMBE77-25"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
       "player": "Tanner McKee",
       "league": "NFL",
       "stat": "passing completions",
@@ -327,6 +365,39 @@
     },
     {
       "kind": "player",
+      "player": "Anfernee Simons",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "Houston Rockets @ Philadelphia 76ers",
+      "team": "Philadelphia 76ers",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-26DEC23HOUPHI-PHIASIMONS5-10",
+      "kalshi_yes_ask_cents": 57,
+      "kalshi_no_ask_cents": 50,
+      "ladder": [
+        {
+          "line": 10,
+          "cents": 57,
+          "ticker": "KXNBAPTS-26DEC23HOUPHI-PHIASIMONS5-10"
+        },
+        {
+          "line": 15,
+          "cents": 29,
+          "ticker": "KXNBAPTS-26DEC23HOUPHI-PHIASIMONS5-15"
+        },
+        {
+          "line": 20,
+          "cents": 15,
+          "ticker": "KXNBAPTS-26DEC23HOUPHI-PHIASIMONS5-20"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
       "player": "C.J. Stroud",
       "league": "NFL",
       "stat": "passing completions",
@@ -346,7 +417,7 @@
         },
         {
           "line": 22,
-          "cents": 46,
+          "cents": 45,
           "ticker": "KXNFLPASSCOMP-26DEC24HOUPHI-HOUCSTROUD7-22"
         },
         {
@@ -357,8 +428,183 @@
       ],
       "price_source": "yes_ask",
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Kentavious Caldwell-Pope",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "Houston Rockets @ Philadelphia 76ers",
+      "team": "Philadelphia 76ers",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-26DEC23HOUPHI-PHIKCALDWELLPOPE1-10",
+      "kalshi_yes_ask_cents": 32,
+      "kalshi_no_ask_cents": 75,
+      "ladder": [
+        {
+          "line": 5,
+          "cents": 72,
+          "ticker": "KXNBAPTS-26DEC23HOUPHI-PHIKCALDWELLPOPE1-5"
+        },
+        {
+          "line": 10,
+          "cents": 32,
+          "ticker": "KXNBAPTS-26DEC23HOUPHI-PHIKCALDWELLPOPE1-10"
+        },
+        {
+          "line": 15,
+          "cents": 12,
+          "ticker": "KXNBAPTS-26DEC23HOUPHI-PHIKCALDWELLPOPE1-15"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Adem Bona",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "Houston Rockets @ Philadelphia 76ers",
+      "team": "Philadelphia 76ers",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-26DEC23HOUPHI-PHIABONA30-10",
+      "kalshi_yes_ask_cents": 20,
+      "kalshi_no_ask_cents": 83,
+      "ladder": [
+        {
+          "line": 5,
+          "cents": 64,
+          "ticker": "KXNBAPTS-26DEC23HOUPHI-PHIABONA30-5"
+        },
+        {
+          "line": 10,
+          "cents": 20,
+          "ticker": "KXNBAPTS-26DEC23HOUPHI-PHIABONA30-10"
+        },
+        {
+          "line": 15,
+          "cents": 6,
+          "ticker": "KXNBAPTS-26DEC23HOUPHI-PHIABONA30-15"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Dean Wade",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "Houston Rockets @ Philadelphia 76ers",
+      "team": "Philadelphia 76ers",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-26DEC23HOUPHI-PHIDWADE45-10",
+      "kalshi_yes_ask_cents": 19,
+      "kalshi_no_ask_cents": 87,
+      "ladder": [
+        {
+          "line": 5,
+          "cents": 59,
+          "ticker": "KXNBAPTS-26DEC23HOUPHI-PHIDWADE45-5"
+        },
+        {
+          "line": 10,
+          "cents": 19,
+          "ticker": "KXNBAPTS-26DEC23HOUPHI-PHIDWADE45-10"
+        },
+        {
+          "line": 15,
+          "cents": 6,
+          "ticker": "KXNBAPTS-26DEC23HOUPHI-PHIDWADE45-15"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Jaylen Brown",
+      "league": "NBA",
+      "stat": "points",
+      "line": 15,
+      "line_label": "15+ points",
+      "game": "Houston Rockets @ Philadelphia 76ers",
+      "team": "Philadelphia 76ers",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-26DEC23HOUPHI-PHIJBROWN7-15",
+      "kalshi_yes_ask_cents": 86,
+      "kalshi_no_ask_cents": 19,
+      "ladder": [
+        {
+          "line": 15,
+          "cents": 86,
+          "ticker": "KXNBAPTS-26DEC23HOUPHI-PHIJBROWN7-15"
+        },
+        {
+          "line": 20,
+          "cents": 67,
+          "ticker": "KXNBAPTS-26DEC23HOUPHI-PHIJBROWN7-20"
+        },
+        {
+          "line": 25,
+          "cents": 40,
+          "ticker": "KXNBAPTS-26DEC23HOUPHI-PHIJBROWN7-25"
+        },
+        {
+          "line": 30,
+          "cents": 19,
+          "ticker": "KXNBAPTS-26DEC23HOUPHI-PHIJBROWN7-30"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Tyrese Maxey",
+      "league": "NBA",
+      "stat": "points",
+      "line": 20,
+      "line_label": "20+ points",
+      "game": "Houston Rockets @ Philadelphia 76ers",
+      "team": "Philadelphia 76ers",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-26DEC23HOUPHI-PHITMAXEY0-20",
+      "kalshi_yes_ask_cents": 80,
+      "kalshi_no_ask_cents": 23,
+      "ladder": [
+        {
+          "line": 20,
+          "cents": 80,
+          "ticker": "KXNBAPTS-26DEC23HOUPHI-PHITMAXEY0-20"
+        },
+        {
+          "line": 25,
+          "cents": 58,
+          "ticker": "KXNBAPTS-26DEC23HOUPHI-PHITMAXEY0-25"
+        },
+        {
+          "line": 30,
+          "cents": 34,
+          "ticker": "KXNBAPTS-26DEC23HOUPHI-PHITMAXEY0-30"
+        },
+        {
+          "line": 35,
+          "cents": 19,
+          "ticker": "KXNBAPTS-26DEC23HOUPHI-PHITMAXEY0-35"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     }
   ],
-  "top_legs_note": "Top 2 priced legs for today's games. Ranked lowest line first within each sport, then highest Kalshi yes-ask; sports interleaved round-robin (NBA, NHL, NFL, Soccer; soccer capped at 8 unless only soccer is priced). NBA points 10-20 only, NHL 1+ point only, NFL passing completions 12-24 only, soccer anytime goalscorer 1+ goals, then match total Over 2.5 goals, then match winner; no assists/rebounds. No soccer team-total series exists on Kalshi, so team totals are not offered. Prices are Kalshi yes-ask in cents.",
+  "top_legs_note": "Top 9 priced legs for today's games. Ranked lowest line first within each sport, then highest Kalshi yes-ask; sports interleaved round-robin (NBA, NHL, NFL, Soccer; soccer capped at 8 unless only soccer is priced). NBA points 10-20 only, NHL 1+ point only, NFL passing completions 12-24 only, soccer anytime goalscorer 1+ goals, then match total Over 2.5 goals, then match winner; no assists/rebounds. No soccer team-total series exists on Kalshi, so team totals are not offered. Prices are Kalshi yes-ask in cents.",
   "note": "Public scan feed for Parlay Research Lab. Games come from ESPN scoreboards. Kalshi prices are only included when the public endpoint actually returns them; otherwise live_available is false and no price is shown. Each leg's game is checked against the player's team on ESPN rosters (team_verified=true); a leg whose verified team is not playing today is dropped, never published under the wrong game."
 }
