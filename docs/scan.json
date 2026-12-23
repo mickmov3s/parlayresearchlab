@@ -1,10 +1,10 @@
 {
-  "generated_at_utc": "2026-12-23T21:25:27.891832+00:00",
+  "generated_at_utc": "2026-12-23T22:00:20.920471+00:00",
   "live_available": true,
   "kalshi": {
     "live_available": true,
-    "last_tried_utc": "2026-12-23T21:25:27.891832+00:00",
-    "open_markets_returned": 1060,
+    "last_tried_utc": "2026-12-23T22:00:20.920471+00:00",
+    "open_markets_returned": 1061,
     "series_fetched": [
       "KXNBAPTS",
       "KXNHLPTS",
@@ -30,8 +30,8 @@
     ],
     "series_stats": {
       "KXNBAPTS": {
-        "markets_fetched": 688,
-        "for_todays_games": 456,
+        "markets_fetched": 689,
+        "for_todays_games": 457,
         "priced_in_formula_range": 322,
         "distinct_players": 126,
         "error": null
@@ -304,7 +304,7 @@
       "team_verified": true,
       "ticker": "KXNBAPTS-26DEC23MINMIL-MINADOSUNMU13-10",
       "kalshi_yes_ask_cents": 93,
-      "kalshi_no_ask_cents": 10,
+      "kalshi_no_ask_cents": 9,
       "ladder": [
         {
           "line": 10,
@@ -328,7 +328,7 @@
         },
         {
           "line": 30,
-          "cents": 7,
+          "cents": 8,
           "ticker": "KXNBAPTS-26DEC23MINMIL-MINADOSUNMU13-30"
         }
       ],
@@ -346,12 +346,12 @@
       "team": null,
       "team_verified": false,
       "ticker": "KXNFLPASSCOMP-26DEC24HOUPHI-PHITMCKEE16-14",
-      "kalshi_yes_ask_cents": 83,
-      "kalshi_no_ask_cents": 20,
+      "kalshi_yes_ask_cents": 82,
+      "kalshi_no_ask_cents": 19,
       "ladder": [
         {
           "line": 14,
-          "cents": 83,
+          "cents": 82,
           "ticker": "KXNFLPASSCOMP-26DEC24HOUPHI-PHITMCKEE16-14"
         },
         {
@@ -470,12 +470,12 @@
         },
         {
           "line": 20,
-          "cents": 47,
+          "cents": 48,
           "ticker": "KXNBAPTS-26DEC23CHAORL-ORLDBANE3-20"
         },
         {
           "line": 25,
-          "cents": 22,
+          "cents": 23,
           "ticker": "KXNBAPTS-26DEC23CHAORL-ORLDBANE3-25"
         }
       ],
@@ -527,6 +527,49 @@
     },
     {
       "kind": "player",
+      "player": "Brandon Miller",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "Charlotte Hornets @ Orlando Magic",
+      "team": "Charlotte Hornets",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-26DEC23CHAORL-CHABMILLER24-10",
+      "kalshi_yes_ask_cents": 91,
+      "kalshi_no_ask_cents": 11,
+      "ladder": [
+        {
+          "line": 10,
+          "cents": 91,
+          "ticker": "KXNBAPTS-26DEC23CHAORL-CHABMILLER24-10"
+        },
+        {
+          "line": 15,
+          "cents": 71,
+          "ticker": "KXNBAPTS-26DEC23CHAORL-CHABMILLER24-15"
+        },
+        {
+          "line": 20,
+          "cents": 45,
+          "ticker": "KXNBAPTS-26DEC23CHAORL-CHABMILLER24-20"
+        },
+        {
+          "line": 25,
+          "cents": 21,
+          "ticker": "KXNBAPTS-26DEC23CHAORL-CHABMILLER24-25"
+        },
+        {
+          "line": 30,
+          "cents": 9,
+          "ticker": "KXNBAPTS-26DEC23CHAORL-CHABMILLER24-30"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
       "player": "Amen Thompson",
       "league": "NBA",
       "stat": "points",
@@ -558,49 +601,6 @@
           "line": 25,
           "cents": 16,
           "ticker": "KXNBAPTS-26DEC23HOUPHI-HOUATHOMPSON1-25"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Brandon Miller",
-      "league": "NBA",
-      "stat": "points",
-      "line": 10,
-      "line_label": "10+ points",
-      "game": "Charlotte Hornets @ Orlando Magic",
-      "team": "Charlotte Hornets",
-      "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC23CHAORL-CHABMILLER24-10",
-      "kalshi_yes_ask_cents": 90,
-      "kalshi_no_ask_cents": 11,
-      "ladder": [
-        {
-          "line": 10,
-          "cents": 90,
-          "ticker": "KXNBAPTS-26DEC23CHAORL-CHABMILLER24-10"
-        },
-        {
-          "line": 15,
-          "cents": 71,
-          "ticker": "KXNBAPTS-26DEC23CHAORL-CHABMILLER24-15"
-        },
-        {
-          "line": 20,
-          "cents": 45,
-          "ticker": "KXNBAPTS-26DEC23CHAORL-CHABMILLER24-20"
-        },
-        {
-          "line": 25,
-          "cents": 21,
-          "ticker": "KXNBAPTS-26DEC23CHAORL-CHABMILLER24-25"
-        },
-        {
-          "line": 30,
-          "cents": 9,
-          "ticker": "KXNBAPTS-26DEC23CHAORL-CHABMILLER24-30"
         }
       ],
       "price_source": "yes_ask",
@@ -670,7 +670,7 @@
         },
         {
           "line": 20,
-          "cents": 35,
+          "cents": 36,
           "ticker": "KXNBAPTS-26DEC23MINMIL-MINJMCDANIELS3-20"
         },
         {
@@ -770,7 +770,7 @@
       "team_verified": true,
       "ticker": "KXNBAPTS-26DEC23DALSAC-SACZLAVINE8-10",
       "kalshi_yes_ask_cents": 87,
-      "kalshi_no_ask_cents": 15,
+      "kalshi_no_ask_cents": 14,
       "ladder": [
         {
           "line": 10,
@@ -789,7 +789,7 @@
         },
         {
           "line": 25,
-          "cents": 18,
+          "cents": 16,
           "ticker": "KXNBAPTS-26DEC23DALSAC-SACZLAVINE8-25"
         }
       ],
@@ -817,17 +817,17 @@
         },
         {
           "line": 15,
-          "cents": 60,
+          "cents": 61,
           "ticker": "KXNBAPTS-26DEC23MINMIL-MILBBURRIES0-15"
         },
         {
           "line": 20,
-          "cents": 33,
+          "cents": 32,
           "ticker": "KXNBAPTS-26DEC23MINMIL-MILBBURRIES0-20"
         },
         {
           "line": 25,
-          "cents": 14,
+          "cents": 12,
           "ticker": "KXNBAPTS-26DEC23MINMIL-MILBBURRIES0-25"
         }
       ],
@@ -860,7 +860,7 @@
         },
         {
           "line": 20,
-          "cents": 30,
+          "cents": 31,
           "ticker": "KXNBAPTS-26DEC23TORMEM-MEMCSPENCER24-20"
         },
         {
@@ -883,12 +883,12 @@
       "team": "Detroit Pistons",
       "team_verified": true,
       "ticker": "KXNBAPTS-26DEC23DETATL-DETDJENKINS24-10",
-      "kalshi_yes_ask_cents": 86,
-      "kalshi_no_ask_cents": 16,
+      "kalshi_yes_ask_cents": 84,
+      "kalshi_no_ask_cents": 17,
       "ladder": [
         {
           "line": 10,
-          "cents": 86,
+          "cents": 84,
           "ticker": "KXNBAPTS-26DEC23DETATL-DETDJENKINS24-10"
         },
         {
@@ -898,7 +898,7 @@
         },
         {
           "line": 20,
-          "cents": 30,
+          "cents": 29,
           "ticker": "KXNBAPTS-26DEC23DETATL-DETDJENKINS24-20"
         },
         {
@@ -922,7 +922,7 @@
       "team_verified": true,
       "ticker": "KXNBAPTS-26DEC23INDPHX-PHXDMURRAY5-10",
       "kalshi_yes_ask_cents": 84,
-      "kalshi_no_ask_cents": 18,
+      "kalshi_no_ask_cents": 17,
       "ladder": [
         {
           "line": 10,
@@ -931,7 +931,7 @@
         },
         {
           "line": 15,
-          "cents": 60,
+          "cents": 59,
           "ticker": "KXNBAPTS-26DEC23INDPHX-PHXDMURRAY5-15"
         },
         {
@@ -1007,7 +1007,7 @@
         },
         {
           "line": 15,
-          "cents": 63,
+          "cents": 64,
           "ticker": "KXNBAPTS-26DEC23MINMIL-MILRROLLINS13-15"
         },
         {
@@ -1017,7 +1017,7 @@
         },
         {
           "line": 25,
-          "cents": 18,
+          "cents": 19,
           "ticker": "KXNBAPTS-26DEC23MINMIL-MILRROLLINS13-25"
         }
       ],
@@ -1055,7 +1055,7 @@
         },
         {
           "line": 25,
-          "cents": 9,
+          "cents": 10,
           "ticker": "KXNBAPTS-26DEC23HOUPHI-PHIVEDGECOMBE77-25"
         }
       ],
