@@ -1,10 +1,10 @@
 {
-  "generated_at_utc": "2026-12-23T22:00:20.920471+00:00",
+  "generated_at_utc": "2026-12-23T22:44:37.513025+00:00",
   "live_available": true,
   "kalshi": {
     "live_available": true,
-    "last_tried_utc": "2026-12-23T22:00:20.920471+00:00",
-    "open_markets_returned": 1061,
+    "last_tried_utc": "2026-12-23T22:44:37.513025+00:00",
+    "open_markets_returned": 1074,
     "series_fetched": [
       "KXNBAPTS",
       "KXNHLPTS",
@@ -30,10 +30,10 @@
     ],
     "series_stats": {
       "KXNBAPTS": {
-        "markets_fetched": 689,
-        "for_todays_games": 457,
-        "priced_in_formula_range": 322,
-        "distinct_players": 126,
+        "markets_fetched": 699,
+        "for_todays_games": 467,
+        "priced_in_formula_range": 331,
+        "distinct_players": 129,
         "error": null
       },
       "KXNHLPTS": {
@@ -44,7 +44,7 @@
         "error": null
       },
       "KXNFLPASSCOMP": {
-        "markets_fetched": 24,
+        "markets_fetched": 27,
         "for_todays_games": 6,
         "priced_in_formula_range": 5,
         "distinct_players": 2,
@@ -180,7 +180,7 @@
     "note": "Kalshi responded. Prices are real yes-ask (or last-price fallback) values from the public markets endpoint, filtered to the formula series."
   },
   "player_team_check": {
-    "verified": 322,
+    "verified": 331,
     "unverified_kept": 5,
     "dropped_wrong_game": 0
   },
@@ -294,42 +294,42 @@
   "top_legs": [
     {
       "kind": "player",
-      "player": "Ayo Dosunmu",
+      "player": "RJ Barrett",
       "league": "NBA",
       "stat": "points",
       "line": 10,
       "line_label": "10+ points",
-      "game": "Minnesota Timberwolves @ Milwaukee Bucks",
-      "team": "Minnesota Timberwolves",
+      "game": "Toronto Raptors @ Memphis Grizzlies",
+      "team": "Toronto Raptors",
       "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC23MINMIL-MINADOSUNMU13-10",
-      "kalshi_yes_ask_cents": 93,
-      "kalshi_no_ask_cents": 9,
+      "ticker": "KXNBAPTS-26DEC23TORMEM-TORRBARRETT9-10",
+      "kalshi_yes_ask_cents": 94,
+      "kalshi_no_ask_cents": 7,
       "ladder": [
         {
           "line": 10,
-          "cents": 93,
-          "ticker": "KXNBAPTS-26DEC23MINMIL-MINADOSUNMU13-10"
+          "cents": 94,
+          "ticker": "KXNBAPTS-26DEC23TORMEM-TORRBARRETT9-10"
         },
         {
           "line": 15,
-          "cents": 74,
-          "ticker": "KXNBAPTS-26DEC23MINMIL-MINADOSUNMU13-15"
+          "cents": 79,
+          "ticker": "KXNBAPTS-26DEC23TORMEM-TORRBARRETT9-15"
         },
         {
           "line": 20,
-          "cents": 47,
-          "ticker": "KXNBAPTS-26DEC23MINMIL-MINADOSUNMU13-20"
+          "cents": 53,
+          "ticker": "KXNBAPTS-26DEC23TORMEM-TORRBARRETT9-20"
         },
         {
           "line": 25,
-          "cents": 22,
-          "ticker": "KXNBAPTS-26DEC23MINMIL-MINADOSUNMU13-25"
+          "cents": 28,
+          "ticker": "KXNBAPTS-26DEC23TORMEM-TORRBARRETT9-25"
         },
         {
           "line": 30,
-          "cents": 8,
-          "ticker": "KXNBAPTS-26DEC23MINMIL-MINADOSUNMU13-30"
+          "cents": 10,
+          "ticker": "KXNBAPTS-26DEC23TORMEM-TORRBARRETT9-30"
         }
       ],
       "price_source": "yes_ask",
@@ -394,7 +394,7 @@
         },
         {
           "line": 20,
-          "cents": 50,
+          "cents": 49,
           "ticker": "KXNBAPTS-26DEC23CHAORL-CHACWHITE3-20"
         },
         {
@@ -446,6 +446,49 @@
     },
     {
       "kind": "player",
+      "player": "Ayo Dosunmu",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "Minnesota Timberwolves @ Milwaukee Bucks",
+      "team": "Minnesota Timberwolves",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-26DEC23MINMIL-MINADOSUNMU13-10",
+      "kalshi_yes_ask_cents": 92,
+      "kalshi_no_ask_cents": 9,
+      "ladder": [
+        {
+          "line": 10,
+          "cents": 92,
+          "ticker": "KXNBAPTS-26DEC23MINMIL-MINADOSUNMU13-10"
+        },
+        {
+          "line": 15,
+          "cents": 75,
+          "ticker": "KXNBAPTS-26DEC23MINMIL-MINADOSUNMU13-15"
+        },
+        {
+          "line": 20,
+          "cents": 47,
+          "ticker": "KXNBAPTS-26DEC23MINMIL-MINADOSUNMU13-20"
+        },
+        {
+          "line": 25,
+          "cents": 22,
+          "ticker": "KXNBAPTS-26DEC23MINMIL-MINADOSUNMU13-25"
+        },
+        {
+          "line": 30,
+          "cents": 7,
+          "ticker": "KXNBAPTS-26DEC23MINMIL-MINADOSUNMU13-30"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
       "player": "Desmond Bane",
       "league": "NBA",
       "stat": "points",
@@ -470,12 +513,12 @@
         },
         {
           "line": 20,
-          "cents": 48,
+          "cents": 46,
           "ticker": "KXNBAPTS-26DEC23CHAORL-ORLDBANE3-20"
         },
         {
           "line": 25,
-          "cents": 23,
+          "cents": 22,
           "ticker": "KXNBAPTS-26DEC23CHAORL-ORLDBANE3-25"
         }
       ],
@@ -527,49 +570,6 @@
     },
     {
       "kind": "player",
-      "player": "Brandon Miller",
-      "league": "NBA",
-      "stat": "points",
-      "line": 10,
-      "line_label": "10+ points",
-      "game": "Charlotte Hornets @ Orlando Magic",
-      "team": "Charlotte Hornets",
-      "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC23CHAORL-CHABMILLER24-10",
-      "kalshi_yes_ask_cents": 91,
-      "kalshi_no_ask_cents": 11,
-      "ladder": [
-        {
-          "line": 10,
-          "cents": 91,
-          "ticker": "KXNBAPTS-26DEC23CHAORL-CHABMILLER24-10"
-        },
-        {
-          "line": 15,
-          "cents": 71,
-          "ticker": "KXNBAPTS-26DEC23CHAORL-CHABMILLER24-15"
-        },
-        {
-          "line": 20,
-          "cents": 45,
-          "ticker": "KXNBAPTS-26DEC23CHAORL-CHABMILLER24-20"
-        },
-        {
-          "line": 25,
-          "cents": 21,
-          "ticker": "KXNBAPTS-26DEC23CHAORL-CHABMILLER24-25"
-        },
-        {
-          "line": 30,
-          "cents": 9,
-          "ticker": "KXNBAPTS-26DEC23CHAORL-CHABMILLER24-30"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
       "player": "Amen Thompson",
       "league": "NBA",
       "stat": "points",
@@ -601,6 +601,49 @@
           "line": 25,
           "cents": 16,
           "ticker": "KXNBAPTS-26DEC23HOUPHI-HOUATHOMPSON1-25"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Brandon Miller",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "Charlotte Hornets @ Orlando Magic",
+      "team": "Charlotte Hornets",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-26DEC23CHAORL-CHABMILLER24-10",
+      "kalshi_yes_ask_cents": 90,
+      "kalshi_no_ask_cents": 11,
+      "ladder": [
+        {
+          "line": 10,
+          "cents": 90,
+          "ticker": "KXNBAPTS-26DEC23CHAORL-CHABMILLER24-10"
+        },
+        {
+          "line": 15,
+          "cents": 71,
+          "ticker": "KXNBAPTS-26DEC23CHAORL-CHABMILLER24-15"
+        },
+        {
+          "line": 20,
+          "cents": 44,
+          "ticker": "KXNBAPTS-26DEC23CHAORL-CHABMILLER24-20"
+        },
+        {
+          "line": 25,
+          "cents": 21,
+          "ticker": "KXNBAPTS-26DEC23CHAORL-CHABMILLER24-25"
+        },
+        {
+          "line": 30,
+          "cents": 9,
+          "ticker": "KXNBAPTS-26DEC23CHAORL-CHABMILLER24-30"
         }
       ],
       "price_source": "yes_ask",
@@ -665,17 +708,17 @@
         },
         {
           "line": 15,
-          "cents": 64,
+          "cents": 63,
           "ticker": "KXNBAPTS-26DEC23MINMIL-MINJMCDANIELS3-15"
         },
         {
           "line": 20,
-          "cents": 36,
+          "cents": 37,
           "ticker": "KXNBAPTS-26DEC23MINMIL-MINJMCDANIELS3-20"
         },
         {
           "line": 25,
-          "cents": 14,
+          "cents": 15,
           "ticker": "KXNBAPTS-26DEC23MINMIL-MINJMCDANIELS3-25"
         }
       ],
@@ -694,7 +737,7 @@
       "team_verified": true,
       "ticker": "KXNBAPTS-26DEC23CHAORL-ORLJSUGGS4-10",
       "kalshi_yes_ask_cents": 89,
-      "kalshi_no_ask_cents": 12,
+      "kalshi_no_ask_cents": 13,
       "ladder": [
         {
           "line": 10,
@@ -713,7 +756,7 @@
         },
         {
           "line": 25,
-          "cents": 19,
+          "cents": 20,
           "ticker": "KXNBAPTS-26DEC23CHAORL-ORLJSUGGS4-25"
         }
       ],
@@ -741,7 +784,7 @@
         },
         {
           "line": 15,
-          "cents": 63,
+          "cents": 62,
           "ticker": "KXNBAPTS-26DEC23INDPHX-PHXMBRIDGES22-15"
         },
         {
@@ -822,7 +865,7 @@
         },
         {
           "line": 20,
-          "cents": 32,
+          "cents": 33,
           "ticker": "KXNBAPTS-26DEC23MINMIL-MILBBURRIES0-20"
         },
         {
@@ -883,17 +926,17 @@
       "team": "Detroit Pistons",
       "team_verified": true,
       "ticker": "KXNBAPTS-26DEC23DETATL-DETDJENKINS24-10",
-      "kalshi_yes_ask_cents": 84,
-      "kalshi_no_ask_cents": 17,
+      "kalshi_yes_ask_cents": 85,
+      "kalshi_no_ask_cents": 16,
       "ladder": [
         {
           "line": 10,
-          "cents": 84,
+          "cents": 85,
           "ticker": "KXNBAPTS-26DEC23DETATL-DETDJENKINS24-10"
         },
         {
           "line": 15,
-          "cents": 58,
+          "cents": 57,
           "ticker": "KXNBAPTS-26DEC23DETATL-DETDJENKINS24-15"
         },
         {
@@ -922,7 +965,7 @@
       "team_verified": true,
       "ticker": "KXNBAPTS-26DEC23INDPHX-PHXDMURRAY5-10",
       "kalshi_yes_ask_cents": 84,
-      "kalshi_no_ask_cents": 17,
+      "kalshi_no_ask_cents": 18,
       "ladder": [
         {
           "line": 10,
@@ -941,7 +984,7 @@
         },
         {
           "line": 25,
-          "cents": 11,
+          "cents": 10,
           "ticker": "KXNBAPTS-26DEC23INDPHX-PHXDMURRAY5-25"
         }
       ],
@@ -1007,56 +1050,18 @@
         },
         {
           "line": 15,
-          "cents": 64,
+          "cents": 65,
           "ticker": "KXNBAPTS-26DEC23MINMIL-MILRROLLINS13-15"
         },
         {
           "line": 20,
-          "cents": 35,
+          "cents": 39,
           "ticker": "KXNBAPTS-26DEC23MINMIL-MILRROLLINS13-20"
         },
         {
           "line": 25,
-          "cents": 19,
+          "cents": 18,
           "ticker": "KXNBAPTS-26DEC23MINMIL-MILRROLLINS13-25"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "VJ Edgecombe",
-      "league": "NBA",
-      "stat": "points",
-      "line": 10,
-      "line_label": "10+ points",
-      "game": "Houston Rockets @ Philadelphia 76ers",
-      "team": "Philadelphia 76ers",
-      "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC23HOUPHI-PHIVEDGECOMBE77-10",
-      "kalshi_yes_ask_cents": 83,
-      "kalshi_no_ask_cents": 20,
-      "ladder": [
-        {
-          "line": 10,
-          "cents": 83,
-          "ticker": "KXNBAPTS-26DEC23HOUPHI-PHIVEDGECOMBE77-10"
-        },
-        {
-          "line": 15,
-          "cents": 54,
-          "ticker": "KXNBAPTS-26DEC23HOUPHI-PHIVEDGECOMBE77-15"
-        },
-        {
-          "line": 20,
-          "cents": 26,
-          "ticker": "KXNBAPTS-26DEC23HOUPHI-PHIVEDGECOMBE77-20"
-        },
-        {
-          "line": 25,
-          "cents": 10,
-          "ticker": "KXNBAPTS-26DEC23HOUPHI-PHIVEDGECOMBE77-25"
         }
       ],
       "price_source": "yes_ask",
