@@ -577,7 +577,7 @@ check("best combo one leg per game", new Set(bc.legs.map(l=>l.game)).size===bc.l
 check("best combo drops weak + unresearched legs", !bc.legs.some(l=>l.player==="C"||l.player==="D"));
 check("best combo honest hit prob", bc.hitProb>0 && bc.hitProb<1 && !!bc.weakest);
 check("combo hit prob missing leg = null", ctx.prlComboHitProb([{hitRate:0.8},{hitRate:null}])===null);
-check("v26 notes kept under v33 stamp", html.includes("v26 — DAILY COMBOS") && html.includes("sw.js?v=59") && html.includes("v25 — EQUATIONS"));
+check("v26 notes kept under v33 stamp", html.includes("v26 — DAILY COMBOS") && html.includes("sw.js?v=60") && html.includes("v25 — EQUATIONS"));
 
 // v24 accuracy: calibration / blend / context / minutes / gate / closing / correlation
 const calPicks=Array.from({length:25},(_,i)=>({result:i<15?"won":"lost",modelPct:75}));
@@ -708,7 +708,7 @@ check("daily presets never pad on empty slate",
 check("v26 wiring present", html.includes("renderDailyCombos") && html.includes("Daily Combos")
   && html.includes("STRETCH — lower hit %, bigger payout") && html.includes("prlDailyPresets(cand"));
 // v27 speed + equation library
-check("v27 notes kept under v33 stamp", html.includes("v27 — SPEED + EQUATION LIBRARY") && html.includes("sw.js?v=59") && html.includes("v26 — DAILY COMBOS"));
+check("v27 notes kept under v33 stamp", html.includes("v27 — SPEED + EQUATION LIBRARY") && html.includes("sw.js?v=60") && html.includes("v26 — DAILY COMBOS"));
 let memoCalls=0; const memo=ctx.prlMemoize((k,v)=>{memoCalls++;return v*2;});
 check("memoize caches by key", memo("a",21)===42 && memo("a",99)===42 && memoCalls===1 && memo.size()===1);
 memo.clear(); check("memoize clear recomputes", memo("a",5)===10 && memoCalls===2);
@@ -727,7 +727,7 @@ check("pace labelled not in feed", allEq.some(e=>/Pace/.test(e.name)&&/not in fe
 check("v27 wiring present", html.includes('data-view="equations"') && html.includes("renderEquations") && html.includes("prlMemoize") && html.includes("ouShowMore") && html.includes("scanShowMore") && html.includes("perfStamp") && html.includes("No equation guarantees beating the market"));
 
 // v28 most recommended phone fix
-check("v28 notes kept under v33 stamp", html.includes("v28 — MOST RECOMMENDED PHONE FIX") && html.includes("sw.js?v=59") && html.includes("v27 — SPEED + EQUATION LIBRARY"));
+check("v28 notes kept under v33 stamp", html.includes("v28 — MOST RECOMMENDED PHONE FIX") && html.includes("sw.js?v=60") && html.includes("v27 — SPEED + EQUATION LIBRARY"));
 const recGames=[{league:"NBA",away:"Washington Wizards",home:"Boston Celtics"},{league:"College Basketball",away:"Northern Arizona Lumberjacks",home:"West Virginia Mountaineers"},{league:"NHL",away:"A",home:"B"}];
 check("NBA filter excludes college game", ctx.prlOuLeagueFilter(recGames,"NBA").length===1 && ctx.prlOuLeagueFilter(recGames,"NBA")[0].league==="NBA");
 check("Combine All includes every sport", ctx.prlOuLeagueFilter(recGames,"All").length===3 && ctx.prlOuLeagueFilter(recGames,null).length===3);
@@ -744,7 +744,7 @@ check("v28 wiring: jump link, heading id, filter applied, section above calculat
   && html.includes("totalsTried"));
 
 // v29 declutter + most recommended first
-check("v29 notes kept under v33 stamp", html.includes("v59 \u00b7 tap for notes") && html.includes("v29 \u2014 DECLUTTER + MOST RECOMMENDED FIRST") && html.includes("v28 \u2014 MOST RECOMMENDED PHONE FIX") && html.includes("sw.js?v=59"));
+check("v29 notes kept under v33 stamp", html.includes("v60 \u00b7 tap for notes") && html.includes("v29 \u2014 DECLUTTER + MOST RECOMMENDED FIRST") && html.includes("v28 \u2014 MOST RECOMMENDED PHONE FIX") && html.includes("sw.js?v=60"));
 check("most recommended above OU board + calculator + home",
   html.indexOf('id="ouFilters"') < html.indexOf('id="mostRecommended"')
   && html.indexOf('id="mostRecommended"') < html.indexOf('id="ouList"')
@@ -761,7 +761,7 @@ check("sw update toast wiring", html.includes('id="updateToast"') && html.includ
   && html.includes("updatefound") && html.includes("prl-skip-waiting") && ctx.prlUpdateToastText()==="Update needed \u2014 new version available, tap Update");
 
 // v30 combined ranking + collapsible filters + prop types
-check("v30 notes kept under v33 stamp", html.includes("v59 \u00b7 tap for notes") && html.includes("v30 \u2014 COMBINED RANKING + COLLAPSIBLE FILTERS") && html.includes("v29 \u2014 DECLUTTER") && html.includes("sw.js?v=59"));
+check("v30 notes kept under v33 stamp", html.includes("v60 \u00b7 tap for notes") && html.includes("v30 \u2014 COMBINED RANKING + COLLAPSIBLE FILTERS") && html.includes("v29 \u2014 DECLUTTER") && html.includes("sw.js?v=60"));
 check("default filters combined collapsed", (()=>{ const d=ctx.prlDefaultFilters();
   return d.league==="All"&&d.market==="both"&&d.minGap===0&&d.open===false&&d.propType==="All"; })());
 check("filter summary slim bar", ctx.prlFilterSummary(ctx.prlDefaultFilters())==="Filters \u00b7 All sports \u00b7 Totals+Props \u25be"
@@ -793,7 +793,7 @@ check("v30 wiring collapsed panel + props section in flow",
 
 
 // v31 props filter fix (Mike: hockey props filter showed hockey OU, no props)
-check("v31 notes kept under v33 stamp", html.includes("v59 \u00b7 tap for notes") && html.includes("v31 \u2014 PROPS FILTER FIX") && html.includes("sw.js?v=59"));
+check("v31 notes kept under v33 stamp", html.includes("v60 \u00b7 tap for notes") && html.includes("v31 \u2014 PROPS FILTER FIX") && html.includes("sw.js?v=60"));
 check("props-only hides totals board/calc/best guesses", html.includes('id="totalsBoardSection"')
   && html.indexOf('id="totalsBoardSection"') < html.indexOf('id="ouList"')
   && html.indexOf("Best Guesses Tonight") < html.indexOf('id="homeDash"')
@@ -832,8 +832,8 @@ check("no-side: missing/arb-sum excluded", ctx.prlKalshiOppositeDecimal({kalshi_
   &&ctx.prlKalshiOppositeDecimal({kalshi_yes_ask_cents:40,kalshi_no_ask_cents:40})===null
   &&ctx.prlKalshiOppositeDecimal(null)===null);
 check("no-side: Shin via NO ask is no-vig", ctx.prlShinProb(100/87,ctx.prlKalshiOppositeDecimal({kalshi_yes_ask_cents:87,kalshi_no_ask_cents:14})).method==="Shin no-vig");
-check("v33 stamp + wiring", html.includes("v59 \u00b7 tap for notes")&&html.includes("v33 \u2014 NO-SIDE NO-VIG")
-  &&html.includes("prlKalshiOppositeDecimal(l)")&&html.includes("sw.js?v=59"));
+check("v33 stamp + wiring", html.includes("v60 \u00b7 tap for notes")&&html.includes("v33 \u2014 NO-SIDE NO-VIG")
+  &&html.includes("prlKalshiOppositeDecimal(l)")&&html.includes("sw.js?v=60"));
 
 check("social boosts: only verified edge/promo, expired dropped", (()=>{ const now=Date.parse("2026-12-17T12:00:00Z");
   const r=ctx.prlSocialBoosts([
@@ -854,6 +854,62 @@ check("v59 calibration buckets gap+brier", (()=>{const r=ctx.prlCalibrationClv([
 check("v59 CLV entry vs close beat+avg", (()=>{const r=ctx.prlCalibrationClv([{modelPct:60,result:"won",priceAmerican:-110,closingLabel:"DraftKings -130"},{modelPct:60,result:"lost",priceAmerican:-130,closingLabel:"DraftKings -110"}]);return r.clv.n===2&&r.clv.beat===1&&r.clv.beatPct===50&&Math.abs(r.clv.avgClvPer5)<0.01&&r.clv.avgEntryPct>50;})());
 check("v59 calibration CLV honest empty", /No data yet/.test(ctx.prlCalibrationClv([]).status)&&ctx.prlCalibrationClv([]).clv.n===0);
 check("v59 visible Proof+Coach + stamp", html.includes('id="coachCalibrationClv"')&&html.includes("Calibration + CLV")&&html.includes("CALIBRATION + CLV")&&html.includes("prlCalibrationClv(picks)")&&html.includes("Entry price vs closing price"));
+// v60 Gold Mine Engine
+check("v60 threshold model minus 4pt gate", (()=>{const t=ctx.prlBetThreshold(70,4);return t&&Math.abs(t.maxProb-0.66)<1e-9&&t.cents===66&&/bet only/.test(t.label);})());
+check("v60 threshold missing model null", ctx.prlBetThreshold(null)===null&&ctx.prlBetThreshold(3,4)===null);
+check("v60 snapshot key stable", ctx.prlPriceSnapshotKey({game:"A @ B",kind:"total",player:"A @ B",line_label:"Over 220.5",side:"over"})==="a @ b|total|a @ b|over 220.5|over");
+check("v60 snapshots dedupe near-duplicate + cap per key", (()=>{const rows=Array.from({length:60},(_,i)=>({key:"k",book:"DraftKings",decimal:1.9,ts:1000000+i*180000}));rows.push({key:"k",book:"DraftKings",decimal:1.9,ts:1000000+59*180000+1000});const out=ctx.prlAppendPriceSnapshots([],rows,{capPerKey:48,capTotal:100});return out.length===48;})());
+check("v60 snapshot invalid price dropped", ctx.prlAppendPriceSnapshots([], [{key:"x",book:"Kalshi",decimal:NaN}],{}).length===0);
+check("v60 movement honest one snapshot", /movement not loaded/.test(ctx.prlPriceMovement([{key:"k",book:"Kalshi",prob:.6,ts:1}],"k","Kalshi").text));
+check("v60 movement prob + line move", (()=>{const m=ctx.prlPriceMovement([{key:"k",book:"DraftKings",prob:.52,line:220.5,ts:1},{key:"k",book:"DraftKings",prob:.57,line:222.5,ts:2}],"k","DraftKings");return m.loaded&&Math.abs(m.probPts-5)<1e-9&&m.lineMove===2;})());
+check("v60 consensus one book no stale claim", (()=>{const c=ctx.prlPriceConsensus([{book:"Kalshi",decimal:2}],["Kalshi","DraftKings"]);return c.books===1&&!c.consensusLoaded&&!c.stale&&/consensus not loaded/.test(c.text);})());
+check("v60 consensus stale needs 3 books 3pts", (()=>{const c=ctx.prlPriceConsensus([{book:"DraftKings",decimal:2.0},{book:"FanDuel",decimal:1.8},{book:"BetMGM",decimal:1.82}],null);return c.stale&&c.best.book==="DraftKings"&&c.gapPts>=3&&c.staleScore>0;})());
+check("v60 consensus selected books filter", (()=>{const c=ctx.prlPriceConsensus([{book:"DraftKings",decimal:2.2},{book:"FanDuel",decimal:1.8}],["FanDuel"]);return c.books===1&&c.best.book==="FanDuel"&&!c.stale;})());
+check("v60 consensus sharp benchmark when loaded", (()=>{const c=ctx.prlPriceConsensus([{book:"Pinnacle",decimal:1.8},{book:"DraftKings",decimal:2.0},{book:"FanDuel",decimal:1.82}],null);return c.sharp&&c.sharp.book==="Pinnacle"&&c.stale;})());
+check("v60 closing snapshot last pre-start only", (()=>{const s=ctx.prlClosingSnapshot([{key:"k",book:"Kalshi",decimal:1.9,ts:1000},{key:"k",book:"Kalshi",decimal:1.8,ts:5000},{key:"k",book:"Kalshi",decimal:1.7,ts:9000}],"k","Kalshi",new Date(6000).toISOString());return s&&s.decimal===1.8;})());
+check("v60 data quality confirmed+minutes+usage high", (()=>{const d=ctx.prlDataQuality({kind:"prop",decimal:1.8,sample10:10,feedAgeMin:5,confirmed:true,minutes:[32,31,33,30,32],usage:28,injuryFlag:false});return d.confidentEligible&&d.score>=80&&d.missing.length===0;})());
+check("v60 data quality unconfirmed unknown downgraded not invented", (()=>{const d=ctx.prlDataQuality({kind:"prop",decimal:1.8,sample10:10,feedAgeMin:5,confirmed:null});return d.missing.includes("lineup confirmation")&&d.missing.includes("usage/opportunity")&&/not loaded/.test(d.text);})());
+check("v60 data quality explicit unconfirmed/injury blocked", !ctx.prlDataQuality({kind:"prop",decimal:1.8,sample10:10,confirmed:false}).confidentEligible
+  && !ctx.prlDataQuality({kind:"prop",decimal:1.8,sample10:10,confirmed:true,injuryFlag:true}).confidentEligible);
+check("v60 data quality total not penalized as prop", (()=>{const d=ctx.prlDataQuality({kind:"total",decimal:1.91,sample10:10,feedAgeMin:5});return d.confidentEligible&&!d.missing.includes("lineup confirmation");})());
+check("v60 factor readiness only loaded claimed", (()=>{const r=ctx.prlSportFactorReadiness({weather:true,shots:true,restTravel:true});const fb=r.find(x=>x.sport==="Football"),nhl=r.find(x=>x.sport==="NHL");return fb.loaded.includes("Weather")&&fb.notLoaded.some(x=>/EPA/.test(x))&&nhl.notLoaded.some(x=>/goalie/i.test(x))&&/not loaded/.test(nhl.text);})());
+check("v60 game script tags loaded only", (()=>{const t=ctx.prlGameScriptTags({windMph:18,backToBack:true,goalieConfirmed:false});return t.includes("wind 18 mph")&&t.includes("back-to-back")&&t.includes("goalie not confirmed")&&!t.includes("fast pace");})());
+check("v60 joint independent vs same-game fighting cut", (()=>{const j=ctx.prlJointProbability([{player:"A",game:"G",kind:"total",side:"under",modelPct:60},{player:"B",game:"G",kind:"prop",side:"over",modelPct:70}]);return j.loaded&&Math.abs(j.independent-.42)<1e-9&&j.adjusted<j.independent&&j.warnings.length>0;})());
+check("v60 joint same player + clamp weakest", (()=>{const j=ctx.prlJointProbability([{player:"A",game:"G1",modelPct:90},{player:"A",game:"G2",modelPct:90}]);return j.adjusted<=0.9&&j.adjusted<j.independent;})());
+check("v60 joint missing model honest", !ctx.prlJointProbability([{player:"A"}]).loaded);
+check("v60 segment stats small sample calibrating", (()=>{const picks=Array.from({length:10},(_,i)=>({sport:"NBA",kind:"total",side:"over",modelPct:80,result:i<2?"won":"lost",decimal:1.9,book:"DraftKings"}));const s=ctx.prlSegmentStats(picks);return s.sport[0].status==="Calibrating"&&s.sport[0].shrinkFactor===1;})());
+check("v60 segment pause needs 40+ clear negative", (()=>{const picks=Array.from({length:40},(_,i)=>({sport:"NBA",kind:"total",side:"over",modelPct:80,result:i<16?"won":"lost",decimal:1.9,book:"DraftKings",pickedAt:"2026-12-23T00:00:00Z",gameDate:"2026-12-23T12:00:00Z"}));const s=ctx.prlSegmentStats(picks);return s.sport[0].status==="Pause"&&s.alerts.length>0&&s.timeToStart[0].key==="6–24h";})());
+check("v60 segment gate pause blocks, shrink factor", (()=>{const picks=Array.from({length:40},(_,i)=>({sport:"NBA",kind:"total",side:"over",modelPct:80,result:i<16?"won":"lost",decimal:1.9,book:"DraftKings"}));const g=ctx.prlSegmentGate({league:"NBA",kind:"total",side:"over",quality:{model:.8,edgePts:10},decimal:1.9,book:"DraftKings"},ctx.prlSegmentStats(picks));return !g.eligible&&g.status==="Pause";})());
+check("v60 exposure duplicate player/game/stake warnings", (()=>{const e=ctx.prlExposureWarnings([{player:"A",line_label:"1+ points",game:"G",teams:["T"]}], [{result:"open",stake:18,legs:[{player:"A",line_label:"1+ points",game:"G",teams:["T"]}]}], {proposedStake:5});return e.warnings.some(w=>/Duplicate/.test(w))&&e.warnings.some(w=>/day cap/.test(w));})());
+check("v60 exposure clear honest", /Exposure check clear/.test(ctx.prlExposureWarnings([{player:"A",game:"G1"}],[],{proposedStake:5}).text));
+check("v60 alerts stale threshold dq kill exposure", (()=>{const a=ctx.prlGoldAlerts({priceRows:[{label:"A Over",stale:true,bestBook:"DraftKings",bestLabel:"-105",thresholdLabel:"bet only -120"}],
+  candidates:[{player:"B",line_label:"1+ points",dataQuality:{confidentEligible:false,text:"Data quality 20/100"}}],
+  segmentStats:{alerts:[{status:"Pause",dimension:"sport",key:"NBA",n:40,hitPct:40,modelAvg:80}]},
+  exposure:{warnings:["Exposure test"]}});return a.length===4&&a.some(x=>x.type==="stale")&&a.some(x=>x.type==="kill-switch");})());
+check("v60 proof export threshold closing segment not-loaded", (()=>{const t=ctx.prlProofExportText([{pickedAt:"2026-12-23T12:00:00Z",leg:"A 1+ points",game:"X @ Y",sport:"NHL",kind:"prop",side:"over",modelPct:70,priceLabel:"Kalshi 60¢",result:"open"}],"2026-12-23T13:00:00Z");return /bet only/.test(t)&&/closing not loaded/.test(t)&&/segment NHL/.test(t);})());
+check("v60 BestCombo excludes data-quality + paused segment", (()=>{const cand=[1,2,3].map(i=>({kind:"total",player:"G"+i,line_label:"Over 1",game:"Game "+i,league:"NBA",teams:["T"+i],hitRate:.8,hitRate20:.8,sample10:10,sample20:20,decimal:1.9,side:"over",
+  dataQuality:i===1?{score:20,confidentEligible:false}:{score:90,confidentEligible:true}}));
+  const picks=Array.from({length:40},(_,i)=>({sport:"NBA",kind:"total",side:"over",modelPct:80,result:i<16?"won":"lost",decimal:1.9,book:"DraftKings"}));
+  const r=ctx.prlBestCombo(cand,3,{segmentStats:ctx.prlSegmentStats(picks)});return r.legs.length===0&&r.excluded.dataQuality===1&&r.excluded.segment>=1;})());
+check("v60 Daily presets exclude DQ legs", (()=>{const cand=[{kind:"total",player:"G1",line_label:"Over 220.5",game:"A @ B",league:"NBA",teams:["A","B"],hitRate:.85,hitRate20:.85,sample10:10,sample20:20,decimal:1.9,side:"over",dataQuality:{score:20,confidentEligible:false}},
+  {kind:"total",player:"G2",line_label:"Over 220.5",game:"C @ D",league:"NBA",teams:["C","D"],hitRate:.85,hitRate20:.85,sample10:10,sample20:20,decimal:1.9,side:"over",dataQuality:{score:90,confidentEligible:true}}];
+  const p=ctx.prlDailyPresets(cand,{});const totals=p.find(x=>x.id==="totals-pair");return !totals.confident;})());
+check("v60 Gold Mine visible totals-first before Promo Watch", html.includes('id="goldMineSection"')&&html.includes("Gold Mine Engine")
+  &&html.indexOf('id="recList"')<html.indexOf('id="goldMineSection"')
+  &&html.indexOf('id="goldMineSection"')<html.indexOf('id="socialBoostsSection"')
+  &&html.includes("Price Hunter")&&html.includes("Sport-factor readiness")&&html.includes("Alerts center"));
+check("v60 personal books + snapshots + notify + export wiring", html.includes("prl_personal_books_v1")&&html.includes("prl_price_snapshots_v1")
+  &&html.includes("goldNotifyBtn")&&html.includes("goldExportProof")&&html.includes("no server push")
+  &&html.includes("Free / Pro roadmap")&&html.includes("owner access stays full"));
+check("v60 builder correlation exposure threshold DQ wiring", html.includes("correlation-adjusted")&&html.includes("prlExposureWarnings(m.picked")
+  &&html.includes("prlJointProbability(picked)")&&html.includes("bet-only threshold")&&html.includes("dataQuality"));
+check("v60 proof threshold segment closing snapshot wiring", html.includes("thresholdLabel")&&html.includes("prlClosingSnapshot")
+  &&html.includes("local pre-start snapshot")&&html.includes('id="coachSegmentKillSwitches"')&&html.includes("goldSegmentHtml(picks)"));
+check("v60 stamp sw equations help", html.includes("v60 \u00b7 tap for notes")&&html.includes("sw.js?v=60")
+  &&html.includes("GOLD MINE ENGINE")&&html.includes("Bet-only threshold")&&html.includes("Segment kill switch")
+  &&html.includes("v59 \u2014 CALIBRATION + CLV")||html.includes("CALIBRATION + CLV"));
+check("v60 never-drop boards still present", ["Promo Watch","Fouls","Weather","Daily Combos","Gemini","Calibration + CLV","Equation","Odds Compare","Live Sweat","Safe Props","Closing line value"].every(x=>html.includes(x)));
+
   console.log("\\n" + pass + " passed, " + fail + " failed");
   process.exit(fail ? 1 : 0);
 })().catch((e) => { console.error("FAIL: worker async tests crashed: " + (e && e.stack || e)); process.exit(1); });
