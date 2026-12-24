@@ -1,10 +1,10 @@
 {
-  "generated_at_utc": "2026-12-24T03:28:08.604463+00:00",
+  "generated_at_utc": "2026-12-24T04:20:17.129324+00:00",
   "live_available": true,
   "kalshi": {
     "live_available": true,
-    "last_tried_utc": "2026-12-24T03:28:08.604463+00:00",
-    "open_markets_returned": 805,
+    "last_tried_utc": "2026-12-24T04:20:17.129324+00:00",
+    "open_markets_returned": 592,
     "series_fetched": [
       "KXNBAPTS",
       "KXNHLPTS",
@@ -30,10 +30,10 @@
     ],
     "series_stats": {
       "KXNBAPTS": {
-        "markets_fetched": 415,
-        "for_todays_games": 18,
-        "priced_in_formula_range": 11,
-        "distinct_players": 5,
+        "markets_fetched": 202,
+        "for_todays_games": 0,
+        "priced_in_formula_range": 0,
+        "distinct_players": 0,
         "error": null
       },
       "KXNHLPTS": {
@@ -181,7 +181,7 @@
   },
   "player_team_check": {
     "verified": 5,
-    "unverified_kept": 11,
+    "unverified_kept": 0,
     "dropped_wrong_game": 0
   },
   "games": [
@@ -196,34 +196,6 @@
   "top_legs": [
     {
       "kind": "player",
-      "player": "Adem Bona",
-      "league": "NBA",
-      "stat": "points",
-      "line": 10,
-      "line_label": "10+ points",
-      "game": "Houston Texans @ Philadelphia Eagles",
-      "team": null,
-      "team_verified": false,
-      "ticker": "KXNBAPTS-26DEC23HOUPHI-PHIABONA30-10",
-      "kalshi_yes_ask_cents": 1,
-      "kalshi_no_ask_cents": null,
-      "ladder": [
-        {
-          "line": 10,
-          "cents": 1,
-          "ticker": "KXNBAPTS-26DEC23HOUPHI-PHIABONA30-10"
-        },
-        {
-          "line": 15,
-          "cents": 1,
-          "ticker": "KXNBAPTS-26DEC23HOUPHI-PHIABONA30-15"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
       "player": "Tanner McKee",
       "league": "NFL",
       "stat": "passing completions",
@@ -234,7 +206,7 @@
       "team_verified": true,
       "ticker": "KXNFLPASSCOMP-26DEC24HOUPHI-PHITMCKEE16-14",
       "kalshi_yes_ask_cents": 81,
-      "kalshi_no_ask_cents": 23,
+      "kalshi_no_ask_cents": 22,
       "ladder": [
         {
           "line": 14,
@@ -243,41 +215,13 @@
         },
         {
           "line": 19,
-          "cents": 49,
+          "cents": 48,
           "ticker": "KXNFLPASSCOMP-26DEC24HOUPHI-PHITMCKEE16-19"
         },
         {
           "line": 24,
           "cents": 19,
           "ticker": "KXNFLPASSCOMP-26DEC24HOUPHI-PHITMCKEE16-24"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Dean Wade",
-      "league": "NBA",
-      "stat": "points",
-      "line": 10,
-      "line_label": "10+ points",
-      "game": "Houston Texans @ Philadelphia Eagles",
-      "team": null,
-      "team_verified": false,
-      "ticker": "KXNBAPTS-26DEC23HOUPHI-PHIDWADE45-10",
-      "kalshi_yes_ask_cents": 1,
-      "kalshi_no_ask_cents": null,
-      "ladder": [
-        {
-          "line": 10,
-          "cents": 1,
-          "ticker": "KXNBAPTS-26DEC23HOUPHI-PHIDWADE45-10"
-        },
-        {
-          "line": 15,
-          "cents": 1,
-          "ticker": "KXNBAPTS-26DEC23HOUPHI-PHIDWADE45-15"
         }
       ],
       "price_source": "yes_ask",
@@ -315,102 +259,8 @@
       ],
       "price_source": "yes_ask",
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Fred VanVleet",
-      "league": "NBA",
-      "stat": "points",
-      "line": 10,
-      "line_label": "10+ points",
-      "game": "Houston Texans @ Philadelphia Eagles",
-      "team": null,
-      "team_verified": false,
-      "ticker": "KXNBAPTS-26DEC23HOUPHI-HOUFVANVLEET5-10",
-      "kalshi_yes_ask_cents": 1,
-      "kalshi_no_ask_cents": null,
-      "ladder": [
-        {
-          "line": 10,
-          "cents": 1,
-          "ticker": "KXNBAPTS-26DEC23HOUPHI-HOUFVANVLEET5-10"
-        },
-        {
-          "line": 15,
-          "cents": 1,
-          "ticker": "KXNBAPTS-26DEC23HOUPHI-HOUFVANVLEET5-15"
-        },
-        {
-          "line": 20,
-          "cents": 1,
-          "ticker": "KXNBAPTS-26DEC23HOUPHI-HOUFVANVLEET5-20"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "VJ Edgecombe",
-      "league": "NBA",
-      "stat": "points",
-      "line": 10,
-      "line_label": "10+ points",
-      "game": "Houston Texans @ Philadelphia Eagles",
-      "team": null,
-      "team_verified": false,
-      "ticker": "KXNBAPTS-26DEC23HOUPHI-PHIVEDGECOMBE77-10",
-      "kalshi_yes_ask_cents": 1,
-      "kalshi_no_ask_cents": null,
-      "ladder": [
-        {
-          "line": 10,
-          "cents": 1,
-          "ticker": "KXNBAPTS-26DEC23HOUPHI-PHIVEDGECOMBE77-10"
-        },
-        {
-          "line": 15,
-          "cents": 1,
-          "ticker": "KXNBAPTS-26DEC23HOUPHI-PHIVEDGECOMBE77-15"
-        },
-        {
-          "line": 20,
-          "cents": 1,
-          "ticker": "KXNBAPTS-26DEC23HOUPHI-PHIVEDGECOMBE77-20"
-        },
-        {
-          "line": 25,
-          "cents": 1,
-          "ticker": "KXNBAPTS-26DEC23HOUPHI-PHIVEDGECOMBE77-25"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Amen Thompson",
-      "league": "NBA",
-      "stat": "points",
-      "line": 20,
-      "line_label": "20+ points",
-      "game": "Houston Texans @ Philadelphia Eagles",
-      "team": null,
-      "team_verified": false,
-      "ticker": "KXNBAPTS-26DEC23HOUPHI-HOUATHOMPSON1-20",
-      "kalshi_yes_ask_cents": 100,
-      "kalshi_no_ask_cents": 1,
-      "ladder": [
-        {
-          "line": 25,
-          "cents": 1,
-          "ticker": "KXNBAPTS-26DEC23HOUPHI-HOUATHOMPSON1-25"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     }
   ],
-  "top_legs_note": "Top 7 priced legs for today's games. Ranked lowest line first within each sport, then highest Kalshi yes-ask; sports interleaved round-robin (NBA, NHL, NFL, Soccer; soccer capped at 8 unless only soccer is priced). NBA points 10-20 only, NHL 1+ point only, NFL passing completions 12-24 only, soccer anytime goalscorer 1+ goals, then match total Over 2.5 goals, then match winner; no assists/rebounds. No soccer team-total series exists on Kalshi, so team totals are not offered. Prices are Kalshi yes-ask in cents.",
+  "top_legs_note": "Top 2 priced legs for today's games. Ranked lowest line first within each sport, then highest Kalshi yes-ask; sports interleaved round-robin (NBA, NHL, NFL, Soccer; soccer capped at 8 unless only soccer is priced). NBA points 10-20 only, NHL 1+ point only, NFL passing completions 12-24 only, soccer anytime goalscorer 1+ goals, then match total Over 2.5 goals, then match winner; no assists/rebounds. No soccer team-total series exists on Kalshi, so team totals are not offered. Prices are Kalshi yes-ask in cents.",
   "note": "Public scan feed for Parlay Research Lab. Games come from ESPN scoreboards. Kalshi prices are only included when the public endpoint actually returns them; otherwise live_available is false and no price is shown. Each leg's game is checked against the player's team on ESPN rosters (team_verified=true); a leg whose verified team is not playing today is dropped, never published under the wrong game."
 }
