@@ -1,10 +1,10 @@
 {
-  "generated_at_utc": "2026-12-25T14:35:19.590993+00:00",
+  "generated_at_utc": "2026-12-25T15:24:00.379203+00:00",
   "live_available": true,
   "kalshi": {
     "live_available": true,
-    "last_tried_utc": "2026-12-25T14:35:19.590993+00:00",
-    "open_markets_returned": 697,
+    "last_tried_utc": "2026-12-25T15:24:00.379203+00:00",
+    "open_markets_returned": 698,
     "series_fetched": [
       "KXNBAPTS",
       "KXNHLPTS",
@@ -30,7 +30,7 @@
     ],
     "series_stats": {
       "KXNBAPTS": {
-        "markets_fetched": 256,
+        "markets_fetched": 257,
         "for_todays_games": 159,
         "priced_in_formula_range": 106,
         "distinct_players": 44,
@@ -245,6 +245,82 @@
   "top_legs": [
     {
       "kind": "player",
+      "player": "LeBron James",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "Philadelphia 76ers @ Los Angeles Lakers",
+      "team": "Philadelphia 76ers",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-26DEC25PHILAL-PHILJAMES23-10",
+      "kalshi_yes_ask_cents": 93,
+      "kalshi_no_ask_cents": 8,
+      "ladder": [
+        {
+          "line": 10,
+          "cents": 93,
+          "ticker": "KXNBAPTS-26DEC25PHILAL-PHILJAMES23-10"
+        },
+        {
+          "line": 15,
+          "cents": 74,
+          "ticker": "KXNBAPTS-26DEC25PHILAL-PHILJAMES23-15"
+        },
+        {
+          "line": 20,
+          "cents": 49,
+          "ticker": "KXNBAPTS-26DEC25PHILAL-PHILJAMES23-20"
+        },
+        {
+          "line": 25,
+          "cents": 26,
+          "ticker": "KXNBAPTS-26DEC25PHILAL-PHILJAMES23-25"
+        },
+        {
+          "line": 30,
+          "cents": 10,
+          "ticker": "KXNBAPTS-26DEC25PHILAL-PHILJAMES23-30"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Sam Darnold",
+      "league": "NFL",
+      "stat": "passing completions",
+      "line": 14,
+      "line_label": "14+ passing completions",
+      "game": "Los Angeles Rams @ Seattle Seahawks",
+      "team": "Seattle Seahawks",
+      "team_verified": true,
+      "ticker": "KXNFLPASSCOMP-26DEC25LARSEA-SEASDARNOLD14-14",
+      "kalshi_yes_ask_cents": 86,
+      "kalshi_no_ask_cents": 15,
+      "ladder": [
+        {
+          "line": 14,
+          "cents": 86,
+          "ticker": "KXNFLPASSCOMP-26DEC25LARSEA-SEASDARNOLD14-14"
+        },
+        {
+          "line": 19,
+          "cents": 51,
+          "ticker": "KXNFLPASSCOMP-26DEC25LARSEA-SEASDARNOLD14-19"
+        },
+        {
+          "line": 24,
+          "cents": 20,
+          "ticker": "KXNFLPASSCOMP-26DEC25LARSEA-SEASDARNOLD14-24"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
       "player": "Jaden McDaniels",
       "league": "NBA",
       "stat": "points",
@@ -264,94 +340,18 @@
         },
         {
           "line": 15,
-          "cents": 71,
+          "cents": 69,
           "ticker": "KXNBAPTS-26DEC25OKCMIN-MINJMCDANIELS3-15"
         },
         {
           "line": 20,
-          "cents": 44,
+          "cents": 43,
           "ticker": "KXNBAPTS-26DEC25OKCMIN-MINJMCDANIELS3-20"
         },
         {
           "line": 25,
           "cents": 19,
           "ticker": "KXNBAPTS-26DEC25OKCMIN-MINJMCDANIELS3-25"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Sam Darnold",
-      "league": "NFL",
-      "stat": "passing completions",
-      "line": 14,
-      "line_label": "14+ passing completions",
-      "game": "Los Angeles Rams @ Seattle Seahawks",
-      "team": "Seattle Seahawks",
-      "team_verified": true,
-      "ticker": "KXNFLPASSCOMP-26DEC25LARSEA-SEASDARNOLD14-14",
-      "kalshi_yes_ask_cents": 87,
-      "kalshi_no_ask_cents": 15,
-      "ladder": [
-        {
-          "line": 14,
-          "cents": 87,
-          "ticker": "KXNFLPASSCOMP-26DEC25LARSEA-SEASDARNOLD14-14"
-        },
-        {
-          "line": 19,
-          "cents": 51,
-          "ticker": "KXNFLPASSCOMP-26DEC25LARSEA-SEASDARNOLD14-19"
-        },
-        {
-          "line": 24,
-          "cents": 20,
-          "ticker": "KXNFLPASSCOMP-26DEC25LARSEA-SEASDARNOLD14-24"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "LeBron James",
-      "league": "NBA",
-      "stat": "points",
-      "line": 10,
-      "line_label": "10+ points",
-      "game": "Philadelphia 76ers @ Los Angeles Lakers",
-      "team": "Philadelphia 76ers",
-      "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC25PHILAL-PHILJAMES23-10",
-      "kalshi_yes_ask_cents": 92,
-      "kalshi_no_ask_cents": 9,
-      "ladder": [
-        {
-          "line": 10,
-          "cents": 92,
-          "ticker": "KXNBAPTS-26DEC25PHILAL-PHILJAMES23-10"
-        },
-        {
-          "line": 15,
-          "cents": 75,
-          "ticker": "KXNBAPTS-26DEC25PHILAL-PHILJAMES23-15"
-        },
-        {
-          "line": 20,
-          "cents": 49,
-          "ticker": "KXNBAPTS-26DEC25PHILAL-PHILJAMES23-20"
-        },
-        {
-          "line": 25,
-          "cents": 25,
-          "ticker": "KXNBAPTS-26DEC25PHILAL-PHILJAMES23-25"
-        },
-        {
-          "line": 30,
-          "cents": 9,
-          "ticker": "KXNBAPTS-26DEC25PHILAL-PHILJAMES23-30"
         }
       ],
       "price_source": "yes_ask",
@@ -411,7 +411,7 @@
         },
         {
           "line": 15,
-          "cents": 74,
+          "cents": 75,
           "ticker": "KXNBAPTS-26DEC25MIABOS-BOSPGEORGE13-15"
         },
         {
@@ -426,7 +426,7 @@
         },
         {
           "line": 30,
-          "cents": 11,
+          "cents": 12,
           "ticker": "KXNBAPTS-26DEC25MIABOS-BOSPGEORGE13-30"
         }
       ],
@@ -477,17 +477,17 @@
       "team": "Minnesota Timberwolves",
       "team_verified": true,
       "ticker": "KXNBAPTS-26DEC25OKCMIN-MINADOSUNMU13-10",
-      "kalshi_yes_ask_cents": 91,
-      "kalshi_no_ask_cents": 10,
+      "kalshi_yes_ask_cents": 89,
+      "kalshi_no_ask_cents": 12,
       "ladder": [
         {
           "line": 10,
-          "cents": 91,
+          "cents": 89,
           "ticker": "KXNBAPTS-26DEC25OKCMIN-MINADOSUNMU13-10"
         },
         {
           "line": 15,
-          "cents": 71,
+          "cents": 70,
           "ticker": "KXNBAPTS-26DEC25OKCMIN-MINADOSUNMU13-15"
         },
         {
@@ -497,7 +497,7 @@
         },
         {
           "line": 25,
-          "cents": 20,
+          "cents": 21,
           "ticker": "KXNBAPTS-26DEC25OKCMIN-MINADOSUNMU13-25"
         },
         {
@@ -553,27 +553,27 @@
       "team": "Miami Heat",
       "team_verified": true,
       "ticker": "KXNBAPTS-26DEC25MIABOS-MIABADEBAYO13-10",
-      "kalshi_yes_ask_cents": 90,
-      "kalshi_no_ask_cents": 11,
+      "kalshi_yes_ask_cents": 89,
+      "kalshi_no_ask_cents": 12,
       "ladder": [
         {
           "line": 10,
-          "cents": 90,
+          "cents": 89,
           "ticker": "KXNBAPTS-26DEC25MIABOS-MIABADEBAYO13-10"
         },
         {
           "line": 15,
-          "cents": 68,
+          "cents": 67,
           "ticker": "KXNBAPTS-26DEC25MIABOS-MIABADEBAYO13-15"
         },
         {
           "line": 20,
-          "cents": 40,
+          "cents": 37,
           "ticker": "KXNBAPTS-26DEC25MIABOS-MIABADEBAYO13-20"
         },
         {
           "line": 25,
-          "cents": 17,
+          "cents": 16,
           "ticker": "KXNBAPTS-26DEC25MIABOS-MIABADEBAYO13-25"
         }
       ],
@@ -591,12 +591,12 @@
       "team": "Los Angeles Lakers",
       "team_verified": true,
       "ticker": "KXNBAPTS-26DEC25PHILAL-LALQGRIMES5-10",
-      "kalshi_yes_ask_cents": 90,
+      "kalshi_yes_ask_cents": 89,
       "kalshi_no_ask_cents": 13,
       "ladder": [
         {
           "line": 10,
-          "cents": 90,
+          "cents": 89,
           "ticker": "KXNBAPTS-26DEC25PHILAL-LALQGRIMES5-10"
         },
         {
@@ -644,12 +644,12 @@
         },
         {
           "line": 20,
-          "cents": 32,
+          "cents": 30,
           "ticker": "KXNBAPTS-26DEC25OKCMIN-MINJKUMINGA0-20"
         },
         {
           "line": 25,
-          "cents": 13,
+          "cents": 12,
           "ticker": "KXNBAPTS-26DEC25OKCMIN-MINJKUMINGA0-25"
         }
       ],
@@ -682,51 +682,13 @@
         },
         {
           "line": 20,
-          "cents": 30,
+          "cents": 31,
           "ticker": "KXNBAPTS-26DEC25OKCMIN-OKCJMCCAIN3-20"
         },
         {
           "line": 25,
           "cents": 12,
           "ticker": "KXNBAPTS-26DEC25OKCMIN-OKCJMCCAIN3-25"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Derrick White",
-      "league": "NBA",
-      "stat": "points",
-      "line": 10,
-      "line_label": "10+ points",
-      "game": "Miami Heat @ Boston Celtics",
-      "team": "Boston Celtics",
-      "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC25MIABOS-BOSDWHITE9-10",
-      "kalshi_yes_ask_cents": 82,
-      "kalshi_no_ask_cents": 20,
-      "ladder": [
-        {
-          "line": 10,
-          "cents": 82,
-          "ticker": "KXNBAPTS-26DEC25MIABOS-BOSDWHITE9-10"
-        },
-        {
-          "line": 15,
-          "cents": 52,
-          "ticker": "KXNBAPTS-26DEC25MIABOS-BOSDWHITE9-15"
-        },
-        {
-          "line": 20,
-          "cents": 24,
-          "ticker": "KXNBAPTS-26DEC25MIABOS-BOSDWHITE9-20"
-        },
-        {
-          "line": 25,
-          "cents": 9,
-          "ticker": "KXNBAPTS-26DEC25MIABOS-BOSDWHITE9-25"
         }
       ],
       "price_source": "yes_ask",
@@ -772,6 +734,44 @@
     },
     {
       "kind": "player",
+      "player": "Derrick White",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "Miami Heat @ Boston Celtics",
+      "team": "Boston Celtics",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-26DEC25MIABOS-BOSDWHITE9-10",
+      "kalshi_yes_ask_cents": 80,
+      "kalshi_no_ask_cents": 21,
+      "ladder": [
+        {
+          "line": 10,
+          "cents": 80,
+          "ticker": "KXNBAPTS-26DEC25MIABOS-BOSDWHITE9-10"
+        },
+        {
+          "line": 15,
+          "cents": 52,
+          "ticker": "KXNBAPTS-26DEC25MIABOS-BOSDWHITE9-15"
+        },
+        {
+          "line": 20,
+          "cents": 24,
+          "ticker": "KXNBAPTS-26DEC25MIABOS-BOSDWHITE9-20"
+        },
+        {
+          "line": 25,
+          "cents": 8,
+          "ticker": "KXNBAPTS-26DEC25MIABOS-BOSDWHITE9-25"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
       "player": "Aday Mara",
       "league": "NBA",
       "stat": "points",
@@ -796,7 +796,7 @@
         },
         {
           "line": 20,
-          "cents": 14,
+          "cents": 15,
           "ticker": "KXNBAPTS-26DEC25OKCMIN-OKCAMARA15-20"
         }
       ],
@@ -829,7 +829,7 @@
         },
         {
           "line": 20,
-          "cents": 20,
+          "cents": 18,
           "ticker": "KXNBAPTS-26DEC25PHILAL-LALCSEXTON10-20"
         }
       ],
@@ -862,7 +862,7 @@
         },
         {
           "line": 20,
-          "cents": 16,
+          "cents": 15,
           "ticker": "KXNBAPTS-26DEC25PHILAL-PHIVEDGECOMBE77-20"
         }
       ],
@@ -928,7 +928,7 @@
         },
         {
           "line": 20,
-          "cents": 18,
+          "cents": 17,
           "ticker": "KXNBAPTS-26DEC25MIABOS-MIAKTHOMPSON11-20"
         }
       ],
@@ -956,12 +956,12 @@
         },
         {
           "line": 15,
-          "cents": 36,
+          "cents": 35,
           "ticker": "KXNBAPTS-26DEC25MIABOS-MIADMITCHELL2-15"
         },
         {
           "line": 20,
-          "cents": 13,
+          "cents": 12,
           "ticker": "KXNBAPTS-26DEC25MIABOS-MIADMITCHELL2-20"
         }
       ],
