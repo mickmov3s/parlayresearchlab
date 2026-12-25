@@ -1,10 +1,10 @@
 {
-  "generated_at_utc": "2026-12-25T21:02:06.363920+00:00",
+  "generated_at_utc": "2026-12-25T21:41:14.151608+00:00",
   "live_available": true,
   "kalshi": {
     "live_available": true,
-    "last_tried_utc": "2026-12-25T21:02:06.363920+00:00",
-    "open_markets_returned": 653,
+    "last_tried_utc": "2026-12-25T21:41:14.151608+00:00",
+    "open_markets_returned": 643,
     "series_fetched": [
       "KXNBAPTS",
       "KXNHLPTS",
@@ -30,10 +30,10 @@
     ],
     "series_stats": {
       "KXNBAPTS": {
-        "markets_fetched": 207,
-        "for_todays_games": 162,
-        "priced_in_formula_range": 107,
-        "distinct_players": 45,
+        "markets_fetched": 202,
+        "for_todays_games": 157,
+        "priced_in_formula_range": 103,
+        "distinct_players": 44,
         "error": null
       },
       "KXNHLPTS": {
@@ -44,7 +44,7 @@
         "error": null
       },
       "KXNFLPASSCOMP": {
-        "markets_fetched": 77,
+        "markets_fetched": 72,
         "for_todays_games": 12,
         "priced_in_formula_range": 9,
         "distinct_players": 4,
@@ -180,7 +180,7 @@
     "note": "Kalshi responded. Prices are real yes-ask (or last-price fallback) values from the public markets endpoint, filtered to the formula series."
   },
   "player_team_check": {
-    "verified": 116,
+    "verified": 112,
     "unverified_kept": 0,
     "dropped_wrong_game": 0
   },
@@ -197,7 +197,7 @@
       "league": "NBA",
       "home": "Boston Celtics",
       "away": "Miami Heat",
-      "status": "STATUS_HALFTIME"
+      "status": "STATUS_IN_PROGRESS"
     },
     {
       "date": "2026-12-25T22:00Z",
@@ -225,14 +225,14 @@
       "league": "NFL",
       "home": "Chicago Bears",
       "away": "Green Bay Packers",
-      "status": "STATUS_IN_PROGRESS"
+      "status": "STATUS_FINAL"
     },
     {
       "date": "2026-12-25T21:30Z",
       "league": "NFL",
       "home": "Denver Broncos",
       "away": "Buffalo Bills",
-      "status": "STATUS_SCHEDULED"
+      "status": "STATUS_IN_PROGRESS"
     },
     {
       "date": "2026-12-26T01:15Z",
@@ -259,17 +259,17 @@
       "ladder": [
         {
           "line": 15,
-          "cents": 72,
+          "cents": 2,
           "ticker": "KXNBAPTS-26DEC25MIABOS-MIABADEBAYO13-15"
         },
         {
           "line": 20,
-          "cents": 35,
+          "cents": 1,
           "ticker": "KXNBAPTS-26DEC25MIABOS-MIABADEBAYO13-20"
         },
         {
           "line": 25,
-          "cents": 12,
+          "cents": 1,
           "ticker": "KXNBAPTS-26DEC25MIABOS-MIABADEBAYO13-25"
         }
       ],
@@ -297,7 +297,7 @@
         },
         {
           "line": 19,
-          "cents": 53,
+          "cents": 54,
           "ticker": "KXNFLPASSCOMP-26DEC25LARSEA-SEASDARNOLD14-19"
         },
         {
@@ -325,7 +325,7 @@
       "ladder": [
         {
           "line": 15,
-          "cents": 30,
+          "cents": 7,
           "ticker": "KXNBAPTS-26DEC25MIABOS-BOSJWALSH27-15"
         }
       ],
@@ -353,79 +353,13 @@
         },
         {
           "line": 20,
-          "cents": 48,
+          "cents": 49,
           "ticker": "KXNFLPASSCOMP-26DEC25LARSEA-LARMSTAFFORD9-20"
         },
         {
           "line": 25,
           "cents": 19,
           "ticker": "KXNFLPASSCOMP-26DEC25LARSEA-LARMSTAFFORD9-25"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Payton Pritchard",
-      "league": "NBA",
-      "stat": "points",
-      "line": 10,
-      "line_label": "10+ points",
-      "game": "Miami Heat @ Boston Celtics",
-      "team": "Boston Celtics",
-      "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC25MIABOS-BOSPPRITCHARD11-10",
-      "kalshi_yes_ask_cents": 100,
-      "kalshi_no_ask_cents": 1,
-      "ladder": [
-        {
-          "line": 15,
-          "cents": 87,
-          "ticker": "KXNBAPTS-26DEC25MIABOS-BOSPPRITCHARD11-15"
-        },
-        {
-          "line": 20,
-          "cents": 45,
-          "ticker": "KXNBAPTS-26DEC25MIABOS-BOSPPRITCHARD11-20"
-        },
-        {
-          "line": 25,
-          "cents": 15,
-          "ticker": "KXNBAPTS-26DEC25MIABOS-BOSPPRITCHARD11-25"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Josh Allen",
-      "league": "NFL",
-      "stat": "passing completions",
-      "line": 16,
-      "line_label": "16+ passing completions",
-      "game": "Buffalo Bills @ Denver Broncos",
-      "team": "Buffalo Bills",
-      "team_verified": true,
-      "ticker": "KXNFLPASSCOMP-26DEC25BUFDEN-BUFJALLEN17-16",
-      "kalshi_yes_ask_cents": 82,
-      "kalshi_no_ask_cents": 20,
-      "ladder": [
-        {
-          "line": 16,
-          "cents": 82,
-          "ticker": "KXNFLPASSCOMP-26DEC25BUFDEN-BUFJALLEN17-16"
-        },
-        {
-          "line": 21,
-          "cents": 48,
-          "ticker": "KXNFLPASSCOMP-26DEC25BUFDEN-BUFJALLEN17-21"
-        },
-        {
-          "line": 26,
-          "cents": 17,
-          "ticker": "KXNFLPASSCOMP-26DEC25BUFDEN-BUFJALLEN17-26"
         }
       ],
       "price_source": "yes_ask",
@@ -442,32 +376,32 @@
       "team": "Philadelphia 76ers",
       "team_verified": true,
       "ticker": "KXNBAPTS-26DEC25PHILAL-PHILJAMES23-10",
-      "kalshi_yes_ask_cents": 93,
+      "kalshi_yes_ask_cents": 94,
       "kalshi_no_ask_cents": 8,
       "ladder": [
         {
           "line": 10,
-          "cents": 93,
+          "cents": 94,
           "ticker": "KXNBAPTS-26DEC25PHILAL-PHILJAMES23-10"
         },
         {
           "line": 15,
-          "cents": 78,
+          "cents": 77,
           "ticker": "KXNBAPTS-26DEC25PHILAL-PHILJAMES23-15"
         },
         {
           "line": 20,
-          "cents": 50,
+          "cents": 53,
           "ticker": "KXNBAPTS-26DEC25PHILAL-PHILJAMES23-20"
         },
         {
           "line": 25,
-          "cents": 25,
+          "cents": 26,
           "ticker": "KXNBAPTS-26DEC25PHILAL-PHILJAMES23-25"
         },
         {
           "line": 30,
-          "cents": 9,
+          "cents": 10,
           "ticker": "KXNBAPTS-26DEC25PHILAL-PHILJAMES23-30"
         }
       ],
@@ -476,32 +410,32 @@
     },
     {
       "kind": "player",
-      "player": "Bo Nix",
+      "player": "Josh Allen",
       "league": "NFL",
       "stat": "passing completions",
-      "line": 18,
-      "line_label": "18+ passing completions",
+      "line": 16,
+      "line_label": "16+ passing completions",
       "game": "Buffalo Bills @ Denver Broncos",
-      "team": "Denver Broncos",
+      "team": "Buffalo Bills",
       "team_verified": true,
-      "ticker": "KXNFLPASSCOMP-26DEC25BUFDEN-DENBNIX10-18",
-      "kalshi_yes_ask_cents": 85,
-      "kalshi_no_ask_cents": 17,
+      "ticker": "KXNFLPASSCOMP-26DEC25BUFDEN-BUFJALLEN17-16",
+      "kalshi_yes_ask_cents": 86,
+      "kalshi_no_ask_cents": 19,
       "ladder": [
         {
-          "line": 18,
-          "cents": 85,
-          "ticker": "KXNFLPASSCOMP-26DEC25BUFDEN-DENBNIX10-18"
+          "line": 16,
+          "cents": 86,
+          "ticker": "KXNFLPASSCOMP-26DEC25BUFDEN-BUFJALLEN17-16"
         },
         {
-          "line": 23,
-          "cents": 52,
-          "ticker": "KXNFLPASSCOMP-26DEC25BUFDEN-DENBNIX10-23"
+          "line": 21,
+          "cents": 49,
+          "ticker": "KXNFLPASSCOMP-26DEC25BUFDEN-BUFJALLEN17-21"
         },
         {
-          "line": 28,
-          "cents": 20,
-          "ticker": "KXNFLPASSCOMP-26DEC25BUFDEN-DENBNIX10-28"
+          "line": 26,
+          "cents": 17,
+          "ticker": "KXNFLPASSCOMP-26DEC25BUFDEN-BUFJALLEN17-26"
         }
       ],
       "price_source": "yes_ask",
@@ -519,7 +453,7 @@
       "team_verified": true,
       "ticker": "KXNBAPTS-26DEC25OKCMIN-MINADOSUNMU13-10",
       "kalshi_yes_ask_cents": 92,
-      "kalshi_no_ask_cents": 9,
+      "kalshi_no_ask_cents": 10,
       "ladder": [
         {
           "line": 10,
@@ -552,6 +486,39 @@
     },
     {
       "kind": "player",
+      "player": "Bo Nix",
+      "league": "NFL",
+      "stat": "passing completions",
+      "line": 18,
+      "line_label": "18+ passing completions",
+      "game": "Buffalo Bills @ Denver Broncos",
+      "team": "Denver Broncos",
+      "team_verified": true,
+      "ticker": "KXNFLPASSCOMP-26DEC25BUFDEN-DENBNIX10-18",
+      "kalshi_yes_ask_cents": 84,
+      "kalshi_no_ask_cents": 17,
+      "ladder": [
+        {
+          "line": 18,
+          "cents": 84,
+          "ticker": "KXNFLPASSCOMP-26DEC25BUFDEN-DENBNIX10-18"
+        },
+        {
+          "line": 23,
+          "cents": 53,
+          "ticker": "KXNFLPASSCOMP-26DEC25BUFDEN-DENBNIX10-23"
+        },
+        {
+          "line": 28,
+          "cents": 21,
+          "ticker": "KXNFLPASSCOMP-26DEC25BUFDEN-DENBNIX10-28"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
       "player": "Jaden McDaniels",
       "league": "NBA",
       "stat": "points",
@@ -561,17 +528,17 @@
       "team": "Minnesota Timberwolves",
       "team_verified": true,
       "ticker": "KXNBAPTS-26DEC25OKCMIN-MINJMCDANIELS3-10",
-      "kalshi_yes_ask_cents": 92,
+      "kalshi_yes_ask_cents": 91,
       "kalshi_no_ask_cents": 10,
       "ladder": [
         {
           "line": 10,
-          "cents": 92,
+          "cents": 91,
           "ticker": "KXNBAPTS-26DEC25OKCMIN-MINJMCDANIELS3-10"
         },
         {
           "line": 15,
-          "cents": 72,
+          "cents": 74,
           "ticker": "KXNBAPTS-26DEC25OKCMIN-MINJMCDANIELS3-15"
         },
         {
@@ -619,7 +586,7 @@
         },
         {
           "line": 25,
-          "cents": 18,
+          "cents": 19,
           "ticker": "KXNBAPTS-26DEC25PHILAL-LALQGRIMES5-25"
         }
       ],
@@ -637,12 +604,12 @@
       "team": "Oklahoma City Thunder",
       "team_verified": true,
       "ticker": "KXNBAPTS-26DEC25OKCMIN-OKCJMCCAIN3-10",
-      "kalshi_yes_ask_cents": 83,
-      "kalshi_no_ask_cents": 19,
+      "kalshi_yes_ask_cents": 84,
+      "kalshi_no_ask_cents": 18,
       "ladder": [
         {
           "line": 10,
-          "cents": 83,
+          "cents": 84,
           "ticker": "KXNBAPTS-26DEC25OKCMIN-OKCJMCCAIN3-10"
         },
         {
@@ -657,46 +624,8 @@
         },
         {
           "line": 25,
-          "cents": 11,
+          "cents": 12,
           "ticker": "KXNBAPTS-26DEC25OKCMIN-OKCJMCCAIN3-25"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Derrick White",
-      "league": "NBA",
-      "stat": "points",
-      "line": 10,
-      "line_label": "10+ points",
-      "game": "Miami Heat @ Boston Celtics",
-      "team": "Boston Celtics",
-      "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC25MIABOS-BOSDWHITE9-10",
-      "kalshi_yes_ask_cents": 82,
-      "kalshi_no_ask_cents": 21,
-      "ladder": [
-        {
-          "line": 10,
-          "cents": 82,
-          "ticker": "KXNBAPTS-26DEC25MIABOS-BOSDWHITE9-10"
-        },
-        {
-          "line": 15,
-          "cents": 34,
-          "ticker": "KXNBAPTS-26DEC25MIABOS-BOSDWHITE9-15"
-        },
-        {
-          "line": 20,
-          "cents": 9,
-          "ticker": "KXNBAPTS-26DEC25MIABOS-BOSDWHITE9-20"
-        },
-        {
-          "line": 25,
-          "cents": 3,
-          "ticker": "KXNBAPTS-26DEC25MIABOS-BOSDWHITE9-25"
         }
       ],
       "price_source": "yes_ask",
@@ -723,12 +652,12 @@
         },
         {
           "line": 15,
-          "cents": 39,
+          "cents": 38,
           "ticker": "KXNBAPTS-26DEC25OKCMIN-OKCAMARA15-15"
         },
         {
           "line": 20,
-          "cents": 15,
+          "cents": 14,
           "ticker": "KXNBAPTS-26DEC25OKCMIN-OKCAMARA15-20"
         }
       ],
@@ -746,12 +675,12 @@
       "team": "Philadelphia 76ers",
       "team_verified": true,
       "ticker": "KXNBAPTS-26DEC25PHILAL-PHIVEDGECOMBE77-10",
-      "kalshi_yes_ask_cents": 72,
-      "kalshi_no_ask_cents": 30,
+      "kalshi_yes_ask_cents": 73,
+      "kalshi_no_ask_cents": 31,
       "ladder": [
         {
           "line": 10,
-          "cents": 72,
+          "cents": 73,
           "ticker": "KXNBAPTS-26DEC25PHILAL-PHIVEDGECOMBE77-10"
         },
         {
@@ -789,12 +718,12 @@
         },
         {
           "line": 15,
-          "cents": 36,
+          "cents": 38,
           "ticker": "KXNBAPTS-26DEC25PHILAL-LALWKESSLER14-15"
         },
         {
           "line": 20,
-          "cents": 14,
+          "cents": 13,
           "ticker": "KXNBAPTS-26DEC25PHILAL-LALWKESSLER14-20"
         }
       ],
@@ -827,36 +756,8 @@
         },
         {
           "line": 20,
-          "cents": 17,
+          "cents": 18,
           "ticker": "KXNBAPTS-26DEC25PHILAL-LALCSEXTON10-20"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Andrew Wiggins",
-      "league": "NBA",
-      "stat": "points",
-      "line": 10,
-      "line_label": "10+ points",
-      "game": "Miami Heat @ Boston Celtics",
-      "team": "Miami Heat",
-      "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC25MIABOS-MIAAWIGGINS22-10",
-      "kalshi_yes_ask_cents": 63,
-      "kalshi_no_ask_cents": 39,
-      "ladder": [
-        {
-          "line": 10,
-          "cents": 63,
-          "ticker": "KXNBAPTS-26DEC25MIABOS-MIAAWIGGINS22-10"
-        },
-        {
-          "line": 15,
-          "cents": 17,
-          "ticker": "KXNBAPTS-26DEC25MIABOS-MIAAWIGGINS22-15"
         }
       ],
       "price_source": "yes_ask",
@@ -883,12 +784,12 @@
         },
         {
           "line": 15,
-          "cents": 24,
+          "cents": 25,
           "ticker": "KXNBAPTS-26DEC25OKCMIN-MINRGOBERT27-15"
         },
         {
           "line": 20,
-          "cents": 7,
+          "cents": 6,
           "ticker": "KXNBAPTS-26DEC25OKCMIN-MINRGOBERT27-20"
         }
       ],
@@ -926,8 +827,122 @@
         },
         {
           "line": 20,
-          "cents": 7,
+          "cents": 8,
           "ticker": "KXNBAPTS-26DEC25OKCMIN-MINTLYLES41-20"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Isaiah Hartenstein",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "Oklahoma City Thunder @ Minnesota Timberwolves",
+      "team": "Oklahoma City Thunder",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-26DEC25OKCMIN-OKCIHARTENSTEIN55-10",
+      "kalshi_yes_ask_cents": 51,
+      "kalshi_no_ask_cents": 50,
+      "ladder": [
+        {
+          "line": 5,
+          "cents": 85,
+          "ticker": "KXNBAPTS-26DEC25OKCMIN-OKCIHARTENSTEIN55-5"
+        },
+        {
+          "line": 10,
+          "cents": 51,
+          "ticker": "KXNBAPTS-26DEC25OKCMIN-OKCIHARTENSTEIN55-10"
+        },
+        {
+          "line": 15,
+          "cents": 17,
+          "ticker": "KXNBAPTS-26DEC25OKCMIN-OKCIHARTENSTEIN55-15"
+        },
+        {
+          "line": 20,
+          "cents": 4,
+          "ticker": "KXNBAPTS-26DEC25OKCMIN-OKCIHARTENSTEIN55-20"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Kenrich Williams",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "Oklahoma City Thunder @ Minnesota Timberwolves",
+      "team": "Oklahoma City Thunder",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-26DEC25OKCMIN-OKCKWILLIAMSSF-10",
+      "kalshi_yes_ask_cents": 47,
+      "kalshi_no_ask_cents": 54,
+      "ladder": [
+        {
+          "line": 5,
+          "cents": 84,
+          "ticker": "KXNBAPTS-26DEC25OKCMIN-OKCKWILLIAMSSF-5"
+        },
+        {
+          "line": 10,
+          "cents": 47,
+          "ticker": "KXNBAPTS-26DEC25OKCMIN-OKCKWILLIAMSSF-10"
+        },
+        {
+          "line": 15,
+          "cents": 16,
+          "ticker": "KXNBAPTS-26DEC25OKCMIN-OKCKWILLIAMSSF-15"
+        },
+        {
+          "line": 20,
+          "cents": 4,
+          "ticker": "KXNBAPTS-26DEC25OKCMIN-OKCKWILLIAMSSF-20"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Bennett Stirtz",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "Oklahoma City Thunder @ Minnesota Timberwolves",
+      "team": "Oklahoma City Thunder",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-26DEC25OKCMIN-OKCBSTIRTZ14-10",
+      "kalshi_yes_ask_cents": 42,
+      "kalshi_no_ask_cents": 59,
+      "ladder": [
+        {
+          "line": 5,
+          "cents": 80,
+          "ticker": "KXNBAPTS-26DEC25OKCMIN-OKCBSTIRTZ14-5"
+        },
+        {
+          "line": 10,
+          "cents": 42,
+          "ticker": "KXNBAPTS-26DEC25OKCMIN-OKCBSTIRTZ14-10"
+        },
+        {
+          "line": 15,
+          "cents": 14,
+          "ticker": "KXNBAPTS-26DEC25OKCMIN-OKCBSTIRTZ14-15"
+        },
+        {
+          "line": 20,
+          "cents": 4,
+          "ticker": "KXNBAPTS-26DEC25OKCMIN-OKCBSTIRTZ14-20"
         }
       ],
       "price_source": "yes_ask",
