@@ -48,6 +48,8 @@ const FORMULA_SERIES = [
   ["KXNBAPTS", "NBA", "points", 10, 20],
   ["KXNHLPTS", "NHL", "points", 1, 1],
   ["KXNFLPASSCOMP", "NFL", "passing completions", 12, 24],
+  ["KXNFLPASSINT", "NFL", "interceptions thrown", 1, 1],
+  ["KXNFLPASSTDS", "NFL", "passing touchdowns", 1, 2],
 ];
 // (series ticker, leg type) — same as scan.py, priority order
 const SOCCER_SERIES = [
@@ -353,20 +355,20 @@ export async function buildScan(fetchFn) {
       }
     }
     if (!job.legType) {
-      perSport[job.league] = [...bestByPlayer.values()].sort((a, b) =>
+      perSport[job.league + "|" + job.stat] = [...bestByPlayer.values()].sort((a, b) =>
         a.line - b.line || b.kalshi_yes_ask_cents - a.kalshi_yes_ask_cents || a.player.localeCompare(b.player));
     }
     stats[job.series] = {
       markets_fetched: markets.length,
       for_todays_games: candidates,
       priced_in_formula_range: priced,
-      distinct_players: job.legType ? (job.legType === "goalscorer" ? soccerGoals.size : null) : perSport[job.league].length,
+      distinct_players: job.legType ? (job.legType === "goalscorer" ? soccerGoals.size : null) : perSport[job.league + "|" + job.stat].length,
       error: null,
     };
   });
 
   const byAsk = (a, b) => b.kalshi_yes_ask_cents - a.kalshi_yes_ask_cents || a.player.localeCompare(b.player);
-  perSport.Soccer = [
+  perSport["Soccer|soccer"] = [
     ...[...soccerGoals.values()].sort(byAsk),
     ...[...soccerTotals.values()].sort((a, b) => b.kalshi_yes_ask_cents - a.kalshi_yes_ask_cents || a.game.localeCompare(b.game)),
     ...[...soccerWinners.values()].sort(byAsk),
@@ -378,8 +380,8 @@ export async function buildScan(fetchFn) {
   }
   // Interleave round-robin, soccer capped at 8 unless only soccer priced.
   const legs = [];
-  const order = ["NBA", "NHL", "NFL", "Soccer"];
-  const ptr = { NBA: 0, NHL: 0, NFL: 0, Soccer: 0 };
+  const order = ["NBA|points", "NHL|points", "NFL|passing completions", "NFL|interceptions thrown", "NFL|passing touchdowns", "Soccer|soccer"];
+  const ptr = {}; for (const k of order) { ptr[k] = 0; if (!perSport[k]) perSport[k] = []; }
   let soccerCount = 0;
   while (legs.length < MAX_LEGS) {
     let added = false;
@@ -387,12 +389,12 @@ export async function buildScan(fetchFn) {
       if (legs.length >= MAX_LEGS) break;
       const ranked = perSport[league], idx = ptr[league];
       if (idx >= ranked.length) continue;
-      if (league === "Soccer" && soccerCount >= MAX_SOCCER_LEGS &&
-          order.some((o) => o !== "Soccer" && ptr[o] < perSport[o].length)) continue;
+      if (league.startsWith("Soccer") && soccerCount >= MAX_SOCCER_LEGS &&
+          order.some((o) => !o.startsWith("Soccer") && ptr[o] < perSport[o].length)) continue;
       legs.push(ranked[idx]);
       ptr[league]++;
       added = true;
-      if (league === "Soccer") soccerCount++;
+      if (league.startsWith("Soccer")) soccerCount++;
     }
     if (!added) break;
   }
