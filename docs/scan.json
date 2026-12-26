@@ -1,10 +1,10 @@
 {
-  "generated_at_utc": "2026-12-26T20:07:24.352831+00:00",
+  "generated_at_utc": "2026-12-26T20:41:04.458480+00:00",
   "live_available": true,
   "kalshi": {
     "live_available": true,
-    "last_tried_utc": "2026-12-26T20:07:24.352831+00:00",
-    "open_markets_returned": 1665,
+    "last_tried_utc": "2026-12-26T20:41:04.458480+00:00",
+    "open_markets_returned": 1644,
     "series_fetched": [
       "KXNBAPTS",
       "KXNHLPTS",
@@ -32,14 +32,14 @@
     ],
     "series_stats": {
       "KXNBAPTS": {
-        "markets_fetched": 366,
-        "for_todays_games": 231,
-        "priced_in_formula_range": 170,
-        "distinct_players": 63,
+        "markets_fetched": 343,
+        "for_todays_games": 237,
+        "priced_in_formula_range": 176,
+        "distinct_players": 65,
         "error": null
       },
       "KXNHLPTS": {
-        "markets_fetched": 551,
+        "markets_fetched": 553,
         "for_todays_games": 349,
         "priced_in_formula_range": 150,
         "distinct_players": 150,
@@ -196,7 +196,7 @@
     "note": "Kalshi responded. Prices are real yes-ask (or last-price fallback) values from the public markets endpoint, filtered to the formula series."
   },
   "player_team_check": {
-    "verified": 328,
+    "verified": 334,
     "unverified_kept": 2,
     "dropped_wrong_game": 0
   },
@@ -206,14 +206,14 @@
       "league": "NBA",
       "home": "Washington Wizards",
       "away": "Portland Trail Blazers",
-      "status": "STATUS_IN_PROGRESS"
+      "status": "STATUS_FINAL"
     },
     {
       "date": "2026-12-26T20:30Z",
       "league": "NBA",
       "home": "Atlanta Hawks",
       "away": "Charlotte Hornets",
-      "status": "STATUS_SCHEDULED"
+      "status": "STATUS_IN_PROGRESS"
     },
     {
       "date": "2026-12-26T22:00Z",
@@ -395,7 +395,7 @@
       "league": "Premier League",
       "home": "Newcastle United",
       "away": "Manchester City",
-      "status": "STATUS_IN_PROGRESS"
+      "status": "STATUS_FIRST_HALF"
     }
   ],
   "top_legs": [
@@ -435,7 +435,7 @@
         },
         {
           "line": 30,
-          "cents": 11,
+          "cents": 10,
           "ticker": "KXNBAPTS-26DEC26TORORL-ORLDBANE3-30"
         }
       ],
@@ -454,7 +454,7 @@
       "team_verified": true,
       "ticker": "KXNHLPTS-26DEC26WPGMIN-MINKKAPRIZOV97-1",
       "kalshi_yes_ask_cents": 73,
-      "kalshi_no_ask_cents": 30,
+      "kalshi_no_ask_cents": 31,
       "ladder": [
         {
           "line": 1,
@@ -491,12 +491,12 @@
       "team": "Indianapolis Colts",
       "team_verified": true,
       "ticker": "KXNFLPASSCOMP-26DEC26CININD-INDARICHARDSON5-13",
-      "kalshi_yes_ask_cents": 84,
+      "kalshi_yes_ask_cents": 83,
       "kalshi_no_ask_cents": 19,
       "ladder": [
         {
           "line": 13,
-          "cents": 84,
+          "cents": 83,
           "ticker": "KXNFLPASSCOMP-26DEC26CININD-INDARICHARDSON5-13"
         },
         {
@@ -534,12 +534,12 @@
         },
         {
           "line": 2,
-          "cents": 24,
+          "cents": 25,
           "ticker": "KXNFLPASSINT-26DEC26CININD-INDARICHARDSON5-2"
         },
         {
           "line": 3,
-          "cents": 10,
+          "cents": 9,
           "ticker": "KXNFLPASSINT-26DEC26CININD-INDARICHARDSON5-3"
         }
       ],
@@ -558,7 +558,7 @@
       "team_verified": true,
       "ticker": "KXNFLPASSTDS-26DEC26CININD-CINJBURROW9-1",
       "kalshi_yes_ask_cents": 97,
-      "kalshi_no_ask_cents": 6,
+      "kalshi_no_ask_cents": 5,
       "ladder": [
         {
           "line": 1,
@@ -567,7 +567,7 @@
         },
         {
           "line": 2,
-          "cents": 81,
+          "cents": 80,
           "ticker": "KXNFLPASSTDS-26DEC26CININD-CINJBURROW9-2"
         },
         {
@@ -582,12 +582,12 @@
         },
         {
           "line": 5,
-          "cents": 12,
+          "cents": 11,
           "ticker": "KXNFLPASSTDS-26DEC26CININD-CINJBURROW9-5"
         },
         {
           "line": 6,
-          "cents": 6,
+          "cents": 5,
           "ticker": "KXNFLPASSTDS-26DEC26CININD-CINJBURROW9-6"
         }
       ],
@@ -606,7 +606,7 @@
       "team_verified": true,
       "ticker": "KXNBAPTS-26DEC26MEMLAC-MEMCCOWARD23-10",
       "kalshi_yes_ask_cents": 93,
-      "kalshi_no_ask_cents": 9,
+      "kalshi_no_ask_cents": 8,
       "ladder": [
         {
           "line": 10,
@@ -630,7 +630,7 @@
         },
         {
           "line": 30,
-          "cents": 11,
+          "cents": 10,
           "ticker": "KXNBAPTS-26DEC26MEMLAC-MEMCCOWARD23-30"
         }
       ],
@@ -649,7 +649,7 @@
       "team_verified": true,
       "ticker": "KXNHLPTS-26DEC26WPGMIN-MINMBOLDY12-1",
       "kalshi_yes_ask_cents": 71,
-      "kalshi_no_ask_cents": 31,
+      "kalshi_no_ask_cents": 32,
       "ladder": [
         {
           "line": 1,
@@ -668,7 +668,7 @@
         },
         {
           "line": 4,
-          "cents": 5,
+          "cents": 8,
           "ticker": "KXNHLPTS-26DEC26WPGMIN-MINMBOLDY12-4"
         }
       ],
@@ -686,12 +686,12 @@
       "team": "Cincinnati Bengals",
       "team_verified": true,
       "ticker": "KXNFLPASSCOMP-26DEC26CININD-CINJBURROW9-22",
-      "kalshi_yes_ask_cents": 76,
-      "kalshi_no_ask_cents": 29,
+      "kalshi_yes_ask_cents": 79,
+      "kalshi_no_ask_cents": 28,
       "ladder": [
         {
           "line": 22,
-          "cents": 76,
+          "cents": 79,
           "ticker": "KXNFLPASSCOMP-26DEC26CININD-CINJBURROW9-22"
         },
         {
@@ -701,7 +701,7 @@
         },
         {
           "line": 32,
-          "cents": 15,
+          "cents": 17,
           "ticker": "KXNFLPASSCOMP-26DEC26CININD-CINJBURROW9-32"
         }
       ],
@@ -719,22 +719,22 @@
       "team": "Cincinnati Bengals",
       "team_verified": true,
       "ticker": "KXNFLPASSINT-26DEC26CININD-CINJBURROW9-1",
-      "kalshi_yes_ask_cents": 40,
-      "kalshi_no_ask_cents": 61,
+      "kalshi_yes_ask_cents": 41,
+      "kalshi_no_ask_cents": 60,
       "ladder": [
         {
           "line": 1,
-          "cents": 40,
+          "cents": 41,
           "ticker": "KXNFLPASSINT-26DEC26CININD-CINJBURROW9-1"
         },
         {
           "line": 2,
-          "cents": 11,
+          "cents": 10,
           "ticker": "KXNFLPASSINT-26DEC26CININD-CINJBURROW9-2"
         },
         {
           "line": 3,
-          "cents": 11,
+          "cents": 6,
           "ticker": "KXNFLPASSINT-26DEC26CININD-CINJBURROW9-3"
         }
       ],
@@ -752,12 +752,12 @@
       "team": "Indianapolis Colts",
       "team_verified": true,
       "ticker": "KXNFLPASSTDS-26DEC26CININD-INDARICHARDSON5-1",
-      "kalshi_yes_ask_cents": 69,
+      "kalshi_yes_ask_cents": 71,
       "kalshi_no_ask_cents": 32,
       "ladder": [
         {
           "line": 1,
-          "cents": 69,
+          "cents": 71,
           "ticker": "KXNFLPASSTDS-26DEC26CININD-INDARICHARDSON5-1"
         },
         {
@@ -767,94 +767,13 @@
         },
         {
           "line": 3,
-          "cents": 11,
+          "cents": 10,
           "ticker": "KXNFLPASSTDS-26DEC26CININD-INDARICHARDSON5-3"
         },
         {
           "line": 4,
-          "cents": 5,
+          "cents": 4,
           "ticker": "KXNFLPASSTDS-26DEC26CININD-INDARICHARDSON5-4"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Naz Reid",
-      "league": "NBA",
-      "stat": "points",
-      "line": 10,
-      "line_label": "10+ points",
-      "game": "Charlotte Hornets @ Atlanta Hawks",
-      "team": "Charlotte Hornets",
-      "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC26CHAATL-CHANREID0-10",
-      "kalshi_yes_ask_cents": 93,
-      "kalshi_no_ask_cents": 8,
-      "ladder": [
-        {
-          "line": 10,
-          "cents": 93,
-          "ticker": "KXNBAPTS-26DEC26CHAATL-CHANREID0-10"
-        },
-        {
-          "line": 15,
-          "cents": 76,
-          "ticker": "KXNBAPTS-26DEC26CHAATL-CHANREID0-15"
-        },
-        {
-          "line": 20,
-          "cents": 48,
-          "ticker": "KXNBAPTS-26DEC26CHAATL-CHANREID0-20"
-        },
-        {
-          "line": 25,
-          "cents": 23,
-          "ticker": "KXNBAPTS-26DEC26CHAATL-CHANREID0-25"
-        },
-        {
-          "line": 30,
-          "cents": 10,
-          "ticker": "KXNBAPTS-26DEC26CHAATL-CHANREID0-30"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Quinn Hughes",
-      "league": "NHL",
-      "stat": "points",
-      "line": 1,
-      "line_label": "1+ points",
-      "game": "Winnipeg Jets @ Minnesota Wild",
-      "team": "Minnesota Wild",
-      "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC26WPGMIN-MINQHUGHES43-1",
-      "kalshi_yes_ask_cents": 71,
-      "kalshi_no_ask_cents": 31,
-      "ladder": [
-        {
-          "line": 1,
-          "cents": 71,
-          "ticker": "KXNHLPTS-26DEC26WPGMIN-MINQHUGHES43-1"
-        },
-        {
-          "line": 2,
-          "cents": 34,
-          "ticker": "KXNHLPTS-26DEC26WPGMIN-MINQHUGHES43-2"
-        },
-        {
-          "line": 3,
-          "cents": 12,
-          "ticker": "KXNHLPTS-26DEC26WPGMIN-MINQHUGHES43-3"
-        },
-        {
-          "line": 4,
-          "cents": 5,
-          "ticker": "KXNHLPTS-26DEC26WPGMIN-MINQHUGHES43-4"
         }
       ],
       "price_source": "yes_ask",
@@ -905,37 +824,37 @@
     },
     {
       "kind": "player",
-      "player": "David Pastrnak",
+      "player": "Quinn Hughes",
       "league": "NHL",
       "stat": "points",
       "line": 1,
       "line_label": "1+ points",
-      "game": "New York Islanders @ Boston Bruins",
-      "team": "Boston Bruins",
+      "game": "Winnipeg Jets @ Minnesota Wild",
+      "team": "Minnesota Wild",
       "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC26NYIBOS-BOSDPASTRNAK88-1",
-      "kalshi_yes_ask_cents": 69,
-      "kalshi_no_ask_cents": 34,
+      "ticker": "KXNHLPTS-26DEC26WPGMIN-MINQHUGHES43-1",
+      "kalshi_yes_ask_cents": 71,
+      "kalshi_no_ask_cents": 31,
       "ladder": [
         {
           "line": 1,
-          "cents": 69,
-          "ticker": "KXNHLPTS-26DEC26NYIBOS-BOSDPASTRNAK88-1"
+          "cents": 71,
+          "ticker": "KXNHLPTS-26DEC26WPGMIN-MINQHUGHES43-1"
         },
         {
           "line": 2,
-          "cents": 35,
-          "ticker": "KXNHLPTS-26DEC26NYIBOS-BOSDPASTRNAK88-2"
+          "cents": 34,
+          "ticker": "KXNHLPTS-26DEC26WPGMIN-MINQHUGHES43-2"
         },
         {
           "line": 3,
-          "cents": 14,
-          "ticker": "KXNHLPTS-26DEC26NYIBOS-BOSDPASTRNAK88-3"
+          "cents": 12,
+          "ticker": "KXNHLPTS-26DEC26WPGMIN-MINQHUGHES43-3"
         },
         {
           "line": 4,
-          "cents": 7,
-          "ticker": "KXNHLPTS-26DEC26NYIBOS-BOSDPASTRNAK88-4"
+          "cents": 6,
+          "ticker": "KXNHLPTS-26DEC26WPGMIN-MINQHUGHES43-4"
         }
       ],
       "price_source": "yes_ask",
@@ -953,7 +872,7 @@
       "team_verified": true,
       "ticker": "KXNBAPTS-26DEC26MEMLAC-LACBINGRAM7-10",
       "kalshi_yes_ask_cents": 92,
-      "kalshi_no_ask_cents": 10,
+      "kalshi_no_ask_cents": 11,
       "ladder": [
         {
           "line": 10,
@@ -967,7 +886,7 @@
         },
         {
           "line": 20,
-          "cents": 45,
+          "cents": 46,
           "ticker": "KXNBAPTS-26DEC26MEMLAC-LACBINGRAM7-20"
         },
         {
@@ -977,7 +896,7 @@
         },
         {
           "line": 30,
-          "cents": 9,
+          "cents": 8,
           "ticker": "KXNBAPTS-26DEC26MEMLAC-LACBINGRAM7-30"
         }
       ],
@@ -986,32 +905,37 @@
     },
     {
       "kind": "player",
-      "player": "Nick Suzuki",
+      "player": "David Pastrnak",
       "league": "NHL",
       "stat": "points",
       "line": 1,
       "line_label": "1+ points",
-      "game": "Toronto Maple Leafs @ Montreal Canadiens",
-      "team": "Montreal Canadiens",
+      "game": "New York Islanders @ Boston Bruins",
+      "team": "Boston Bruins",
       "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC26TORMTL-MTLNSUZUKI14-1",
-      "kalshi_yes_ask_cents": 67,
-      "kalshi_no_ask_cents": 35,
+      "ticker": "KXNHLPTS-26DEC26NYIBOS-BOSDPASTRNAK88-1",
+      "kalshi_yes_ask_cents": 70,
+      "kalshi_no_ask_cents": 33,
       "ladder": [
         {
           "line": 1,
-          "cents": 67,
-          "ticker": "KXNHLPTS-26DEC26TORMTL-MTLNSUZUKI14-1"
+          "cents": 70,
+          "ticker": "KXNHLPTS-26DEC26NYIBOS-BOSDPASTRNAK88-1"
         },
         {
           "line": 2,
-          "cents": 32,
-          "ticker": "KXNHLPTS-26DEC26TORMTL-MTLNSUZUKI14-2"
+          "cents": 35,
+          "ticker": "KXNHLPTS-26DEC26NYIBOS-BOSDPASTRNAK88-2"
         },
         {
           "line": 3,
-          "cents": 10,
-          "ticker": "KXNHLPTS-26DEC26TORMTL-MTLNSUZUKI14-3"
+          "cents": 14,
+          "ticker": "KXNHLPTS-26DEC26NYIBOS-BOSDPASTRNAK88-3"
+        },
+        {
+          "line": 4,
+          "cents": 7,
+          "ticker": "KXNHLPTS-26DEC26NYIBOS-BOSDPASTRNAK88-4"
         }
       ],
       "price_source": "yes_ask",
@@ -1055,6 +979,82 @@
           "line": 30,
           "cents": 9,
           "ticker": "KXNBAPTS-26DEC26TORORL-TORIQUICKLEY5-30"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Nick Suzuki",
+      "league": "NHL",
+      "stat": "points",
+      "line": 1,
+      "line_label": "1+ points",
+      "game": "Toronto Maple Leafs @ Montreal Canadiens",
+      "team": "Montreal Canadiens",
+      "team_verified": true,
+      "ticker": "KXNHLPTS-26DEC26TORMTL-MTLNSUZUKI14-1",
+      "kalshi_yes_ask_cents": 67,
+      "kalshi_no_ask_cents": 35,
+      "ladder": [
+        {
+          "line": 1,
+          "cents": 67,
+          "ticker": "KXNHLPTS-26DEC26TORMTL-MTLNSUZUKI14-1"
+        },
+        {
+          "line": 2,
+          "cents": 32,
+          "ticker": "KXNHLPTS-26DEC26TORMTL-MTLNSUZUKI14-2"
+        },
+        {
+          "line": 3,
+          "cents": 10,
+          "ticker": "KXNHLPTS-26DEC26TORMTL-MTLNSUZUKI14-3"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Naz Reid",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "Charlotte Hornets @ Atlanta Hawks",
+      "team": "Charlotte Hornets",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-26DEC26CHAATL-CHANREID0-10",
+      "kalshi_yes_ask_cents": 92,
+      "kalshi_no_ask_cents": 9,
+      "ladder": [
+        {
+          "line": 10,
+          "cents": 92,
+          "ticker": "KXNBAPTS-26DEC26CHAATL-CHANREID0-10"
+        },
+        {
+          "line": 15,
+          "cents": 73,
+          "ticker": "KXNBAPTS-26DEC26CHAATL-CHANREID0-15"
+        },
+        {
+          "line": 20,
+          "cents": 46,
+          "ticker": "KXNBAPTS-26DEC26CHAATL-CHANREID0-20"
+        },
+        {
+          "line": 25,
+          "cents": 24,
+          "ticker": "KXNBAPTS-26DEC26CHAATL-CHANREID0-25"
+        },
+        {
+          "line": 30,
+          "cents": 19,
+          "ticker": "KXNBAPTS-26DEC26CHAATL-CHANREID0-30"
         }
       ],
       "price_source": "yes_ask",
@@ -1124,7 +1124,7 @@
         },
         {
           "line": 25,
-          "cents": 18,
+          "cents": 19,
           "ticker": "KXNBAPTS-26DEC26TORORL-ORLJSUGGS4-25"
         }
       ],
