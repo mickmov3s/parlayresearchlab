@@ -106,6 +106,8 @@ FORMULA_SERIES = [
     ("KXNBAPTS", "NBA", "points", 10, 20),
     ("KXNHLPTS", "NHL", "points", 1, 1),
     ("KXNFLPASSCOMP", "NFL", "passing completions", 12, 24),
+    ("KXNFLPASSINT", "NFL", "interceptions thrown", 1, 1),
+    ("KXNFLPASSTDS", "NFL", "passing touchdowns", 1, 2),
 ]
 
 # Soccer series, discovered live from the Kalshi /series endpoint
@@ -728,7 +730,7 @@ def pick_top_legs(game_map, soccer_game_map, player_teams=None,
                 leg["player"],
             ),
         )
-        per_sport[league] = ranked
+        per_sport[league + "|" + stat] = ranked
         stats[series_ticker] = {
             "markets_fetched": fetched,
             "for_todays_games": candidates,
@@ -743,7 +745,7 @@ def pick_top_legs(game_map, soccer_game_map, player_teams=None,
         )
 
     soccer_ranked, soccer_stats = pick_soccer_legs(soccer_game_map)
-    per_sport["Soccer"] = soccer_ranked
+    per_sport["Soccer|soccer"] = soccer_ranked
     stats.update(soccer_stats)
 
     # Interleave sports round-robin so the top 20 is mixed when
@@ -751,7 +753,9 @@ def pick_top_legs(game_map, soccer_game_map, player_teams=None,
     # ... Soccer is capped at MAX_SOCCER_LEGS unless only soccer
     # has priced legs left.
     legs = []
-    sport_order = ["NBA", "NHL", "NFL", "Soccer"]
+    sport_order = ["NBA|points", "NHL|points", "NFL|passing completions",
+                   "NFL|interceptions thrown", "NFL|passing touchdowns",
+                   "Soccer|soccer"]
     pointers = {league: 0 for league in sport_order}
     soccer_count = 0
     while len(legs) < MAX_LEGS:
@@ -763,18 +767,18 @@ def pick_top_legs(game_map, soccer_game_map, player_teams=None,
             idx = pointers[league]
             if idx >= len(ranked):
                 continue
-            if league == "Soccer" and soccer_count >= MAX_SOCCER_LEGS:
+            if league.startswith("Soccer") and soccer_count >= MAX_SOCCER_LEGS:
                 others_left = any(
                     pointers[other] < len(per_sport.get(other, []))
                     for other in sport_order
-                    if other != "Soccer"
+                    if not other.startswith("Soccer")
                 )
                 if others_left:
                     continue
             legs.append(ranked[idx])
             pointers[league] += 1
             added = True
-            if league == "Soccer":
+            if league.startswith("Soccer"):
                 soccer_count += 1
         if not added:
             break
