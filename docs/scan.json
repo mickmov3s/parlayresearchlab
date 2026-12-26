@@ -1,10 +1,10 @@
 {
-  "generated_at_utc": "2026-12-26T22:10:17.314708+00:00",
+  "generated_at_utc": "2026-12-26T22:39:01.631037+00:00",
   "live_available": true,
   "kalshi": {
     "live_available": true,
-    "last_tried_utc": "2026-12-26T22:10:17.314708+00:00",
-    "open_markets_returned": 1599,
+    "last_tried_utc": "2026-12-26T22:39:01.631037+00:00",
+    "open_markets_returned": 1612,
     "series_fetched": [
       "KXNBAPTS",
       "KXNHLPTS",
@@ -32,35 +32,35 @@
     ],
     "series_stats": {
       "KXNBAPTS": {
-        "markets_fetched": 336,
-        "for_todays_games": 239,
-        "priced_in_formula_range": 172,
-        "distinct_players": 66,
+        "markets_fetched": 335,
+        "for_todays_games": 237,
+        "priced_in_formula_range": 168,
+        "distinct_players": 64,
         "error": null
       },
       "KXNHLPTS": {
-        "markets_fetched": 564,
-        "for_todays_games": 359,
-        "priced_in_formula_range": 155,
-        "distinct_players": 155,
+        "markets_fetched": 568,
+        "for_todays_games": 361,
+        "priced_in_formula_range": 157,
+        "distinct_players": 157,
         "error": null
       },
       "KXNFLPASSCOMP": {
-        "markets_fetched": 66,
+        "markets_fetched": 69,
         "for_todays_games": 6,
         "priced_in_formula_range": 4,
         "distinct_players": 2,
         "error": null
       },
       "KXNFLPASSINT": {
-        "markets_fetched": 66,
+        "markets_fetched": 69,
         "for_todays_games": 6,
         "priced_in_formula_range": 2,
         "distinct_players": 2,
         "error": null
       },
       "KXNFLPASSTDS": {
-        "markets_fetched": 99,
+        "markets_fetched": 103,
         "for_todays_games": 9,
         "priced_in_formula_range": 3,
         "distinct_players": 2,
@@ -196,7 +196,7 @@
     "note": "Kalshi responded. Prices are real yes-ask (or last-price fallback) values from the public markets endpoint, filtered to the formula series."
   },
   "player_team_check": {
-    "verified": 334,
+    "verified": 332,
     "unverified_kept": 2,
     "dropped_wrong_game": 0
   },
@@ -220,7 +220,7 @@
       "league": "NBA",
       "home": "Utah Jazz",
       "away": "Indiana Pacers",
-      "status": "STATUS_SCHEDULED"
+      "status": "STATUS_IN_PROGRESS"
     },
     {
       "date": "2026-12-26T23:00Z",
@@ -415,13 +415,183 @@
       "ladder": [
         {
           "line": 15,
-          "cents": 25,
+          "cents": 9,
           "ticker": "KXNBAPTS-26DEC26CHAATL-ATLKFLEMINGS4-15"
         },
         {
           "line": 20,
-          "cents": 3,
+          "cents": 1,
           "ticker": "KXNBAPTS-26DEC26CHAATL-ATLKFLEMINGS4-20"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Elias Pettersson (#25)",
+      "league": "NHL",
+      "stat": "points",
+      "line": 1,
+      "line_label": "1+ points",
+      "game": "Vancouver Canucks @ Calgary Flames",
+      "team": "Vancouver Canucks",
+      "team_verified": true,
+      "ticker": "KXNHLPTS-26DEC26VANCGY-VANEPETTERSSON25-1",
+      "kalshi_yes_ask_cents": 98,
+      "kalshi_no_ask_cents": 94,
+      "ladder": [
+        {
+          "line": 1,
+          "cents": 98,
+          "ticker": "KXNHLPTS-26DEC26VANCGY-VANEPETTERSSON25-1"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Anthony Richardson Sr.",
+      "league": "NFL",
+      "stat": "passing completions",
+      "line": 13,
+      "line_label": "13+ passing completions",
+      "game": "Cincinnati Bengals @ Indianapolis Colts",
+      "team": "Indianapolis Colts",
+      "team_verified": true,
+      "ticker": "KXNFLPASSCOMP-26DEC26CININD-INDARICHARDSON5-13",
+      "kalshi_yes_ask_cents": 84,
+      "kalshi_no_ask_cents": 22,
+      "ladder": [
+        {
+          "line": 13,
+          "cents": 84,
+          "ticker": "KXNFLPASSCOMP-26DEC26CININD-INDARICHARDSON5-13"
+        },
+        {
+          "line": 18,
+          "cents": 36,
+          "ticker": "KXNFLPASSCOMP-26DEC26CININD-INDARICHARDSON5-18"
+        },
+        {
+          "line": 23,
+          "cents": 8,
+          "ticker": "KXNFLPASSCOMP-26DEC26CININD-INDARICHARDSON5-23"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Anthony Richardson Sr.",
+      "league": "NFL",
+      "stat": "interceptions thrown",
+      "line": 1,
+      "line_label": "1+ interceptions thrown",
+      "game": "Cincinnati Bengals @ Indianapolis Colts",
+      "team": "Indianapolis Colts",
+      "team_verified": true,
+      "ticker": "KXNFLPASSINT-26DEC26CININD-INDARICHARDSON5-1",
+      "kalshi_yes_ask_cents": 50,
+      "kalshi_no_ask_cents": 61,
+      "ladder": [
+        {
+          "line": 1,
+          "cents": 50,
+          "ticker": "KXNFLPASSINT-26DEC26CININD-INDARICHARDSON5-1"
+        },
+        {
+          "line": 2,
+          "cents": 32,
+          "ticker": "KXNFLPASSINT-26DEC26CININD-INDARICHARDSON5-2"
+        },
+        {
+          "line": 3,
+          "cents": 13,
+          "ticker": "KXNFLPASSINT-26DEC26CININD-INDARICHARDSON5-3"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Anthony Richardson Sr.",
+      "league": "NFL",
+      "stat": "passing touchdowns",
+      "line": 1,
+      "line_label": "1+ passing touchdowns",
+      "game": "Cincinnati Bengals @ Indianapolis Colts",
+      "team": "Indianapolis Colts",
+      "team_verified": true,
+      "ticker": "KXNFLPASSTDS-26DEC26CININD-INDARICHARDSON5-1",
+      "kalshi_yes_ask_cents": 57,
+      "kalshi_no_ask_cents": 44,
+      "ladder": [
+        {
+          "line": 1,
+          "cents": 57,
+          "ticker": "KXNFLPASSTDS-26DEC26CININD-INDARICHARDSON5-1"
+        },
+        {
+          "line": 2,
+          "cents": 20,
+          "ticker": "KXNFLPASSTDS-26DEC26CININD-INDARICHARDSON5-2"
+        },
+        {
+          "line": 3,
+          "cents": 6,
+          "ticker": "KXNFLPASSTDS-26DEC26CININD-INDARICHARDSON5-3"
+        },
+        {
+          "line": 4,
+          "cents": 3,
+          "ticker": "KXNFLPASSTDS-26DEC26CININD-INDARICHARDSON5-4"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Desmond Bane",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "Toronto Raptors @ Orlando Magic",
+      "team": "Orlando Magic",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-26DEC26TORORL-ORLDBANE3-10",
+      "kalshi_yes_ask_cents": 94,
+      "kalshi_no_ask_cents": 7,
+      "ladder": [
+        {
+          "line": 10,
+          "cents": 94,
+          "ticker": "KXNBAPTS-26DEC26TORORL-ORLDBANE3-10"
+        },
+        {
+          "line": 15,
+          "cents": 78,
+          "ticker": "KXNBAPTS-26DEC26TORORL-ORLDBANE3-15"
+        },
+        {
+          "line": 20,
+          "cents": 52,
+          "ticker": "KXNBAPTS-26DEC26TORORL-ORLDBANE3-20"
+        },
+        {
+          "line": 25,
+          "cents": 27,
+          "ticker": "KXNBAPTS-26DEC26TORORL-ORLDBANE3-25"
+        },
+        {
+          "line": 30,
+          "cents": 11,
+          "ticker": "KXNBAPTS-26DEC26TORORL-ORLDBANE3-30"
         }
       ],
       "price_source": "yes_ask",
@@ -467,32 +637,32 @@
     },
     {
       "kind": "player",
-      "player": "Anthony Richardson Sr.",
+      "player": "Joe Burrow",
       "league": "NFL",
       "stat": "passing completions",
-      "line": 13,
-      "line_label": "13+ passing completions",
+      "line": 22,
+      "line_label": "22+ passing completions",
       "game": "Cincinnati Bengals @ Indianapolis Colts",
-      "team": "Indianapolis Colts",
+      "team": "Cincinnati Bengals",
       "team_verified": true,
-      "ticker": "KXNFLPASSCOMP-26DEC26CININD-INDARICHARDSON5-13",
-      "kalshi_yes_ask_cents": 83,
-      "kalshi_no_ask_cents": 19,
+      "ticker": "KXNFLPASSCOMP-26DEC26CININD-CINJBURROW9-22",
+      "kalshi_yes_ask_cents": 71,
+      "kalshi_no_ask_cents": 85,
       "ladder": [
         {
-          "line": 13,
-          "cents": 83,
-          "ticker": "KXNFLPASSCOMP-26DEC26CININD-INDARICHARDSON5-13"
+          "line": 22,
+          "cents": 71,
+          "ticker": "KXNFLPASSCOMP-26DEC26CININD-CINJBURROW9-22"
         },
         {
-          "line": 18,
-          "cents": 39,
-          "ticker": "KXNFLPASSCOMP-26DEC26CININD-INDARICHARDSON5-18"
+          "line": 27,
+          "cents": 27,
+          "ticker": "KXNFLPASSCOMP-26DEC26CININD-CINJBURROW9-27"
         },
         {
-          "line": 23,
-          "cents": 11,
-          "ticker": "KXNFLPASSCOMP-26DEC26CININD-INDARICHARDSON5-23"
+          "line": 32,
+          "cents": 12,
+          "ticker": "KXNFLPASSCOMP-26DEC26CININD-CINJBURROW9-32"
         }
       ],
       "price_source": "yes_ask",
@@ -500,32 +670,32 @@
     },
     {
       "kind": "player",
-      "player": "Anthony Richardson Sr.",
+      "player": "Joe Burrow",
       "league": "NFL",
       "stat": "interceptions thrown",
       "line": 1,
       "line_label": "1+ interceptions thrown",
       "game": "Cincinnati Bengals @ Indianapolis Colts",
-      "team": "Indianapolis Colts",
+      "team": "Cincinnati Bengals",
       "team_verified": true,
-      "ticker": "KXNFLPASSINT-26DEC26CININD-INDARICHARDSON5-1",
-      "kalshi_yes_ask_cents": 51,
-      "kalshi_no_ask_cents": 50,
+      "ticker": "KXNFLPASSINT-26DEC26CININD-CINJBURROW9-1",
+      "kalshi_yes_ask_cents": 25,
+      "kalshi_no_ask_cents": 79,
       "ladder": [
         {
           "line": 1,
-          "cents": 51,
-          "ticker": "KXNFLPASSINT-26DEC26CININD-INDARICHARDSON5-1"
+          "cents": 25,
+          "ticker": "KXNFLPASSINT-26DEC26CININD-CINJBURROW9-1"
         },
         {
           "line": 2,
-          "cents": 18,
-          "ticker": "KXNFLPASSINT-26DEC26CININD-INDARICHARDSON5-2"
+          "cents": 6,
+          "ticker": "KXNFLPASSINT-26DEC26CININD-CINJBURROW9-2"
         },
         {
           "line": 3,
-          "cents": 4,
-          "ticker": "KXNFLPASSINT-26DEC26CININD-INDARICHARDSON5-3"
+          "cents": 3,
+          "ticker": "KXNFLPASSINT-26DEC26CININD-CINJBURROW9-3"
         }
       ],
       "price_source": "yes_ask",
@@ -533,37 +703,42 @@
     },
     {
       "kind": "player",
-      "player": "Anthony Richardson Sr.",
+      "player": "Joe Burrow",
       "league": "NFL",
       "stat": "passing touchdowns",
-      "line": 1,
-      "line_label": "1+ passing touchdowns",
+      "line": 2,
+      "line_label": "2+ passing touchdowns",
       "game": "Cincinnati Bengals @ Indianapolis Colts",
-      "team": "Indianapolis Colts",
+      "team": "Cincinnati Bengals",
       "team_verified": true,
-      "ticker": "KXNFLPASSTDS-26DEC26CININD-INDARICHARDSON5-1",
-      "kalshi_yes_ask_cents": 60,
-      "kalshi_no_ask_cents": 41,
+      "ticker": "KXNFLPASSTDS-26DEC26CININD-CINJBURROW9-2",
+      "kalshi_yes_ask_cents": 82,
+      "kalshi_no_ask_cents": 19,
       "ladder": [
         {
-          "line": 1,
-          "cents": 60,
-          "ticker": "KXNFLPASSTDS-26DEC26CININD-INDARICHARDSON5-1"
-        },
-        {
           "line": 2,
-          "cents": 19,
-          "ticker": "KXNFLPASSTDS-26DEC26CININD-INDARICHARDSON5-2"
+          "cents": 82,
+          "ticker": "KXNFLPASSTDS-26DEC26CININD-CINJBURROW9-2"
         },
         {
           "line": 3,
-          "cents": 4,
-          "ticker": "KXNFLPASSTDS-26DEC26CININD-INDARICHARDSON5-3"
+          "cents": 40,
+          "ticker": "KXNFLPASSTDS-26DEC26CININD-CINJBURROW9-3"
         },
         {
           "line": 4,
-          "cents": 2,
-          "ticker": "KXNFLPASSTDS-26DEC26CININD-INDARICHARDSON5-4"
+          "cents": 12,
+          "ticker": "KXNFLPASSTDS-26DEC26CININD-CINJBURROW9-4"
+        },
+        {
+          "line": 5,
+          "cents": 4,
+          "ticker": "KXNFLPASSTDS-26DEC26CININD-CINJBURROW9-5"
+        },
+        {
+          "line": 6,
+          "cents": 6,
+          "ticker": "KXNFLPASSTDS-26DEC26CININD-CINJBURROW9-6"
         }
       ],
       "price_source": "yes_ask",
@@ -571,42 +746,42 @@
     },
     {
       "kind": "player",
-      "player": "Desmond Bane",
+      "player": "Norman Powell",
       "league": "NBA",
       "stat": "points",
       "line": 10,
       "line_label": "10+ points",
-      "game": "Toronto Raptors @ Orlando Magic",
-      "team": "Orlando Magic",
+      "game": "Detroit Pistons @ Chicago Bulls",
+      "team": "Chicago Bulls",
       "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC26TORORL-ORLDBANE3-10",
+      "ticker": "KXNBAPTS-26DEC26DETCHI-CHINPOWELL24-10",
       "kalshi_yes_ask_cents": 94,
-      "kalshi_no_ask_cents": 7,
+      "kalshi_no_ask_cents": 9,
       "ladder": [
         {
           "line": 10,
           "cents": 94,
-          "ticker": "KXNBAPTS-26DEC26TORORL-ORLDBANE3-10"
+          "ticker": "KXNBAPTS-26DEC26DETCHI-CHINPOWELL24-10"
         },
         {
           "line": 15,
-          "cents": 78,
-          "ticker": "KXNBAPTS-26DEC26TORORL-ORLDBANE3-15"
+          "cents": 80,
+          "ticker": "KXNBAPTS-26DEC26DETCHI-CHINPOWELL24-15"
         },
         {
           "line": 20,
-          "cents": 52,
-          "ticker": "KXNBAPTS-26DEC26TORORL-ORLDBANE3-20"
+          "cents": 56,
+          "ticker": "KXNBAPTS-26DEC26DETCHI-CHINPOWELL24-20"
         },
         {
           "line": 25,
-          "cents": 28,
-          "ticker": "KXNBAPTS-26DEC26TORORL-ORLDBANE3-25"
+          "cents": 31,
+          "ticker": "KXNBAPTS-26DEC26DETCHI-CHINPOWELL24-25"
         },
         {
           "line": 30,
-          "cents": 11,
-          "ticker": "KXNBAPTS-26DEC26TORORL-ORLDBANE3-30"
+          "cents": 13,
+          "ticker": "KXNBAPTS-26DEC26DETCHI-CHINPOWELL24-30"
         }
       ],
       "price_source": "yes_ask",
@@ -645,115 +820,6 @@
           "line": 4,
           "cents": 5,
           "ticker": "KXNHLPTS-26DEC26WPGMIN-MINQHUGHES43-4"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Joe Burrow",
-      "league": "NFL",
-      "stat": "passing completions",
-      "line": 22,
-      "line_label": "22+ passing completions",
-      "game": "Cincinnati Bengals @ Indianapolis Colts",
-      "team": "Cincinnati Bengals",
-      "team_verified": true,
-      "ticker": "KXNFLPASSCOMP-26DEC26CININD-CINJBURROW9-22",
-      "kalshi_yes_ask_cents": 48,
-      "kalshi_no_ask_cents": 53,
-      "ladder": [
-        {
-          "line": 22,
-          "cents": 48,
-          "ticker": "KXNFLPASSCOMP-26DEC26CININD-CINJBURROW9-22"
-        },
-        {
-          "line": 27,
-          "cents": 17,
-          "ticker": "KXNFLPASSCOMP-26DEC26CININD-CINJBURROW9-27"
-        },
-        {
-          "line": 32,
-          "cents": 7,
-          "ticker": "KXNFLPASSCOMP-26DEC26CININD-CINJBURROW9-32"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Joe Burrow",
-      "league": "NFL",
-      "stat": "interceptions thrown",
-      "line": 1,
-      "line_label": "1+ interceptions thrown",
-      "game": "Cincinnati Bengals @ Indianapolis Colts",
-      "team": "Cincinnati Bengals",
-      "team_verified": true,
-      "ticker": "KXNFLPASSINT-26DEC26CININD-CINJBURROW9-1",
-      "kalshi_yes_ask_cents": 28,
-      "kalshi_no_ask_cents": 73,
-      "ladder": [
-        {
-          "line": 1,
-          "cents": 28,
-          "ticker": "KXNFLPASSINT-26DEC26CININD-CINJBURROW9-1"
-        },
-        {
-          "line": 2,
-          "cents": 7,
-          "ticker": "KXNFLPASSINT-26DEC26CININD-CINJBURROW9-2"
-        },
-        {
-          "line": 3,
-          "cents": 4,
-          "ticker": "KXNFLPASSINT-26DEC26CININD-CINJBURROW9-3"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Joe Burrow",
-      "league": "NFL",
-      "stat": "passing touchdowns",
-      "line": 2,
-      "line_label": "2+ passing touchdowns",
-      "game": "Cincinnati Bengals @ Indianapolis Colts",
-      "team": "Cincinnati Bengals",
-      "team_verified": true,
-      "ticker": "KXNFLPASSTDS-26DEC26CININD-CINJBURROW9-2",
-      "kalshi_yes_ask_cents": 87,
-      "kalshi_no_ask_cents": 14,
-      "ladder": [
-        {
-          "line": 2,
-          "cents": 87,
-          "ticker": "KXNFLPASSTDS-26DEC26CININD-CINJBURROW9-2"
-        },
-        {
-          "line": 3,
-          "cents": 51,
-          "ticker": "KXNFLPASSTDS-26DEC26CININD-CINJBURROW9-3"
-        },
-        {
-          "line": 4,
-          "cents": 21,
-          "ticker": "KXNFLPASSTDS-26DEC26CININD-CINJBURROW9-4"
-        },
-        {
-          "line": 5,
-          "cents": 6,
-          "ticker": "KXNFLPASSTDS-26DEC26CININD-CINJBURROW9-5"
-        },
-        {
-          "line": 6,
-          "cents": 6,
-          "ticker": "KXNFLPASSTDS-26DEC26CININD-CINJBURROW9-6"
         }
       ],
       "price_source": "yes_ask",
@@ -828,7 +894,7 @@
         },
         {
           "line": 3,
-          "cents": 13,
+          "cents": 14,
           "ticker": "KXNHLPTS-26DEC26NYIBOS-BOSDPASTRNAK88-3"
         },
         {
@@ -895,7 +961,7 @@
       "team_verified": true,
       "ticker": "KXNHLPTS-26DEC26WPGMIN-MINMBOLDY12-1",
       "kalshi_yes_ask_cents": 70,
-      "kalshi_no_ask_cents": 32,
+      "kalshi_no_ask_cents": 31,
       "ladder": [
         {
           "line": 1,
@@ -914,7 +980,7 @@
         },
         {
           "line": 4,
-          "cents": 8,
+          "cents": 5,
           "ticker": "KXNHLPTS-26DEC26WPGMIN-MINMBOLDY12-4"
         }
       ],
@@ -975,17 +1041,17 @@
       "team": "Montreal Canadiens",
       "team_verified": true,
       "ticker": "KXNHLPTS-26DEC26TORMTL-MTLNSUZUKI14-1",
-      "kalshi_yes_ask_cents": 67,
+      "kalshi_yes_ask_cents": 68,
       "kalshi_no_ask_cents": 34,
       "ladder": [
         {
           "line": 1,
-          "cents": 67,
+          "cents": 68,
           "ticker": "KXNHLPTS-26DEC26TORMTL-MTLNSUZUKI14-1"
         },
         {
           "line": 2,
-          "cents": 31,
+          "cents": 30,
           "ticker": "KXNHLPTS-26DEC26TORMTL-MTLNSUZUKI14-2"
         },
         {
@@ -1068,77 +1134,6 @@
           "line": 3,
           "cents": 10,
           "ticker": "KXNHLPTS-26DEC26DETNSH-NSHFFORSBERG9-3"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Jalen Suggs",
-      "league": "NBA",
-      "stat": "points",
-      "line": 10,
-      "line_label": "10+ points",
-      "game": "Toronto Raptors @ Orlando Magic",
-      "team": "Orlando Magic",
-      "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC26TORORL-ORLJSUGGS4-10",
-      "kalshi_yes_ask_cents": 90,
-      "kalshi_no_ask_cents": 12,
-      "ladder": [
-        {
-          "line": 10,
-          "cents": 90,
-          "ticker": "KXNBAPTS-26DEC26TORORL-ORLJSUGGS4-10"
-        },
-        {
-          "line": 15,
-          "cents": 66,
-          "ticker": "KXNBAPTS-26DEC26TORORL-ORLJSUGGS4-15"
-        },
-        {
-          "line": 20,
-          "cents": 40,
-          "ticker": "KXNBAPTS-26DEC26TORORL-ORLJSUGGS4-20"
-        },
-        {
-          "line": 25,
-          "cents": 19,
-          "ticker": "KXNBAPTS-26DEC26TORORL-ORLJSUGGS4-25"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Mark Scheifele",
-      "league": "NHL",
-      "stat": "points",
-      "line": 1,
-      "line_label": "1+ points",
-      "game": "Winnipeg Jets @ Minnesota Wild",
-      "team": "Winnipeg Jets",
-      "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC26WPGMIN-WPGMSCHEIFELE55-1",
-      "kalshi_yes_ask_cents": 65,
-      "kalshi_no_ask_cents": 36,
-      "ladder": [
-        {
-          "line": 1,
-          "cents": 65,
-          "ticker": "KXNHLPTS-26DEC26WPGMIN-WPGMSCHEIFELE55-1"
-        },
-        {
-          "line": 2,
-          "cents": 29,
-          "ticker": "KXNHLPTS-26DEC26WPGMIN-WPGMSCHEIFELE55-2"
-        },
-        {
-          "line": 3,
-          "cents": 8,
-          "ticker": "KXNHLPTS-26DEC26WPGMIN-WPGMSCHEIFELE55-3"
         }
       ],
       "price_source": "yes_ask",
