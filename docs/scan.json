@@ -1,10 +1,10 @@
 {
-  "generated_at_utc": "2026-12-26T15:21:06.890555+00:00",
+  "generated_at_utc": "2026-12-26T15:55:53.120685+00:00",
   "live_available": true,
   "kalshi": {
     "live_available": true,
-    "last_tried_utc": "2026-12-26T15:21:06.890555+00:00",
-    "open_markets_returned": 1710,
+    "last_tried_utc": "2026-12-26T15:55:53.120685+00:00",
+    "open_markets_returned": 1714,
     "series_fetched": [
       "KXNBAPTS",
       "KXNHLPTS",
@@ -32,17 +32,17 @@
     ],
     "series_stats": {
       "KXNBAPTS": {
-        "markets_fetched": 351,
-        "for_todays_games": 217,
-        "priced_in_formula_range": 161,
-        "distinct_players": 59,
+        "markets_fetched": 355,
+        "for_todays_games": 221,
+        "priced_in_formula_range": 164,
+        "distinct_players": 60,
         "error": null
       },
       "KXNHLPTS": {
         "markets_fetched": 542,
-        "for_todays_games": 346,
-        "priced_in_formula_range": 151,
-        "distinct_players": 151,
+        "for_todays_games": 344,
+        "priced_in_formula_range": 150,
+        "distinct_players": 150,
         "error": null
       },
       "KXNFLPASSCOMP": {
@@ -196,7 +196,7 @@
     "note": "Kalshi responded. Prices are real yes-ask (or last-price fallback) values from the public markets endpoint, filtered to the formula series."
   },
   "player_team_check": {
-    "verified": 320,
+    "verified": 322,
     "unverified_kept": 2,
     "dropped_wrong_game": 0
   },
@@ -360,28 +360,28 @@
       "league": "Premier League",
       "home": "Everton",
       "away": "Sunderland",
-      "status": "STATUS_FIRST_HALF"
+      "status": "STATUS_HALFTIME"
     },
     {
       "date": "2026-12-26T15:00Z",
       "league": "Premier League",
       "home": "Fulham",
       "away": "Brighton & Hove Albion",
-      "status": "STATUS_FIRST_HALF"
+      "status": "STATUS_HALFTIME"
     },
     {
       "date": "2026-12-26T15:00Z",
       "league": "Premier League",
       "home": "Ipswich Town",
       "away": "Brentford",
-      "status": "STATUS_FIRST_HALF"
+      "status": "STATUS_HALFTIME"
     },
     {
       "date": "2026-12-26T15:00Z",
       "league": "Premier League",
       "home": "Tottenham Hotspur",
       "away": "AFC Bournemouth",
-      "status": "STATUS_FIRST_HALF"
+      "status": "STATUS_HALFTIME"
     },
     {
       "date": "2026-12-26T17:30Z",
@@ -401,42 +401,42 @@
   "top_legs": [
     {
       "kind": "player",
-      "player": "Desmond Bane",
+      "player": "Cedric Coward",
       "league": "NBA",
       "stat": "points",
       "line": 10,
       "line_label": "10+ points",
-      "game": "Toronto Raptors @ Orlando Magic",
-      "team": "Orlando Magic",
+      "game": "Memphis Grizzlies @ LA Clippers",
+      "team": "Memphis Grizzlies",
       "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC26TORORL-ORLDBANE3-10",
-      "kalshi_yes_ask_cents": 94,
-      "kalshi_no_ask_cents": 7,
+      "ticker": "KXNBAPTS-26DEC26MEMLAC-MEMCCOWARD23-10",
+      "kalshi_yes_ask_cents": 93,
+      "kalshi_no_ask_cents": 9,
       "ladder": [
         {
           "line": 10,
-          "cents": 94,
-          "ticker": "KXNBAPTS-26DEC26TORORL-ORLDBANE3-10"
+          "cents": 93,
+          "ticker": "KXNBAPTS-26DEC26MEMLAC-MEMCCOWARD23-10"
         },
         {
           "line": 15,
-          "cents": 78,
-          "ticker": "KXNBAPTS-26DEC26TORORL-ORLDBANE3-15"
+          "cents": 76,
+          "ticker": "KXNBAPTS-26DEC26MEMLAC-MEMCCOWARD23-15"
         },
         {
           "line": 20,
-          "cents": 52,
-          "ticker": "KXNBAPTS-26DEC26TORORL-ORLDBANE3-20"
+          "cents": 49,
+          "ticker": "KXNBAPTS-26DEC26MEMLAC-MEMCCOWARD23-20"
         },
         {
           "line": 25,
-          "cents": 27,
-          "ticker": "KXNBAPTS-26DEC26TORORL-ORLDBANE3-25"
+          "cents": 25,
+          "ticker": "KXNBAPTS-26DEC26MEMLAC-MEMCCOWARD23-25"
         },
         {
           "line": 30,
-          "cents": 11,
-          "ticker": "KXNBAPTS-26DEC26TORORL-ORLDBANE3-30"
+          "cents": 10,
+          "ticker": "KXNBAPTS-26DEC26MEMLAC-MEMCCOWARD23-30"
         }
       ],
       "price_source": "yes_ask",
@@ -534,7 +534,7 @@
         },
         {
           "line": 2,
-          "cents": 25,
+          "cents": 24,
           "ticker": "KXNFLPASSINT-26DEC26CININD-INDARICHARDSON5-2"
         },
         {
@@ -582,7 +582,7 @@
         },
         {
           "line": 5,
-          "cents": 10,
+          "cents": 11,
           "ticker": "KXNFLPASSTDS-26DEC26CININD-CINJBURROW9-5"
         },
         {
@@ -596,42 +596,42 @@
     },
     {
       "kind": "player",
-      "player": "Cedric Coward",
+      "player": "Desmond Bane",
       "league": "NBA",
       "stat": "points",
       "line": 10,
       "line_label": "10+ points",
-      "game": "Memphis Grizzlies @ LA Clippers",
-      "team": "Memphis Grizzlies",
+      "game": "Toronto Raptors @ Orlando Magic",
+      "team": "Orlando Magic",
       "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC26MEMLAC-MEMCCOWARD23-10",
+      "ticker": "KXNBAPTS-26DEC26TORORL-ORLDBANE3-10",
       "kalshi_yes_ask_cents": 93,
-      "kalshi_no_ask_cents": 9,
+      "kalshi_no_ask_cents": 8,
       "ladder": [
         {
           "line": 10,
           "cents": 93,
-          "ticker": "KXNBAPTS-26DEC26MEMLAC-MEMCCOWARD23-10"
+          "ticker": "KXNBAPTS-26DEC26TORORL-ORLDBANE3-10"
         },
         {
           "line": 15,
-          "cents": 76,
-          "ticker": "KXNBAPTS-26DEC26MEMLAC-MEMCCOWARD23-15"
+          "cents": 77,
+          "ticker": "KXNBAPTS-26DEC26TORORL-ORLDBANE3-15"
         },
         {
           "line": 20,
-          "cents": 49,
-          "ticker": "KXNBAPTS-26DEC26MEMLAC-MEMCCOWARD23-20"
+          "cents": 52,
+          "ticker": "KXNBAPTS-26DEC26TORORL-ORLDBANE3-20"
         },
         {
           "line": 25,
-          "cents": 25,
-          "ticker": "KXNBAPTS-26DEC26MEMLAC-MEMCCOWARD23-25"
+          "cents": 27,
+          "ticker": "KXNBAPTS-26DEC26TORORL-ORLDBANE3-25"
         },
         {
           "line": 30,
-          "cents": 10,
-          "ticker": "KXNBAPTS-26DEC26MEMLAC-MEMCCOWARD23-30"
+          "cents": 11,
+          "ticker": "KXNBAPTS-26DEC26TORORL-ORLDBANE3-30"
         }
       ],
       "price_source": "yes_ask",
@@ -649,7 +649,7 @@
       "team_verified": true,
       "ticker": "KXNHLPTS-26DEC26NYIBOS-BOSDPASTRNAK88-1",
       "kalshi_yes_ask_cents": 73,
-      "kalshi_no_ask_cents": 35,
+      "kalshi_no_ask_cents": 34,
       "ladder": [
         {
           "line": 1,
@@ -658,7 +658,7 @@
         },
         {
           "line": 2,
-          "cents": 36,
+          "cents": 37,
           "ticker": "KXNHLPTS-26DEC26NYIBOS-BOSDPASTRNAK88-2"
         },
         {
@@ -668,7 +668,7 @@
         },
         {
           "line": 4,
-          "cents": 6,
+          "cents": 8,
           "ticker": "KXNHLPTS-26DEC26NYIBOS-BOSDPASTRNAK88-4"
         }
       ],
@@ -686,22 +686,22 @@
       "team": "Cincinnati Bengals",
       "team_verified": true,
       "ticker": "KXNFLPASSCOMP-26DEC26CININD-CINJBURROW9-22",
-      "kalshi_yes_ask_cents": 77,
-      "kalshi_no_ask_cents": 24,
+      "kalshi_yes_ask_cents": 74,
+      "kalshi_no_ask_cents": 27,
       "ladder": [
         {
           "line": 22,
-          "cents": 77,
+          "cents": 74,
           "ticker": "KXNFLPASSCOMP-26DEC26CININD-CINJBURROW9-22"
         },
         {
           "line": 27,
-          "cents": 45,
+          "cents": 44,
           "ticker": "KXNFLPASSCOMP-26DEC26CININD-CINJBURROW9-27"
         },
         {
           "line": 32,
-          "cents": 18,
+          "cents": 16,
           "ticker": "KXNFLPASSCOMP-26DEC26CININD-CINJBURROW9-32"
         }
       ],
@@ -767,12 +767,12 @@
         },
         {
           "line": 3,
-          "cents": 11,
+          "cents": 10,
           "ticker": "KXNFLPASSTDS-26DEC26CININD-INDARICHARDSON5-3"
         },
         {
           "line": 4,
-          "cents": 5,
+          "cents": 4,
           "ticker": "KXNFLPASSTDS-26DEC26CININD-INDARICHARDSON5-4"
         }
       ],
@@ -800,7 +800,7 @@
         },
         {
           "line": 15,
-          "cents": 77,
+          "cents": 76,
           "ticker": "KXNBAPTS-26DEC26TORORL-TORRBARRETT9-15"
         },
         {
@@ -810,12 +810,12 @@
         },
         {
           "line": 25,
-          "cents": 25,
+          "cents": 26,
           "ticker": "KXNBAPTS-26DEC26TORORL-TORRBARRETT9-25"
         },
         {
           "line": 30,
-          "cents": 10,
+          "cents": 11,
           "ticker": "KXNBAPTS-26DEC26TORORL-TORRBARRETT9-30"
         }
       ],
@@ -843,7 +843,7 @@
         },
         {
           "line": 2,
-          "cents": 34,
+          "cents": 35,
           "ticker": "KXNHLPTS-26DEC26WPGMIN-MINMBOLDY12-2"
         },
         {
@@ -881,7 +881,7 @@
         },
         {
           "line": 20,
-          "cents": 47,
+          "cents": 45,
           "ticker": "KXNBAPTS-26DEC26MEMLAC-LACBINGRAM7-20"
         },
         {
@@ -919,7 +919,7 @@
         },
         {
           "line": 2,
-          "cents": 34,
+          "cents": 33,
           "ticker": "KXNHLPTS-26DEC26TORMTL-MTLNSUZUKI14-2"
         },
         {
@@ -1033,7 +1033,7 @@
         },
         {
           "line": 15,
-          "cents": 73,
+          "cents": 72,
           "ticker": "KXNBAPTS-26DEC26CHAATL-CHANREID0-15"
         },
         {
@@ -1076,7 +1076,7 @@
         },
         {
           "line": 3,
-          "cents": 11,
+          "cents": 12,
           "ticker": "KXNHLPTS-26DEC26DETNSH-NSHFFORSBERG9-3"
         }
       ],
@@ -1094,12 +1094,12 @@
       "team": "Orlando Magic",
       "team_verified": true,
       "ticker": "KXNBAPTS-26DEC26TORORL-ORLJSUGGS4-10",
-      "kalshi_yes_ask_cents": 87,
-      "kalshi_no_ask_cents": 14,
+      "kalshi_yes_ask_cents": 88,
+      "kalshi_no_ask_cents": 13,
       "ladder": [
         {
           "line": 10,
-          "cents": 87,
+          "cents": 88,
           "ticker": "KXNBAPTS-26DEC26TORORL-ORLJSUGGS4-10"
         },
         {
@@ -1133,7 +1133,7 @@
       "team_verified": true,
       "ticker": "KXNHLPTS-26DEC26WPGMIN-WPGMSCHEIFELE55-1",
       "kalshi_yes_ask_cents": 65,
-      "kalshi_no_ask_cents": 37,
+      "kalshi_no_ask_cents": 36,
       "ladder": [
         {
           "line": 1,
