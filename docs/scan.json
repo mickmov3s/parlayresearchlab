@@ -1,10 +1,10 @@
 {
-  "generated_at_utc": "2026-12-27T16:24:44.238970+00:00",
+  "generated_at_utc": "2026-12-27T16:58:06.935943+00:00",
   "live_available": true,
   "kalshi": {
     "live_available": true,
-    "last_tried_utc": "2026-12-27T16:24:44.238970+00:00",
-    "open_markets_returned": 1486,
+    "last_tried_utc": "2026-12-27T16:58:06.935943+00:00",
+    "open_markets_returned": 1492,
     "series_fetched": [
       "KXNBAPTS",
       "KXNHLPTS",
@@ -32,7 +32,7 @@
     ],
     "series_stats": {
       "KXNBAPTS": {
-        "markets_fetched": 478,
+        "markets_fetched": 484,
         "for_todays_games": 285,
         "priced_in_formula_range": 211,
         "distinct_players": 80,
@@ -89,22 +89,22 @@
       },
       "KXEPLGOAL": {
         "markets_fetched": 31,
-        "for_todays_games": 31,
-        "priced_in_formula_range": 20,
-        "distinct_players": 20,
+        "for_todays_games": 0,
+        "priced_in_formula_range": 0,
+        "distinct_players": 0,
         "error": null
       },
       "KXEPLTOTAL": {
         "markets_fetched": 126,
-        "for_todays_games": 12,
-        "priced_in_formula_range": 2,
+        "for_todays_games": 6,
+        "priced_in_formula_range": 1,
         "distinct_players": null,
         "error": null
       },
       "KXEPLGAME": {
         "markets_fetched": 96,
-        "for_todays_games": 6,
-        "priced_in_formula_range": 4,
+        "for_todays_games": 3,
+        "priced_in_formula_range": 2,
         "distinct_players": null,
         "error": null
       },
@@ -112,7 +112,7 @@
         "markets_fetched": 0,
         "for_todays_games": 0,
         "priced_in_formula_range": 0,
-        "distinct_players": 20,
+        "distinct_players": 0,
         "error": null
       },
       "KXLALIGATOTAL": {
@@ -133,7 +133,7 @@
         "markets_fetched": 0,
         "for_todays_games": 0,
         "priced_in_formula_range": 0,
-        "distinct_players": 20,
+        "distinct_players": 0,
         "error": null
       },
       "KXSERIEATOTAL": {
@@ -154,7 +154,7 @@
         "markets_fetched": 0,
         "for_todays_games": 0,
         "priced_in_formula_range": 0,
-        "distinct_players": 20,
+        "distinct_players": 0,
         "error": null
       },
       "KXBUNDESLIGATOTAL": {
@@ -175,7 +175,7 @@
         "markets_fetched": 0,
         "for_todays_games": 0,
         "priced_in_formula_range": 0,
-        "distinct_players": 20,
+        "distinct_players": 0,
         "error": null
       },
       "KXLIGUE1TOTAL": {
@@ -409,7 +409,7 @@
       "league": "Premier League",
       "home": "Manchester United",
       "away": "Nottingham Forest",
-      "status": "STATUS_SCHEDULED"
+      "status": "STATUS_FIRST_HALF"
     },
     {
       "date": "2026-12-27T19:00Z",
@@ -475,7 +475,7 @@
       "team_verified": true,
       "ticker": "KXNHLPTS-26DEC27EDMCBJ-EDMCMCDAVID97-1",
       "kalshi_yes_ask_cents": 82,
-      "kalshi_no_ask_cents": 20,
+      "kalshi_no_ask_cents": 19,
       "ladder": [
         {
           "line": 1,
@@ -560,7 +560,7 @@
         },
         {
           "line": 3,
-          "cents": 8,
+          "cents": 7,
           "ticker": "KXNFLPASSINT-26DEC27LACMIA-MIAMWILLIS2-3"
         }
       ],
@@ -593,7 +593,7 @@
         },
         {
           "line": 3,
-          "cents": 20,
+          "cents": 21,
           "ticker": "KXNFLPASSTDS-26DEC27CARPIT-CARBYOUNG9-3"
         },
         {
@@ -606,76 +606,55 @@
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     },
     {
-      "kind": "player",
-      "player": "Bruno Fernandes",
+      "kind": "game_total",
+      "player": "Match total",
       "league": "Premier League",
-      "stat": "goals",
-      "line": 1,
-      "line_label": "1+ goals",
-      "game": "Nottingham Forest @ Manchester United",
+      "stat": "match total goals",
+      "line": 2.5,
+      "line_label": "Over 2.5 goals",
+      "game": "Arsenal @ Crystal Palace",
       "team": null,
       "team_verified": false,
-      "ticker": "KXEPLGOAL-26DEC27MUNNFO-MUNBFERNA8-1",
-      "kalshi_yes_ask_cents": 31,
-      "kalshi_no_ask_cents": 70,
-      "ladder": [
-        {
-          "line": 1,
-          "cents": 31,
-          "ticker": "KXEPLGOAL-26DEC27MUNNFO-MUNBFERNA8-1"
-        },
-        {
-          "line": 2,
-          "cents": 7,
-          "ticker": "KXEPLGOAL-26DEC27MUNNFO-MUNBFERNA8-2"
-        },
-        {
-          "line": 3,
-          "cents": 2,
-          "ticker": "KXEPLGOAL-26DEC27MUNNFO-MUNBFERNA8-3"
-        }
-      ],
+      "ticker": "KXEPLTOTAL-26DEC27CRYARS-3",
+      "kalshi_yes_ask_cents": 61,
+      "kalshi_no_ask_cents": 40,
+      "ladder": [],
       "price_source": "yes_ask",
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     },
     {
       "kind": "player",
-      "player": "Tyler Herro",
+      "player": "Brandon Ingram",
       "league": "NBA",
       "stat": "points",
       "line": 10,
       "line_label": "10+ points",
-      "game": "Milwaukee Bucks @ Orlando Magic",
-      "team": "Milwaukee Bucks",
+      "game": "Philadelphia 76ers @ LA Clippers",
+      "team": "LA Clippers",
       "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC27MILORL-MILTHERRO11-10",
-      "kalshi_yes_ask_cents": 93,
-      "kalshi_no_ask_cents": 8,
+      "ticker": "KXNBAPTS-26DEC27PHILAC-LACBINGRAM7-10",
+      "kalshi_yes_ask_cents": 92,
+      "kalshi_no_ask_cents": 10,
       "ladder": [
         {
           "line": 10,
-          "cents": 93,
-          "ticker": "KXNBAPTS-26DEC27MILORL-MILTHERRO11-10"
+          "cents": 92,
+          "ticker": "KXNBAPTS-26DEC27PHILAC-LACBINGRAM7-10"
         },
         {
           "line": 15,
-          "cents": 77,
-          "ticker": "KXNBAPTS-26DEC27MILORL-MILTHERRO11-15"
+          "cents": 73,
+          "ticker": "KXNBAPTS-26DEC27PHILAC-LACBINGRAM7-15"
         },
         {
           "line": 20,
-          "cents": 52,
-          "ticker": "KXNBAPTS-26DEC27MILORL-MILTHERRO11-20"
+          "cents": 46,
+          "ticker": "KXNBAPTS-26DEC27PHILAC-LACBINGRAM7-20"
         },
         {
           "line": 25,
-          "cents": 28,
-          "ticker": "KXNBAPTS-26DEC27MILORL-MILTHERRO11-25"
-        },
-        {
-          "line": 30,
-          "cents": 12,
-          "ticker": "KXNBAPTS-26DEC27MILORL-MILTHERRO11-30"
+          "cents": 23,
+          "ticker": "KXNBAPTS-26DEC27PHILAC-LACBINGRAM7-25"
         }
       ],
       "price_source": "yes_ask",
@@ -707,7 +686,7 @@
         },
         {
           "line": 3,
-          "cents": 21,
+          "cents": 19,
           "ticker": "KXNHLPTS-26DEC27EDMCBJ-EDMLDRAISAITL29-3"
         },
         {
@@ -796,22 +775,22 @@
       "team": "Los Angeles Chargers",
       "team_verified": true,
       "ticker": "KXNFLPASSTDS-26DEC27LACMIA-LACJHERBERT10-1",
-      "kalshi_yes_ask_cents": 81,
-      "kalshi_no_ask_cents": 20,
+      "kalshi_yes_ask_cents": 82,
+      "kalshi_no_ask_cents": 21,
       "ladder": [
         {
           "line": 1,
-          "cents": 81,
+          "cents": 82,
           "ticker": "KXNFLPASSTDS-26DEC27LACMIA-LACJHERBERT10-1"
         },
         {
           "line": 2,
-          "cents": 48,
+          "cents": 47,
           "ticker": "KXNFLPASSTDS-26DEC27LACMIA-LACJHERBERT10-2"
         },
         {
           "line": 3,
-          "cents": 18,
+          "cents": 19,
           "ticker": "KXNFLPASSTDS-26DEC27LACMIA-LACJHERBERT10-3"
         },
         {
@@ -824,71 +803,55 @@
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     },
     {
-      "kind": "player",
-      "player": "Marcus Rashford",
+      "kind": "game_winner",
+      "player": "Arsenal",
       "league": "Premier League",
-      "stat": "goals",
+      "stat": "match winner",
       "line": 1,
-      "line_label": "1+ goals",
-      "game": "Nottingham Forest @ Manchester United",
+      "line_label": "to win",
+      "game": "Arsenal @ Crystal Palace",
       "team": null,
       "team_verified": false,
-      "ticker": "KXEPLGOAL-26DEC27MUNNFO-MUNMRASHF9-1",
-      "kalshi_yes_ask_cents": 30,
-      "kalshi_no_ask_cents": 71,
-      "ladder": [
-        {
-          "line": 1,
-          "cents": 30,
-          "ticker": "KXEPLGOAL-26DEC27MUNNFO-MUNMRASHF9-1"
-        },
-        {
-          "line": 2,
-          "cents": 5,
-          "ticker": "KXEPLGOAL-26DEC27MUNNFO-MUNMRASHF9-2"
-        },
-        {
-          "line": 3,
-          "cents": 2,
-          "ticker": "KXEPLGOAL-26DEC27MUNNFO-MUNMRASHF9-3"
-        }
-      ],
+      "ticker": "KXEPLGAME-26DEC27CRYARS-ARS",
+      "kalshi_yes_ask_cents": 72,
+      "kalshi_no_ask_cents": 29,
+      "ladder": [],
       "price_source": "yes_ask",
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     },
     {
       "kind": "player",
-      "player": "Brandon Ingram",
+      "player": "Cedric Coward",
       "league": "NBA",
       "stat": "points",
       "line": 10,
       "line_label": "10+ points",
-      "game": "Philadelphia 76ers @ LA Clippers",
-      "team": "LA Clippers",
+      "game": "Memphis Grizzlies @ Los Angeles Lakers",
+      "team": "Memphis Grizzlies",
       "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC27PHILAC-LACBINGRAM7-10",
+      "ticker": "KXNBAPTS-26DEC27MEMLAL-MEMCCOWARD23-10",
       "kalshi_yes_ask_cents": 92,
-      "kalshi_no_ask_cents": 10,
+      "kalshi_no_ask_cents": 9,
       "ladder": [
         {
           "line": 10,
           "cents": 92,
-          "ticker": "KXNBAPTS-26DEC27PHILAC-LACBINGRAM7-10"
+          "ticker": "KXNBAPTS-26DEC27MEMLAL-MEMCCOWARD23-10"
         },
         {
           "line": 15,
-          "cents": 73,
-          "ticker": "KXNBAPTS-26DEC27PHILAC-LACBINGRAM7-15"
+          "cents": 74,
+          "ticker": "KXNBAPTS-26DEC27MEMLAL-MEMCCOWARD23-15"
         },
         {
           "line": 20,
-          "cents": 46,
-          "ticker": "KXNBAPTS-26DEC27PHILAC-LACBINGRAM7-20"
+          "cents": 47,
+          "ticker": "KXNBAPTS-26DEC27MEMLAL-MEMCCOWARD23-20"
         },
         {
           "line": 25,
           "cents": 23,
-          "ticker": "KXNBAPTS-26DEC27PHILAC-LACBINGRAM7-25"
+          "ticker": "KXNBAPTS-26DEC27MEMLAL-MEMCCOWARD23-25"
         }
       ],
       "price_source": "yes_ask",
@@ -896,32 +859,32 @@
     },
     {
       "kind": "player",
-      "player": "Evan Bouchard",
+      "player": "Tim Stutzle",
       "league": "NHL",
       "stat": "points",
       "line": 1,
       "line_label": "1+ points",
-      "game": "Edmonton Oilers @ Columbus Blue Jackets",
-      "team": "Edmonton Oilers",
+      "game": "Ottawa Senators @ New York Islanders",
+      "team": "Ottawa Senators",
       "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC27EDMCBJ-EDMEBOUCHARD2-1",
+      "ticker": "KXNHLPTS-26DEC27OTTNYI-OTTTSTUTZLE18-1",
       "kalshi_yes_ask_cents": 68,
       "kalshi_no_ask_cents": 35,
       "ladder": [
         {
           "line": 1,
           "cents": 68,
-          "ticker": "KXNHLPTS-26DEC27EDMCBJ-EDMEBOUCHARD2-1"
+          "ticker": "KXNHLPTS-26DEC27OTTNYI-OTTTSTUTZLE18-1"
         },
         {
           "line": 2,
-          "cents": 31,
-          "ticker": "KXNHLPTS-26DEC27EDMCBJ-EDMEBOUCHARD2-2"
+          "cents": 34,
+          "ticker": "KXNHLPTS-26DEC27OTTNYI-OTTTSTUTZLE18-2"
         },
         {
           "line": 3,
-          "cents": 9,
-          "ticker": "KXNHLPTS-26DEC27EDMCBJ-EDMEBOUCHARD2-3"
+          "cents": 14,
+          "ticker": "KXNHLPTS-26DEC27OTTNYI-OTTTSTUTZLE18-3"
         }
       ],
       "price_source": "yes_ask",
@@ -962,32 +925,32 @@
     },
     {
       "kind": "player",
-      "player": "Shedeur Sanders",
+      "player": "Jacoby Brissett",
       "league": "NFL",
       "stat": "interceptions thrown",
       "line": 1,
       "line_label": "1+ interceptions thrown",
       "game": "Cleveland Browns @ Baltimore Ravens",
-      "team": "Cleveland Browns",
+      "team": "Baltimore Ravens",
       "team_verified": true,
-      "ticker": "KXNFLPASSINT-26DEC27CLEBAL-CLESSANDERS2-1",
-      "kalshi_yes_ask_cents": 53,
-      "kalshi_no_ask_cents": 48,
+      "ticker": "KXNFLPASSINT-26DEC27CLEBAL-BALJBRISSETT7-1",
+      "kalshi_yes_ask_cents": 52,
+      "kalshi_no_ask_cents": 49,
       "ladder": [
         {
           "line": 1,
-          "cents": 53,
-          "ticker": "KXNFLPASSINT-26DEC27CLEBAL-CLESSANDERS2-1"
+          "cents": 52,
+          "ticker": "KXNFLPASSINT-26DEC27CLEBAL-BALJBRISSETT7-1"
         },
         {
           "line": 2,
           "cents": 20,
-          "ticker": "KXNFLPASSINT-26DEC27CLEBAL-CLESSANDERS2-2"
+          "ticker": "KXNFLPASSINT-26DEC27CLEBAL-BALJBRISSETT7-2"
         },
         {
           "line": 3,
-          "cents": 8,
-          "ticker": "KXNFLPASSINT-26DEC27CLEBAL-CLESSANDERS2-3"
+          "cents": 6,
+          "ticker": "KXNFLPASSINT-26DEC27CLEBAL-BALJBRISSETT7-3"
         }
       ],
       "price_source": "yes_ask",
@@ -1004,12 +967,12 @@
       "team": "Baltimore Ravens",
       "team_verified": true,
       "ticker": "KXNFLPASSTDS-26DEC27CLEBAL-BALJBRISSETT7-1",
-      "kalshi_yes_ask_cents": 76,
+      "kalshi_yes_ask_cents": 77,
       "kalshi_no_ask_cents": 27,
       "ladder": [
         {
           "line": 1,
-          "cents": 76,
+          "cents": 77,
           "ticker": "KXNFLPASSTDS-26DEC27CLEBAL-BALJBRISSETT7-1"
         },
         {
@@ -1032,71 +995,55 @@
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     },
     {
-      "kind": "player",
-      "player": "Bryan Mbeumo",
+      "kind": "game_winner",
+      "player": "Crystal Palace",
       "league": "Premier League",
-      "stat": "goals",
+      "stat": "match winner",
       "line": 1,
-      "line_label": "1+ goals",
-      "game": "Nottingham Forest @ Manchester United",
+      "line_label": "to win",
+      "game": "Arsenal @ Crystal Palace",
       "team": null,
       "team_verified": false,
-      "ticker": "KXEPLGOAL-26DEC27MUNNFO-MUNBMBEUM19-1",
-      "kalshi_yes_ask_cents": 27,
-      "kalshi_no_ask_cents": 75,
-      "ladder": [
-        {
-          "line": 1,
-          "cents": 27,
-          "ticker": "KXEPLGOAL-26DEC27MUNNFO-MUNBMBEUM19-1"
-        },
-        {
-          "line": 2,
-          "cents": 5,
-          "ticker": "KXEPLGOAL-26DEC27MUNNFO-MUNBMBEUM19-2"
-        },
-        {
-          "line": 3,
-          "cents": 2,
-          "ticker": "KXEPLGOAL-26DEC27MUNNFO-MUNBMBEUM19-3"
-        }
-      ],
+      "ticker": "KXEPLGAME-26DEC27CRYARS-CRY",
+      "kalshi_yes_ask_cents": 11,
+      "kalshi_no_ask_cents": 90,
+      "ladder": [],
       "price_source": "yes_ask",
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     },
     {
       "kind": "player",
-      "player": "Cedric Coward",
+      "player": "Naz Reid",
       "league": "NBA",
       "stat": "points",
       "line": 10,
       "line_label": "10+ points",
-      "game": "Memphis Grizzlies @ Los Angeles Lakers",
-      "team": "Memphis Grizzlies",
+      "game": "Charlotte Hornets @ Miami Heat",
+      "team": "Charlotte Hornets",
       "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC27MEMLAL-MEMCCOWARD23-10",
+      "ticker": "KXNBAPTS-26DEC27CHAMIA-CHANREID0-10",
       "kalshi_yes_ask_cents": 92,
-      "kalshi_no_ask_cents": 9,
+      "kalshi_no_ask_cents": 11,
       "ladder": [
         {
           "line": 10,
           "cents": 92,
-          "ticker": "KXNBAPTS-26DEC27MEMLAL-MEMCCOWARD23-10"
+          "ticker": "KXNBAPTS-26DEC27CHAMIA-CHANREID0-10"
         },
         {
           "line": 15,
-          "cents": 74,
-          "ticker": "KXNBAPTS-26DEC27MEMLAL-MEMCCOWARD23-15"
+          "cents": 72,
+          "ticker": "KXNBAPTS-26DEC27CHAMIA-CHANREID0-15"
         },
         {
           "line": 20,
-          "cents": 47,
-          "ticker": "KXNBAPTS-26DEC27MEMLAL-MEMCCOWARD23-20"
+          "cents": 45,
+          "ticker": "KXNBAPTS-26DEC27CHAMIA-CHANREID0-20"
         },
         {
           "line": 25,
-          "cents": 23,
-          "ticker": "KXNBAPTS-26DEC27MEMLAL-MEMCCOWARD23-25"
+          "cents": 22,
+          "ticker": "KXNBAPTS-26DEC27CHAMIA-CHANREID0-25"
         }
       ],
       "price_source": "yes_ask",
