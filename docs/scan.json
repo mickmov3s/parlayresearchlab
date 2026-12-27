@@ -1,10 +1,10 @@
 {
-  "generated_at_utc": "2026-12-27T15:22:23.227735+00:00",
+  "generated_at_utc": "2026-12-27T15:56:45.447419+00:00",
   "live_available": true,
   "kalshi": {
     "live_available": true,
-    "last_tried_utc": "2026-12-27T15:22:23.227735+00:00",
-    "open_markets_returned": 1485,
+    "last_tried_utc": "2026-12-27T15:56:45.447419+00:00",
+    "open_markets_returned": 1480,
     "series_fetched": [
       "KXNBAPTS",
       "KXNHLPTS",
@@ -39,7 +39,7 @@
         "error": null
       },
       "KXNHLPTS": {
-        "markets_fetched": 238,
+        "markets_fetched": 240,
         "for_todays_games": 201,
         "priced_in_formula_range": 82,
         "distinct_players": 82,
@@ -88,21 +88,21 @@
         "error": null
       },
       "KXEPLGOAL": {
-        "markets_fetched": 28,
-        "for_todays_games": 0,
-        "priced_in_formula_range": 0,
-        "distinct_players": 0,
+        "markets_fetched": 31,
+        "for_todays_games": 31,
+        "priced_in_formula_range": 20,
+        "distinct_players": 20,
         "error": null
       },
       "KXEPLTOTAL": {
-        "markets_fetched": 133,
+        "markets_fetched": 126,
         "for_todays_games": 12,
         "priced_in_formula_range": 2,
         "distinct_players": null,
         "error": null
       },
       "KXEPLGAME": {
-        "markets_fetched": 99,
+        "markets_fetched": 96,
         "for_todays_games": 6,
         "priced_in_formula_range": 4,
         "distinct_players": null,
@@ -112,7 +112,7 @@
         "markets_fetched": 0,
         "for_todays_games": 0,
         "priced_in_formula_range": 0,
-        "distinct_players": 0,
+        "distinct_players": 20,
         "error": null
       },
       "KXLALIGATOTAL": {
@@ -133,7 +133,7 @@
         "markets_fetched": 0,
         "for_todays_games": 0,
         "priced_in_formula_range": 0,
-        "distinct_players": 0,
+        "distinct_players": 20,
         "error": null
       },
       "KXSERIEATOTAL": {
@@ -154,7 +154,7 @@
         "markets_fetched": 0,
         "for_todays_games": 0,
         "priced_in_formula_range": 0,
-        "distinct_players": 0,
+        "distinct_players": 20,
         "error": null
       },
       "KXBUNDESLIGATOTAL": {
@@ -175,7 +175,7 @@
         "markets_fetched": 0,
         "for_todays_games": 0,
         "priced_in_formula_range": 0,
-        "distinct_players": 0,
+        "distinct_players": 20,
         "error": null
       },
       "KXLIGUE1TOTAL": {
@@ -402,7 +402,7 @@
       "league": "Premier League",
       "home": "Coventry City",
       "away": "Chelsea",
-      "status": "STATUS_SECOND_HALF"
+      "status": "STATUS_FULL_TIME"
     },
     {
       "date": "2026-12-27T16:30Z",
@@ -475,7 +475,7 @@
       "team_verified": true,
       "ticker": "KXNHLPTS-26DEC27EDMCBJ-EDMCMCDAVID97-1",
       "kalshi_yes_ask_cents": 82,
-      "kalshi_no_ask_cents": 22,
+      "kalshi_no_ask_cents": 21,
       "ladder": [
         {
           "line": 1,
@@ -484,7 +484,7 @@
         },
         {
           "line": 2,
-          "cents": 53,
+          "cents": 54,
           "ticker": "KXNHLPTS-26DEC27EDMCBJ-EDMCMCDAVID97-2"
         },
         {
@@ -494,7 +494,7 @@
         },
         {
           "line": 4,
-          "cents": 13,
+          "cents": 11,
           "ticker": "KXNHLPTS-26DEC27EDMCBJ-EDMCMCDAVID97-4"
         }
       ],
@@ -555,7 +555,7 @@
         },
         {
           "line": 2,
-          "cents": 22,
+          "cents": 21,
           "ticker": "KXNFLPASSINT-26DEC27LACMIA-MIAMWILLIS2-2"
         },
         {
@@ -579,7 +579,7 @@
       "team_verified": true,
       "ticker": "KXNFLPASSTDS-26DEC27CARPIT-CARBYOUNG9-1",
       "kalshi_yes_ask_cents": 82,
-      "kalshi_no_ask_cents": 20,
+      "kalshi_no_ask_cents": 19,
       "ladder": [
         {
           "line": 1,
@@ -606,19 +606,35 @@
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     },
     {
-      "kind": "game_total",
-      "player": "Match total",
+      "kind": "player",
+      "player": "Bruno Fernandes",
       "league": "Premier League",
-      "stat": "match total goals",
-      "line": 2.5,
-      "line_label": "Over 2.5 goals",
-      "game": "Arsenal @ Crystal Palace",
+      "stat": "goals",
+      "line": 1,
+      "line_label": "1+ goals",
+      "game": "Nottingham Forest @ Manchester United",
       "team": null,
       "team_verified": false,
-      "ticker": "KXEPLTOTAL-26DEC27CRYARS-3",
-      "kalshi_yes_ask_cents": 61,
-      "kalshi_no_ask_cents": 40,
-      "ladder": [],
+      "ticker": "KXEPLGOAL-26DEC27MUNNFO-MUNBFERNA8-1",
+      "kalshi_yes_ask_cents": 30,
+      "kalshi_no_ask_cents": 71,
+      "ladder": [
+        {
+          "line": 1,
+          "cents": 30,
+          "ticker": "KXEPLGOAL-26DEC27MUNNFO-MUNBFERNA8-1"
+        },
+        {
+          "line": 2,
+          "cents": 5,
+          "ticker": "KXEPLGOAL-26DEC27MUNNFO-MUNBFERNA8-2"
+        },
+        {
+          "line": 3,
+          "cents": 2,
+          "ticker": "KXEPLGOAL-26DEC27MUNNFO-MUNBFERNA8-3"
+        }
+      ],
       "price_source": "yes_ask",
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     },
@@ -634,7 +650,7 @@
       "team_verified": true,
       "ticker": "KXNBAPTS-26DEC27MILORL-MILTHERRO11-10",
       "kalshi_yes_ask_cents": 93,
-      "kalshi_no_ask_cents": 8,
+      "kalshi_no_ask_cents": 9,
       "ladder": [
         {
           "line": 10,
@@ -658,7 +674,7 @@
         },
         {
           "line": 30,
-          "cents": 13,
+          "cents": 12,
           "ticker": "KXNBAPTS-26DEC27MILORL-MILTHERRO11-30"
         }
       ],
@@ -676,12 +692,12 @@
       "team": "Edmonton Oilers",
       "team_verified": true,
       "ticker": "KXNHLPTS-26DEC27EDMCBJ-EDMLDRAISAITL29-1",
-      "kalshi_yes_ask_cents": 78,
+      "kalshi_yes_ask_cents": 76,
       "kalshi_no_ask_cents": 26,
       "ladder": [
         {
           "line": 1,
-          "cents": 78,
+          "cents": 76,
           "ticker": "KXNHLPTS-26DEC27EDMCBJ-EDMLDRAISAITL29-1"
         },
         {
@@ -757,12 +773,12 @@
         },
         {
           "line": 2,
-          "cents": 21,
+          "cents": 22,
           "ticker": "KXNFLPASSINT-26DEC27CARPIT-PITWHOWARD18-2"
         },
         {
           "line": 3,
-          "cents": 7,
+          "cents": 8,
           "ticker": "KXNFLPASSINT-26DEC27CARPIT-PITWHOWARD18-3"
         }
       ],
@@ -808,19 +824,35 @@
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     },
     {
-      "kind": "game_total",
-      "player": "Match total",
+      "kind": "player",
+      "player": "Bryan Mbeumo",
       "league": "Premier League",
-      "stat": "match total goals",
-      "line": 2.5,
-      "line_label": "Over 2.5 goals",
+      "stat": "goals",
+      "line": 1,
+      "line_label": "1+ goals",
       "game": "Nottingham Forest @ Manchester United",
       "team": null,
       "team_verified": false,
-      "ticker": "KXEPLTOTAL-26DEC27MUNNFO-3",
-      "kalshi_yes_ask_cents": 60,
-      "kalshi_no_ask_cents": 41,
-      "ladder": [],
+      "ticker": "KXEPLGOAL-26DEC27MUNNFO-MUNBMBEUM19-1",
+      "kalshi_yes_ask_cents": 28,
+      "kalshi_no_ask_cents": 76,
+      "ladder": [
+        {
+          "line": 1,
+          "cents": 28,
+          "ticker": "KXEPLGOAL-26DEC27MUNNFO-MUNBMBEUM19-1"
+        },
+        {
+          "line": 2,
+          "cents": 5,
+          "ticker": "KXEPLGOAL-26DEC27MUNNFO-MUNBMBEUM19-2"
+        },
+        {
+          "line": 3,
+          "cents": 2,
+          "ticker": "KXEPLGOAL-26DEC27MUNNFO-MUNBMBEUM19-3"
+        }
+      ],
       "price_source": "yes_ask",
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     },
@@ -850,7 +882,7 @@
         },
         {
           "line": 20,
-          "cents": 46,
+          "cents": 45,
           "ticker": "KXNBAPTS-26DEC27PHILAC-LACBINGRAM7-20"
         },
         {
@@ -864,32 +896,32 @@
     },
     {
       "kind": "player",
-      "player": "Evan Bouchard",
+      "player": "Tim Stutzle",
       "league": "NHL",
       "stat": "points",
       "line": 1,
       "line_label": "1+ points",
-      "game": "Edmonton Oilers @ Columbus Blue Jackets",
-      "team": "Edmonton Oilers",
+      "game": "Ottawa Senators @ New York Islanders",
+      "team": "Ottawa Senators",
       "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC27EDMCBJ-EDMEBOUCHARD2-1",
+      "ticker": "KXNHLPTS-26DEC27OTTNYI-OTTTSTUTZLE18-1",
       "kalshi_yes_ask_cents": 68,
       "kalshi_no_ask_cents": 35,
       "ladder": [
         {
           "line": 1,
           "cents": 68,
-          "ticker": "KXNHLPTS-26DEC27EDMCBJ-EDMEBOUCHARD2-1"
+          "ticker": "KXNHLPTS-26DEC27OTTNYI-OTTTSTUTZLE18-1"
         },
         {
           "line": 2,
-          "cents": 30,
-          "ticker": "KXNHLPTS-26DEC27EDMCBJ-EDMEBOUCHARD2-2"
+          "cents": 34,
+          "ticker": "KXNHLPTS-26DEC27OTTNYI-OTTTSTUTZLE18-2"
         },
         {
           "line": 3,
-          "cents": 9,
-          "ticker": "KXNHLPTS-26DEC27EDMCBJ-EDMEBOUCHARD2-3"
+          "cents": 14,
+          "ticker": "KXNHLPTS-26DEC27OTTNYI-OTTTSTUTZLE18-3"
         }
       ],
       "price_source": "yes_ask",
@@ -906,12 +938,12 @@
       "team": "Cleveland Browns",
       "team_verified": true,
       "ticker": "KXNFLPASSCOMP-26DEC27CLEBAL-CLESSANDERS2-15",
-      "kalshi_yes_ask_cents": 89,
+      "kalshi_yes_ask_cents": 88,
       "kalshi_no_ask_cents": 17,
       "ladder": [
         {
           "line": 15,
-          "cents": 89,
+          "cents": 88,
           "ticker": "KXNFLPASSCOMP-26DEC27CLEBAL-CLESSANDERS2-15"
         },
         {
@@ -972,12 +1004,12 @@
       "team": "Baltimore Ravens",
       "team_verified": true,
       "ticker": "KXNFLPASSTDS-26DEC27CLEBAL-BALJBRISSETT7-1",
-      "kalshi_yes_ask_cents": 77,
+      "kalshi_yes_ask_cents": 76,
       "kalshi_no_ask_cents": 27,
       "ladder": [
         {
           "line": 1,
-          "cents": 77,
+          "cents": 76,
           "ticker": "KXNFLPASSTDS-26DEC27CLEBAL-BALJBRISSETT7-1"
         },
         {
@@ -987,7 +1019,7 @@
         },
         {
           "line": 3,
-          "cents": 14,
+          "cents": 15,
           "ticker": "KXNFLPASSTDS-26DEC27CLEBAL-BALJBRISSETT7-3"
         },
         {
@@ -1000,19 +1032,35 @@
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     },
     {
-      "kind": "game_winner",
-      "player": "Arsenal",
+      "kind": "player",
+      "player": "Marcus Rashford",
       "league": "Premier League",
-      "stat": "match winner",
+      "stat": "goals",
       "line": 1,
-      "line_label": "to win",
-      "game": "Arsenal @ Crystal Palace",
+      "line_label": "1+ goals",
+      "game": "Nottingham Forest @ Manchester United",
       "team": null,
       "team_verified": false,
-      "ticker": "KXEPLGAME-26DEC27CRYARS-ARS",
-      "kalshi_yes_ask_cents": 72,
-      "kalshi_no_ask_cents": 29,
-      "ladder": [],
+      "ticker": "KXEPLGOAL-26DEC27MUNNFO-MUNMRASHF9-1",
+      "kalshi_yes_ask_cents": 28,
+      "kalshi_no_ask_cents": 73,
+      "ladder": [
+        {
+          "line": 1,
+          "cents": 28,
+          "ticker": "KXEPLGOAL-26DEC27MUNNFO-MUNMRASHF9-1"
+        },
+        {
+          "line": 2,
+          "cents": 5,
+          "ticker": "KXEPLGOAL-26DEC27MUNNFO-MUNMRASHF9-2"
+        },
+        {
+          "line": 3,
+          "cents": 2,
+          "ticker": "KXEPLGOAL-26DEC27MUNNFO-MUNMRASHF9-3"
+        }
+      ],
       "price_source": "yes_ask",
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     },
@@ -1056,32 +1104,32 @@
     },
     {
       "kind": "player",
-      "player": "Tim Stutzle",
+      "player": "Cale Makar",
       "league": "NHL",
       "stat": "points",
       "line": 1,
       "line_label": "1+ points",
-      "game": "Ottawa Senators @ New York Islanders",
-      "team": "Ottawa Senators",
+      "game": "Colorado Avalanche @ Anaheim Ducks",
+      "team": "Colorado Avalanche",
       "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC27OTTNYI-OTTTSTUTZLE18-1",
-      "kalshi_yes_ask_cents": 68,
-      "kalshi_no_ask_cents": 35,
+      "ticker": "KXNHLPTS-26DEC27COLANA-COLCMAKAR8-1",
+      "kalshi_yes_ask_cents": 67,
+      "kalshi_no_ask_cents": 34,
       "ladder": [
         {
           "line": 1,
-          "cents": 68,
-          "ticker": "KXNHLPTS-26DEC27OTTNYI-OTTTSTUTZLE18-1"
+          "cents": 67,
+          "ticker": "KXNHLPTS-26DEC27COLANA-COLCMAKAR8-1"
         },
         {
           "line": 2,
-          "cents": 34,
-          "ticker": "KXNHLPTS-26DEC27OTTNYI-OTTTSTUTZLE18-2"
+          "cents": 32,
+          "ticker": "KXNHLPTS-26DEC27COLANA-COLCMAKAR8-2"
         },
         {
           "line": 3,
-          "cents": 14,
-          "ticker": "KXNHLPTS-26DEC27OTTNYI-OTTTSTUTZLE18-3"
+          "cents": 12,
+          "ticker": "KXNHLPTS-26DEC27COLANA-COLCMAKAR8-3"
         }
       ],
       "price_source": "yes_ask",
