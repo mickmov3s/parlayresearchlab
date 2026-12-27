@@ -1,10 +1,10 @@
 {
-  "generated_at_utc": "2026-12-27T17:23:10.966922+00:00",
+  "generated_at_utc": "2026-12-27T17:53:59.536718+00:00",
   "live_available": true,
   "kalshi": {
     "live_available": true,
-    "last_tried_utc": "2026-12-27T17:23:10.966922+00:00",
-    "open_markets_returned": 1534,
+    "last_tried_utc": "2026-12-27T17:53:59.536718+00:00",
+    "open_markets_returned": 1551,
     "series_fetched": [
       "KXNBAPTS",
       "KXNHLPTS",
@@ -32,17 +32,17 @@
     ],
     "series_stats": {
       "KXNBAPTS": {
-        "markets_fetched": 488,
-        "for_todays_games": 289,
-        "priced_in_formula_range": 214,
-        "distinct_players": 81,
+        "markets_fetched": 491,
+        "for_todays_games": 292,
+        "priced_in_formula_range": 217,
+        "distinct_players": 82,
         "error": null
       },
       "KXNHLPTS": {
-        "markets_fetched": 248,
-        "for_todays_games": 209,
-        "priced_in_formula_range": 86,
-        "distinct_players": 86,
+        "markets_fetched": 262,
+        "for_todays_games": 223,
+        "priced_in_formula_range": 91,
+        "distinct_players": 91,
         "error": null
       },
       "KXNFLPASSCOMP": {
@@ -196,8 +196,8 @@
     "note": "Kalshi responded. Prices are real yes-ask (or last-price fallback) values from the public markets endpoint, filtered to the formula series."
   },
   "player_team_check": {
-    "verified": 332,
-    "unverified_kept": 0,
+    "verified": 339,
+    "unverified_kept": 1,
     "dropped_wrong_game": 0
   },
   "games": [
@@ -409,7 +409,7 @@
       "league": "Premier League",
       "home": "Manchester United",
       "away": "Nottingham Forest",
-      "status": "STATUS_HALFTIME"
+      "status": "STATUS_SECOND_HALF"
     },
     {
       "date": "2026-12-27T19:00Z",
@@ -431,12 +431,12 @@
       "team": "Philadelphia 76ers",
       "team_verified": true,
       "ticker": "KXNBAPTS-26DEC27PHILAC-PHIJBROWN7-10",
-      "kalshi_yes_ask_cents": 94,
+      "kalshi_yes_ask_cents": 93,
       "kalshi_no_ask_cents": 9,
       "ladder": [
         {
           "line": 10,
-          "cents": 94,
+          "cents": 93,
           "ticker": "KXNBAPTS-26DEC27PHILAC-PHIJBROWN7-10"
         },
         {
@@ -474,12 +474,12 @@
       "team": "Edmonton Oilers",
       "team_verified": true,
       "ticker": "KXNHLPTS-26DEC27EDMCBJ-EDMCMCDAVID97-1",
-      "kalshi_yes_ask_cents": 82,
+      "kalshi_yes_ask_cents": 83,
       "kalshi_no_ask_cents": 19,
       "ladder": [
         {
           "line": 1,
-          "cents": 82,
+          "cents": 83,
           "ticker": "KXNHLPTS-26DEC27EDMCBJ-EDMCMCDAVID97-1"
         },
         {
@@ -522,7 +522,7 @@
         },
         {
           "line": 18,
-          "cents": 49,
+          "cents": 50,
           "ticker": "KXNFLPASSCOMP-26DEC27CARPIT-PITWHOWARD18-18"
         },
         {
@@ -616,8 +616,8 @@
       "team": null,
       "team_verified": false,
       "ticker": "KXEPLTOTAL-26DEC27CRYARS-3",
-      "kalshi_yes_ask_cents": 61,
-      "kalshi_no_ask_cents": 40,
+      "kalshi_yes_ask_cents": 59,
+      "kalshi_no_ask_cents": 42,
       "ladder": [],
       "price_source": "yes_ask",
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
@@ -724,7 +724,7 @@
         },
         {
           "line": 23,
-          "cents": 18,
+          "cents": 17,
           "ticker": "KXNFLPASSCOMP-26DEC27LACMIA-MIAMWILLIS2-23"
         }
       ],
@@ -742,22 +742,22 @@
       "team": "Pittsburgh Steelers",
       "team_verified": true,
       "ticker": "KXNFLPASSINT-26DEC27CARPIT-PITWHOWARD18-1",
-      "kalshi_yes_ask_cents": 57,
-      "kalshi_no_ask_cents": 44,
+      "kalshi_yes_ask_cents": 58,
+      "kalshi_no_ask_cents": 43,
       "ladder": [
         {
           "line": 1,
-          "cents": 57,
+          "cents": 58,
           "ticker": "KXNFLPASSINT-26DEC27CARPIT-PITWHOWARD18-1"
         },
         {
           "line": 2,
-          "cents": 22,
+          "cents": 23,
           "ticker": "KXNFLPASSINT-26DEC27CARPIT-PITWHOWARD18-2"
         },
         {
           "line": 3,
-          "cents": 7,
+          "cents": 8,
           "ticker": "KXNFLPASSINT-26DEC27CARPIT-PITWHOWARD18-3"
         }
       ],
@@ -813,8 +813,8 @@
       "team": null,
       "team_verified": false,
       "ticker": "KXEPLGAME-26DEC27CRYARS-ARS",
-      "kalshi_yes_ask_cents": 72,
-      "kalshi_no_ask_cents": 29,
+      "kalshi_yes_ask_cents": 70,
+      "kalshi_no_ask_cents": 31,
       "ladder": [],
       "price_source": "yes_ask",
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
@@ -850,7 +850,7 @@
         },
         {
           "line": 25,
-          "cents": 23,
+          "cents": 24,
           "ticker": "KXNBAPTS-26DEC27MEMLAL-MEMCCOWARD23-25"
         }
       ],
@@ -967,12 +967,12 @@
       "team": "Baltimore Ravens",
       "team_verified": true,
       "ticker": "KXNFLPASSTDS-26DEC27CLEBAL-BALJBRISSETT7-1",
-      "kalshi_yes_ask_cents": 76,
+      "kalshi_yes_ask_cents": 77,
       "kalshi_no_ask_cents": 27,
       "ladder": [
         {
           "line": 1,
-          "cents": 76,
+          "cents": 77,
           "ticker": "KXNFLPASSTDS-26DEC27CLEBAL-BALJBRISSETT7-1"
         },
         {
@@ -982,7 +982,7 @@
         },
         {
           "line": 3,
-          "cents": 14,
+          "cents": 15,
           "ticker": "KXNFLPASSTDS-26DEC27CLEBAL-BALJBRISSETT7-3"
         },
         {
@@ -1005,8 +1005,8 @@
       "team": null,
       "team_verified": false,
       "ticker": "KXEPLGAME-26DEC27CRYARS-CRY",
-      "kalshi_yes_ask_cents": 11,
-      "kalshi_no_ask_cents": 90,
+      "kalshi_yes_ask_cents": 12,
+      "kalshi_no_ask_cents": 89,
       "ladder": [],
       "price_source": "yes_ask",
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
