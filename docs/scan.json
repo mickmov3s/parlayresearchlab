@@ -1,10 +1,10 @@
 {
-  "generated_at_utc": "2026-12-27T23:10:42.737641+00:00",
+  "generated_at_utc": "2026-12-27T23:38:36.073057+00:00",
   "live_available": true,
   "kalshi": {
     "live_available": true,
-    "last_tried_utc": "2026-12-27T23:10:42.737641+00:00",
-    "open_markets_returned": 1469,
+    "last_tried_utc": "2026-12-27T23:38:36.073057+00:00",
+    "open_markets_returned": 1457,
     "series_fetched": [
       "KXNBAPTS",
       "KXNHLPTS",
@@ -32,10 +32,10 @@
     ],
     "series_stats": {
       "KXNBAPTS": {
-        "markets_fetched": 512,
-        "for_todays_games": 276,
-        "priced_in_formula_range": 199,
-        "distinct_players": 76,
+        "markets_fetched": 503,
+        "for_todays_games": 265,
+        "priced_in_formula_range": 193,
+        "distinct_players": 73,
         "error": null
       },
       "KXNHLPTS": {
@@ -46,14 +46,14 @@
         "error": null
       },
       "KXNFLPASSCOMP": {
-        "markets_fetched": 22,
+        "markets_fetched": 21,
         "for_todays_games": 0,
         "priced_in_formula_range": 0,
         "distinct_players": 0,
         "error": null
       },
       "KXNFLPASSINT": {
-        "markets_fetched": 23,
+        "markets_fetched": 21,
         "for_todays_games": 0,
         "priced_in_formula_range": 0,
         "distinct_players": 0,
@@ -196,7 +196,7 @@
     "note": "Kalshi responded. Prices are real yes-ask (or last-price fallback) values from the public markets endpoint, filtered to the formula series."
   },
   "player_team_check": {
-    "verified": 310,
+    "verified": 304,
     "unverified_kept": 1,
     "dropped_wrong_game": 0
   },
@@ -213,28 +213,28 @@
       "league": "NBA",
       "home": "Cleveland Cavaliers",
       "away": "Washington Wizards",
-      "status": "STATUS_SCHEDULED"
+      "status": "STATUS_END_PERIOD"
     },
     {
       "date": "2026-12-27T23:00Z",
       "league": "NBA",
       "home": "Miami Heat",
       "away": "Charlotte Hornets",
-      "status": "STATUS_SCHEDULED"
+      "status": "STATUS_END_PERIOD"
     },
     {
       "date": "2026-12-27T23:00Z",
       "league": "NBA",
       "home": "New York Knicks",
       "away": "Brooklyn Nets",
-      "status": "STATUS_SCHEDULED"
+      "status": "STATUS_END_PERIOD"
     },
     {
       "date": "2026-12-27T23:00Z",
       "league": "NBA",
       "home": "Orlando Magic",
       "away": "Milwaukee Bucks",
-      "status": "STATUS_SCHEDULED"
+      "status": "STATUS_END_PERIOD"
     },
     {
       "date": "2026-12-27T23:00Z",
@@ -422,32 +422,154 @@
   "top_legs": [
     {
       "kind": "player",
-      "player": "Aday Mara",
+      "player": "Bobby Portis",
       "league": "NBA",
       "stat": "points",
       "line": 10,
       "line_label": "10+ points",
-      "game": "Oklahoma City Thunder @ Houston Rockets",
-      "team": "Oklahoma City Thunder",
+      "game": "Charlotte Hornets @ Miami Heat",
+      "team": "Miami Heat",
       "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC27OKCHOU-OKCAMARA15-10",
+      "ticker": "KXNBAPTS-26DEC27CHAMIA-MIABPORTIS95-10",
       "kalshi_yes_ask_cents": 100,
       "kalshi_no_ask_cents": 1,
       "ladder": [
         {
           "line": 15,
-          "cents": 1,
-          "ticker": "KXNBAPTS-26DEC27OKCHOU-OKCAMARA15-15"
+          "cents": 67,
+          "ticker": "KXNBAPTS-26DEC27CHAMIA-MIABPORTIS95-15"
         },
         {
           "line": 20,
-          "cents": 1,
-          "ticker": "KXNBAPTS-26DEC27OKCHOU-OKCAMARA15-20"
+          "cents": 34,
+          "ticker": "KXNBAPTS-26DEC27CHAMIA-MIABPORTIS95-20"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Adam Fox",
+      "league": "NHL",
+      "stat": "points",
+      "line": 1,
+      "line_label": "1+ points",
+      "game": "New York Rangers @ St. Louis Blues",
+      "team": "New York Rangers",
+      "team_verified": true,
+      "ticker": "KXNHLPTS-26DEC27NYRSTL-NYRAFOX23-1",
+      "kalshi_yes_ask_cents": 100,
+      "kalshi_no_ask_cents": 5,
+      "ladder": [
+        {
+          "line": 2,
+          "cents": 48,
+          "ticker": "KXNHLPTS-26DEC27NYRSTL-NYRAFOX23-2"
+        },
+        {
+          "line": 3,
+          "cents": 10,
+          "ticker": "KXNHLPTS-26DEC27NYRSTL-NYRAFOX23-3"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Klay Thompson",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "Charlotte Hornets @ Miami Heat",
+      "team": "Miami Heat",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-26DEC27CHAMIA-MIAKTHOMPSON11-10",
+      "kalshi_yes_ask_cents": 100,
+      "kalshi_no_ask_cents": 1,
+      "ladder": [
+        {
+          "line": 15,
+          "cents": 82,
+          "ticker": "KXNBAPTS-26DEC27CHAMIA-MIAKTHOMPSON11-15"
+        },
+        {
+          "line": 20,
+          "cents": 49,
+          "ticker": "KXNBAPTS-26DEC27CHAMIA-MIAKTHOMPSON11-20"
         },
         {
           "line": 25,
-          "cents": 1,
-          "ticker": "KXNBAPTS-26DEC27OKCHOU-OKCAMARA15-25"
+          "cents": 22,
+          "ticker": "KXNBAPTS-26DEC27CHAMIA-MIAKTHOMPSON11-25"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Alexis Lafreniere",
+      "league": "NHL",
+      "stat": "points",
+      "line": 1,
+      "line_label": "1+ points",
+      "game": "New York Rangers @ St. Louis Blues",
+      "team": "New York Rangers",
+      "team_verified": true,
+      "ticker": "KXNHLPTS-26DEC27NYRSTL-NYRALAFRENIERE13-1",
+      "kalshi_yes_ask_cents": 100,
+      "kalshi_no_ask_cents": 5,
+      "ladder": [
+        {
+          "line": 2,
+          "cents": 45,
+          "ticker": "KXNHLPTS-26DEC27NYRSTL-NYRALAFRENIERE13-2"
+        },
+        {
+          "line": 3,
+          "cents": 9,
+          "ticker": "KXNHLPTS-26DEC27NYRSTL-NYRALAFRENIERE13-3"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Grayson Allen",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "Charlotte Hornets @ Miami Heat",
+      "team": "Charlotte Hornets",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-26DEC27CHAMIA-CHAGALLEN8-10",
+      "kalshi_yes_ask_cents": 98,
+      "kalshi_no_ask_cents": 3,
+      "ladder": [
+        {
+          "line": 10,
+          "cents": 98,
+          "ticker": "KXNBAPTS-26DEC27CHAMIA-CHAGALLEN8-10"
+        },
+        {
+          "line": 15,
+          "cents": 81,
+          "ticker": "KXNBAPTS-26DEC27CHAMIA-CHAGALLEN8-15"
+        },
+        {
+          "line": 20,
+          "cents": 50,
+          "ticker": "KXNBAPTS-26DEC27CHAMIA-CHAGALLEN8-20"
+        },
+        {
+          "line": 25,
+          "cents": 22,
+          "ticker": "KXNBAPTS-26DEC27CHAMIA-CHAGALLEN8-25"
         }
       ],
       "price_source": "yes_ask",
@@ -469,17 +591,17 @@
       "ladder": [
         {
           "line": 2,
-          "cents": 81,
+          "cents": 77,
           "ticker": "KXNHLPTS-26DEC27EDMCBJ-EDMCMCDAVID97-2"
         },
         {
           "line": 3,
-          "cents": 51,
+          "cents": 43,
           "ticker": "KXNHLPTS-26DEC27EDMCBJ-EDMCMCDAVID97-3"
         },
         {
           "line": 4,
-          "cents": 28,
+          "cents": 21,
           "ticker": "KXNHLPTS-26DEC27EDMCBJ-EDMCMCDAVID97-4"
         }
       ],
@@ -488,32 +610,32 @@
     },
     {
       "kind": "player",
-      "player": "Jabari Smith Jr.",
+      "player": "Kevin Porter Jr.",
       "league": "NBA",
       "stat": "points",
       "line": 10,
       "line_label": "10+ points",
-      "game": "Oklahoma City Thunder @ Houston Rockets",
-      "team": "Houston Rockets",
+      "game": "Milwaukee Bucks @ Orlando Magic",
+      "team": "Orlando Magic",
       "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC27OKCHOU-HOUJSMITH10-10",
-      "kalshi_yes_ask_cents": 100,
-      "kalshi_no_ask_cents": 1,
+      "ticker": "KXNBAPTS-26DEC27MILORL-ORLKPORTER7-10",
+      "kalshi_yes_ask_cents": 98,
+      "kalshi_no_ask_cents": 4,
       "ladder": [
         {
+          "line": 10,
+          "cents": 98,
+          "ticker": "KXNBAPTS-26DEC27MILORL-ORLKPORTER7-10"
+        },
+        {
           "line": 15,
-          "cents": 1,
-          "ticker": "KXNBAPTS-26DEC27OKCHOU-HOUJSMITH10-15"
+          "cents": 65,
+          "ticker": "KXNBAPTS-26DEC27MILORL-ORLKPORTER7-15"
         },
         {
           "line": 20,
-          "cents": 1,
-          "ticker": "KXNBAPTS-26DEC27OKCHOU-HOUJSMITH10-20"
-        },
-        {
-          "line": 25,
-          "cents": 1,
-          "ticker": "KXNBAPTS-26DEC27OKCHOU-HOUJSMITH10-25"
+          "cents": 30,
+          "ticker": "KXNBAPTS-26DEC27MILORL-ORLKPORTER7-20"
         }
       ],
       "price_source": "yes_ask",
@@ -521,27 +643,22 @@
     },
     {
       "kind": "player",
-      "player": "J.T. Miller",
+      "player": "Dylan Holloway",
       "league": "NHL",
       "stat": "points",
       "line": 1,
       "line_label": "1+ points",
       "game": "New York Rangers @ St. Louis Blues",
-      "team": "New York Rangers",
+      "team": "St. Louis Blues",
       "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC27NYRSTL-NYRJMILLER8-1",
+      "ticker": "KXNHLPTS-26DEC27NYRSTL-STLDHOLLOWAY81-1",
       "kalshi_yes_ask_cents": 100,
-      "kalshi_no_ask_cents": 3,
+      "kalshi_no_ask_cents": 1,
       "ladder": [
         {
           "line": 2,
-          "cents": 90,
-          "ticker": "KXNHLPTS-26DEC27NYRSTL-NYRJMILLER8-2"
-        },
-        {
-          "line": 3,
-          "cents": 91,
-          "ticker": "KXNHLPTS-26DEC27NYRSTL-NYRJMILLER8-3"
+          "cents": 43,
+          "ticker": "KXNHLPTS-26DEC27NYRSTL-STLDHOLLOWAY81-2"
         }
       ],
       "price_source": "yes_ask",
@@ -558,12 +675,12 @@
       "team": "Philadelphia 76ers",
       "team_verified": true,
       "ticker": "KXNBAPTS-26DEC27PHILAC-PHIJBROWN7-10",
-      "kalshi_yes_ask_cents": 96,
-      "kalshi_no_ask_cents": 6,
+      "kalshi_yes_ask_cents": 97,
+      "kalshi_no_ask_cents": 5,
       "ladder": [
         {
           "line": 10,
-          "cents": 96,
+          "cents": 97,
           "ticker": "KXNBAPTS-26DEC27PHILAC-PHIJBROWN7-10"
         },
         {
@@ -592,7 +709,7 @@
     },
     {
       "kind": "player",
-      "player": "Pavel Dorofeyev",
+      "player": "J.T. Miller",
       "league": "NHL",
       "stat": "points",
       "line": 1,
@@ -600,14 +717,19 @@
       "game": "New York Rangers @ St. Louis Blues",
       "team": "New York Rangers",
       "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC27NYRSTL-NYRPDOROFEYEV16-1",
+      "ticker": "KXNHLPTS-26DEC27NYRSTL-NYRJMILLER8-1",
       "kalshi_yes_ask_cents": 100,
       "kalshi_no_ask_cents": 1,
       "ladder": [
         {
           "line": 2,
-          "cents": 91,
-          "ticker": "KXNHLPTS-26DEC27NYRSTL-NYRPDOROFEYEV16-2"
+          "cents": 50,
+          "ticker": "KXNHLPTS-26DEC27NYRSTL-NYRJMILLER8-2"
+        },
+        {
+          "line": 3,
+          "cents": 12,
+          "ticker": "KXNHLPTS-26DEC27NYRSTL-NYRJMILLER8-3"
         }
       ],
       "price_source": "yes_ask",
@@ -615,42 +737,37 @@
     },
     {
       "kind": "player",
-      "player": "Tyler Herro",
+      "player": "Anthony Black",
       "league": "NBA",
       "stat": "points",
       "line": 10,
       "line_label": "10+ points",
       "game": "Milwaukee Bucks @ Orlando Magic",
-      "team": "Milwaukee Bucks",
+      "team": "Orlando Magic",
       "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC27MILORL-MILTHERRO11-10",
-      "kalshi_yes_ask_cents": 93,
-      "kalshi_no_ask_cents": 24,
+      "ticker": "KXNBAPTS-26DEC27MILORL-ORLABLACK0-10",
+      "kalshi_yes_ask_cents": 96,
+      "kalshi_no_ask_cents": 6,
       "ladder": [
         {
           "line": 10,
-          "cents": 93,
-          "ticker": "KXNBAPTS-26DEC27MILORL-MILTHERRO11-10"
+          "cents": 96,
+          "ticker": "KXNBAPTS-26DEC27MILORL-ORLABLACK0-10"
         },
         {
           "line": 15,
-          "cents": 78,
-          "ticker": "KXNBAPTS-26DEC27MILORL-MILTHERRO11-15"
+          "cents": 73,
+          "ticker": "KXNBAPTS-26DEC27MILORL-ORLABLACK0-15"
         },
         {
           "line": 20,
-          "cents": 58,
-          "ticker": "KXNBAPTS-26DEC27MILORL-MILTHERRO11-20"
+          "cents": 38,
+          "ticker": "KXNBAPTS-26DEC27MILORL-ORLABLACK0-20"
         },
         {
           "line": 25,
-          "cents": 28,
-          "ticker": "KXNBAPTS-26DEC27MILORL-MILTHERRO11-25"
-        },
-        {
-          "line": 30,
-          "cents": 11,
-          "ticker": "KXNBAPTS-26DEC27MILORL-MILTHERRO11-30"
+          "cents": 13,
+          "ticker": "KXNBAPTS-26DEC27MILORL-ORLABLACK0-25"
         }
       ],
       "price_source": "yes_ask",
@@ -658,7 +775,78 @@
     },
     {
       "kind": "player",
-      "player": "Ryan McLeod",
+      "player": "Leon Draisaitl",
+      "league": "NHL",
+      "stat": "points",
+      "line": 1,
+      "line_label": "1+ points",
+      "game": "Edmonton Oilers @ Columbus Blue Jackets",
+      "team": "Edmonton Oilers",
+      "team_verified": true,
+      "ticker": "KXNHLPTS-26DEC27EDMCBJ-EDMLDRAISAITL29-1",
+      "kalshi_yes_ask_cents": 100,
+      "kalshi_no_ask_cents": 3,
+      "ladder": [
+        {
+          "line": 2,
+          "cents": 75,
+          "ticker": "KXNHLPTS-26DEC27EDMCBJ-EDMLDRAISAITL29-2"
+        },
+        {
+          "line": 3,
+          "cents": 38,
+          "ticker": "KXNHLPTS-26DEC27EDMCBJ-EDMLDRAISAITL29-3"
+        },
+        {
+          "line": 4,
+          "cents": 16,
+          "ticker": "KXNHLPTS-26DEC27EDMCBJ-EDMLDRAISAITL29-4"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Jalen Suggs",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "Milwaukee Bucks @ Orlando Magic",
+      "team": "Orlando Magic",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-26DEC27MILORL-ORLJSUGGS4-10",
+      "kalshi_yes_ask_cents": 96,
+      "kalshi_no_ask_cents": 5,
+      "ladder": [
+        {
+          "line": 10,
+          "cents": 96,
+          "ticker": "KXNBAPTS-26DEC27MILORL-ORLJSUGGS4-10"
+        },
+        {
+          "line": 15,
+          "cents": 77,
+          "ticker": "KXNBAPTS-26DEC27MILORL-ORLJSUGGS4-15"
+        },
+        {
+          "line": 20,
+          "cents": 46,
+          "ticker": "KXNBAPTS-26DEC27MILORL-ORLJSUGGS4-20"
+        },
+        {
+          "line": 25,
+          "cents": 18,
+          "ticker": "KXNBAPTS-26DEC27MILORL-ORLJSUGGS4-25"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Mika Zibanejad",
       "league": "NHL",
       "stat": "points",
       "line": 1,
@@ -666,14 +854,19 @@
       "game": "New York Rangers @ St. Louis Blues",
       "team": "New York Rangers",
       "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC27NYRSTL-NYRRMCLEOD71-1",
+      "ticker": "KXNHLPTS-26DEC27NYRSTL-NYRMZIBANEJAD93-1",
       "kalshi_yes_ask_cents": 100,
-      "kalshi_no_ask_cents": 39,
+      "kalshi_no_ask_cents": 5,
       "ladder": [
         {
           "line": 2,
-          "cents": 33,
-          "ticker": "KXNHLPTS-26DEC27NYRSTL-NYRRMCLEOD71-2"
+          "cents": 48,
+          "ticker": "KXNHLPTS-26DEC27NYRSTL-NYRMZIBANEJAD93-2"
+        },
+        {
+          "line": 3,
+          "cents": 12,
+          "ticker": "KXNHLPTS-26DEC27NYRSTL-NYRMZIBANEJAD93-3"
         }
       ],
       "price_source": "yes_ask",
@@ -715,7 +908,7 @@
         },
         {
           "line": 30,
-          "cents": 10,
+          "cents": 9,
           "ticker": "KXNBAPTS-26DEC27MEMLAL-MEMCCOWARD23-30"
         }
       ],
@@ -724,83 +917,22 @@
     },
     {
       "kind": "player",
-      "player": "Tye Kartye",
+      "player": "Pavel Buchnevich",
       "league": "NHL",
       "stat": "points",
       "line": 1,
       "line_label": "1+ points",
       "game": "New York Rangers @ St. Louis Blues",
-      "team": "New York Rangers",
+      "team": "St. Louis Blues",
       "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC27NYRSTL-NYRTKARTYE24-1",
+      "ticker": "KXNHLPTS-26DEC27NYRSTL-STLPBUCHNEVICH89-1",
       "kalshi_yes_ask_cents": 100,
-      "kalshi_no_ask_cents": 1,
+      "kalshi_no_ask_cents": 2,
       "ladder": [
         {
           "line": 2,
-          "cents": 91,
-          "ticker": "KXNHLPTS-26DEC27NYRSTL-NYRTKARTYE24-2"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Bam Adebayo",
-      "league": "NBA",
-      "stat": "points",
-      "line": 10,
-      "line_label": "10+ points",
-      "game": "Charlotte Hornets @ Miami Heat",
-      "team": "Miami Heat",
-      "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC27CHAMIA-MIABADEBAYO13-10",
-      "kalshi_yes_ask_cents": 91,
-      "kalshi_no_ask_cents": 11,
-      "ladder": [
-        {
-          "line": 10,
-          "cents": 91,
-          "ticker": "KXNBAPTS-26DEC27CHAMIA-MIABADEBAYO13-10"
-        },
-        {
-          "line": 15,
-          "cents": 71,
-          "ticker": "KXNBAPTS-26DEC27CHAMIA-MIABADEBAYO13-15"
-        },
-        {
-          "line": 20,
-          "cents": 43,
-          "ticker": "KXNBAPTS-26DEC27CHAMIA-MIABADEBAYO13-20"
-        },
-        {
-          "line": 25,
-          "cents": 19,
-          "ticker": "KXNBAPTS-26DEC27CHAMIA-MIABADEBAYO13-25"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Vladimir Tarasenko",
-      "league": "NHL",
-      "stat": "points",
-      "line": 1,
-      "line_label": "1+ points",
-      "game": "New York Rangers @ St. Louis Blues",
-      "team": "New York Rangers",
-      "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC27NYRSTL-NYRVTARASENKO91-1",
-      "kalshi_yes_ask_cents": 100,
-      "kalshi_no_ask_cents": 39,
-      "ladder": [
-        {
-          "line": 2,
-          "cents": 37,
-          "ticker": "KXNHLPTS-26DEC27NYRSTL-NYRVTARASENKO91-2"
+          "cents": 41,
+          "ticker": "KXNHLPTS-26DEC27NYRSTL-STLPBUCHNEVICH89-2"
         }
       ],
       "price_source": "yes_ask",
@@ -846,22 +978,22 @@
     },
     {
       "kind": "player",
-      "player": "Pavel Buchnevich",
+      "player": "Pavel Dorofeyev",
       "league": "NHL",
       "stat": "points",
       "line": 1,
       "line_label": "1+ points",
       "game": "New York Rangers @ St. Louis Blues",
-      "team": "St. Louis Blues",
+      "team": "New York Rangers",
       "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC27NYRSTL-STLPBUCHNEVICH89-1",
-      "kalshi_yes_ask_cents": 99,
-      "kalshi_no_ask_cents": 38,
+      "ticker": "KXNHLPTS-26DEC27NYRSTL-NYRPDOROFEYEV16-1",
+      "kalshi_yes_ask_cents": 100,
+      "kalshi_no_ask_cents": 1,
       "ladder": [
         {
           "line": 2,
-          "cents": 91,
-          "ticker": "KXNHLPTS-26DEC27NYRSTL-STLPBUCHNEVICH89-2"
+          "cents": 53,
+          "ticker": "KXNHLPTS-26DEC27NYRSTL-NYRPDOROFEYEV16-2"
         }
       ],
       "price_source": "yes_ask",
@@ -869,98 +1001,37 @@
     },
     {
       "kind": "player",
-      "player": "Jalen Suggs",
+      "player": "Brayden Burries",
       "league": "NBA",
       "stat": "points",
       "line": 10,
       "line_label": "10+ points",
       "game": "Milwaukee Bucks @ Orlando Magic",
-      "team": "Orlando Magic",
+      "team": "Milwaukee Bucks",
       "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC27MILORL-ORLJSUGGS4-10",
-      "kalshi_yes_ask_cents": 90,
-      "kalshi_no_ask_cents": 24,
-      "ladder": [
-        {
-          "line": 10,
-          "cents": 90,
-          "ticker": "KXNBAPTS-26DEC27MILORL-ORLJSUGGS4-10"
-        },
-        {
-          "line": 15,
-          "cents": 72,
-          "ticker": "KXNBAPTS-26DEC27MILORL-ORLJSUGGS4-15"
-        },
-        {
-          "line": 20,
-          "cents": 37,
-          "ticker": "KXNBAPTS-26DEC27MILORL-ORLJSUGGS4-20"
-        },
-        {
-          "line": 25,
-          "cents": 16,
-          "ticker": "KXNBAPTS-26DEC27MILORL-ORLJSUGGS4-25"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Vasily Podkolzin",
-      "league": "NHL",
-      "stat": "points",
-      "line": 1,
-      "line_label": "1+ points",
-      "game": "Edmonton Oilers @ Columbus Blue Jackets",
-      "team": "Edmonton Oilers",
-      "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC27EDMCBJ-EDMVPODKOLZIN92-1",
-      "kalshi_yes_ask_cents": 99,
-      "kalshi_no_ask_cents": 66,
-      "ladder": [
-        {
-          "line": 2,
-          "cents": 60,
-          "ticker": "KXNHLPTS-26DEC27EDMCBJ-EDMVPODKOLZIN92-2"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Kelly Oubre Jr.",
-      "league": "NBA",
-      "stat": "points",
-      "line": 10,
-      "line_label": "10+ points",
-      "game": "Indiana Pacers @ Denver Nuggets",
-      "team": "Indiana Pacers",
-      "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC27INDDEN-INDKOUBRE10-10",
+      "ticker": "KXNBAPTS-26DEC27MILORL-MILBBURRIES0-10",
       "kalshi_yes_ask_cents": 88,
-      "kalshi_no_ask_cents": 13,
+      "kalshi_no_ask_cents": 14,
       "ladder": [
         {
           "line": 10,
           "cents": 88,
-          "ticker": "KXNBAPTS-26DEC27INDDEN-INDKOUBRE10-10"
+          "ticker": "KXNBAPTS-26DEC27MILORL-MILBBURRIES0-10"
         },
         {
           "line": 15,
-          "cents": 67,
-          "ticker": "KXNBAPTS-26DEC27INDDEN-INDKOUBRE10-15"
+          "cents": 57,
+          "ticker": "KXNBAPTS-26DEC27MILORL-MILBBURRIES0-15"
         },
         {
           "line": 20,
-          "cents": 40,
-          "ticker": "KXNBAPTS-26DEC27INDDEN-INDKOUBRE10-20"
+          "cents": 26,
+          "ticker": "KXNBAPTS-26DEC27MILORL-MILBBURRIES0-20"
         },
         {
           "line": 25,
-          "cents": 15,
-          "ticker": "KXNBAPTS-26DEC27INDDEN-INDKOUBRE10-25"
+          "cents": 9,
+          "ticker": "KXNBAPTS-26DEC27MILORL-MILBBURRIES0-25"
         }
       ],
       "price_source": "yes_ask",
@@ -968,103 +1039,22 @@
     },
     {
       "kind": "player",
-      "player": "Dylan Holloway",
+      "player": "Tye Kartye",
       "league": "NHL",
       "stat": "points",
       "line": 1,
       "line_label": "1+ points",
       "game": "New York Rangers @ St. Louis Blues",
-      "team": "St. Louis Blues",
+      "team": "New York Rangers",
       "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC27NYRSTL-STLDHOLLOWAY81-1",
-      "kalshi_yes_ask_cents": 98,
-      "kalshi_no_ask_cents": 59,
+      "ticker": "KXNHLPTS-26DEC27NYRSTL-NYRTKARTYE24-1",
+      "kalshi_yes_ask_cents": 100,
+      "kalshi_no_ask_cents": 1,
       "ladder": [
-        {
-          "line": 1,
-          "cents": 98,
-          "ticker": "KXNHLPTS-26DEC27NYRSTL-STLDHOLLOWAY81-1"
-        },
         {
           "line": 2,
-          "cents": 89,
-          "ticker": "KXNHLPTS-26DEC27NYRSTL-STLDHOLLOWAY81-2"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Andrew Nembhard",
-      "league": "NBA",
-      "stat": "points",
-      "line": 10,
-      "line_label": "10+ points",
-      "game": "Indiana Pacers @ Denver Nuggets",
-      "team": "Indiana Pacers",
-      "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC27INDDEN-INDANEMBHARD2-10",
-      "kalshi_yes_ask_cents": 86,
-      "kalshi_no_ask_cents": 15,
-      "ladder": [
-        {
-          "line": 10,
-          "cents": 86,
-          "ticker": "KXNBAPTS-26DEC27INDDEN-INDANEMBHARD2-10"
-        },
-        {
-          "line": 15,
-          "cents": 59,
-          "ticker": "KXNBAPTS-26DEC27INDDEN-INDANEMBHARD2-15"
-        },
-        {
-          "line": 20,
-          "cents": 32,
-          "ticker": "KXNBAPTS-26DEC27INDDEN-INDANEMBHARD2-20"
-        },
-        {
-          "line": 25,
-          "cents": 12,
-          "ticker": "KXNBAPTS-26DEC27INDDEN-INDANEMBHARD2-25"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Leon Draisaitl",
-      "league": "NHL",
-      "stat": "points",
-      "line": 1,
-      "line_label": "1+ points",
-      "game": "Edmonton Oilers @ Columbus Blue Jackets",
-      "team": "Edmonton Oilers",
-      "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC27EDMCBJ-EDMLDRAISAITL29-1",
-      "kalshi_yes_ask_cents": 98,
-      "kalshi_no_ask_cents": 41,
-      "ladder": [
-        {
-          "line": 1,
-          "cents": 98,
-          "ticker": "KXNHLPTS-26DEC27EDMCBJ-EDMLDRAISAITL29-1"
-        },
-        {
-          "line": 2,
-          "cents": 81,
-          "ticker": "KXNHLPTS-26DEC27EDMCBJ-EDMLDRAISAITL29-2"
-        },
-        {
-          "line": 3,
-          "cents": 47,
-          "ticker": "KXNHLPTS-26DEC27EDMCBJ-EDMLDRAISAITL29-3"
-        },
-        {
-          "line": 4,
-          "cents": 25,
-          "ticker": "KXNHLPTS-26DEC27EDMCBJ-EDMLDRAISAITL29-4"
+          "cents": 30,
+          "ticker": "KXNHLPTS-26DEC27NYRSTL-NYRTKARTYE24-2"
         }
       ],
       "price_source": "yes_ask",
