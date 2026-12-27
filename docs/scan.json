@@ -1,10 +1,10 @@
 {
-  "generated_at_utc": "2026-12-27T19:42:19.598200+00:00",
+  "generated_at_utc": "2026-12-27T20:09:52.218194+00:00",
   "live_available": true,
   "kalshi": {
     "live_available": true,
-    "last_tried_utc": "2026-12-27T19:42:19.598200+00:00",
-    "open_markets_returned": 1641,
+    "last_tried_utc": "2026-12-27T20:09:52.218194+00:00",
+    "open_markets_returned": 1657,
     "series_fetched": [
       "KXNBAPTS",
       "KXNHLPTS",
@@ -46,7 +46,7 @@
         "error": null
       },
       "KXNFLPASSCOMP": {
-        "markets_fetched": 60,
+        "markets_fetched": 59,
         "for_todays_games": 18,
         "priced_in_formula_range": 14,
         "distinct_players": 6,
@@ -60,9 +60,9 @@
         "error": null
       },
       "KXNFLPASSTDS": {
-        "markets_fetched": 81,
-        "for_todays_games": 23,
-        "priced_in_formula_range": 11,
+        "markets_fetched": 80,
+        "for_todays_games": 22,
+        "priced_in_formula_range": 10,
         "distinct_players": 6,
         "error": null
       },
@@ -116,7 +116,7 @@
         "error": null
       },
       "KXLALIGATOTAL": {
-        "markets_fetched": 48,
+        "markets_fetched": 54,
         "for_todays_games": 0,
         "priced_in_formula_range": 0,
         "distinct_players": null,
@@ -137,7 +137,7 @@
         "error": null
       },
       "KXSERIEATOTAL": {
-        "markets_fetched": 54,
+        "markets_fetched": 60,
         "for_todays_games": 0,
         "priced_in_formula_range": 0,
         "distinct_players": null,
@@ -179,7 +179,7 @@
         "error": null
       },
       "KXLIGUE1TOTAL": {
-        "markets_fetched": 48,
+        "markets_fetched": 54,
         "for_todays_games": 0,
         "priced_in_formula_range": 0,
         "distinct_players": null,
@@ -196,7 +196,7 @@
     "note": "Kalshi responded. Prices are real yes-ask (or last-price fallback) values from the public markets endpoint, filtered to the formula series."
   },
   "player_team_check": {
-    "verified": 374,
+    "verified": 373,
     "unverified_kept": 1,
     "dropped_wrong_game": 0
   },
@@ -304,21 +304,21 @@
       "league": "NFL",
       "home": "New Orleans Saints",
       "away": "Arizona Cardinals",
-      "status": "STATUS_HALFTIME"
+      "status": "STATUS_IN_PROGRESS"
     },
     {
       "date": "2026-12-27T18:00Z",
       "league": "NFL",
       "home": "New York Jets",
       "away": "New England Patriots",
-      "status": "STATUS_HALFTIME"
+      "status": "STATUS_IN_PROGRESS"
     },
     {
       "date": "2026-12-27T18:00Z",
       "league": "NFL",
       "home": "Pittsburgh Steelers",
       "away": "Carolina Panthers",
-      "status": "STATUS_HALFTIME"
+      "status": "STATUS_IN_PROGRESS"
     },
     {
       "date": "2026-12-27T18:00Z",
@@ -431,12 +431,12 @@
       "team": "Philadelphia 76ers",
       "team_verified": true,
       "ticker": "KXNBAPTS-26DEC27PHILAC-PHIJBROWN7-10",
-      "kalshi_yes_ask_cents": 94,
+      "kalshi_yes_ask_cents": 93,
       "kalshi_no_ask_cents": 9,
       "ladder": [
         {
           "line": 10,
-          "cents": 94,
+          "cents": 93,
           "ticker": "KXNBAPTS-26DEC27PHILAC-PHIJBROWN7-10"
         },
         {
@@ -512,17 +512,17 @@
       "team": "Miami Dolphins",
       "team_verified": true,
       "ticker": "KXNFLPASSCOMP-26DEC27LACMIA-MIAMWILLIS2-13",
-      "kalshi_yes_ask_cents": 97,
-      "kalshi_no_ask_cents": 5,
+      "kalshi_yes_ask_cents": 98,
+      "kalshi_no_ask_cents": 10,
       "ladder": [
         {
           "line": 13,
-          "cents": 97,
+          "cents": 98,
           "ticker": "KXNFLPASSCOMP-26DEC27LACMIA-MIAMWILLIS2-13"
         },
         {
           "line": 18,
-          "cents": 63,
+          "cents": 45,
           "ticker": "KXNFLPASSCOMP-26DEC27LACMIA-MIAMWILLIS2-18"
         },
         {
@@ -536,32 +536,27 @@
     },
     {
       "kind": "player",
-      "player": "Shedeur Sanders",
+      "player": "Jacoby Brissett",
       "league": "NFL",
       "stat": "interceptions thrown",
       "line": 1,
       "line_label": "1+ interceptions thrown",
       "game": "Cleveland Browns @ Baltimore Ravens",
-      "team": "Cleveland Browns",
+      "team": "Baltimore Ravens",
       "team_verified": true,
-      "ticker": "KXNFLPASSINT-26DEC27CLEBAL-CLESSANDERS2-1",
-      "kalshi_yes_ask_cents": 36,
-      "kalshi_no_ask_cents": 65,
+      "ticker": "KXNFLPASSINT-26DEC27CLEBAL-BALJBRISSETT7-1",
+      "kalshi_yes_ask_cents": 100,
+      "kalshi_no_ask_cents": 1,
       "ladder": [
         {
-          "line": 1,
-          "cents": 36,
-          "ticker": "KXNFLPASSINT-26DEC27CLEBAL-CLESSANDERS2-1"
-        },
-        {
           "line": 2,
-          "cents": 8,
-          "ticker": "KXNFLPASSINT-26DEC27CLEBAL-CLESSANDERS2-2"
+          "cents": 13,
+          "ticker": "KXNFLPASSINT-26DEC27CLEBAL-BALJBRISSETT7-2"
         },
         {
           "line": 3,
-          "cents": 3,
-          "ticker": "KXNFLPASSINT-26DEC27CLEBAL-CLESSANDERS2-3"
+          "cents": 2,
+          "ticker": "KXNFLPASSINT-26DEC27CLEBAL-BALJBRISSETT7-3"
         }
       ],
       "price_source": "yes_ask",
@@ -578,27 +573,27 @@
       "team": "Cleveland Browns",
       "team_verified": true,
       "ticker": "KXNFLPASSTDS-26DEC27CLEBAL-CLESSANDERS2-1",
-      "kalshi_yes_ask_cents": 60,
-      "kalshi_no_ask_cents": 41,
+      "kalshi_yes_ask_cents": 56,
+      "kalshi_no_ask_cents": 45,
       "ladder": [
         {
           "line": 1,
-          "cents": 60,
+          "cents": 56,
           "ticker": "KXNFLPASSTDS-26DEC27CLEBAL-CLESSANDERS2-1"
         },
         {
           "line": 2,
-          "cents": 20,
+          "cents": 16,
           "ticker": "KXNFLPASSTDS-26DEC27CLEBAL-CLESSANDERS2-2"
         },
         {
           "line": 3,
-          "cents": 3,
+          "cents": 4,
           "ticker": "KXNFLPASSTDS-26DEC27CLEBAL-CLESSANDERS2-3"
         },
         {
           "line": 4,
-          "cents": 2,
+          "cents": 3,
           "ticker": "KXNFLPASSTDS-26DEC27CLEBAL-CLESSANDERS2-4"
         }
       ],
@@ -636,7 +631,7 @@
         },
         {
           "line": 25,
-          "cents": 23,
+          "cents": 22,
           "ticker": "KXNBAPTS-26DEC27PHILAC-LACBINGRAM7-25"
         }
       ],
@@ -692,22 +687,22 @@
       "team": "Pittsburgh Steelers",
       "team_verified": true,
       "ticker": "KXNFLPASSCOMP-26DEC27CARPIT-PITWHOWARD18-13",
-      "kalshi_yes_ask_cents": 88,
-      "kalshi_no_ask_cents": 14,
+      "kalshi_yes_ask_cents": 78,
+      "kalshi_no_ask_cents": 28,
       "ladder": [
         {
           "line": 13,
-          "cents": 88,
+          "cents": 78,
           "ticker": "KXNFLPASSCOMP-26DEC27CARPIT-PITWHOWARD18-13"
         },
         {
           "line": 18,
-          "cents": 37,
+          "cents": 25,
           "ticker": "KXNFLPASSCOMP-26DEC27CARPIT-PITWHOWARD18-18"
         },
         {
           "line": 23,
-          "cents": 7,
+          "cents": 6,
           "ticker": "KXNFLPASSCOMP-26DEC27CARPIT-PITWHOWARD18-23"
         }
       ],
@@ -716,32 +711,32 @@
     },
     {
       "kind": "player",
-      "player": "Jacoby Brissett",
+      "player": "Justin Herbert",
       "league": "NFL",
       "stat": "interceptions thrown",
       "line": 1,
       "line_label": "1+ interceptions thrown",
-      "game": "Cleveland Browns @ Baltimore Ravens",
-      "team": "Baltimore Ravens",
+      "game": "Los Angeles Chargers @ Miami Dolphins",
+      "team": "Los Angeles Chargers",
       "team_verified": true,
-      "ticker": "KXNFLPASSINT-26DEC27CLEBAL-BALJBRISSETT7-1",
-      "kalshi_yes_ask_cents": 30,
-      "kalshi_no_ask_cents": 72,
+      "ticker": "KXNFLPASSINT-26DEC27LACMIA-LACJHERBERT10-1",
+      "kalshi_yes_ask_cents": 66,
+      "kalshi_no_ask_cents": 86,
       "ladder": [
         {
           "line": 1,
-          "cents": 30,
-          "ticker": "KXNFLPASSINT-26DEC27CLEBAL-BALJBRISSETT7-1"
+          "cents": 66,
+          "ticker": "KXNFLPASSINT-26DEC27LACMIA-LACJHERBERT10-1"
         },
         {
           "line": 2,
           "cents": 7,
-          "ticker": "KXNFLPASSINT-26DEC27CLEBAL-BALJBRISSETT7-2"
+          "ticker": "KXNFLPASSINT-26DEC27LACMIA-LACJHERBERT10-2"
         },
         {
           "line": 3,
           "cents": 3,
-          "ticker": "KXNFLPASSINT-26DEC27CLEBAL-BALJBRISSETT7-3"
+          "ticker": "KXNFLPASSINT-26DEC27LACMIA-LACJHERBERT10-3"
         }
       ],
       "price_source": "yes_ask",
@@ -758,22 +753,22 @@
       "team": "Miami Dolphins",
       "team_verified": true,
       "ticker": "KXNFLPASSTDS-26DEC27LACMIA-MIAMWILLIS2-1",
-      "kalshi_yes_ask_cents": 51,
-      "kalshi_no_ask_cents": 50,
+      "kalshi_yes_ask_cents": 37,
+      "kalshi_no_ask_cents": 64,
       "ladder": [
         {
           "line": 1,
-          "cents": 51,
+          "cents": 37,
           "ticker": "KXNFLPASSTDS-26DEC27LACMIA-MIAMWILLIS2-1"
         },
         {
           "line": 2,
-          "cents": 12,
+          "cents": 6,
           "ticker": "KXNFLPASSTDS-26DEC27LACMIA-MIAMWILLIS2-2"
         },
         {
           "line": 3,
-          "cents": 2,
+          "cents": 5,
           "ticker": "KXNFLPASSTDS-26DEC27LACMIA-MIAMWILLIS2-3"
         },
         {
@@ -811,7 +806,7 @@
         },
         {
           "line": 20,
-          "cents": 47,
+          "cents": 48,
           "ticker": "KXNBAPTS-26DEC27MEMLAL-MEMCCOWARD23-20"
         },
         {
@@ -868,7 +863,7 @@
       "team_verified": true,
       "ticker": "KXNFLPASSCOMP-26DEC27CLEBAL-BALJBRISSETT7-15",
       "kalshi_yes_ask_cents": 97,
-      "kalshi_no_ask_cents": 16,
+      "kalshi_no_ask_cents": 7,
       "ladder": [
         {
           "line": 15,
@@ -877,12 +872,12 @@
         },
         {
           "line": 20,
-          "cents": 45,
+          "cents": 17,
           "ticker": "KXNFLPASSCOMP-26DEC27CLEBAL-BALJBRISSETT7-20"
         },
         {
           "line": 25,
-          "cents": 13,
+          "cents": 3,
           "ticker": "KXNFLPASSCOMP-26DEC27CLEBAL-BALJBRISSETT7-25"
         }
       ],
@@ -891,32 +886,32 @@
     },
     {
       "kind": "player",
-      "player": "Justin Herbert",
+      "player": "Shedeur Sanders",
       "league": "NFL",
       "stat": "interceptions thrown",
       "line": 1,
       "line_label": "1+ interceptions thrown",
-      "game": "Los Angeles Chargers @ Miami Dolphins",
-      "team": "Los Angeles Chargers",
+      "game": "Cleveland Browns @ Baltimore Ravens",
+      "team": "Cleveland Browns",
       "team_verified": true,
-      "ticker": "KXNFLPASSINT-26DEC27LACMIA-LACJHERBERT10-1",
-      "kalshi_yes_ask_cents": 27,
-      "kalshi_no_ask_cents": 75,
+      "ticker": "KXNFLPASSINT-26DEC27CLEBAL-CLESSANDERS2-1",
+      "kalshi_yes_ask_cents": 35,
+      "kalshi_no_ask_cents": 66,
       "ladder": [
         {
           "line": 1,
-          "cents": 27,
-          "ticker": "KXNFLPASSINT-26DEC27LACMIA-LACJHERBERT10-1"
+          "cents": 35,
+          "ticker": "KXNFLPASSINT-26DEC27CLEBAL-CLESSANDERS2-1"
         },
         {
           "line": 2,
-          "cents": 5,
-          "ticker": "KXNFLPASSINT-26DEC27LACMIA-LACJHERBERT10-2"
+          "cents": 7,
+          "ticker": "KXNFLPASSINT-26DEC27CLEBAL-CLESSANDERS2-2"
         },
         {
           "line": 3,
-          "cents": 2,
-          "ticker": "KXNFLPASSINT-26DEC27LACMIA-LACJHERBERT10-3"
+          "cents": 1,
+          "ticker": "KXNFLPASSINT-26DEC27CLEBAL-CLESSANDERS2-3"
         }
       ],
       "price_source": "yes_ask",
@@ -924,37 +919,37 @@
     },
     {
       "kind": "player",
-      "player": "Bryce Young",
+      "player": "Will Howard",
       "league": "NFL",
       "stat": "passing touchdowns",
       "line": 1,
       "line_label": "1+ passing touchdowns",
       "game": "Carolina Panthers @ Pittsburgh Steelers",
-      "team": "Carolina Panthers",
+      "team": "Pittsburgh Steelers",
       "team_verified": true,
-      "ticker": "KXNFLPASSTDS-26DEC27CARPIT-CARBYOUNG9-1",
-      "kalshi_yes_ask_cents": 48,
-      "kalshi_no_ask_cents": 53,
+      "ticker": "KXNFLPASSTDS-26DEC27CARPIT-PITWHOWARD18-1",
+      "kalshi_yes_ask_cents": 37,
+      "kalshi_no_ask_cents": 64,
       "ladder": [
         {
           "line": 1,
-          "cents": 48,
-          "ticker": "KXNFLPASSTDS-26DEC27CARPIT-CARBYOUNG9-1"
+          "cents": 37,
+          "ticker": "KXNFLPASSTDS-26DEC27CARPIT-PITWHOWARD18-1"
         },
         {
           "line": 2,
-          "cents": 11,
-          "ticker": "KXNFLPASSTDS-26DEC27CARPIT-CARBYOUNG9-2"
+          "cents": 6,
+          "ticker": "KXNFLPASSTDS-26DEC27CARPIT-PITWHOWARD18-2"
         },
         {
           "line": 3,
           "cents": 2,
-          "ticker": "KXNFLPASSTDS-26DEC27CARPIT-CARBYOUNG9-3"
+          "ticker": "KXNFLPASSTDS-26DEC27CARPIT-PITWHOWARD18-3"
         },
         {
           "line": 4,
           "cents": 1,
-          "ticker": "KXNFLPASSTDS-26DEC27CARPIT-CARBYOUNG9-4"
+          "ticker": "KXNFLPASSTDS-26DEC27CARPIT-PITWHOWARD18-4"
         }
       ],
       "price_source": "yes_ask",
@@ -962,37 +957,42 @@
     },
     {
       "kind": "player",
-      "player": "LeBron James",
+      "player": "Tyler Herro",
       "league": "NBA",
       "stat": "points",
       "line": 10,
       "line_label": "10+ points",
-      "game": "Philadelphia 76ers @ LA Clippers",
-      "team": "Philadelphia 76ers",
+      "game": "Milwaukee Bucks @ Orlando Magic",
+      "team": "Milwaukee Bucks",
       "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC27PHILAC-PHILJAMES23-10",
+      "ticker": "KXNBAPTS-26DEC27MILORL-MILTHERRO11-10",
       "kalshi_yes_ask_cents": 92,
-      "kalshi_no_ask_cents": 10,
+      "kalshi_no_ask_cents": 9,
       "ladder": [
         {
           "line": 10,
           "cents": 92,
-          "ticker": "KXNBAPTS-26DEC27PHILAC-PHILJAMES23-10"
+          "ticker": "KXNBAPTS-26DEC27MILORL-MILTHERRO11-10"
         },
         {
           "line": 15,
-          "cents": 71,
-          "ticker": "KXNBAPTS-26DEC27PHILAC-PHILJAMES23-15"
+          "cents": 76,
+          "ticker": "KXNBAPTS-26DEC27MILORL-MILTHERRO11-15"
         },
         {
           "line": 20,
-          "cents": 43,
-          "ticker": "KXNBAPTS-26DEC27PHILAC-PHILJAMES23-20"
+          "cents": 50,
+          "ticker": "KXNBAPTS-26DEC27MILORL-MILTHERRO11-20"
         },
         {
           "line": 25,
-          "cents": 18,
-          "ticker": "KXNBAPTS-26DEC27PHILAC-PHILJAMES23-25"
+          "cents": 28,
+          "ticker": "KXNBAPTS-26DEC27MILORL-MILTHERRO11-25"
+        },
+        {
+          "line": 30,
+          "cents": 12,
+          "ticker": "KXNBAPTS-26DEC27MILORL-MILTHERRO11-30"
         }
       ],
       "price_source": "yes_ask",
@@ -1042,17 +1042,17 @@
       "team": "Cleveland Browns",
       "team_verified": true,
       "ticker": "KXNFLPASSCOMP-26DEC27CLEBAL-CLESSANDERS2-15",
-      "kalshi_yes_ask_cents": 93,
-      "kalshi_no_ask_cents": 14,
+      "kalshi_yes_ask_cents": 88,
+      "kalshi_no_ask_cents": 17,
       "ladder": [
         {
           "line": 15,
-          "cents": 93,
+          "cents": 88,
           "ticker": "KXNFLPASSCOMP-26DEC27CLEBAL-CLESSANDERS2-15"
         },
         {
           "line": 20,
-          "cents": 53,
+          "cents": 47,
           "ticker": "KXNFLPASSCOMP-26DEC27CLEBAL-CLESSANDERS2-20"
         },
         {
@@ -1075,22 +1075,22 @@
       "team": "Carolina Panthers",
       "team_verified": true,
       "ticker": "KXNFLPASSINT-26DEC27CARPIT-CARBYOUNG9-1",
-      "kalshi_yes_ask_cents": 25,
-      "kalshi_no_ask_cents": 76,
+      "kalshi_yes_ask_cents": 16,
+      "kalshi_no_ask_cents": 85,
       "ladder": [
         {
           "line": 1,
-          "cents": 25,
+          "cents": 16,
           "ticker": "KXNFLPASSINT-26DEC27CARPIT-CARBYOUNG9-1"
         },
         {
           "line": 2,
-          "cents": 6,
+          "cents": 4,
           "ticker": "KXNFLPASSINT-26DEC27CARPIT-CARBYOUNG9-2"
         },
         {
           "line": 3,
-          "cents": 2,
+          "cents": 1,
           "ticker": "KXNFLPASSINT-26DEC27CARPIT-CARBYOUNG9-3"
         }
       ],
@@ -1099,37 +1099,37 @@
     },
     {
       "kind": "player",
-      "player": "Will Howard",
+      "player": "Bryce Young",
       "league": "NFL",
       "stat": "passing touchdowns",
       "line": 1,
       "line_label": "1+ passing touchdowns",
       "game": "Carolina Panthers @ Pittsburgh Steelers",
-      "team": "Pittsburgh Steelers",
+      "team": "Carolina Panthers",
       "team_verified": true,
-      "ticker": "KXNFLPASSTDS-26DEC27CARPIT-PITWHOWARD18-1",
-      "kalshi_yes_ask_cents": 45,
-      "kalshi_no_ask_cents": 56,
+      "ticker": "KXNFLPASSTDS-26DEC27CARPIT-CARBYOUNG9-1",
+      "kalshi_yes_ask_cents": 30,
+      "kalshi_no_ask_cents": 71,
       "ladder": [
         {
           "line": 1,
-          "cents": 45,
-          "ticker": "KXNFLPASSTDS-26DEC27CARPIT-PITWHOWARD18-1"
+          "cents": 30,
+          "ticker": "KXNFLPASSTDS-26DEC27CARPIT-CARBYOUNG9-1"
         },
         {
           "line": 2,
-          "cents": 10,
-          "ticker": "KXNFLPASSTDS-26DEC27CARPIT-PITWHOWARD18-2"
+          "cents": 5,
+          "ticker": "KXNFLPASSTDS-26DEC27CARPIT-CARBYOUNG9-2"
         },
         {
           "line": 3,
-          "cents": 2,
-          "ticker": "KXNFLPASSTDS-26DEC27CARPIT-PITWHOWARD18-3"
+          "cents": 1,
+          "ticker": "KXNFLPASSTDS-26DEC27CARPIT-CARBYOUNG9-3"
         },
         {
           "line": 4,
           "cents": 1,
-          "ticker": "KXNFLPASSTDS-26DEC27CARPIT-PITWHOWARD18-4"
+          "ticker": "KXNFLPASSTDS-26DEC27CARPIT-CARBYOUNG9-4"
         }
       ],
       "price_source": "yes_ask",
