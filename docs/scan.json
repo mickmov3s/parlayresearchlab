@@ -1,10 +1,10 @@
 {
-  "generated_at_utc": "2026-12-27T05:12:15.464681+00:00",
+  "generated_at_utc": "2026-12-27T05:49:29.556141+00:00",
   "live_available": true,
   "kalshi": {
     "live_available": true,
-    "last_tried_utc": "2026-12-27T05:12:15.464681+00:00",
-    "open_markets_returned": 939,
+    "last_tried_utc": "2026-12-27T05:49:29.556141+00:00",
+    "open_markets_returned": 928,
     "series_fetched": [
       "KXNBAPTS",
       "KXNHLPTS",
@@ -32,14 +32,14 @@
     ],
     "series_stats": {
       "KXNBAPTS": {
-        "markets_fetched": 73,
-        "for_todays_games": 21,
-        "priced_in_formula_range": 15,
-        "distinct_players": 6,
+        "markets_fetched": 116,
+        "for_todays_games": 35,
+        "priced_in_formula_range": 27,
+        "distinct_players": 10,
         "error": null
       },
       "KXNHLPTS": {
-        "markets_fetched": 162,
+        "markets_fetched": 108,
         "for_todays_games": 0,
         "priced_in_formula_range": 0,
         "distinct_players": 0,
@@ -196,7 +196,7 @@
     "note": "Kalshi responded. Prices are real yes-ask (or last-price fallback) values from the public markets endpoint, filtered to the formula series."
   },
   "player_team_check": {
-    "verified": 47,
+    "verified": 59,
     "unverified_kept": 0,
     "dropped_wrong_game": 0
   },
@@ -422,37 +422,37 @@
   "top_legs": [
     {
       "kind": "player",
-      "player": "Amen Thompson",
+      "player": "Aday Mara",
       "league": "NBA",
       "stat": "points",
       "line": 10,
       "line_label": "10+ points",
       "game": "Oklahoma City Thunder @ Houston Rockets",
-      "team": "Houston Rockets",
+      "team": "Oklahoma City Thunder",
       "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC27OKCHOU-HOUATHOMPSON1-10",
-      "kalshi_yes_ask_cents": 81,
-      "kalshi_no_ask_cents": 21,
+      "ticker": "KXNBAPTS-26DEC27OKCHOU-OKCAMARA15-10",
+      "kalshi_yes_ask_cents": 90,
+      "kalshi_no_ask_cents": 12,
       "ladder": [
         {
           "line": 10,
-          "cents": 81,
-          "ticker": "KXNBAPTS-26DEC27OKCHOU-HOUATHOMPSON1-10"
+          "cents": 90,
+          "ticker": "KXNBAPTS-26DEC27OKCHOU-OKCAMARA15-10"
         },
         {
           "line": 15,
-          "cents": 49,
-          "ticker": "KXNBAPTS-26DEC27OKCHOU-HOUATHOMPSON1-15"
+          "cents": 67,
+          "ticker": "KXNBAPTS-26DEC27OKCHOU-OKCAMARA15-15"
         },
         {
           "line": 20,
-          "cents": 21,
-          "ticker": "KXNBAPTS-26DEC27OKCHOU-HOUATHOMPSON1-20"
+          "cents": 37,
+          "ticker": "KXNBAPTS-26DEC27OKCHOU-OKCAMARA15-20"
         },
         {
           "line": 25,
-          "cents": 7,
-          "ticker": "KXNBAPTS-26DEC27OKCHOU-HOUATHOMPSON1-25"
+          "cents": 16,
+          "ticker": "KXNBAPTS-26DEC27OKCHOU-OKCAMARA15-25"
         }
       ],
       "price_source": "yes_ask",
@@ -536,7 +536,7 @@
       "team_verified": true,
       "ticker": "KXNFLPASSTDS-26DEC27CARPIT-CARBYOUNG9-1",
       "kalshi_yes_ask_cents": 83,
-      "kalshi_no_ask_cents": 21,
+      "kalshi_no_ask_cents": 20,
       "ladder": [
         {
           "line": 1,
@@ -569,19 +569,19 @@
       "stat": "match total goals",
       "line": 2.5,
       "line_label": "Over 2.5 goals",
-      "game": "Arsenal @ Crystal Palace",
+      "game": "Nottingham Forest @ Manchester United",
       "team": null,
       "team_verified": false,
-      "ticker": "KXEPLTOTAL-26DEC27CRYARS-3",
-      "kalshi_yes_ask_cents": 60,
-      "kalshi_no_ask_cents": 41,
+      "ticker": "KXEPLTOTAL-26DEC27MUNNFO-3",
+      "kalshi_yes_ask_cents": 61,
+      "kalshi_no_ask_cents": 40,
       "ladder": [],
       "price_source": "yes_ask",
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     },
     {
       "kind": "player",
-      "player": "Fred VanVleet",
+      "player": "Amen Thompson",
       "league": "NBA",
       "stat": "points",
       "line": 10,
@@ -589,24 +589,29 @@
       "game": "Oklahoma City Thunder @ Houston Rockets",
       "team": "Houston Rockets",
       "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC27OKCHOU-HOUFVANVLEET5-10",
-      "kalshi_yes_ask_cents": 64,
-      "kalshi_no_ask_cents": 43,
+      "ticker": "KXNBAPTS-26DEC27OKCHOU-HOUATHOMPSON1-10",
+      "kalshi_yes_ask_cents": 83,
+      "kalshi_no_ask_cents": 19,
       "ladder": [
         {
           "line": 10,
-          "cents": 64,
-          "ticker": "KXNBAPTS-26DEC27OKCHOU-HOUFVANVLEET5-10"
+          "cents": 83,
+          "ticker": "KXNBAPTS-26DEC27OKCHOU-HOUATHOMPSON1-10"
         },
         {
           "line": 15,
-          "cents": 35,
-          "ticker": "KXNBAPTS-26DEC27OKCHOU-HOUFVANVLEET5-15"
+          "cents": 52,
+          "ticker": "KXNBAPTS-26DEC27OKCHOU-HOUATHOMPSON1-15"
         },
         {
           "line": 20,
-          "cents": 14,
-          "ticker": "KXNBAPTS-26DEC27OKCHOU-HOUFVANVLEET5-20"
+          "cents": 22,
+          "ticker": "KXNBAPTS-26DEC27OKCHOU-HOUATHOMPSON1-20"
+        },
+        {
+          "line": 25,
+          "cents": 8,
+          "ticker": "KXNBAPTS-26DEC27OKCHOU-HOUATHOMPSON1-25"
         }
       ],
       "price_source": "yes_ask",
@@ -723,10 +728,10 @@
       "stat": "match total goals",
       "line": 2.5,
       "line_label": "Over 2.5 goals",
-      "game": "Nottingham Forest @ Manchester United",
+      "game": "Arsenal @ Crystal Palace",
       "team": null,
       "team_verified": false,
-      "ticker": "KXEPLTOTAL-26DEC27MUNNFO-3",
+      "ticker": "KXEPLTOTAL-26DEC27CRYARS-3",
       "kalshi_yes_ask_cents": 60,
       "kalshi_no_ask_cents": 41,
       "ladder": [],
@@ -735,32 +740,32 @@
     },
     {
       "kind": "player",
-      "player": "Tari Eason",
+      "player": "Bennett Stirtz",
       "league": "NBA",
       "stat": "points",
       "line": 10,
       "line_label": "10+ points",
       "game": "Oklahoma City Thunder @ Houston Rockets",
-      "team": "Houston Rockets",
+      "team": "Oklahoma City Thunder",
       "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC27OKCHOU-HOUTEASON17-10",
-      "kalshi_yes_ask_cents": 52,
-      "kalshi_no_ask_cents": 51,
+      "ticker": "KXNBAPTS-26DEC27OKCHOU-OKCBSTIRTZ14-10",
+      "kalshi_yes_ask_cents": 72,
+      "kalshi_no_ask_cents": 33,
       "ladder": [
         {
           "line": 10,
-          "cents": 52,
-          "ticker": "KXNBAPTS-26DEC27OKCHOU-HOUTEASON17-10"
+          "cents": 72,
+          "ticker": "KXNBAPTS-26DEC27OKCHOU-OKCBSTIRTZ14-10"
         },
         {
           "line": 15,
-          "cents": 21,
-          "ticker": "KXNBAPTS-26DEC27OKCHOU-HOUTEASON17-15"
+          "cents": 41,
+          "ticker": "KXNBAPTS-26DEC27OKCHOU-OKCBSTIRTZ14-15"
         },
         {
           "line": 20,
-          "cents": 7,
-          "ticker": "KXNBAPTS-26DEC27OKCHOU-HOUTEASON17-20"
+          "cents": 19,
+          "ticker": "KXNBAPTS-26DEC27OKCHOU-OKCBSTIRTZ14-20"
         }
       ],
       "price_source": "yes_ask",
@@ -787,7 +792,7 @@
         },
         {
           "line": 20,
-          "cents": 52,
+          "cents": 53,
           "ticker": "KXNFLPASSCOMP-26DEC27CLEBAL-CLESSANDERS2-20"
         },
         {
@@ -889,32 +894,32 @@
     },
     {
       "kind": "player",
-      "player": "Marcus Smart",
+      "player": "Kenrich Williams",
       "league": "NBA",
       "stat": "points",
       "line": 10,
       "line_label": "10+ points",
       "game": "Oklahoma City Thunder @ Houston Rockets",
-      "team": "Houston Rockets",
+      "team": "Oklahoma City Thunder",
       "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC27OKCHOU-HOUMSMART36-10",
-      "kalshi_yes_ask_cents": 35,
-      "kalshi_no_ask_cents": 74,
+      "ticker": "KXNBAPTS-26DEC27OKCHOU-OKCKWILLIAMSSF-10",
+      "kalshi_yes_ask_cents": 67,
+      "kalshi_no_ask_cents": 36,
       "ladder": [
         {
-          "line": 5,
-          "cents": 73,
-          "ticker": "KXNBAPTS-26DEC27OKCHOU-HOUMSMART36-5"
-        },
-        {
           "line": 10,
-          "cents": 35,
-          "ticker": "KXNBAPTS-26DEC27OKCHOU-HOUMSMART36-10"
+          "cents": 67,
+          "ticker": "KXNBAPTS-26DEC27OKCHOU-OKCKWILLIAMSSF-10"
         },
         {
           "line": 15,
-          "cents": 12,
-          "ticker": "KXNBAPTS-26DEC27OKCHOU-HOUMSMART36-15"
+          "cents": 34,
+          "ticker": "KXNBAPTS-26DEC27OKCHOU-OKCKWILLIAMSSF-15"
+        },
+        {
+          "line": 20,
+          "cents": 13,
+          "ticker": "KXNBAPTS-26DEC27OKCHOU-OKCKWILLIAMSSF-20"
         }
       ],
       "price_source": "yes_ask",
@@ -997,12 +1002,12 @@
       "team": "Cleveland Browns",
       "team_verified": true,
       "ticker": "KXNFLPASSTDS-26DEC27CLEBAL-CLESSANDERS2-1",
-      "kalshi_yes_ask_cents": 71,
+      "kalshi_yes_ask_cents": 72,
       "kalshi_no_ask_cents": 32,
       "ladder": [
         {
           "line": 1,
-          "cents": 71,
+          "cents": 72,
           "ticker": "KXNFLPASSTDS-26DEC27CLEBAL-CLESSANDERS2-1"
         },
         {
