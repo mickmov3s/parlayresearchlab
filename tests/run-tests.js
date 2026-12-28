@@ -577,7 +577,7 @@ check("best combo one leg per game", new Set(bc.legs.map(l=>l.game)).size===bc.l
 check("best combo drops weak + unresearched legs", !bc.legs.some(l=>l.player==="C"||l.player==="D"));
 check("best combo honest hit prob", bc.hitProb>0 && bc.hitProb<1 && !!bc.weakest);
 check("combo hit prob missing leg = null", ctx.prlComboHitProb([{hitRate:0.8},{hitRate:null}])===null);
-check("v26 notes kept under v33 stamp", html.includes("v26 — DAILY COMBOS") && html.includes("sw.js?v=62") && html.includes("v25 — EQUATIONS"));
+check("v26 notes kept under v33 stamp", html.includes("v26 — DAILY COMBOS") && html.includes("sw.js?v=63") && html.includes("v25 — EQUATIONS"));
 
 // v24 accuracy: calibration / blend / context / minutes / gate / closing / correlation
 const calPicks=Array.from({length:25},(_,i)=>({result:i<15?"won":"lost",modelPct:75}));
@@ -708,7 +708,7 @@ check("daily presets never pad on empty slate",
 check("v26 wiring present", html.includes("renderDailyCombos") && html.includes("Daily Combos")
   && html.includes("STRETCH — lower hit %, bigger payout") && html.includes("prlDailyPresets(cand"));
 // v27 speed + equation library
-check("v27 notes kept under v33 stamp", html.includes("v27 — SPEED + EQUATION LIBRARY") && html.includes("sw.js?v=62") && html.includes("v26 — DAILY COMBOS"));
+check("v27 notes kept under v33 stamp", html.includes("v27 — SPEED + EQUATION LIBRARY") && html.includes("sw.js?v=63") && html.includes("v26 — DAILY COMBOS"));
 let memoCalls=0; const memo=ctx.prlMemoize((k,v)=>{memoCalls++;return v*2;});
 check("memoize caches by key", memo("a",21)===42 && memo("a",99)===42 && memoCalls===1 && memo.size()===1);
 memo.clear(); check("memoize clear recomputes", memo("a",5)===10 && memoCalls===2);
@@ -727,7 +727,7 @@ check("pace labelled not in feed", allEq.some(e=>/Pace/.test(e.name)&&/not in fe
 check("v27 wiring present", html.includes('data-view="equations"') && html.includes("renderEquations") && html.includes("prlMemoize") && html.includes("ouShowMore") && html.includes("scanShowMore") && html.includes("perfStamp") && html.includes("No equation guarantees beating the market"));
 
 // v28 most recommended phone fix
-check("v28 notes kept under v33 stamp", html.includes("v28 — MOST RECOMMENDED PHONE FIX") && html.includes("sw.js?v=62") && html.includes("v27 — SPEED + EQUATION LIBRARY"));
+check("v28 notes kept under v33 stamp", html.includes("v28 — MOST RECOMMENDED PHONE FIX") && html.includes("sw.js?v=63") && html.includes("v27 — SPEED + EQUATION LIBRARY"));
 const recGames=[{league:"NBA",away:"Washington Wizards",home:"Boston Celtics"},{league:"College Basketball",away:"Northern Arizona Lumberjacks",home:"West Virginia Mountaineers"},{league:"NHL",away:"A",home:"B"}];
 check("NBA filter excludes college game", ctx.prlOuLeagueFilter(recGames,"NBA").length===1 && ctx.prlOuLeagueFilter(recGames,"NBA")[0].league==="NBA");
 check("Combine All includes every sport", ctx.prlOuLeagueFilter(recGames,"All").length===3 && ctx.prlOuLeagueFilter(recGames,null).length===3);
@@ -738,19 +738,19 @@ check("empty state no sport games vs no gap", ctx.prlRecEmptyState({feedTried:tr
   && ctx.prlRecEmptyState({feedTried:true,feedLoaded:true,league:"NBA",leagueGames:13,qualifying:0}).kind==="no-gap"
   && ctx.prlRecEmptyState({feedTried:true,feedLoaded:true,league:"All",leagueGames:20,qualifying:3}).kind==="ok");
 check("v28 wiring: jump link, heading id, filter applied, section above calculator",
-  html.includes('href="#mostRecommended"') && html.includes('id="mostRecommended"')
+  html.includes('href="#prebuiltParlays"') && html.includes('id="mostRecommended"')
   && html.includes("prlOuLeagueFilter(games, state.ouLeague)")
   && html.indexOf('id="mostRecommended"') < html.indexOf("Over / Under calculator — the equator")
   && html.includes("totalsTried"));
 
 // v29 declutter + most recommended first
-check("v29 notes kept under v33 stamp", html.includes("v62 \u00b7 tap for notes") && html.includes("v29 \u2014 DECLUTTER + MOST RECOMMENDED FIRST") && html.includes("v28 \u2014 MOST RECOMMENDED PHONE FIX") && html.includes("sw.js?v=62"));
+check("v29 notes kept under v33 stamp", html.includes("v63 \u00b7 tap for notes") && html.includes("v29 \u2014 DECLUTTER + MOST RECOMMENDED FIRST") && html.includes("v28 \u2014 MOST RECOMMENDED PHONE FIX") && html.includes("sw.js?v=63"));
 check("most recommended above OU board + calculator + home",
   html.indexOf('id="ouFilters"') < html.indexOf('id="mostRecommended"')
   && html.indexOf('id="mostRecommended"') < html.indexOf('id="ouList"')
   && html.indexOf('id="mostRecommended"') < html.indexOf("Over / Under calculator \u2014 the equator")
   && html.indexOf('id="mostRecommended"') < html.indexOf('id="homeDash"'));
-check("sticky chips + jump chip kept", html.includes('class="ousticky"') && html.includes('href="#mostRecommended"') && html.includes(".ousticky{position:sticky"));
+check("sticky chips + jump chip kept", html.includes('class="ousticky"') && html.includes('href="#prebuiltParlays"') && html.includes(".ousticky{position:sticky"));
 check("install + sign in in side menu, hidden in phone header",
   html.includes('id="menuInstallBtn"') && html.includes('id="menuAccountBtn"') && html.includes('id="menuAccountLabel"')
   && html.includes("#installHeaderBtn,#accountHeaderBtn{display:none}"));
@@ -761,7 +761,7 @@ check("sw update toast wiring", html.includes('id="updateToast"') && html.includ
   && html.includes("updatefound") && html.includes("prl-skip-waiting") && ctx.prlUpdateToastText()==="Update needed \u2014 new version available, tap Update");
 
 // v30 combined ranking + collapsible filters + prop types
-check("v30 notes kept under v33 stamp", html.includes("v62 \u00b7 tap for notes") && html.includes("v30 \u2014 COMBINED RANKING + COLLAPSIBLE FILTERS") && html.includes("v29 \u2014 DECLUTTER") && html.includes("sw.js?v=62"));
+check("v30 notes kept under v33 stamp", html.includes("v63 \u00b7 tap for notes") && html.includes("v30 \u2014 COMBINED RANKING + COLLAPSIBLE FILTERS") && html.includes("v29 \u2014 DECLUTTER") && html.includes("sw.js?v=63"));
 check("default filters combined collapsed", (()=>{ const d=ctx.prlDefaultFilters();
   return d.league==="All"&&d.market==="both"&&d.minGap===0&&d.open===false&&d.propType==="All"; })());
 check("filter summary slim bar", ctx.prlFilterSummary(ctx.prlDefaultFilters())==="Filters \u00b7 All sports \u00b7 Totals+Props \u25be"
@@ -793,7 +793,7 @@ check("v30 wiring collapsed panel + props section in flow",
 
 
 // v31 props filter fix (Mike: hockey props filter showed hockey OU, no props)
-check("v31 notes kept under v33 stamp", html.includes("v62 \u00b7 tap for notes") && html.includes("v31 \u2014 PROPS FILTER FIX") && html.includes("sw.js?v=62"));
+check("v31 notes kept under v33 stamp", html.includes("v63 \u00b7 tap for notes") && html.includes("v31 \u2014 PROPS FILTER FIX") && html.includes("sw.js?v=63"));
 check("props-only hides totals board/calc/best guesses", html.includes('id="totalsBoardSection"')
   && html.indexOf('id="totalsBoardSection"') < html.indexOf('id="ouList"')
   && html.indexOf("Best Guesses Tonight") < html.indexOf('id="homeDash"')
@@ -832,8 +832,8 @@ check("no-side: missing/arb-sum excluded", ctx.prlKalshiOppositeDecimal({kalshi_
   &&ctx.prlKalshiOppositeDecimal({kalshi_yes_ask_cents:40,kalshi_no_ask_cents:40})===null
   &&ctx.prlKalshiOppositeDecimal(null)===null);
 check("no-side: Shin via NO ask is no-vig", ctx.prlShinProb(100/87,ctx.prlKalshiOppositeDecimal({kalshi_yes_ask_cents:87,kalshi_no_ask_cents:14})).method==="Shin no-vig");
-check("v33 stamp + wiring", html.includes("v62 \u00b7 tap for notes")&&html.includes("v33 \u2014 NO-SIDE NO-VIG")
-  &&html.includes("prlKalshiOppositeDecimal(l)")&&html.includes("sw.js?v=62"));
+check("v33 stamp + wiring", html.includes("v63 \u00b7 tap for notes")&&html.includes("v33 \u2014 NO-SIDE NO-VIG")
+  &&html.includes("prlKalshiOppositeDecimal(l)")&&html.includes("sw.js?v=63"));
 
 check("social boosts: only verified edge/promo, expired dropped", (()=>{ const now=Date.parse("2026-12-17T12:00:00Z");
   const r=ctx.prlSocialBoosts([
@@ -905,7 +905,7 @@ check("v60 builder correlation exposure threshold DQ wiring", html.includes("cor
   &&html.includes("prlJointProbability(picked)")&&html.includes("bet-only threshold")&&html.includes("dataQuality"));
 check("v60 proof threshold segment closing snapshot wiring", html.includes("thresholdLabel")&&html.includes("prlClosingSnapshot")
   &&html.includes("local pre-start snapshot")&&html.includes('id="coachSegmentKillSwitches"')&&html.includes("goldSegmentHtml(picks)"));
-check("v61 stamp sw equations help", html.includes("v62 \u00b7 tap for notes")&&html.includes("sw.js?v=62")
+check("v61 stamp sw equations help", html.includes("v63 \u00b7 tap for notes")&&html.includes("sw.js?v=63")
   &&html.includes("GOLD MINE ENGINE")&&html.includes("Bet-only threshold")&&html.includes("Segment kill switch")
   &&html.includes("v59 \u2014 CALIBRATION + CLV")||html.includes("CALIBRATION + CLV"));
 check("v61 INT passTD NHL boards + strips", ["intBoard","passTdBoard","nhlPtsBoard","Interceptions Thrown","Passing Touchdowns","Hockey Player Points","KXNFLPASSINT","KXNFLPASSTDS","Last 10 game by game","Last 20 game by game"].every(x=>html.includes(x)));
@@ -939,10 +939,49 @@ check("v62 cash-out hold vs offer", (()=>{const hold=ctx.prlCashOutEv({payout:20
 check("v62 cash-out missing honest", !ctx.prlCashOutEv({payout:20}).loaded);
 check("v62 leg quality Bayesian + auto-shrink + costs wired", (()=>{const picks=Array.from({length:20},(_,i)=>({modelPct:75,result:i<10?"won":"lost"}));const q=ctx.prlLegQuality({hitRate:0.9,hitRate20:0.85,sample10:10,sample20:20,decimal:100/60,book:"Kalshi",spreadCents:2,depth:100},{calibrationPicks:picks});return q&&q.autoShrink&&q.edgeAfterCosts.loaded&&q.researchModel<0.9;})());
 check("v62 joint uses copula", (()=>{const legs=[{player:"A",game:"G",kind:"prop",side:"over",quality:{model:0.7}},{player:"B",game:"G",kind:"total",side:"over",quality:{model:0.65}}];const r=ctx.prlJointProbability(legs);return r.loaded&&r.copula&&r.copula.loaded&&r.adjusted===r.copula.joint;})());
-check("v62 stamp board equations visible", html.includes("v62 \u00b7 tap for notes")&&html.includes("sw.js?v=62")
+check("v62 stamp board equations visible", html.includes("v63 \u00b7 tap for notes")&&html.includes("sw.js?v=63")
   &&html.includes("Advantage Math v62")&&html.includes("advantageMathHtml")
   &&html.includes("Auto-shrinkage calibration (v62)")&&html.includes("Cash-out vs hold EV (v62)"));
 check("v62 never-drop still present", ["Gold Mine Engine","Promo Watch","Daily Combos","Live Sweat","Safe Props","intBoard","passTdBoard","nhlPtsBoard"].every(x=>html.includes(x)));
+
+
+// v63 Prebuilt Parlays first, cross-sport, no NBA points
+const pbNow=Date.parse("2026-12-28T20:00:00Z");
+const pbLeg=(o)=>({kind:"kalshi",hitRate:0.95,hitRate20:0.93,sample10:10,sample20:20,decimal:1.55,book:"Kalshi",spreadCents:1,depth:200,startTime:"2026-12-29T01:00:00Z",...o});
+const pb=ctx.prlPrebuiltParlays([
+  pbLeg({player:"Connor McDavid",team:"Edmonton Oilers",game:"Edmonton Oilers @ Washington Capitals",league:"NHL",stat:"points",line_label:"1+ points",price_label:"Kalshi 74¢"}),
+  pbLeg({player:"Jared Goff",team:"Detroit Lions",game:"New York Giants @ Detroit Lions",league:"NFL",stat:"passing completions",line_label:"18+ passing completions",price_label:"Kalshi 74¢"}),
+  pbLeg({player:"Striker A",team:"Arsenal",game:"Arsenal @ Chelsea",league:"Premier League",stat:"shots on target",line_label:"1+ shots on target",decimal:1.60,price_label:"Kalshi 69¢",confirmed:true}),
+  {kind:"total",player:"Cleveland Cavaliers @ Boston Celtics",teams:["Cleveland Cavaliers","Boston Celtics"],game:"Cleveland Cavaliers @ Boston Celtics",league:"NBA",line_label:"Over 216.5",side:"over",hitRate:0.92,hitRate20:0.90,sample10:20,sample20:40,decimal:1.70,oppositeDecimal:1.70,book:"DraftKings",price_label:"DraftKings -143",startTime:"2026-12-29T02:00:00Z"},
+  pbLeg({player:"Guard Star",team:"Boston Celtics",game:"Cleveland Cavaliers @ Boston Celtics",league:"NBA",stat:"points",line_label:"10+ points",decimal:1.10,price_label:"Kalshi 91¢"}),
+  {kind:"total",player:"A @ B",teams:["A","B"],game:"A @ B",league:"NHL",line_label:"Under 6.5",side:"under",hitRate:0.9,hitRate20:0.88,sample10:20,sample20:40,decimal:1.40,oppositeDecimal:1.40,book:"DraftKings",price_label:"DraftKings -250",startTime:"2026-12-29T03:00:00Z"},
+],{now:pbNow});
+check("v63 NBA points hard-excluded", ctx.prlIsNbaPoints({league:"NBA",stat:"points",line_label:"25+ points"})===true
+  && ctx.prlIsNbaPoints({kind:"total",league:"NBA",line_label:"Over 216.5"})===false
+  && pb.excluded.nbaPoints===1
+  && pb.tiers.every(t=>!t.combo||t.combo.legs.every(l=>!ctx.prlIsNbaPoints(l))));
+check("v63 hockey under excluded", pb.excluded.hockeyUnder===1
+  && pb.tiers.every(t=>!t.combo||t.combo.legs.every(l=>!(/nhl/i.test(l.league)&&l.kind==="total"&&l.side==="under"))));
+check("v63 core cross-sport one leg per sport", (()=>{const c=pb.tiers[0].combo;return !!c&&c.legs.length>=2
+  && new Set(c.sports).size===c.legs.length && c.stakeMax===5 && c.weakest && c.gateAmerican!=null && c.fairAmerican!=null;})());
+check("v63 tiers stakes + stretch 4 sports $2", pb.tiers.length===3
+  && (!pb.tiers[2].combo||(pb.tiers[2].combo.legs.length===4&&pb.tiers[2].combo.stakeMax===2
+      &&new Set(pb.tiers[2].combo.sports).size===4)));
+check("v63 every leg edge 4+ after costs", pb.tiers.every(t=>!t.combo||t.combo.legs.every(l=>l.edgeAfterCostsPts>=4)));
+check("v63 copy text Mountain + weakest + no NBA points", (()=>{const txt=ctx.prlPrebuiltCopyText(pb.tiers[0]);
+  return /Mountain/.test(txt)&&/Weakest leg:/.test(txt)&&/No NBA player points/.test(txt)&&/only build at/.test(txt);})());
+check("v63 empty slate skip $0 never pad", (()=>{const e=ctx.prlPrebuiltParlays([],{now:pbNow});
+  return e.tiers.every(t=>t.combo===null&&/Skip \/ \$0/.test(t.note));})());
+check("v63 started legs excluded", (()=>{const e=ctx.prlPrebuiltParlays([
+  pbLeg({player:"Old",team:"Edmonton Oilers",game:"Edmonton Oilers @ Washington Capitals",league:"NHL",stat:"points",line_label:"1+ points",startTime:"2026-12-28T19:00:00Z"}),
+  pbLeg({player:"QB",team:"Detroit Lions",game:"New York Giants @ Detroit Lions",league:"NFL",stat:"passing completions",line_label:"18+ passing completions"})],{now:pbNow});
+  return e.excluded.started===1&&e.tiers[0].combo===null;})());
+check("v63 prebuilt above most recommended in page", html.indexOf('id="prebuiltParlays"')>0
+  && html.indexOf('id="prebuiltParlays"')<html.indexOf('id="mostRecommended"')
+  && html.includes("renderPrebuiltParlays")&&html.includes("no NBA player points"));
+check("v63 stamp + never-drop", html.includes("v63 \u00b7 tap for notes")&&html.includes("sw.js?v=63")
+  && ["Gold Mine Engine","Promo Watch","Daily Combos","Live Sweat","Safe Props","Advantage Math v62","intBoard","passTdBoard","nhlPtsBoard","mostRecommended"].every(x=>html.includes(x)));
+
 
   console.log("\\n" + pass + " passed, " + fail + " failed");
   process.exit(fail ? 1 : 0);
