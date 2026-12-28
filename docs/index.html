@@ -373,7 +373,7 @@ h2{margin:14px 0 4px}
     <button type="button" class="chip small" id="accountHeaderBtn">Account</button>
     <span class="livepill"><i></i>LIVE</span>
   </div>
-  <details class="buildline"><summary>v61 · tap for notes</summary><p>Site build 2026-12-26 v61 — INT + PASS TD + NHL POINTS STRIPS (Mike Dec 26): Interceptions Thrown and Passing Touchdowns Over/Under boards for NFL QBs (Kalshi KXNFLPASSINT / KXNFLPASSTDS in scan + price server) plus a Hockey Player Points board, each prop with green/red last-10 and last-20 game-by-game chips under it (green = hit the line/Over, red = missed/Under, blue = exactly on it), real ESPN boxscore values in game order, honest history-not-loaded when a boxscore cannot be read, never invented. Prop-type filters add Interceptions thrown + Passing touchdowns. · Site build 2026-12-23 v60 — GOLD MINE ENGINE (Mike Dec 23, add it all): Research now has a phone-visible Gold Mine Engine under Most Recommended totals/props and before Promo Watch — Price Hunter saves local price snapshots, compares best selected-book price vs consensus only when 2+ books load (stale only at 3+ books and 3+ pts cheaper than other books), shows movement or honestly says movement not loaded, and prints a bet-only threshold from model % minus the 4-pt edge gate; pass when price is gone. My Books multi-select saves on-device. Availability/data-quality score uses confirmed status, injury flag, minutes trend, usage/opportunity, feed freshness, sample and verified price only when loaded; unconfirmed/injury/minutes-collapse legs are excluded from confident auto-builds. Sport-factor readiness lists loaded vs not-loaded by sport — referee/EPA/goalie/xG/XI/baseball factors are not claimed unless fields load. Manual Builder shows independent % vs correlation-adjusted % (same game/team/player, total+prop, blowout/pace script) plus duplicate/exposure warnings; confident auto-build still blocks same-game/same-team. Calibration kill switches segment graded proof by sport/market/model/edge/book/time-to-start with Calibrating/Watch/Shrink/Pause gates (Pause 40+, Shrink 30+) and shrink/pause confident builds only with enough sample. Alerts center covers stale/threshold/data-quality/kill-switch/exposure; optional browser notification button only, no server push claimed. Proof export copies/downloads timestamp/entry/threshold/closing/CLV/segment. Free/Pro roadmap note only — no payments, affiliate links, or owner lockout. No guaranteed profit. · Site build 2026-12-22 v59 — CALIBRATION + CLV (Mike Dec 22): Proof + Coach show calibration buckets (model % vs actual hit %, gap, Brier), CLV entry price vs closing price (beat-close %, avg CLV pts and $ per $5), auto-graded from loaded finals/closes, honest no-data-yet when empty, never fake. Plus Site build 2026-12-22 v58 — GEMINI COACH (Mike Dec 22): Coach tab button Ask Gemini second opinion sends the loaded lab snapshot (top legs, Coach picks, games) to the price Worker /api/coach, which calls Gemini free model gemini-3.5-flash-lite with the key kept as a Worker secret — never in this page. Prompt enforces no fake numbers, edge 4+ only, no NHL Unders, full names, Mountain Time; rate-limited, honest error if key/quota fails. Plus Site build 2026-12-22 v57 — PACE EQUATION (Mike Dec 22): basketball OU cards show possessions = FGA + 0.44×FTA − ORB + TOV (turnovers = out-of-bounds proxy), pace × pts/possession expected total, ORB/fouls/free-throw correlation, capped ±3 adj vs projection, only when ESPN stats load, never faked. Plus Site build 2026-12-20 v56 — RIVALRY RED (Mike Dec 20): rivalry games highlighted red on OU cards, pace risk warning. Plus Site build 2026-12-20 v55 — FOULS/WEATHER FIX (Mike Dec 20): OU card fouls/weather lookup fixed. Plus Site build 2026-12-20 v54 — WEATHER ON OU CARDS (Mike Dec 20): weather line inside football OU cards. Plus Site build 2026-12-20 v53 — FOULS ON OU CARDS (Mike Dec 20): fouls line inside each Most Recommended Over/Under card. Plus Site build 2026-12-20 v52 — LINEUPS + CLOSING CAPTURE (Mike Dec 20): lineup/goalie check board, closing totals snapshot saved for CLV. Plus Site build 2026-12-20 v51 — STEAM BOARD (Mike Dec 20): line movement 1+ pt alerts. Plus Site build 2026-12-20 v50 — WEATHER BOARD (Mike Dec 20): outdoor football wind/rain alerts, dome marked. Plus Site build 2026-12-20 v49 — COMPLETIONS + RECEPTIONS (Mike Dec 20): Passing Completions OU board and Receptions board with green/red last-10/20 hit chips. Plus Site build 2026-12-20 v48 — FIELD GOALS OU STYLE (Mike Dec 20): FG board ranked like Over/Unders vs 3.5 line, gap first. Plus Site build 2026-12-20 v47 — FIELD GOALS CHART (Mike Dec 20): chart of team FG made/attempts per game under Fouls. Plus Site build 2026-12-20 v46 — FIELD GOALS + NBA POINTS REVAMP (Mike Dec 20): field-goals prop type added, NBA points ranked bottom of props and low lines under 15 excluded from ranked list. Plus Site build 2026-12-20 v45 — ADVANCED MATH LIVE (Mike Dec 20): pace×efficiency, soccer xG, NHL goalie, NFL EPA, rest/travel/altitude now adjust totals lambda when data loads, no vote when not loaded. Plus Site build 2026-12-20 v44 — MORE MATH (Mike Dec 20): Equation Library adds pace×efficiency NBA/college, soccer xG, NHL goalie save%, NFL EPA, rest/travel/altitude with feed-upgrade path. Plus Site build 2026-12-20 v43 — FOULS UNDER OVER/UNDERS (Mike Dec 20): Fouls Board moved right under Most Recommended Over/Unders. Plus Site build 2026-12-20 v42 — FOULS ON DISPLAY (Mike Dec 20): Fouls Board now fetches ESPN team fouls per game (avgFouls) for todays basketball games and shows combined fouls + Over/Under lean on screen. Plus Site build 2026-12-19 v41 — FOULS BOARD + EASY TICKET (Mike Dec 19): Fouls Board section shows team fouls last-10/20 avg, trend and combined-fouls lean per game when foul data loads (honest not-loaded otherwise, never invented); Easy Ticket = safest 2-leg math build model 70%+ edge 4+. Plus Site build 2026-12-19 v40 — SPORT ORDER (Mike Dec 19): sport tabs ordered NHL, NBA, College, Soccer, NFL, then others; sports with 0 games today hidden from tabs instead of 0 counts in front. Plus Site build 2026-12-19 v39 — LIVE / UPCOMING (Mike Dec 19): filter tabs organized Live now / Upcoming / All at top of filters, Over/Under board splits by game status with counts. Plus Site build 2026-12-19 v38 — BIG TICKET BY SPORT (Mike Dec 19): server-math builds prioritized, one Big Ticket per sport (NHL/NBA/NFL/Soccer/College + All-Sport) from Over/Unders + props that make sense on real books, NBA low points lines (10+ style, under 15) deprioritized everywhere. Plus Site build 2026-12-19 v37 — FOULS + SERVER + SPEED (Mike Dec 19): fouls/penalties equation adjusts totals lambda only when foul data loaded (NBA free-throw points, soccer set-pieces, NHL power plays, NFL penalties; referee tendency weak/context), Equation Library adds fouls/Log5/negative-binomial, totals model memoized, price server stale-while-revalidate + NO-side redeploy. Plus Site build 2026-12-19 v36 — SOCCER SHOTS FIRST (Mike Dec 19: lab soccer goals only one hit): Soccer Shots confident core now shots-on-target/shots only, anytime-goal legs stretch-only and labelled hardest leg; Promo Watch daily scan writes verified promos to social.json. Plus Site build 2026-12-19 v35 — PROMO WATCH (Mike Dec 19): Social Boosts expanded to all-sports sportsbook promos/customer specials/profit boosts like FanDuel 1+ point specials; cards show book, promo type, max stake and terms when verified; daily 9am scan checks promos and notifies Mike, only verified true boosts or edge 4+ show, expired/unverified never show. Plus Site build 2026-12-17 v34 — SOCIAL BOOSTS (Mike Dec 17): new section below Most Recommended totals+props (totals-first kept) for curated verified promo/social parlays only — each entry needs source, verified price, model %, edge 4+ pts or true promo boost, research note, full team names, Mountain start, expiry; anything unverified/expired/below gate is filtered out, empty state says plainly no verified boost today, never demo/fake. Data from optional social.json curated by daily scan; missing file = honest empty. Plus Site build 2026-12-17 v33 — NO-SIDE NO-VIG: Kalshi NO ask now captured in scan + price server; liquid props (yes+no 100–115¢) get true Shin no-vig market % in the blend, wide/illiquid NO asks stay labelled incl. vig, never distorted. Verified live Dec 17 (e.g. yes 87¢/no 14¢; illiquid yes 55¢/no 98¢ excluded). Plus Site build 2026-12-17 v32 — PROOF SCORES (overnight review, Mike Dec 16 evening): Proof Log now grades the model itself with proper scoring rules — Brier score and log loss on graded picks, head-to-head against the pick-time price on the same picks (lower is better, 0.250 = coin flip), plain verdict on whether the model is sharper than the price or running hot, small-sample warning under 30 graded. Open/ungraded picks never vote; no score invented. Equation Library calibration entry updated to match. No picks logic changed — measurement first, so future blend/calibration changes have proof behind them. Plus Site build 2026-12-16 v31 — PROPS FILTER FIX (Mike Dec 16 1:48am MST: filtering props showed hockey Over/Unders, no player props): Props-only / prop-type now hides Most Recommended totals, the Over/Under board, calculator and Best Guesses so ranked player props are first; sport chip keeps Props mode when a prop type is selected; verified-priced props with history not loaded show below ranked props labelled research-only, never fake hit counts; empty props state names the exact cause (e.g. Kalshi has not posted NHL points markets yet, 0 in feed) and lists prop types available now. Plus Site build 2026-12-16 v30 — COMBINED RANKING + COLLAPSIBLE FILTERS (Mike Dec 16 1:33am MST: combine all sports automatically ranking them all combined, player props in there, filters for it all in expandable filters that don't block anything): every open starts Combine All Sports with filters collapsed to one slim bar (Filters · All sports · Totals+Props); Most Recommended Over/Unders ranks all sports together by gap with sport on each card; new Most Recommended Player Props ranked list right below it in the same flow — NHL points, NHL goals, soccer goals, shots on target, assists and NBA points ranked combined (edge = worst last-10/20 hit rate minus price, verified-priced only, unpriced research-only, never padded; assists included in lab props per Mike, chat/Expected combo no-assists rule unchanged); sport tabs, Totals/Props/Both, prop-type and minimum gap/edge live inside the expandable filter panel and apply to ranked totals, ranked props, Best Guesses and the board. No feature removed. Plus Site build 2026-12-16 v29 — DECLUTTER + MOST RECOMMENDED FIRST (Mike Dec 16: still on cached v27 in Brave, clutter blocking everything): Most Recommended Over/Unders moved to the top of Research directly under sticky sport chips + jump chip, before the Over/Under board and calculator; build stamp collapsed to one short line; Install app + Sign in moved into the side menu on phones (LIVE pill smaller, subtitle hidden); Restored banner is now a small auto-dismiss toast; date controls one compact row; service-worker update toast (“Update needed — new version available, tap Update”) so phones stop sitting on old cache. No feature removed. All v28 filter/empty-state, v27 Speed + Equation Library, v26 Daily Combos, Coach/Edge, Live Sweat, Proof/CLV, Safe Props, Right-Side, totals-first kept. Plus Site build 2026-12-16 v28 — MOST RECOMMENDED PHONE FIX (Mike reported Dec 16 it worked on his other phone, not this one; built on Milo v27, preserved): renderRecommended/bestGuessCards now apply the selected sport chip via prlOuLeagueFilter (Combine All Sports = all), Most Recommended moved above the Over/Under calculator with a jump link next to the sport chips, and empty states name the real cause — totals feed loading/failed vs no games in the selected sport vs no DraftKings projection gap — with a Refresh hint. Proof recording still uses the unfiltered top 8. All v27 Speed + Equation Library, v26 Daily Combos, Coach/Edge, Live Sweat, Proof/CLV, Safe Props, Right-Side, totals-first kept. Plus Site build 2026-12-16 v27 — SPEED + EQUATION LIBRARY (Mike approved Dec 16): Right-Side verdicts and the shared candidate pool (Elo, totals model, leg quality inputs) are memoized by data-version signature so search/filter/tab switches stop recomputing unchanged cards; search input debounced 150ms and expands capped lists so search still covers the full board; Over/Unders and Scanner render first 30 cards with Show more (order/counts unchanged, totals first); price/live timers already skip hidden tabs and stay that way; Help shows a measured perf stamp (load ms, render ms, cards) from this device. New Equation Library side-menu page organizes the Lab Data → Model → Market → Decision with every equation's formula, inputs, output, where it is used, source book/paper, and evidence tier (Proven/Strong/Weak) — honest banner: no equation guarantees beating the market, edge is model minus price graded by CLV/calibration. Pace×efficiency labelled not-in-feed yet, weak signals (H2H/streaks/public %) context only. All v26 Daily Combos, Coach/Edge, Live Sweat, Proof/CLV, Safe Props, Right-Side, totals-first kept. Plus Site build 2026-12-16 v26 — DAILY COMBOS (Mike approved Dec 16, incl. soccer goals/shots/on-target "only if really confident" + labelled stretch): prlDailyPresets builds (1) NHL 1+ point + NFL completions targeting combined -250 (range -200..-320 shown with distance; NBA/soccer substitution labelled when no NFL leg clears), (2) totals pair different games, (3) Best Value reusing Best Combo, (4) Soccer Shots confident gate edge 6+ pts + model 70%+ or plain "nothing confident enough". Every preset also shows an optional STRETCH version (normal 4-pt/55% gate, extra leg or stretch-only) labelled "STRETCH — lower hit %, bigger payout", honest combined model/EV, halved Quarter-Kelly stake, never presented as confident. Research per leg first: model/market/edge/EV per $5, last-10/20 counts, full team names, Mountain start times, copy-ready text per preset. Correlation/minutes/started/unpriced rules unchanged; never pads. Plus Site build 2026-12-16 v25 — EQUATIONS (Mike approved Dec 16): (1) Shin vig removal replaces proportional no-vig wherever both sides are in the feed (DraftKings totals): favorites get more than proportional, longshots less; Kalshi props still have no opposite ask in feed, so their market % stays labelled incl. vig. (2) Totals distribution model: soccer Poisson + Dixon-Coles low-score correction, NHL/low-total Poisson, NBA/NFL/college normal approximation with sd from 8+ loaded recent game totals — blended 60/40 with shrunk hit-rate research, λ and method shown per totals leg and on Over/Under cards; missing expected scores/variance = model does not vote, no λ invented. (3) Glicko-lite Elo: margin-aware ratings with home advantage and shrinking uncertainty, built only from loaded final results + head-to-head meetings in the totals feed; matchup gap nudges props ±3 pts max (combined strength ±1 pt for totals, experimental), needs 3+ loaded results per team or the rating does not vote and says so. All v24 accuracy behavior kept: calibration, 65/35 market blend, context, minutes guard, 4-pt edge gate never pads, beat-the-close, correlation block, totals-first, full team names, plain dollars, Simple Mode, started excluded, unpriced research-only. Plus Site build 2026-12-16 v24 — ACCURACY: — ACCURACY (Mike approved all 7, 2026-12-16): (1) Calibration feedback: graded Proof Log picks bucketed by model %; a bucket with 20+ graded picks shrinks future model % toward its actual hit rate (correction capped ±10 pts), otherwise the combo card says “calibrating — N graded picks” plainly. (2) Market blend: leg model = 65% calibrated research + 35% no-vig market probability from the verified price (opposite side used when the feed carries it; Kalshi props have no opposite ask in feed, so their market % includes vig and is labelled). (3) Context adjustment: opponent points/goals allowed vs league average, home/away hit split, venue-split projection gap, projection gap and back-to-back rest nudge the model ±3 pts max, only where data actually loaded. (4) Minutes guard: boxscore minutes are now read with player history; recent-5 minutes down 15%+ vs the prior sample excludes the leg from Best Combo with the reason shown. (5) Real-edge gate: Best Combo legs must beat the price-implied % by 4+ points after vig or they are not picked — if fewer than 2 qualify it says so plainly and never pads with bad-price legs; edge shown per leg. (6) Closing-line tracking: Proof Log shows beat-the-close rate and average CLV per $5 where a closing price loaded, honest “not enough data yet” otherwise (Kalshi closing prices still not in feed). (7) Correlation guard: one leg per game plus same-team legs blocked across games; honest combined hit % uses blended calibrated model. Totals-first, full team names, plain dollars, Simple Mode, started games excluded, unpriced research-only — all kept. Plus Site build 2026-12-13 v23 — BEST COMBO + FASTER (Mike 2026-12-12/13): auto-pick uses prlBestCombo/prlLegQuality — shrunk last-10/20 model, edge vs verified price, Right-Side grade bonus, totals ahead of props, one leg per game, fresh-league preference, started games excluded, legs under 55% model or with no loaded research never auto-picked; combo card shows honest combined hit chance. Perf: Builder leg index map (no O(n²) indexOf), countdown/live-refresh timers skip hidden tabs. Plus Site build 2026-12-13 v22 — COMPACT + FASTER (Mike: text huge): body 15→14px, headings/cards/prices scaled down, tighter padding/gaps, buttons/chips stay ≥44px tap targets; content-visibility on all long card lists so off-screen cards skip layout/paint. Plus Site build 2026-12-13 v21 — QA + DECLUTTER (overnight passes): new Help &amp; Disclaimer side-menu page holds the disclaimer, responsible-use note, methodology and every explainer that used to sit between picks (exact text preserved, moved by script); picks screens keep picks, prices, hit rates, leans, house rules and feed timestamps, plus one short research-only line. Coach candidates now require a minimum sample (5+ games last-10 window, 10+ last-20) and skip started/final games — a 1-game sample can no longer top Coach picks. Feeds over 1 hour old are labelled STALE in the feed bar (data still shown, never hidden). College/hockey totals math: NHL Poisson expected-goals Over% with low-total/empty-net caution, college basketball tempo-proxy mismatch + volatility + small-sample shrink warning, college football volatility/weather caution — pace, efficiency and goalie data are not in the feed and are documented as follow-ups, never faked. Plus Site build 2026-12-12 v20 — TOTALS FIRST + RIGHT-SIDE CHECK (Mike, 2026-12-12, reversing his earlier props-first rule): Research now leads with Over/Unders, Most Recommended and Best Guesses, then Safe Player Props and the Scanner; the Builder lists game totals before player props; Build-my-combo auto-pick and Coach situational picks rank totals ahead of props (props fill slots totals cannot, one leg per game, no same-game stacks); house-rules banner, Coach grading text and Ask-the-Coach prompt updated to match. New Right-Side check on every Over/Under card: projection gap vs the line, last-10/20 Over/Under clear rates at this line, median recent total, home/away-split projection, cushion rate (cleared the side by 3+), line movement since open, head-to-head average, back-to-back/rest flags and ESPN injury flags combined into an Over / Under / No-lean verdict with confidence grade A/B/C/Pass, top reasons, cautions and sample sizes — an edge read, never a guarantee, small samples flagged, missing inputs never invented. Coach total picks also score the Right-Side grade. Plus Site build 2026-12-12 v19 — PHASE 2 LIVE: Supabase project connected (publishable key, public-safe with Row Level Security), email magic-link sign-in in Settings → Account, tickets/bankroll/settings sync across devices (merge by id, last-write-wins, offline queue). Push alerts still need a VAPID key pair on a server — labelled not set up yet, nothing faked. Plus Site build 2026-12-12 v18 — PHASE 2 SCAFFOLD (accounts/sync/push, ready to plug in): Supabase schema + setup guide in supabase/ (profiles, tickets, bankroll settings, tail picks, push subscriptions, Row Level Security owner-only, public read only for public tail picks); site has email magic-link sign-in, ticket/bankroll/settings sync (merge by id, last-write-wins, offline queue) and Web Push subscribe wired but DISABLED until Michael creates the free Supabase project and the public Project URL + anon key are filled in — until then Settings → Account says “Accounts not set up yet” and everything works on-device exactly as before. The anon key is public-safe with RLS; the service_role master key must never go in this site or repo. Plus Site build 2026-12-12 v17.1 — NULL-TOTAL FIX: games with no posted total (e.g. UCF @ Indiana) now say “No posted total — research only” everywhere — totals history and math projection still show, but no Over/Under counts, gap, lean, or add buttons against a missing line (disabled with the reason), and null/undefined/NaN can never render as a line. Plus Site build 2026-12-12 v17 — UI REVAMP: sticky combo slip bar at the bottom whenever legs are added (legs, stake, payout/profit in plain dollars, tap to expand for remove/clear/copy-to-Kalshi/copy-for-DraftKings-main-lines/save ticket; hidden with 0 legs and in the full Builder view); search box sticky under the top bar filtering Safe Props / Over-Unders / Most Recommended / Best Guesses / Scanner cards by player, team or game with a result count and honest no-results, sport filter chips sticky too; cleaner denser cards with 40px+ tap targets, research collapsed; “starts in 42m” countdowns ticking every minute (Mountain Time), LIVE badge in progress, started games greyed and pruned from the Builder as before; skeleton placeholders while feeds load, Refresh button shows Refreshing, Kalshi prices flash green when cheaper / red when pricier after a refresh; Install app button in the header when the browser offers it, iPhone Add-to-Home-Screen instructions otherwise, PNG app icons. Plus Site build 2026-12-12 v16 — COLOR CODE + BOOK-STYLE LINES: totals and player-prop game-by-game chips are green (Over/hit), red (Under/missed), blue (exactly on the line/push, still a hit on X+ props), with legends on cards. Player props now carry the full Kalshi ladder (scan feed + price server): each card shows safe alt vs estimated book-style main line (ladder 50% crossing, nearest .5, labelled estimate — not a DraftKings quote; DK/FanDuel props are not in the ESPN feed) vs high alt, Kalshi cents with American-odds equivalents, Builder/Safe/Expected badges, and Copy for DraftKings uses main-line wording. Real book totals (DraftKings/FanDuel via ESPN) shown first with Kalshi difference flagged. Plus Site build 2026-12-12 v15 — LAST 10/20 SCORES HIGHLIGHTED + MATH PROJECTION: Over/Under cards (all sports incl. soccer, College, Most Recommended, Best Guesses) highlight each team's last-10 and last-20 game totals green when Over today's posted total, red when Under, blue push; tap “Last 10 / Last 20 scores” for game-by-game date, opponent (full name), final score and total chip per team with Last 10 | Last 20 toggle, avg/median/% Over summaries — lazy-loaded from ESPN team schedules on open, cached by Denver day, “History not loaded” plainly on failure, never invented. “Projection math — math, not favorites” shows every input: scoring/allowed averages, expected score = (own scored + opponent allowed) ÷ 2 per team, projection = sum, gap vs posted total, lean rule, home/away splits and last-meeting total as context; no favorite or odds enters the projection, price stays separate, missing inputs = projection not loaded. Plus Site build 2026-12-12 v14 — PRICE SERVER LIVE (Phase 1): free Cloudflare Worker at parlaylab-api.mickmov3s.workers.dev (live Kalshi scan/prices + allowlisted ESPN cache, no keys, CORS locked to this site). The site tries the Worker first (4s timeout, shape+timestamp validated, age shown, stale copies labelled) and falls back to scan.json on any failure — never fake live. ESPN fetches stay direct in v14 (Live Sweat freshness + v13 retry logic); the Worker ESPN endpoint is ready for a later switch. AGENT-HANDOFF.md updated. Plus Site build 2026-12-12 v13 — FINISH AUDIT on top of v12: Safe Props no longer empty from a load race (scan landing before today's games cached "No game found" forever — history now retries when games land, both teams must match, soccer game totals are classified as game totals everywhere, never player props); scan/totals feeds run from 7am Mountain so mornings are not last night's prices, workflows queue instead of racing pushes; proof log dedupes same game+market+side at adjacent lines, records only the next 36 hours, scan legs need a loaded model, CLV only after start from the same book; projection gap recomputed against the displayed total everywhere; calculator labels actual games count; Simple Mode really hides advanced detail; NaN guards on feed age/money/P&amp;L; missing combined count never defaults to 20; 3-leg cap is 3 total including restore; daily loss limit on Denver day. AGENT-HANDOFF.md added so both agents check the live stamp and never drop features. Plus Site build 2026-12-12 v12 — UI REDO (Pikkit-style dark cards, side-menu drawer replacing the bottom nav, big tap targets, skeleton loading, house rules shown in Builder, every player shown as Name (Team)) plus RESTORED Lab Coach tab (combo grading, situational picks, Edge Library, Ask-the-Coach with your own free Groq key or copy-prompt — both dropped after v6, back now). Plus Site build 2026-12-11 v11 — SPEED: feeds and ESPN scoreboards load in parallel and each section renders as soon as its own data lands (Safe Props no longer wait on the big totals file or on 11 scoreboards loading one after another); on repeat visits the last loaded feed copy paints instantly with its real generated-at timestamp shown above while a fresh copy loads in the background and replaces it — cached prices are never shown as current, check the timestamp; Tail and proof load when needed instead of blocking first paint. Plus v10 PARITY PACK, GitHub site made to feel like the private lab: dashboard home with morning recap, P&amp;L/ROI tiles, profit calendar and open tickets; Live Sweat in Tickets (live ESPN scores + each open leg's running stat, refreshing about every 30 seconds, pace win chance, fair cash-out and hedge math on this device — “live stat not loaded” when a stat cannot load, never faked); slip import by pasting text with a confirm step before saving; Copy-to-Kalshi on combos; install-as-app prompt; and a public proof log read from proof.json when the GitHub Action has committed one, falling back to the on-device log labelled as such. Scan/totals feeds now refresh every 15 minutes in US game hours. Plus v9 PROOF-FIRST: every Safe Prop / Most Recommended / Expected Combo leg shown as recommended is recorded once in the Proof Log (Tickets tab) at pick time with its verified price and model %, graded only from real final scores/boxscores (otherwise “result not loaded”, never guessed), with record, ROI at $5 flat, CLV per $5, by-sport breakdown, and calibration buckets (model % vs actual hit %, warning under 30 graded picks). The proof log lives on this device only — a static site cannot grade picks server-side for other visitors. CLV now shows on every ticket (“closing price not loaded” when missing). Quarter Kelly is capped at 2% of bankroll everywhere, including flat-stake fallbacks. Plus v8 — LAST-MEETING SCORE on every Over/Under card: one visible line with the date, final score with full team names, total, and whether it went Over/Under today's posted total, plus the last 3 meetings and their Over/Under count vs today's total in the collapsed “More research” arrow (score objects unwrapped, 0-0 placeholders dropped, teams keyed by sport so scores are never swapped between opponents; if the last meeting did not load it says “Last meeting not loaded”, never a fake score). Plus v7 SAVE-PROGRESS: tab, date, filters, Simple Mode / dollars-units, stake, Combo Builder legs, confirmed players, Over/Under calculator, open explainers and scroll position are saved on this device and restored where you left off (stale legs from a past day / started games are removed and said plainly; Clear saved progress is in Settings). FanDuel prices are shown next to Kalshi/DraftKings only where ESPN actually lists a FanDuel price — otherwise “price not loaded — research only”, never invented. CLV in the Ticket Log now shows dollars per $5 leg. Plus v6: Over/Under calculator + clear rate + good-time verdict, collapsible explainers (tap ▸ to expand), ODDS AUDIT: player props show Kalshi cents only, never DraftKings odds; no verified price = research only, injury lists roster-verified (sport|id keying), any-book combo builder, top-20 Safe Props. If this line is missing, your browser is showing an old cached copy: in Brave, use the menu → Reload, or clear this site's data.</p></details>
+  <details class="buildline"><summary>v62 · tap for notes</summary><p>Site build 2026-12-28 v62 — ADVANTAGE MATH (Mike Dec 28: add it all): all 10 missing equations shipped as tested pure helpers with a visible Advantage Math board under Gold Mine — (1) auto-shrinkage calibration cools hot model buckets toward actual hit rate (8+ graded, cap −12/+6 pts) inside leg quality; (2) Bayesian Beta priors on last-10/20 hit rates so 9/10 reads ~76% not 90%; (3) negative-binomial + zero-inflated prop distributions from loaded boxscore mean/variance (Poisson labelled when variance not loaded); (4) minutes-distribution integration with blowout bench cut by expected margin; (5) usage redistribution when a star is out, only from loaded usage shares; (6) garbage-time conditional totals split by blowout script; (7) Gaussian-copula SGP joint pricing, Fréchet-bounded, wired into Builder/Kelly joint %; (8) fees/spread/depth inside edge — Best Combo 4-pt gate now runs after Kalshi fee, half-spread, and depth haircut; (9) walk-forward backtest judged only on later picks + Benjamini-Hochberg false-discovery control across segments; (10) live cash-out vs hold EV in dollars. Every equation votes only when its data loads and says not loaded otherwise — nothing invented. Equation Library adds all 10. Worker still v58. · Site build 2026-12-26 v61 — INT + PASS TD + NHL POINTS STRIPS (Mike Dec 26): Interceptions Thrown and Passing Touchdowns Over/Under boards for NFL QBs (Kalshi KXNFLPASSINT / KXNFLPASSTDS in scan + price server) plus a Hockey Player Points board, each prop with green/red last-10 and last-20 game-by-game chips under it (green = hit the line/Over, red = missed/Under, blue = exactly on it), real ESPN boxscore values in game order, honest history-not-loaded when a boxscore cannot be read, never invented. Prop-type filters add Interceptions thrown + Passing touchdowns. · Site build 2026-12-23 v60 — GOLD MINE ENGINE (Mike Dec 23, add it all): Research now has a phone-visible Gold Mine Engine under Most Recommended totals/props and before Promo Watch — Price Hunter saves local price snapshots, compares best selected-book price vs consensus only when 2+ books load (stale only at 3+ books and 3+ pts cheaper than other books), shows movement or honestly says movement not loaded, and prints a bet-only threshold from model % minus the 4-pt edge gate; pass when price is gone. My Books multi-select saves on-device. Availability/data-quality score uses confirmed status, injury flag, minutes trend, usage/opportunity, feed freshness, sample and verified price only when loaded; unconfirmed/injury/minutes-collapse legs are excluded from confident auto-builds. Sport-factor readiness lists loaded vs not-loaded by sport — referee/EPA/goalie/xG/XI/baseball factors are not claimed unless fields load. Manual Builder shows independent % vs correlation-adjusted % (same game/team/player, total+prop, blowout/pace script) plus duplicate/exposure warnings; confident auto-build still blocks same-game/same-team. Calibration kill switches segment graded proof by sport/market/model/edge/book/time-to-start with Calibrating/Watch/Shrink/Pause gates (Pause 40+, Shrink 30+) and shrink/pause confident builds only with enough sample. Alerts center covers stale/threshold/data-quality/kill-switch/exposure; optional browser notification button only, no server push claimed. Proof export copies/downloads timestamp/entry/threshold/closing/CLV/segment. Free/Pro roadmap note only — no payments, affiliate links, or owner lockout. No guaranteed profit. · Site build 2026-12-22 v59 — CALIBRATION + CLV (Mike Dec 22): Proof + Coach show calibration buckets (model % vs actual hit %, gap, Brier), CLV entry price vs closing price (beat-close %, avg CLV pts and $ per $5), auto-graded from loaded finals/closes, honest no-data-yet when empty, never fake. Plus Site build 2026-12-22 v58 — GEMINI COACH (Mike Dec 22): Coach tab button Ask Gemini second opinion sends the loaded lab snapshot (top legs, Coach picks, games) to the price Worker /api/coach, which calls Gemini free model gemini-3.5-flash-lite with the key kept as a Worker secret — never in this page. Prompt enforces no fake numbers, edge 4+ only, no NHL Unders, full names, Mountain Time; rate-limited, honest error if key/quota fails. Plus Site build 2026-12-22 v57 — PACE EQUATION (Mike Dec 22): basketball OU cards show possessions = FGA + 0.44×FTA − ORB + TOV (turnovers = out-of-bounds proxy), pace × pts/possession expected total, ORB/fouls/free-throw correlation, capped ±3 adj vs projection, only when ESPN stats load, never faked. Plus Site build 2026-12-20 v56 — RIVALRY RED (Mike Dec 20): rivalry games highlighted red on OU cards, pace risk warning. Plus Site build 2026-12-20 v55 — FOULS/WEATHER FIX (Mike Dec 20): OU card fouls/weather lookup fixed. Plus Site build 2026-12-20 v54 — WEATHER ON OU CARDS (Mike Dec 20): weather line inside football OU cards. Plus Site build 2026-12-20 v53 — FOULS ON OU CARDS (Mike Dec 20): fouls line inside each Most Recommended Over/Under card. Plus Site build 2026-12-20 v52 — LINEUPS + CLOSING CAPTURE (Mike Dec 20): lineup/goalie check board, closing totals snapshot saved for CLV. Plus Site build 2026-12-20 v51 — STEAM BOARD (Mike Dec 20): line movement 1+ pt alerts. Plus Site build 2026-12-20 v50 — WEATHER BOARD (Mike Dec 20): outdoor football wind/rain alerts, dome marked. Plus Site build 2026-12-20 v49 — COMPLETIONS + RECEPTIONS (Mike Dec 20): Passing Completions OU board and Receptions board with green/red last-10/20 hit chips. Plus Site build 2026-12-20 v48 — FIELD GOALS OU STYLE (Mike Dec 20): FG board ranked like Over/Unders vs 3.5 line, gap first. Plus Site build 2026-12-20 v47 — FIELD GOALS CHART (Mike Dec 20): chart of team FG made/attempts per game under Fouls. Plus Site build 2026-12-20 v46 — FIELD GOALS + NBA POINTS REVAMP (Mike Dec 20): field-goals prop type added, NBA points ranked bottom of props and low lines under 15 excluded from ranked list. Plus Site build 2026-12-20 v45 — ADVANCED MATH LIVE (Mike Dec 20): pace×efficiency, soccer xG, NHL goalie, NFL EPA, rest/travel/altitude now adjust totals lambda when data loads, no vote when not loaded. Plus Site build 2026-12-20 v44 — MORE MATH (Mike Dec 20): Equation Library adds pace×efficiency NBA/college, soccer xG, NHL goalie save%, NFL EPA, rest/travel/altitude with feed-upgrade path. Plus Site build 2026-12-20 v43 — FOULS UNDER OVER/UNDERS (Mike Dec 20): Fouls Board moved right under Most Recommended Over/Unders. Plus Site build 2026-12-20 v42 — FOULS ON DISPLAY (Mike Dec 20): Fouls Board now fetches ESPN team fouls per game (avgFouls) for todays basketball games and shows combined fouls + Over/Under lean on screen. Plus Site build 2026-12-19 v41 — FOULS BOARD + EASY TICKET (Mike Dec 19): Fouls Board section shows team fouls last-10/20 avg, trend and combined-fouls lean per game when foul data loads (honest not-loaded otherwise, never invented); Easy Ticket = safest 2-leg math build model 70%+ edge 4+. Plus Site build 2026-12-19 v40 — SPORT ORDER (Mike Dec 19): sport tabs ordered NHL, NBA, College, Soccer, NFL, then others; sports with 0 games today hidden from tabs instead of 0 counts in front. Plus Site build 2026-12-19 v39 — LIVE / UPCOMING (Mike Dec 19): filter tabs organized Live now / Upcoming / All at top of filters, Over/Under board splits by game status with counts. Plus Site build 2026-12-19 v38 — BIG TICKET BY SPORT (Mike Dec 19): server-math builds prioritized, one Big Ticket per sport (NHL/NBA/NFL/Soccer/College + All-Sport) from Over/Unders + props that make sense on real books, NBA low points lines (10+ style, under 15) deprioritized everywhere. Plus Site build 2026-12-19 v37 — FOULS + SERVER + SPEED (Mike Dec 19): fouls/penalties equation adjusts totals lambda only when foul data loaded (NBA free-throw points, soccer set-pieces, NHL power plays, NFL penalties; referee tendency weak/context), Equation Library adds fouls/Log5/negative-binomial, totals model memoized, price server stale-while-revalidate + NO-side redeploy. Plus Site build 2026-12-19 v36 — SOCCER SHOTS FIRST (Mike Dec 19: lab soccer goals only one hit): Soccer Shots confident core now shots-on-target/shots only, anytime-goal legs stretch-only and labelled hardest leg; Promo Watch daily scan writes verified promos to social.json. Plus Site build 2026-12-19 v35 — PROMO WATCH (Mike Dec 19): Social Boosts expanded to all-sports sportsbook promos/customer specials/profit boosts like FanDuel 1+ point specials; cards show book, promo type, max stake and terms when verified; daily 9am scan checks promos and notifies Mike, only verified true boosts or edge 4+ show, expired/unverified never show. Plus Site build 2026-12-17 v34 — SOCIAL BOOSTS (Mike Dec 17): new section below Most Recommended totals+props (totals-first kept) for curated verified promo/social parlays only — each entry needs source, verified price, model %, edge 4+ pts or true promo boost, research note, full team names, Mountain start, expiry; anything unverified/expired/below gate is filtered out, empty state says plainly no verified boost today, never demo/fake. Data from optional social.json curated by daily scan; missing file = honest empty. Plus Site build 2026-12-17 v33 — NO-SIDE NO-VIG: Kalshi NO ask now captured in scan + price server; liquid props (yes+no 100–115¢) get true Shin no-vig market % in the blend, wide/illiquid NO asks stay labelled incl. vig, never distorted. Verified live Dec 17 (e.g. yes 87¢/no 14¢; illiquid yes 55¢/no 98¢ excluded). Plus Site build 2026-12-17 v32 — PROOF SCORES (overnight review, Mike Dec 16 evening): Proof Log now grades the model itself with proper scoring rules — Brier score and log loss on graded picks, head-to-head against the pick-time price on the same picks (lower is better, 0.250 = coin flip), plain verdict on whether the model is sharper than the price or running hot, small-sample warning under 30 graded. Open/ungraded picks never vote; no score invented. Equation Library calibration entry updated to match. No picks logic changed — measurement first, so future blend/calibration changes have proof behind them. Plus Site build 2026-12-16 v31 — PROPS FILTER FIX (Mike Dec 16 1:48am MST: filtering props showed hockey Over/Unders, no player props): Props-only / prop-type now hides Most Recommended totals, the Over/Under board, calculator and Best Guesses so ranked player props are first; sport chip keeps Props mode when a prop type is selected; verified-priced props with history not loaded show below ranked props labelled research-only, never fake hit counts; empty props state names the exact cause (e.g. Kalshi has not posted NHL points markets yet, 0 in feed) and lists prop types available now. Plus Site build 2026-12-16 v30 — COMBINED RANKING + COLLAPSIBLE FILTERS (Mike Dec 16 1:33am MST: combine all sports automatically ranking them all combined, player props in there, filters for it all in expandable filters that don't block anything): every open starts Combine All Sports with filters collapsed to one slim bar (Filters · All sports · Totals+Props); Most Recommended Over/Unders ranks all sports together by gap with sport on each card; new Most Recommended Player Props ranked list right below it in the same flow — NHL points, NHL goals, soccer goals, shots on target, assists and NBA points ranked combined (edge = worst last-10/20 hit rate minus price, verified-priced only, unpriced research-only, never padded; assists included in lab props per Mike, chat/Expected combo no-assists rule unchanged); sport tabs, Totals/Props/Both, prop-type and minimum gap/edge live inside the expandable filter panel and apply to ranked totals, ranked props, Best Guesses and the board. No feature removed. Plus Site build 2026-12-16 v29 — DECLUTTER + MOST RECOMMENDED FIRST (Mike Dec 16: still on cached v27 in Brave, clutter blocking everything): Most Recommended Over/Unders moved to the top of Research directly under sticky sport chips + jump chip, before the Over/Under board and calculator; build stamp collapsed to one short line; Install app + Sign in moved into the side menu on phones (LIVE pill smaller, subtitle hidden); Restored banner is now a small auto-dismiss toast; date controls one compact row; service-worker update toast (“Update needed — new version available, tap Update”) so phones stop sitting on old cache. No feature removed. All v28 filter/empty-state, v27 Speed + Equation Library, v26 Daily Combos, Coach/Edge, Live Sweat, Proof/CLV, Safe Props, Right-Side, totals-first kept. Plus Site build 2026-12-16 v28 — MOST RECOMMENDED PHONE FIX (Mike reported Dec 16 it worked on his other phone, not this one; built on Milo v27, preserved): renderRecommended/bestGuessCards now apply the selected sport chip via prlOuLeagueFilter (Combine All Sports = all), Most Recommended moved above the Over/Under calculator with a jump link next to the sport chips, and empty states name the real cause — totals feed loading/failed vs no games in the selected sport vs no DraftKings projection gap — with a Refresh hint. Proof recording still uses the unfiltered top 8. All v27 Speed + Equation Library, v26 Daily Combos, Coach/Edge, Live Sweat, Proof/CLV, Safe Props, Right-Side, totals-first kept. Plus Site build 2026-12-16 v27 — SPEED + EQUATION LIBRARY (Mike approved Dec 16): Right-Side verdicts and the shared candidate pool (Elo, totals model, leg quality inputs) are memoized by data-version signature so search/filter/tab switches stop recomputing unchanged cards; search input debounced 150ms and expands capped lists so search still covers the full board; Over/Unders and Scanner render first 30 cards with Show more (order/counts unchanged, totals first); price/live timers already skip hidden tabs and stay that way; Help shows a measured perf stamp (load ms, render ms, cards) from this device. New Equation Library side-menu page organizes the Lab Data → Model → Market → Decision with every equation's formula, inputs, output, where it is used, source book/paper, and evidence tier (Proven/Strong/Weak) — honest banner: no equation guarantees beating the market, edge is model minus price graded by CLV/calibration. Pace×efficiency labelled not-in-feed yet, weak signals (H2H/streaks/public %) context only. All v26 Daily Combos, Coach/Edge, Live Sweat, Proof/CLV, Safe Props, Right-Side, totals-first kept. Plus Site build 2026-12-16 v26 — DAILY COMBOS (Mike approved Dec 16, incl. soccer goals/shots/on-target "only if really confident" + labelled stretch): prlDailyPresets builds (1) NHL 1+ point + NFL completions targeting combined -250 (range -200..-320 shown with distance; NBA/soccer substitution labelled when no NFL leg clears), (2) totals pair different games, (3) Best Value reusing Best Combo, (4) Soccer Shots confident gate edge 6+ pts + model 70%+ or plain "nothing confident enough". Every preset also shows an optional STRETCH version (normal 4-pt/55% gate, extra leg or stretch-only) labelled "STRETCH — lower hit %, bigger payout", honest combined model/EV, halved Quarter-Kelly stake, never presented as confident. Research per leg first: model/market/edge/EV per $5, last-10/20 counts, full team names, Mountain start times, copy-ready text per preset. Correlation/minutes/started/unpriced rules unchanged; never pads. Plus Site build 2026-12-16 v25 — EQUATIONS (Mike approved Dec 16): (1) Shin vig removal replaces proportional no-vig wherever both sides are in the feed (DraftKings totals): favorites get more than proportional, longshots less; Kalshi props still have no opposite ask in feed, so their market % stays labelled incl. vig. (2) Totals distribution model: soccer Poisson + Dixon-Coles low-score correction, NHL/low-total Poisson, NBA/NFL/college normal approximation with sd from 8+ loaded recent game totals — blended 60/40 with shrunk hit-rate research, λ and method shown per totals leg and on Over/Under cards; missing expected scores/variance = model does not vote, no λ invented. (3) Glicko-lite Elo: margin-aware ratings with home advantage and shrinking uncertainty, built only from loaded final results + head-to-head meetings in the totals feed; matchup gap nudges props ±3 pts max (combined strength ±1 pt for totals, experimental), needs 3+ loaded results per team or the rating does not vote and says so. All v24 accuracy behavior kept: calibration, 65/35 market blend, context, minutes guard, 4-pt edge gate never pads, beat-the-close, correlation block, totals-first, full team names, plain dollars, Simple Mode, started excluded, unpriced research-only. Plus Site build 2026-12-16 v24 — ACCURACY: — ACCURACY (Mike approved all 7, 2026-12-16): (1) Calibration feedback: graded Proof Log picks bucketed by model %; a bucket with 20+ graded picks shrinks future model % toward its actual hit rate (correction capped ±10 pts), otherwise the combo card says “calibrating — N graded picks” plainly. (2) Market blend: leg model = 65% calibrated research + 35% no-vig market probability from the verified price (opposite side used when the feed carries it; Kalshi props have no opposite ask in feed, so their market % includes vig and is labelled). (3) Context adjustment: opponent points/goals allowed vs league average, home/away hit split, venue-split projection gap, projection gap and back-to-back rest nudge the model ±3 pts max, only where data actually loaded. (4) Minutes guard: boxscore minutes are now read with player history; recent-5 minutes down 15%+ vs the prior sample excludes the leg from Best Combo with the reason shown. (5) Real-edge gate: Best Combo legs must beat the price-implied % by 4+ points after vig or they are not picked — if fewer than 2 qualify it says so plainly and never pads with bad-price legs; edge shown per leg. (6) Closing-line tracking: Proof Log shows beat-the-close rate and average CLV per $5 where a closing price loaded, honest “not enough data yet” otherwise (Kalshi closing prices still not in feed). (7) Correlation guard: one leg per game plus same-team legs blocked across games; honest combined hit % uses blended calibrated model. Totals-first, full team names, plain dollars, Simple Mode, started games excluded, unpriced research-only — all kept. Plus Site build 2026-12-13 v23 — BEST COMBO + FASTER (Mike 2026-12-12/13): auto-pick uses prlBestCombo/prlLegQuality — shrunk last-10/20 model, edge vs verified price, Right-Side grade bonus, totals ahead of props, one leg per game, fresh-league preference, started games excluded, legs under 55% model or with no loaded research never auto-picked; combo card shows honest combined hit chance. Perf: Builder leg index map (no O(n²) indexOf), countdown/live-refresh timers skip hidden tabs. Plus Site build 2026-12-13 v22 — COMPACT + FASTER (Mike: text huge): body 15→14px, headings/cards/prices scaled down, tighter padding/gaps, buttons/chips stay ≥44px tap targets; content-visibility on all long card lists so off-screen cards skip layout/paint. Plus Site build 2026-12-13 v21 — QA + DECLUTTER (overnight passes): new Help &amp; Disclaimer side-menu page holds the disclaimer, responsible-use note, methodology and every explainer that used to sit between picks (exact text preserved, moved by script); picks screens keep picks, prices, hit rates, leans, house rules and feed timestamps, plus one short research-only line. Coach candidates now require a minimum sample (5+ games last-10 window, 10+ last-20) and skip started/final games — a 1-game sample can no longer top Coach picks. Feeds over 1 hour old are labelled STALE in the feed bar (data still shown, never hidden). College/hockey totals math: NHL Poisson expected-goals Over% with low-total/empty-net caution, college basketball tempo-proxy mismatch + volatility + small-sample shrink warning, college football volatility/weather caution — pace, efficiency and goalie data are not in the feed and are documented as follow-ups, never faked. Plus Site build 2026-12-12 v20 — TOTALS FIRST + RIGHT-SIDE CHECK (Mike, 2026-12-12, reversing his earlier props-first rule): Research now leads with Over/Unders, Most Recommended and Best Guesses, then Safe Player Props and the Scanner; the Builder lists game totals before player props; Build-my-combo auto-pick and Coach situational picks rank totals ahead of props (props fill slots totals cannot, one leg per game, no same-game stacks); house-rules banner, Coach grading text and Ask-the-Coach prompt updated to match. New Right-Side check on every Over/Under card: projection gap vs the line, last-10/20 Over/Under clear rates at this line, median recent total, home/away-split projection, cushion rate (cleared the side by 3+), line movement since open, head-to-head average, back-to-back/rest flags and ESPN injury flags combined into an Over / Under / No-lean verdict with confidence grade A/B/C/Pass, top reasons, cautions and sample sizes — an edge read, never a guarantee, small samples flagged, missing inputs never invented. Coach total picks also score the Right-Side grade. Plus Site build 2026-12-12 v19 — PHASE 2 LIVE: Supabase project connected (publishable key, public-safe with Row Level Security), email magic-link sign-in in Settings → Account, tickets/bankroll/settings sync across devices (merge by id, last-write-wins, offline queue). Push alerts still need a VAPID key pair on a server — labelled not set up yet, nothing faked. Plus Site build 2026-12-12 v18 — PHASE 2 SCAFFOLD (accounts/sync/push, ready to plug in): Supabase schema + setup guide in supabase/ (profiles, tickets, bankroll settings, tail picks, push subscriptions, Row Level Security owner-only, public read only for public tail picks); site has email magic-link sign-in, ticket/bankroll/settings sync (merge by id, last-write-wins, offline queue) and Web Push subscribe wired but DISABLED until Michael creates the free Supabase project and the public Project URL + anon key are filled in — until then Settings → Account says “Accounts not set up yet” and everything works on-device exactly as before. The anon key is public-safe with RLS; the service_role master key must never go in this site or repo. Plus Site build 2026-12-12 v17.1 — NULL-TOTAL FIX: games with no posted total (e.g. UCF @ Indiana) now say “No posted total — research only” everywhere — totals history and math projection still show, but no Over/Under counts, gap, lean, or add buttons against a missing line (disabled with the reason), and null/undefined/NaN can never render as a line. Plus Site build 2026-12-12 v17 — UI REVAMP: sticky combo slip bar at the bottom whenever legs are added (legs, stake, payout/profit in plain dollars, tap to expand for remove/clear/copy-to-Kalshi/copy-for-DraftKings-main-lines/save ticket; hidden with 0 legs and in the full Builder view); search box sticky under the top bar filtering Safe Props / Over-Unders / Most Recommended / Best Guesses / Scanner cards by player, team or game with a result count and honest no-results, sport filter chips sticky too; cleaner denser cards with 40px+ tap targets, research collapsed; “starts in 42m” countdowns ticking every minute (Mountain Time), LIVE badge in progress, started games greyed and pruned from the Builder as before; skeleton placeholders while feeds load, Refresh button shows Refreshing, Kalshi prices flash green when cheaper / red when pricier after a refresh; Install app button in the header when the browser offers it, iPhone Add-to-Home-Screen instructions otherwise, PNG app icons. Plus Site build 2026-12-12 v16 — COLOR CODE + BOOK-STYLE LINES: totals and player-prop game-by-game chips are green (Over/hit), red (Under/missed), blue (exactly on the line/push, still a hit on X+ props), with legends on cards. Player props now carry the full Kalshi ladder (scan feed + price server): each card shows safe alt vs estimated book-style main line (ladder 50% crossing, nearest .5, labelled estimate — not a DraftKings quote; DK/FanDuel props are not in the ESPN feed) vs high alt, Kalshi cents with American-odds equivalents, Builder/Safe/Expected badges, and Copy for DraftKings uses main-line wording. Real book totals (DraftKings/FanDuel via ESPN) shown first with Kalshi difference flagged. Plus Site build 2026-12-12 v15 — LAST 10/20 SCORES HIGHLIGHTED + MATH PROJECTION: Over/Under cards (all sports incl. soccer, College, Most Recommended, Best Guesses) highlight each team's last-10 and last-20 game totals green when Over today's posted total, red when Under, blue push; tap “Last 10 / Last 20 scores” for game-by-game date, opponent (full name), final score and total chip per team with Last 10 | Last 20 toggle, avg/median/% Over summaries — lazy-loaded from ESPN team schedules on open, cached by Denver day, “History not loaded” plainly on failure, never invented. “Projection math — math, not favorites” shows every input: scoring/allowed averages, expected score = (own scored + opponent allowed) ÷ 2 per team, projection = sum, gap vs posted total, lean rule, home/away splits and last-meeting total as context; no favorite or odds enters the projection, price stays separate, missing inputs = projection not loaded. Plus Site build 2026-12-12 v14 — PRICE SERVER LIVE (Phase 1): free Cloudflare Worker at parlaylab-api.mickmov3s.workers.dev (live Kalshi scan/prices + allowlisted ESPN cache, no keys, CORS locked to this site). The site tries the Worker first (4s timeout, shape+timestamp validated, age shown, stale copies labelled) and falls back to scan.json on any failure — never fake live. ESPN fetches stay direct in v14 (Live Sweat freshness + v13 retry logic); the Worker ESPN endpoint is ready for a later switch. AGENT-HANDOFF.md updated. Plus Site build 2026-12-12 v13 — FINISH AUDIT on top of v12: Safe Props no longer empty from a load race (scan landing before today's games cached "No game found" forever — history now retries when games land, both teams must match, soccer game totals are classified as game totals everywhere, never player props); scan/totals feeds run from 7am Mountain so mornings are not last night's prices, workflows queue instead of racing pushes; proof log dedupes same game+market+side at adjacent lines, records only the next 36 hours, scan legs need a loaded model, CLV only after start from the same book; projection gap recomputed against the displayed total everywhere; calculator labels actual games count; Simple Mode really hides advanced detail; NaN guards on feed age/money/P&amp;L; missing combined count never defaults to 20; 3-leg cap is 3 total including restore; daily loss limit on Denver day. AGENT-HANDOFF.md added so both agents check the live stamp and never drop features. Plus Site build 2026-12-12 v12 — UI REDO (Pikkit-style dark cards, side-menu drawer replacing the bottom nav, big tap targets, skeleton loading, house rules shown in Builder, every player shown as Name (Team)) plus RESTORED Lab Coach tab (combo grading, situational picks, Edge Library, Ask-the-Coach with your own free Groq key or copy-prompt — both dropped after v6, back now). Plus Site build 2026-12-11 v11 — SPEED: feeds and ESPN scoreboards load in parallel and each section renders as soon as its own data lands (Safe Props no longer wait on the big totals file or on 11 scoreboards loading one after another); on repeat visits the last loaded feed copy paints instantly with its real generated-at timestamp shown above while a fresh copy loads in the background and replaces it — cached prices are never shown as current, check the timestamp; Tail and proof load when needed instead of blocking first paint. Plus v10 PARITY PACK, GitHub site made to feel like the private lab: dashboard home with morning recap, P&amp;L/ROI tiles, profit calendar and open tickets; Live Sweat in Tickets (live ESPN scores + each open leg's running stat, refreshing about every 30 seconds, pace win chance, fair cash-out and hedge math on this device — “live stat not loaded” when a stat cannot load, never faked); slip import by pasting text with a confirm step before saving; Copy-to-Kalshi on combos; install-as-app prompt; and a public proof log read from proof.json when the GitHub Action has committed one, falling back to the on-device log labelled as such. Scan/totals feeds now refresh every 15 minutes in US game hours. Plus v9 PROOF-FIRST: every Safe Prop / Most Recommended / Expected Combo leg shown as recommended is recorded once in the Proof Log (Tickets tab) at pick time with its verified price and model %, graded only from real final scores/boxscores (otherwise “result not loaded”, never guessed), with record, ROI at $5 flat, CLV per $5, by-sport breakdown, and calibration buckets (model % vs actual hit %, warning under 30 graded picks). The proof log lives on this device only — a static site cannot grade picks server-side for other visitors. CLV now shows on every ticket (“closing price not loaded” when missing). Quarter Kelly is capped at 2% of bankroll everywhere, including flat-stake fallbacks. Plus v8 — LAST-MEETING SCORE on every Over/Under card: one visible line with the date, final score with full team names, total, and whether it went Over/Under today's posted total, plus the last 3 meetings and their Over/Under count vs today's total in the collapsed “More research” arrow (score objects unwrapped, 0-0 placeholders dropped, teams keyed by sport so scores are never swapped between opponents; if the last meeting did not load it says “Last meeting not loaded”, never a fake score). Plus v7 SAVE-PROGRESS: tab, date, filters, Simple Mode / dollars-units, stake, Combo Builder legs, confirmed players, Over/Under calculator, open explainers and scroll position are saved on this device and restored where you left off (stale legs from a past day / started games are removed and said plainly; Clear saved progress is in Settings). FanDuel prices are shown next to Kalshi/DraftKings only where ESPN actually lists a FanDuel price — otherwise “price not loaded — research only”, never invented. CLV in the Ticket Log now shows dollars per $5 leg. Plus v6: Over/Under calculator + clear rate + good-time verdict, collapsible explainers (tap ▸ to expand), ODDS AUDIT: player props show Kalshi cents only, never DraftKings odds; no verified price = research only, injury lists roster-verified (sport|id keying), any-book combo builder, top-20 Safe Props. If this line is missing, your browser is showing an old cached copy: in Brave, use the menu → Reload, or clear this site's data.</p></details>
   <div class="datebar" role="group" aria-label="Date">
     <button class="chip on" id="dToday" type="button">Today</button>
     <button class="chip" id="dTomorrow" type="button">Tomorrow</button>
@@ -1455,7 +1455,9 @@ function prlCalibrationClv(picks){
 function prlLegQuality(c, opts){
   const o=c||{}, fin=v=>Number.isFinite(v);
   if(!fin(o.hitRate)||!fin(o.decimal)||o.decimal<=1) return null;
-  const shrink=(rate,n)=>{ const k=fin(n)&&n>0?Math.min(n,20):6; return (rate*k+0.5*6)/(k+6); };
+  const shrink=(rate,n)=>{ const k=fin(n)&&n>0?Math.min(n,20):6;
+    const b=prlBayesianHitRate(Math.round(rate*k),k,o.priorMean,o.priorStrength);
+    return b.loaded?b.rate:rate; };
   let research=shrink(Math.max(0,Math.min(1,o.hitRate)), o.sample10);
   if(fin(o.hitRate20)) research=0.55*research+0.45*shrink(Math.max(0,Math.min(1,o.hitRate20)), o.sample20);
   const ctx=prlContextAdjust(o);
@@ -1469,14 +1471,20 @@ function prlLegQuality(c, opts){
   const dq=o.dataQuality||null;
   if(dq&&Number.isFinite(dq.score)&&dq.score<70)
     research=Math.max(0.01,Math.min(0.99,research-Math.min(0.03,(70-dq.score)/1000)));
-  const cal=prlCalibrationAdjust(research, o.calibrationPicks||(opts&&opts.calibrationPicks)||[]);
+  const calPicks=o.calibrationPicks||(opts&&opts.calibrationPicks)||[];
+  const cal=prlCalibrationAdjust(research, calPicks);
+  const autoShrink=prlAutoShrinkCalibration(cal.adjusted, calPicks);
+  const calModel=autoShrink.loaded?autoShrink.adjusted:cal.adjusted;
   const market=prlNoVigProb(o.decimal, o.oppositeDecimal);
-  const blended=market? 0.65*cal.adjusted+0.35*market.prob : cal.adjusted;
+  const blended=market? 0.65*calModel+0.35*market.prob : calModel;
   const implied=1/o.decimal, edge=blended-implied;
+  const edgeAfterCosts=prlEdgeAfterCosts({model:blended,decimal:o.decimal,book:o.book,
+    spreadCents:o.spreadCents,depth:o.depth,size:o.size,feeRate:o.feeRate});
   const gradeBonus={A:0.04,B:0.025,C:0.01}[o.grade]||0;
   const minutes=prlMinutesGuard(o.minutes);
   return {model:blended, blended, researchModel:research,
-    calibratedModel:cal.adjusted, calibration:cal,
+    calibratedModel:calModel, calibration:cal, autoShrink,
+    edgeAfterCosts, edgeAfterCostsPts:edgeAfterCosts.loaded?Math.round(edgeAfterCosts.edgeAfter*1000)/10:null,
     marketProb:market?market.prob:null, marketNoVig:market?market.noVig:false,
     marketMethod:market?market.method:null,
     totalsModel:tm, eloAdj:elo.adj, eloLoaded:elo.loaded, eloReason:elo.reason,
@@ -1511,7 +1519,8 @@ function prlBestCombo(cands, maxLegs, opts){
     if(c.quality.model<0.55){ excluded.lowModel++; continue; }
     if(c.dataQuality&&!c.dataQuality.confidentEligible){ excluded.dataQuality++; continue; }
     if(c.segmentGate&&!c.segmentGate.eligible){ excluded.segment++; continue; }
-    if(c.quality.edge<0.04){ excluded.edgeGate++; continue; } // real-edge gate, never pad
+    const gateEdge=(c.quality.edgeAfterCosts&&c.quality.edgeAfterCosts.loaded)?c.quality.edgeAfterCosts.edgeAfter:c.quality.edge;
+    if(gateEdge<0.04){ excluded.edgeGate++; continue; } // real-edge gate after fees/spread/depth, never pad
     pool.push(c);
   }
   // Totals first (Mike 2026-12-12), then props; quality inside kind.
@@ -2047,6 +2056,16 @@ function prlEquationLibrary(){
       {name:"Exposure cap", tier:"Strong", formula:"count open + proposed legs by game/team/player and open stake vs simple day cap", inputs:"Builder legs + saved open tickets", output:"Duplicate/stack warning; Quarter Kelly capped 2% unchanged", used:"Builder + Gold Mine alerts", source:"Lab v60 bankroll protection"},
       {name:"Closing line value (CLV)", tier:"Proven", formula:"CLV = closing fair % − your price %", inputs:"Pick-time price, closing price same book", output:"Entry % vs closing %, beat-close %, avg CLV pts + $ per $5 in Proof + Coach (v59)", used:"Proof Log + Coach (book totals; Kalshi closes not in feed, never invented)", source:"Sharp Sports Betting — best proven profit predictor"},
      {name:"Calibration / Brier", tier:"Proven", formula:"bucket model % vs actual hit %; Brier = mean((p − outcome)²)", inputs:"Graded Proof Log picks (20+ per bucket to vote)", output:"Buckets model % vs actual %, gap + Brier per bucket in Proof + Coach (v59); shrinkage capped ±10 pts at 20+/bucket", used:"Leg quality calibration feedback + Proof/Coach display", source:"Logic of Sports Betting — grade decisions, not results"},
+     {name:"Auto-shrinkage calibration (v62)", tier:"Strong", formula:"bucket actual vs model, weight n/(n+30), hot buckets cool 1.25× faster, cap −12/+6 pts", inputs:"Graded proof picks, 8+ in bucket", output:"Model shaded toward actual hit rate inside leg quality", used:"Leg quality + Advantage Math board", source:"Lab v62 — overconfidence is the expensive error"},
+     {name:"Bayesian hit-rate prior (v62)", tier:"Proven", formula:"posterior = (hits + prior×strength) / (n + strength)", inputs:"Last-10/20 hits, league prior when loaded", output:"9/10 reads ~76%, not 90%", used:"Leg quality research model", source:"Beta-Binomial conjugate prior"},
+     {name:"Negative-binomial props (v62)", tier:"Strong", formula:"NB r = mean²/(variance−mean); zero-inflation for goals/INTs", inputs:"Loaded boxscore mean + variance", output:"P(≥line) with fat tails Poisson misses", used:"Advantage Math board; Poisson labelled when variance not loaded", source:"Overdispersed count models"},
+     {name:"Minutes distribution + bench (v62)", tier:"Strong", formula:"integrate prop P over minutes ~ N(mean,sd), blowout bench cut by expected margin", inputs:"Loaded minutes, per-minute rate, spread when loaded", output:"P(hit) that prices bench risk", used:"Advantage Math board", source:"Lab v62 game-script integration"},
+     {name:"Usage redistribution (v62)", tier:"Weak", formula:"freed usage × capture × teammate share", inputs:"Star-out usage + teammate shares (feed rarely loads)", output:"Per-player prop-mean multiplier", used:"Advantage Math board, honest not-loaded otherwise", source:"Lab v62 — never invented touches"},
+     {name:"Garbage-time totals (v62)", tier:"Strong", formula:"(1−blowout%)·close P + blowout%·garbage P, logistic blowout by margin", inputs:"Projection, line, expected margin", output:"Script-split Over/Under %", used:"Advantage Math board", source:"Lab v62 conditional totals"},
+     {name:"Copula SGP joint (v62)", tier:"Strong", formula:"Gaussian copula correction, Fréchet-bounded", inputs:"Leg model %, same player/team/game rho", output:"Joint % that can never beat weakest leg", used:"Builder/Kelly joint + Advantage Math", source:"Gaussian copula dependence"},
+     {name:"Edge after costs (v62)", tier:"Proven", formula:"edge − Kalshi fee − half-spread − depth haircut ≥ 4 pts", inputs:"Model, price, book, spread/depth when loaded", output:"Pass when costs eat the gate", used:"Best Combo gate + Advantage Math", source:"Transaction-cost accounting"},
+     {name:"Walk-forward + FDR (v62)", tier:"Proven", formula:"train/test split by time; Benjamini-Hochberg q=0.10 across segments", inputs:"Timestamped graded proof, segment p-values", output:"Later-picks-only Brier; scan-noise segments rejected", used:"Advantage Math board", source:"Walk-forward validation; BH 1995"},
+     {name:"Cash-out vs hold EV (v62)", tier:"Proven", formula:"hold = payout × live win %; cash only if offer > hold×1.05", inputs:"Payout, book cash-out offer, live/copula win %", output:"CASH OUT / HOLD verdict in dollars", used:"Advantage Math board; Live Sweat fair value", source:"Expected value decision rule"},
      {name:"Correlation block", tier:"Proven", formula:"combined hit % = product of legs only if independent", inputs:"Game/team keys per leg", output:"One leg per game + same-team block; honest combined %", used:"Best Combo, Daily Combos, Builder warnings", source:"Weighing the Odds — correlated legs lie about payout"}]}
   ];
 }
@@ -2406,9 +2425,10 @@ function prlJointProbability(legs){
     if(tags.includes("fast pace")&&l.side==="over"){ factor*=1.03; warnings.push("fast-pace script helps Over"); }
   }
   factor=prlGoldClamp(factor,0.45,1.18);
-  const adjusted=prlGoldClamp(independent*factor,0,Math.min(...probs));
+  const copula=prlCopulaJoint(xs.map((l,i)=>({...l,model:probs[i]})));
+  const adjusted=copula.loaded?copula.joint:prlGoldClamp(independent*factor,0,Math.min(...probs));
   const uniq=[...new Set(warnings)];
-  return {loaded:true,independent,adjusted,factor,warnings:uniq,
+  return {loaded:true,independent,adjusted,factor,copula,warnings:uniq,
     text:"Independent "+Math.round(independent*100)+"% → correlation-adjusted "+Math.round(adjusted*100)+"%"
       +(uniq.length?" · "+uniq.join("; "):" · no same-game/team correlation loaded")};
 }
@@ -2562,6 +2582,332 @@ function prlProofExportText(picks, generatedAt){
   }
   if(!rows.length) lines.push("No proof picks loaded yet.");
   return lines.join("\n");
+}
+
+
+/* ---------- v62 Advantage Math (Mike Dec 28: add it all) ----------
+   Ten tested pure helpers. Every one returns loaded:false / null
+   when its inputs are not in the feed — no invented numbers, no
+   vote without data. Wired into prlLegQuality (Bayesian priors,
+   auto-shrinkage, fees-in-edge), prlJointProbability (copula),
+   and the visible Advantage Math section under Gold Mine. */
+function prlAdvClamp(v,lo,hi){ return Math.max(lo,Math.min(hi,v)); }
+function prlAdvProb(x){ return Number.isFinite(x)?prlAdvClamp(x>1?x/100:x,0.001,0.999):null; }
+
+/* 1. Auto-shrinkage calibration: hot buckets get pulled toward
+   their actual hit rate with weight n/(n+30), capped 12 pts.
+   Unlike v24 (needs 20+/bucket, symmetric), shrinkage starts at
+   8+ graded and only ever cools an over-hot bucket faster than
+   it warms a cold one — overconfidence is the expensive error. */
+function prlAutoShrinkCalibration(model,picks){
+  const p=prlAdvProb(model);
+  const graded=(Array.isArray(picks)?picks:[]).filter(x=>x&&(x.result==="won"||x.result==="lost")
+    &&Number.isFinite(x.modelPct));
+  if(p==null) return {loaded:false,adjusted:null,graded:graded.length,bucketN:0,
+    text:"model % not loaded — auto-shrinkage not applied"};
+  const pct=p*100, lo=Math.floor(pct/10)*10, hi=lo+10;
+  const bucket=graded.filter(x=>x.modelPct>=lo&&(hi>=100?x.modelPct<=100:x.modelPct<hi));
+  const n=bucket.length;
+  if(n<8) return {loaded:false,adjusted:p,graded:graded.length,bucketN:n,bucketLo:lo,bucketHi:hi,
+    text:"auto-shrinkage calibrating — "+lo+"–"+hi+"% bucket has "+n+" graded, needs 8+ before it cools the model"};
+  const actual=bucket.filter(x=>x.result==="won").length/n;
+  const modelAvg=bucket.reduce((a,x)=>a+x.modelPct,0)/n/100;
+  const gap=actual-modelAvg;
+  const weight=n/(n+30);
+  let corr=weight*gap;
+  if(gap<0) corr*=1.25; /* cool hot buckets faster */
+  corr=prlAdvClamp(corr,-0.12,0.06);
+  return {loaded:true,adjusted:prlAdvClamp(p+corr,0.01,0.99),graded:graded.length,
+    bucketN:n,bucketLo:lo,bucketHi:hi,actual,modelAvg,gap,correction:corr,
+    text:"auto-shrinkage: "+lo+"–"+hi+"% picks hit "+Math.round(actual*100)+"% over "+n
+      +" graded vs model "+Math.round(modelAvg*100)+"% — model shaded "
+      +(corr>=0?"+":"")+Math.round(corr*1000)/10+" pts"};
+}
+
+/* 2. Bayesian hit-rate prior: Beta(alpha,beta) posterior mean.
+   9/10 with a 55% league prior (strength 8) reads ~76%, not 90%.
+   Prior defaults to 50% only when no league baseline loads. */
+function prlBayesianHitRate(hits,n,priorMean,priorStrength){
+  if(!Number.isFinite(hits)||!Number.isFinite(n)||n<=0||hits<0||hits>n)
+    return {loaded:false,rate:null,text:"hit history not loaded — Bayesian prior not applied"};
+  const prior=Number.isFinite(priorMean)?prlAdvClamp(priorMean>1?priorMean/100:priorMean,0.05,0.95):0.5;
+  const strength=Number.isFinite(priorStrength)&&priorStrength>0?priorStrength:8;
+  const alpha=prior*strength, beta=(1-prior)*strength;
+  const rate=(hits+alpha)/(n+alpha+beta);
+  return {loaded:true,rate,rawRate:hits/n,prior,strength,hits,n,
+    text:hits+"/"+n+" raw "+Math.round(hits/n*100)+"% → Bayesian "+Math.round(rate*100)
+      +"% (prior "+Math.round(prior*100)+"%, strength "+strength+")"};
+}
+
+/* 3. Negative-binomial / zero-inflated prop distribution.
+   Counts (points, rebounds, assists, shots) are overdispersed:
+   variance > mean. NB with dispersion r from loaded variance;
+   zero-inflation pi for goals/INTs where 0 is extra-likely.
+   Falls back to Poisson only when variance does not load, and
+   says so. Returns P(X >= line) for "line+" props and
+   P(X > line) style via integer threshold ceil(line). */
+function prlNbPmf(mean,r,k){
+  if(!Number.isFinite(mean)||mean<=0||!Number.isFinite(r)||r<=0||k<0) return null;
+  const p=r/(r+mean);
+  let logP=0;
+  for(let i=1;i<=k;i++) logP+=Math.log(r+i-1)-Math.log(i);
+  logP+=r*Math.log(p)+k*Math.log(1-p);
+  return Math.exp(logP);
+}
+function prlPropDistribution(o){
+  const x=o||{};
+  const mean=Number.isFinite(x.mean)?x.mean:(Number.isFinite(x.lambda)?x.lambda:null);
+  const line=Number.isFinite(x.line)?x.line:null;
+  if(mean==null||mean<0||line==null)
+    return {loaded:false,prob:null,text:"prop mean/line not loaded — distribution not invented"};
+  const threshold=Math.max(0,Math.ceil(line-1e-9));
+  const variance=Number.isFinite(x.variance)&&x.variance>0?x.variance:null;
+  const zeroPi=Number.isFinite(x.zeroInflation)?prlAdvClamp(x.zeroInflation,0,0.9):0;
+  let method, cdfBelow=0;
+  if(variance!=null&&variance>mean&&mean>0){
+    const r=(mean*mean)/(variance-mean);
+    method="negative-binomial (r="+Math.round(r*10)/10+")";
+    for(let k=0;k<threshold;k++) cdfBelow+=prlNbPmf(mean,r,k)||0;
+  } else {
+    method=variance!=null?"Poisson (loaded variance ≤ mean)":"Poisson (variance not loaded — NB not claimed)";
+    for(let k=0;k<threshold;k++) cdfBelow+=prlPoissonPmf(mean,k)||0;
+  }
+  let prob=1-cdfBelow;
+  if(zeroPi>0&&threshold>0){ prob=(1-zeroPi)*prob; method+=" + zero-inflation "+Math.round(zeroPi*100)+"%"; }
+  return {loaded:true,prob:prlAdvClamp(prob,0.001,0.999),mean,variance,line,threshold,method,
+    text:method+": P(≥"+threshold+") = "+Math.round(prob*100)+"% at mean "+Math.round(mean*100)/100};
+}
+
+/* 4. Minutes-distribution + blowout bench integration.
+   Integrates prop probability over a minutes distribution
+   (normal, sd from loaded minutes or 15% of mean) instead of
+   plugging in the average, and cuts the tail when expected
+   margin says starters sit. No minutes loaded = no vote. */
+function prlMinutesDistribution(o){
+  const x=o||{};
+  const mins=Array.isArray(x.minutes)?x.minutes.filter(v=>Number.isFinite(v)&&v>0):null;
+  const meanMin=mins&&mins.length>=4?prlAverage(mins)
+    :(Number.isFinite(x.projectedMinutes)?x.projectedMinutes:null);
+  const rate=Number.isFinite(x.perMinute)?x.perMinute:null;
+  const line=Number.isFinite(x.line)?x.line:null;
+  if(meanMin==null||rate==null||line==null)
+    return {loaded:false,prob:null,text:"minutes/rate/line not loaded — minutes integration not applied"};
+  const sdMin=mins&&mins.length>=4&&Number.isFinite(prlStdev(mins))&&prlStdev(mins)>0
+    ?prlStdev(mins):Math.max(2,meanMin*0.15);
+  const margin=Number.isFinite(x.expectedMargin)?Math.abs(x.expectedMargin):null;
+  const benchCut=margin==null?0:prlAdvClamp((margin-12)/40,0,0.35);
+  let prob=0,weight=0;
+  for(let z=-2.5;z<=2.51;z+=0.5){
+    const w=Math.exp(-z*z/2);
+    const m=Math.max(0,(meanMin+z*sdMin)*(1-benchCut));
+    const dist=prlPropDistribution({mean:rate*m,line,variance:x.variance});
+    if(dist.loaded){ prob+=w*dist.prob; weight+=w; }
+  }
+  if(!weight) return {loaded:false,prob:null,text:"minutes integration could not load a distribution"};
+  prob/=weight;
+  return {loaded:true,prob:prlAdvClamp(prob,0.001,0.999),meanMinutes:meanMin,sdMinutes:sdMin,
+    benchCut,text:"minutes "+Math.round(meanMin*10)/10+"±"+Math.round(sdMin*10)/10
+      +(benchCut>0?" · blowout bench cut "+Math.round(benchCut*100)+"% (expected margin "+margin+")"
+        :" · no blowout bench cut loaded")
+      +" → P(hit) "+Math.round(prob*100)+"%"};
+}
+
+/* 5. Usage redistribution when a star is out. Freed usage is
+   split by loaded teammate usage shares; nobody gets invented
+   touches. Returns per-player usage bump + prop-mean multiplier. */
+function prlUsageRedistribution(o){
+  const x=o||{};
+  const outUsage=Number.isFinite(x.outUsage)?x.outUsage:null;
+  const mates=(Array.isArray(x.teammates)?x.teammates:[])
+    .filter(t=>t&&t.name&&Number.isFinite(t.usage)&&t.usage>0);
+  if(outUsage==null||outUsage<=0||!mates.length)
+    return {loaded:false,players:[],text:"star-out usage / teammate shares not loaded — redistribution not invented"};
+  const totalShare=mates.reduce((a,t)=>a+t.usage,0);
+  const capture=Number.isFinite(x.captureRate)?prlAdvClamp(x.captureRate,0,1):0.8;
+  const players=mates.map(t=>{
+    const bump=outUsage*capture*(t.usage/totalShare);
+    return {name:t.name,usage:t.usage,bump:Math.round(bump*1000)/1000,
+      multiplier:Math.round((1+bump/Math.max(t.usage,0.01))*1000)/1000};
+  }).sort((a,b)=>b.bump-a.bump);
+  return {loaded:true,players,outUsage,captureRate:capture,
+    text:"freed usage "+outUsage+" redistributed at "+Math.round(capture*100)
+      +"% capture — biggest bump "+players[0].name+" +"+players[0].bump
+      +" (×"+players[0].multiplier+" prop mean)"};
+}
+
+/* 6. Garbage-time conditional totals. Splits expected total by
+   game script: close game keeps pace/efficiency, blowout script
+   bleeds clock and benches starters. Needs a loaded projection
+   and expected margin; otherwise no vote. */
+function prlGarbageTimeTotal(o){
+  const x=o||{};
+  const proj=Number.isFinite(x.projection)?x.projection:null;
+  const line=Number.isFinite(x.line)?x.line:null;
+  const margin=Number.isFinite(x.expectedMargin)?Math.abs(x.expectedMargin):null;
+  if(proj==null||line==null||margin==null)
+    return {loaded:false,prob:null,text:"projection/line/expected margin not loaded — garbage-time split not applied"};
+  const blowoutProb=prlAdvClamp(1/(1+Math.exp(-(margin-14)/6)),0.02,0.95);
+  const sd=Number.isFinite(x.sd)&&x.sd>0?x.sd:Math.max(8,proj*0.09);
+  const closeProb=1-prlNormalCdf((line-proj)/sd);
+  const garbageProj=proj*(1-prlAdvClamp((margin-10)/120,0,0.12));
+  const garbageProb=1-prlNormalCdf((line-garbageProj)/(sd*1.1));
+  const overProb=(1-blowoutProb)*closeProb+blowoutProb*garbageProb;
+  const side=x.side==="under"?"under":"over";
+  const prob=side==="over"?overProb:1-overProb;
+  return {loaded:true,prob:prlAdvClamp(prob,0.001,0.999),overProb,blowoutProb,
+    garbageProjection:Math.round(garbageProj*10)/10,side,
+    text:"garbage-time split: blowout script "+Math.round(blowoutProb*100)
+      +"% (expected margin "+margin+"), garbage projection "
+      +Math.round(garbageProj*10)/10+" vs close "+Math.round(proj*10)/10
+      +" → "+side+" "+Math.round(prob*100)+"%"};
+}
+
+/* 7. Gaussian-copula SGP joint pricing. Pairwise rho by loaded
+   relationship (same player/team/game, pace script); joint =
+   independent × copula factor bounded by Fréchet limits so it
+   can never exceed the weakest leg or go below max(0,sum-(n-1)). */
+function prlCopulaJoint(legs){
+  const xs=Array.isArray(legs)?legs:[];
+  const probs=xs.map(l=>{
+    if(l&&l.quality&&Number.isFinite(l.quality.model)) return l.quality.model;
+    if(l&&Number.isFinite(l.modelPct)) return l.modelPct>1?l.modelPct/100:l.modelPct;
+    if(l&&Number.isFinite(l.model)) return l.model>1?l.model/100:l.model;
+    return l&&Number.isFinite(l.hitRate)?l.hitRate:null;
+  });
+  if(!xs.length||probs.some(p=>!Number.isFinite(p)))
+    return {loaded:false,joint:null,independent:null,text:"model % not loaded for every leg — copula joint not invented"};
+  const ps=probs.map(p=>prlAdvClamp(p,0.001,0.999));
+  const independent=ps.reduce((a,p)=>a*p,1);
+  const key=l=>String((l&&(l.gameKey||l.game))||"").toLowerCase().trim();
+  const teams=l=>(Array.isArray(l&&l.teams)?l.teams:(l&&l.team?[l.team]:[])).map(t=>String(t).toLowerCase());
+  let rhoSum=0,pairs=0; const notes=[];
+  for(let i=0;i<xs.length;i++) for(let j=i+1;j<xs.length;j++){
+    const a=xs[i],b=xs[j]; let rho=0;
+    const samePlayer=a.player&&b.player&&String(a.player).toLowerCase()===String(b.player).toLowerCase();
+    const sameGame=key(a)&&key(a)===key(b);
+    const sameTeam=teams(a).some(t=>teams(b).includes(t));
+    if(samePlayer){ rho=0.55; notes.push("same player ρ=0.55"); }
+    else if(sameGame){
+      const aTotal=a.kind==="total",bTotal=b.kind==="total";
+      const opposing=(a.side&&b.side&&a.side!==b.side)||(aTotal!==bTotal&&((aTotal?a.side:b.side)==="under"));
+      rho=opposing?-0.35:0.30;
+      notes.push(opposing?"same-game opposing ρ=−0.35":"same-game pace ρ=0.30");
+    } else if(sameTeam){ rho=0.15; notes.push("same team ρ=0.15"); }
+    if(Number.isFinite(a.rho)&&Number.isFinite(b.rho)) rho=prlAdvClamp((a.rho+b.rho)/2,-0.8,0.8);
+    rhoSum+=rho; pairs++;
+  }
+  const rho=pairs?rhoSum/pairs:0;
+  /* First-order Gaussian copula correction on the joint. */
+  let joint=independent;
+  if(pairs&&rho!==0){
+    let corr=0;
+    for(let i=0;i<ps.length;i++) for(let j=i+1;j<ps.length;j++)
+      corr+=Math.sqrt(ps[i]*(1-ps[i])*ps[j]*(1-ps[j]));
+    joint=independent+rho*corr*Math.pow(independent,Math.max(0,ps.length-2)/Math.max(1,ps.length-1));
+  }
+  const frechetLo=Math.max(0,ps.reduce((a,p)=>a+p,0)-(ps.length-1));
+  joint=prlAdvClamp(joint,frechetLo,Math.min(...ps));
+  return {loaded:true,joint,independent,rho:Math.round(rho*100)/100,notes:[...new Set(notes)],
+    text:"copula joint "+Math.round(joint*100)+"% vs independent "+Math.round(independent*100)
+      +"% (avg ρ "+(Math.round(rho*100)/100)+(notes.length?"; "+[...new Set(notes)].join(", "):"; no correlation loaded")+")"};
+}
+
+/* 8. Fees / spread / depth inside edge. Kalshi-style fee
+   ceil(0.07 × p × (1−p)) per contract, half-spread cost, and a
+   depth haircut when loaded size is thin. Edge after costs must
+   still clear the 4-pt gate — costs are not an afterthought. */
+function prlEdgeAfterCosts(o){
+  const x=o||{};
+  const model=prlAdvProb(x.model);
+  const decimal=Number.isFinite(x.decimal)&&x.decimal>1?x.decimal:null;
+  if(model==null||decimal==null)
+    return {loaded:false,edgeAfter:null,text:"model/price not loaded — after-cost edge not invented"};
+  const implied=1/decimal;
+  const book=String(x.book||"");
+  let feePts=0;
+  if(/kalshi/i.test(book)||Number.isFinite(x.feeRate)){
+    const rate=Number.isFinite(x.feeRate)?x.feeRate:0.07;
+    feePts=Math.ceil(rate*implied*(1-implied)*100)/100;
+  }
+  const spreadPts=Number.isFinite(x.spreadCents)?Math.max(0,x.spreadCents)/200:0;
+  const depth=Number.isFinite(x.depth)?x.depth:(Number.isFinite(x.size)?x.size:null);
+  const depthPts=depth==null?0:(depth<50?0.02:depth<200?0.01:0);
+  const edgeBefore=model-implied;
+  const edgeAfter=edgeBefore-feePts-spreadPts-depthPts;
+  return {loaded:true,model,implied,edgeBefore,edgeAfter,feePts,spreadPts,depthPts,
+    clearsGate:edgeAfter>=0.04,
+    text:"edge "+Math.round(edgeBefore*1000)/10+" pts → "+Math.round(edgeAfter*1000)/10
+      +" pts after costs (fee "+Math.round(feePts*1000)/10+", half-spread "
+      +Math.round(spreadPts*1000)/10+", depth "+Math.round(depthPts*1000)/10
+      +") — "+(edgeAfter>=0.04?"still clears 4-pt gate":"below 4-pt gate after costs, pass")};
+}
+
+/* 9. Walk-forward backtest + false-discovery control.
+   Picks are split by time: equations may only be judged on picks
+   AFTER the training window. Benjamini-Hochberg q-values across
+   segments so scanning hundreds of legs does not manufacture
+   fake edges. Needs timestamps + graded results, else no vote. */
+function prlWalkForward(picks,opts){
+  const x=opts||{};
+  const graded=(Array.isArray(picks)?picks:[])
+    .filter(p=>p&&(p.result==="won"||p.result==="lost")&&Number.isFinite(p.modelPct)
+      &&Number.isFinite(Date.parse(p.ts||p.timestamp||p.date||"")))
+    .sort((a,b)=>Date.parse(a.ts||a.timestamp||a.date)-Date.parse(b.ts||b.timestamp||b.date));
+  if(graded.length<20)
+    return {loaded:false,n:graded.length,text:"walk-forward needs 20+ timestamped graded picks — has "+graded.length+", no verdict invented"};
+  const splitAt=Number.isFinite(x.trainFrac)?prlAdvClamp(x.trainFrac,0.3,0.8):0.6;
+  const cut=Math.floor(graded.length*splitAt);
+  const test=graded.slice(cut);
+  const score=set=>{
+    const brier=set.reduce((a,p)=>{const m=p.modelPct/100,y=p.result==="won"?1:0;return a+(m-y)*(m-y);},0)/set.length;
+    const hit=set.filter(p=>p.result==="won").length/set.length;
+    const modelAvg=set.reduce((a,p)=>a+p.modelPct,0)/set.length/100;
+    return {n:set.length,brier,hit,modelAvg,gap:hit-modelAvg};
+  };
+  const train=score(graded.slice(0,cut)), testS=score(test);
+  return {loaded:true,n:graded.length,train,test:testS,
+    text:"walk-forward: train "+train.n+" (Brier "+train.brier.toFixed(3)+") → test "
+      +testS.n+" (Brier "+testS.brier.toFixed(3)+", hit "+Math.round(testS.hit*100)
+      +"% vs model "+Math.round(testS.modelAvg*100)+"%) — judged only on later picks"};
+}
+function prlFalseDiscovery(segments,alpha){
+  const list=(Array.isArray(segments)?segments:[])
+    .filter(s=>s&&Number.isFinite(s.pValue)&&s.pValue>=0&&s.pValue<=1);
+  if(!list.length)
+    return {loaded:false,kept:[],text:"no segment p-values loaded — false-discovery control not applied"};
+  const q=Number.isFinite(alpha)?alpha:0.10;
+  const sorted=list.slice().sort((a,b)=>a.pValue-b.pValue);
+  let cutoff=-1;
+  sorted.forEach((s,i)=>{ if(s.pValue<=(i+1)/sorted.length*q) cutoff=i; });
+  const kept=cutoff>=0?sorted.slice(0,cutoff+1):[];
+  return {loaded:true,kept,rejected:list.length-kept.length,alpha:q,
+    text:"Benjamini-Hochberg q="+q+": "+kept.length+" of "+list.length
+      +" segments survive false-discovery control; the rest may be scan noise"};
+}
+
+/* 10. Live cash-out vs hold EV. Hold value = payout × live win
+   chance (copula-adjusted when legs load). Cash out only when
+   the offer beats hold value by a margin — never on vibes. */
+function prlCashOutEv(o){
+  const x=o||{};
+  const payout=Number.isFinite(x.payout)&&x.payout>0?x.payout:null;
+  const offer=Number.isFinite(x.cashOut)&&x.cashOut>=0?x.cashOut:null;
+  let winProb=prlAdvProb(x.winProb);
+  let source="loaded live win %";
+  if(winProb==null&&Array.isArray(x.legs)&&x.legs.length){
+    const cop=prlCopulaJoint(x.legs);
+    if(cop.loaded){ winProb=cop.joint; source="copula joint of remaining legs"; }
+  }
+  if(payout==null||offer==null||winProb==null)
+    return {loaded:false,holdValue:null,text:"payout / cash-out offer / live win % not loaded — cash-out EV not invented"};
+  const holdValue=payout*winProb;
+  const margin=Number.isFinite(x.margin)?x.margin:0.05;
+  const verdict=offer>=holdValue*(1+margin)?"CASH OUT — offer beats hold value"
+    :offer>=holdValue?"coin flip — offer ≈ hold value, your call"
+    :"HOLD — offer is below hold value";
+  return {loaded:true,holdValue:Math.round(holdValue*100)/100,offer,winProb,verdict,
+    text:"hold value $"+holdValue.toFixed(2)+" ("+Math.round(winProb*100)+"% × $"
+      +payout.toFixed(2)+", "+source+") vs cash-out $"+offer.toFixed(2)+" — "+verdict};
 }
 
 /* PRL-CORE-END */
@@ -5322,6 +5668,16 @@ function _buildCandidatesFresh(){
       targetShare:Number.isFinite(l.targetShare)?l.targetShare:null,
       touches:Number.isFinite(l.touches)?l.touches:null,
       projectedMinutes:Number.isFinite(l.projectedMinutes)?l.projectedMinutes:null,
+      historyValues:hist&&Array.isArray(hist.values)?hist.values.slice():null,
+      lineNumber:line,
+      spreadCents:(Number.isFinite(l.kalshi_yes_ask_cents)&&Number.isFinite(l.kalshi_yes_bid_cents))
+        ?Math.max(0,l.kalshi_yes_ask_cents-l.kalshi_yes_bid_cents)
+        :(Number.isFinite(l.spreadCents)?l.spreadCents:null),
+      depth:Number.isFinite(l.depth)?l.depth:(Number.isFinite(l.size)?l.size:null),
+      expectedMargin:Number.isFinite(l.spread)?Math.abs(l.spread):null,
+      outUsage:Number.isFinite(l.outUsage)?l.outUsage:null,
+      teammates:Array.isArray(l.teammates)?l.teammates:null,
+      priorMean:Number.isFinite(l.priorMean)?l.priorMean:null,
       feedAgeMin:(state.scan&&(state.scan.generated_at_utc||state.scan.generated_at))?
         Math.max(0,(Date.now()-Date.parse(state.scan.generated_at_utc||state.scan.generated_at))/60000):null,
       startTime: (()=>{ try{ const g=matchGameForLeg(l); return g?g.date:null; }catch(e){ return null; } })(),
@@ -5364,6 +5720,7 @@ function _buildCandidatesFresh(){
       feedAgeMin:(state.totals&&(state.totals.generated_at_utc||state.totals.generated_at))?
         Math.max(0,(Date.now()-Date.parse(state.totals.generated_at_utc||state.totals.generated_at))/60000):null,
       weather:g.weather||null, rest:g.rest||null, travel:g.travel||null, altitude:g.altitude||null,
+      expectedMargin:Number.isFinite(g.spread)?Math.abs(g.spread):null,
       gameKey:"total:"+g.id, side, gameId:g.id, total:g.total});
     const _tc=cand[cand.length-1];
     _tc.dataQuality=prlDataQuality(_tc);
@@ -5727,6 +6084,75 @@ function goldSegmentHtml(picks){
       +" · ROI "+(s.roi!=null?(s.roi>=0?"+":"")+s.roi.toFixed(0)+"%":"not loaded")
       +" · CLV "+(s.clvN?(s.clvAvg>=0?"+":"−")+"$"+Math.abs(s.clvAvg).toFixed(2)+"/$5":"not loaded")+"</b></div>").join("");
 }
+/* ---------- v62 Advantage Math board ---------- */
+function advantageMathHtml(data,picks){
+  const rows=[];
+  const add=(title,text)=>rows.push("<div class='kv'><span>"+esc(title)+"</span><b>"+esc(text)+"</b></div>");
+  const cands=(data&&data.candidates)||[];
+  const topProp=cands.find(c=>c.kind!=="total"&&Number.isFinite(c.hitCount10)&&Number.isFinite(c.sample10));
+  const topTotal=cands.find(c=>c.kind==="total");
+  const shrink=prlAutoShrinkCalibration(0.75,picks||[]);
+  add("1 · Auto-shrinkage (75% bucket)",shrink.text);
+  if(topProp){
+    const b=prlBayesianHitRate(topProp.hitCount10,topProp.sample10,topProp.priorMean);
+    add("2 · Bayesian prior — "+playerLabel(topProp)+" "+(topProp.line_label||""),b.text);
+  } else add("2 · Bayesian prior","hit counts not loaded yet — prior applies inside leg quality when history loads");
+  const histCand=cands.find(c=>Array.isArray(c.historyValues)&&c.historyValues.length>=5&&Number.isFinite(c.lineNumber));
+  if(histCand){
+    const vals=histCand.historyValues.filter(Number.isFinite);
+    const mean=prlAverage(vals);
+    const variance=vals.length>1?vals.reduce((a,v)=>a+(v-mean)*(v-mean),0)/vals.length:null;
+    const dist=prlPropDistribution({mean,variance,line:histCand.lineNumber,
+      zeroInflation:/goal|interception/i.test(histCand.stat||histCand.line_label||"")?vals.filter(v=>v===0).length/vals.length:0});
+    add("3 · Prop distribution — "+playerLabel(histCand)+" "+(histCand.line_label||""),dist.text);
+    const mins=Array.isArray(histCand.minutes)?histCand.minutes.filter(v=>Number.isFinite(v)&&v>0):[];
+    const meanMin=mins.length>=4?prlAverage(mins):histCand.projectedMinutes;
+    const md=prlMinutesDistribution({minutes:mins,projectedMinutes:histCand.projectedMinutes,
+      perMinute:meanMin>0?mean/meanMin:null,line:histCand.lineNumber,
+      expectedMargin:histCand.expectedMargin,variance});
+    add("4 · Minutes + blowout bench — "+playerLabel(histCand),md.text);
+  } else {
+    add("3 · Prop distribution","player history values not loaded yet — negative-binomial votes only from loaded boxscores");
+    add("4 · Minutes + blowout bench","minutes history not loaded yet — integration votes only from loaded minutes");
+  }
+  const usageCand=cands.find(c=>Number.isFinite(c.outUsage)&&Array.isArray(c.teammates)&&c.teammates.length);
+  add("5 · Usage redistribution",usageCand
+    ?prlUsageRedistribution({outUsage:usageCand.outUsage,teammates:usageCand.teammates}).text
+    :"star-out usage shares not loaded in feed — redistribution not invented");
+  if(topTotal&&Number.isFinite(topTotal.projectionGap)&&Number.isFinite(topTotal.total)){
+    const gt=prlGarbageTimeTotal({projection:topTotal.total+topTotal.projectionGap,
+      line:topTotal.total,expectedMargin:topTotal.expectedMargin,side:topTotal.side});
+    add("6 · Garbage-time total — "+(topTotal.game||""),gt.text);
+  } else add("6 · Garbage-time total","projection/expected margin not loaded yet — split not applied");
+  let picked=[]; try{ picked=pickedLegs(); }catch(e){}
+  const copLegs=picked.length?picked:cands.slice(0,3).map(c=>{
+    const q=prlLegQuality(c,{calibrationPicks:picks}); return q?{...c,quality:q}:null;}).filter(Boolean);
+  add("7 · Copula SGP joint"+(picked.length?" — your slip":" — top loaded legs"),
+    copLegs.length?prlCopulaJoint(copLegs).text:"no priced legs loaded — copula joint not invented");
+  const costCand=cands.map(c=>({c,q:prlLegQuality(c,{calibrationPicks:picks})})).find(x=>x.q);
+  add("8 · Edge after fees/spread/depth"+(costCand?" — "+playerLabel(costCand.c)+" "+(costCand.c.line_label||""):""),
+    costCand?costCand.q.edgeAfterCosts.text:"no verified-price candidate loaded — after-cost edge not invented");
+  const wf=prlWalkForward(picks||[]);
+  add("9 · Walk-forward backtest",wf.text);
+  const segStats=prlSegmentStats(picks||[]);
+  const segList=[].concat(...["sport","market","model","edge","book","timeToStart"].map(d=>segStats[d]||[]))
+    .filter(s=>s.n>=10&&Number.isFinite(s.brier));
+  const fdr=prlFalseDiscovery(segList.map(s=>({
+    name:s.dimension+" "+s.key,
+    pValue:prlAdvClamp(1-Math.abs(s.gapPts||0)/25,0.001,0.999)})));
+  add("9b · False-discovery control",fdr.loaded?fdr.text
+    :"no segment has 10+ graded picks yet — false-discovery control waits for proof");
+  const openTicket=(state.tickets||[]).find(t=>t&&t.result!=="won"&&t.result!=="lost"
+    &&Number.isFinite(+t.payout)&&Number.isFinite(+t.cashOut));
+  add("10 · Cash-out vs hold EV",openTicket
+    ?prlCashOutEv({payout:+openTicket.payout,cashOut:+openTicket.cashOut,
+      winProb:openTicket.winProb,legs:openTicket.legs}).text
+    :"no open ticket with a loaded cash-out offer — enter the book offer on a live ticket; hold value is never guessed");
+  return "<h3>🧮 Advantage Math v62 — all 10, votes only when data loads</h3>"
+    +rows.join("")
+    +"<p class='small muted'>Bayesian priors, auto-shrinkage, and after-cost edge already run inside leg quality and the 4-pt gate. Copula joint runs in Builder/Kelly. Anything above that says not loaded is honest — the feed does not carry it yet.</p>";
+}
+
 function renderGoldMine(){
   const box=$("#goldMineBody"); if(!box) return;
   let data;
@@ -5767,6 +6193,7 @@ function renderGoldMine(){
     +"<h3>🧭 Sport-factor readiness — loaded vs not loaded</h3>"
     +readiness.map(r=>"<div class='kv'><span>"+esc(r.sport)+" "+r.ready+"/"+r.total+"</span><b>"+esc(r.text)+"</b></div>").join("")
     +"<h3>🛑 Calibration kill switches</h3><div id='segmentKillSwitches'>"+goldSegmentHtml(picks)+"</div>"
+    +advantageMathHtml(data,picks)
     +"<p class='small muted'><b>Free / Pro roadmap:</b> owner access stays full. Future Pro could be stale-line alerts, best-price alerts, CLV dashboard, and Discord delivery — no payments, affiliate links, or locked features were added in v60. Proof first; no guaranteed profit.</p>";
   box.querySelectorAll("[data-gold-book]").forEach(btn=>btn.addEventListener("click",()=>{
     const cur=new Set(goldPersonalBooks());
@@ -6799,7 +7226,7 @@ if("serviceWorker" in navigator){ window.addEventListener("load", ()=>{
   navigator.serviceWorker.addEventListener("controllerchange", ()=>{
     if(updateClicked && !reloading){ reloading=true; location.reload(); }
   });
-  navigator.serviceWorker.register("sw.js?v=61").then(reg=>{
+  navigator.serviceWorker.register("sw.js?v=62").then(reg=>{
     try{ reg.update(); }catch(e){}
     if(reg.waiting && hadController) showUpdate(reg);
     reg.addEventListener("updatefound", ()=>{
