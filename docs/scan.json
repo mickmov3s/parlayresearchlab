@@ -1,10 +1,10 @@
 {
-  "generated_at_utc": "2026-12-28T19:18:50.679573+00:00",
+  "generated_at_utc": "2026-12-28T20:04:42.896632+00:00",
   "live_available": true,
   "kalshi": {
     "live_available": true,
-    "last_tried_utc": "2026-12-28T19:18:50.679573+00:00",
-    "open_markets_returned": 1137,
+    "last_tried_utc": "2026-12-28T20:04:42.896632+00:00",
+    "open_markets_returned": 1152,
     "series_fetched": [
       "KXNBAPTS",
       "KXNHLPTS",
@@ -39,10 +39,10 @@
         "error": null
       },
       "KXNHLPTS": {
-        "markets_fetched": 340,
-        "for_todays_games": 210,
-        "priced_in_formula_range": 94,
-        "distinct_players": 94,
+        "markets_fetched": 355,
+        "for_todays_games": 225,
+        "priced_in_formula_range": 106,
+        "distinct_players": 106,
         "error": null
       },
       "KXNFLPASSCOMP": {
@@ -196,7 +196,7 @@
     "note": "Kalshi responded. Prices are real yes-ask (or last-price fallback) values from the public markets endpoint, filtered to the formula series."
   },
   "player_team_check": {
-    "verified": 162,
+    "verified": 174,
     "unverified_kept": 1,
     "dropped_wrong_game": 0
   },
@@ -241,7 +241,7 @@
       "league": "NHL",
       "home": "Minnesota Wild",
       "away": "Vegas Golden Knights",
-      "status": "STATUS_IN_PROGRESS"
+      "status": "STATUS_END_PERIOD"
     },
     {
       "date": "2026-12-29T00:00Z",
@@ -289,7 +289,7 @@
   "top_legs": [
     {
       "kind": "player",
-      "player": "Ayo Dosunmu",
+      "player": "Jaden McDaniels",
       "league": "NBA",
       "stat": "points",
       "line": 10,
@@ -297,29 +297,29 @@
       "game": "Minnesota Timberwolves @ Denver Nuggets",
       "team": "Minnesota Timberwolves",
       "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC28MINDEN-MINADOSUNMU13-10",
-      "kalshi_yes_ask_cents": 90,
-      "kalshi_no_ask_cents": 12,
+      "ticker": "KXNBAPTS-26DEC28MINDEN-MINJMCDANIELS3-10",
+      "kalshi_yes_ask_cents": 92,
+      "kalshi_no_ask_cents": 13,
       "ladder": [
         {
           "line": 10,
-          "cents": 90,
-          "ticker": "KXNBAPTS-26DEC28MINDEN-MINADOSUNMU13-10"
+          "cents": 92,
+          "ticker": "KXNBAPTS-26DEC28MINDEN-MINJMCDANIELS3-10"
         },
         {
           "line": 15,
-          "cents": 71,
-          "ticker": "KXNBAPTS-26DEC28MINDEN-MINADOSUNMU13-15"
+          "cents": 70,
+          "ticker": "KXNBAPTS-26DEC28MINDEN-MINJMCDANIELS3-15"
         },
         {
           "line": 20,
-          "cents": 43,
-          "ticker": "KXNBAPTS-26DEC28MINDEN-MINADOSUNMU13-20"
+          "cents": 42,
+          "ticker": "KXNBAPTS-26DEC28MINDEN-MINJMCDANIELS3-20"
         },
         {
           "line": 25,
-          "cents": 21,
-          "ticker": "KXNBAPTS-26DEC28MINDEN-MINADOSUNMU13-25"
+          "cents": 19,
+          "ticker": "KXNBAPTS-26DEC28MINDEN-MINJMCDANIELS3-25"
         }
       ],
       "price_source": "yes_ask",
@@ -327,7 +327,7 @@
     },
     {
       "kind": "player",
-      "player": "Bobby Brink",
+      "player": "Danila Yurov",
       "league": "NHL",
       "stat": "points",
       "line": 1,
@@ -335,19 +335,14 @@
       "game": "Vegas Golden Knights @ Minnesota Wild",
       "team": "Minnesota Wild",
       "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC28VGKMIN-MINBBRINK10-1",
-      "kalshi_yes_ask_cents": 90,
-      "kalshi_no_ask_cents": 88,
+      "ticker": "KXNHLPTS-26DEC28VGKMIN-MINDYUROV22-1",
+      "kalshi_yes_ask_cents": 100,
+      "kalshi_no_ask_cents": 1,
       "ladder": [
         {
-          "line": 1,
-          "cents": 90,
-          "ticker": "KXNHLPTS-26DEC28VGKMIN-MINBBRINK10-1"
-        },
-        {
           "line": 2,
-          "cents": 91,
-          "ticker": "KXNHLPTS-26DEC28VGKMIN-MINBBRINK10-2"
+          "cents": 28,
+          "ticker": "KXNHLPTS-26DEC28VGKMIN-MINDYUROV22-2"
         }
       ],
       "price_source": "yes_ask",
@@ -464,7 +459,7 @@
     },
     {
       "kind": "player",
-      "player": "Jaden McDaniels",
+      "player": "Ayo Dosunmu",
       "league": "NBA",
       "stat": "points",
       "line": 10,
@@ -472,29 +467,29 @@
       "game": "Minnesota Timberwolves @ Denver Nuggets",
       "team": "Minnesota Timberwolves",
       "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC28MINDEN-MINJMCDANIELS3-10",
+      "ticker": "KXNBAPTS-26DEC28MINDEN-MINADOSUNMU13-10",
       "kalshi_yes_ask_cents": 90,
-      "kalshi_no_ask_cents": 11,
+      "kalshi_no_ask_cents": 15,
       "ladder": [
         {
           "line": 10,
           "cents": 90,
-          "ticker": "KXNBAPTS-26DEC28MINDEN-MINJMCDANIELS3-10"
+          "ticker": "KXNBAPTS-26DEC28MINDEN-MINADOSUNMU13-10"
         },
         {
           "line": 15,
           "cents": 70,
-          "ticker": "KXNBAPTS-26DEC28MINDEN-MINJMCDANIELS3-15"
+          "ticker": "KXNBAPTS-26DEC28MINDEN-MINADOSUNMU13-15"
         },
         {
           "line": 20,
-          "cents": 42,
-          "ticker": "KXNBAPTS-26DEC28MINDEN-MINJMCDANIELS3-20"
+          "cents": 44,
+          "ticker": "KXNBAPTS-26DEC28MINDEN-MINADOSUNMU13-20"
         },
         {
           "line": 25,
-          "cents": 19,
-          "ticker": "KXNBAPTS-26DEC28MINDEN-MINJMCDANIELS3-25"
+          "cents": 21,
+          "ticker": "KXNBAPTS-26DEC28MINDEN-MINADOSUNMU13-25"
         }
       ],
       "price_source": "yes_ask",
@@ -502,27 +497,27 @@
     },
     {
       "kind": "player",
-      "player": "Danila Yurov",
+      "player": "Max Shabanov",
       "league": "NHL",
       "stat": "points",
       "line": 1,
       "line_label": "1+ points",
       "game": "Vegas Golden Knights @ Minnesota Wild",
-      "team": "Minnesota Wild",
-      "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC28VGKMIN-MINDYUROV22-1",
-      "kalshi_yes_ask_cents": 90,
-      "kalshi_no_ask_cents": 78,
+      "team": null,
+      "team_verified": false,
+      "ticker": "KXNHLPTS-26DEC28VGKMIN-MINMSHABANOV49-1",
+      "kalshi_yes_ask_cents": 86,
+      "kalshi_no_ask_cents": 79,
       "ladder": [
         {
           "line": 1,
-          "cents": 90,
-          "ticker": "KXNHLPTS-26DEC28VGKMIN-MINDYUROV22-1"
+          "cents": 86,
+          "ticker": "KXNHLPTS-26DEC28VGKMIN-MINMSHABANOV49-1"
         },
         {
           "line": 2,
-          "cents": 78,
-          "ticker": "KXNHLPTS-26DEC28VGKMIN-MINDYUROV22-2"
+          "cents": 84,
+          "ticker": "KXNHLPTS-26DEC28VGKMIN-MINMSHABANOV49-2"
         }
       ],
       "price_source": "yes_ask",
@@ -605,12 +600,12 @@
       "team": "New York Giants",
       "team_verified": true,
       "ticker": "KXNFLPASSTDS-26DEC28NYGDET-NYGJMCCARTHY9-1",
-      "kalshi_yes_ask_cents": 75,
+      "kalshi_yes_ask_cents": 76,
       "kalshi_no_ask_cents": 26,
       "ladder": [
         {
           "line": 1,
-          "cents": 75,
+          "cents": 76,
           "ticker": "KXNFLPASSTDS-26DEC28NYGDET-NYGJMCCARTHY9-1"
         },
         {
@@ -663,211 +658,13 @@
         },
         {
           "line": 25,
-          "cents": 22,
+          "cents": 21,
           "ticker": "KXNBAPTS-26DEC28CLEBOS-BOSPGEORGE13-25"
         },
         {
           "line": 30,
           "cents": 9,
           "ticker": "KXNBAPTS-26DEC28CLEBOS-BOSPGEORGE13-30"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Jared Spurgeon",
-      "league": "NHL",
-      "stat": "points",
-      "line": 1,
-      "line_label": "1+ points",
-      "game": "Vegas Golden Knights @ Minnesota Wild",
-      "team": "Minnesota Wild",
-      "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC28VGKMIN-MINJSPURGEON46-1",
-      "kalshi_yes_ask_cents": 90,
-      "kalshi_no_ask_cents": 90,
-      "ladder": [
-        {
-          "line": 1,
-          "cents": 90,
-          "ticker": "KXNHLPTS-26DEC28VGKMIN-MINJSPURGEON46-1"
-        },
-        {
-          "line": 2,
-          "cents": 81,
-          "ticker": "KXNHLPTS-26DEC28VGKMIN-MINJSPURGEON46-2"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "James Harden",
-      "league": "NBA",
-      "stat": "points",
-      "line": 10,
-      "line_label": "10+ points",
-      "game": "Cleveland Cavaliers @ Boston Celtics",
-      "team": "Cleveland Cavaliers",
-      "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC28CLEBOS-CLEJHARDEN1-10",
-      "kalshi_yes_ask_cents": 88,
-      "kalshi_no_ask_cents": 13,
-      "ladder": [
-        {
-          "line": 10,
-          "cents": 88,
-          "ticker": "KXNBAPTS-26DEC28CLEBOS-CLEJHARDEN1-10"
-        },
-        {
-          "line": 15,
-          "cents": 67,
-          "ticker": "KXNBAPTS-26DEC28CLEBOS-CLEJHARDEN1-15"
-        },
-        {
-          "line": 20,
-          "cents": 38,
-          "ticker": "KXNBAPTS-26DEC28CLEBOS-CLEJHARDEN1-20"
-        },
-        {
-          "line": 25,
-          "cents": 16,
-          "ticker": "KXNBAPTS-26DEC28CLEBOS-CLEJHARDEN1-25"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Shea Theodore",
-      "league": "NHL",
-      "stat": "points",
-      "line": 1,
-      "line_label": "1+ points",
-      "game": "Vegas Golden Knights @ Minnesota Wild",
-      "team": "Vegas Golden Knights",
-      "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC28VGKMIN-VGKSTHEODORE27-1",
-      "kalshi_yes_ask_cents": 90,
-      "kalshi_no_ask_cents": 80,
-      "ladder": [
-        {
-          "line": 1,
-          "cents": 90,
-          "ticker": "KXNHLPTS-26DEC28VGKMIN-VGKSTHEODORE27-1"
-        },
-        {
-          "line": 2,
-          "cents": 85,
-          "ticker": "KXNHLPTS-26DEC28VGKMIN-VGKSTHEODORE27-2"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Evan Mobley",
-      "league": "NBA",
-      "stat": "points",
-      "line": 10,
-      "line_label": "10+ points",
-      "game": "Cleveland Cavaliers @ Boston Celtics",
-      "team": "Cleveland Cavaliers",
-      "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC28CLEBOS-CLEEMOBLEY4-10",
-      "kalshi_yes_ask_cents": 83,
-      "kalshi_no_ask_cents": 18,
-      "ladder": [
-        {
-          "line": 10,
-          "cents": 83,
-          "ticker": "KXNBAPTS-26DEC28CLEBOS-CLEEMOBLEY4-10"
-        },
-        {
-          "line": 15,
-          "cents": 54,
-          "ticker": "KXNBAPTS-26DEC28CLEBOS-CLEEMOBLEY4-15"
-        },
-        {
-          "line": 20,
-          "cents": 27,
-          "ticker": "KXNBAPTS-26DEC28CLEBOS-CLEEMOBLEY4-20"
-        },
-        {
-          "line": 25,
-          "cents": 9,
-          "ticker": "KXNBAPTS-26DEC28CLEBOS-CLEEMOBLEY4-25"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Max Shabanov",
-      "league": "NHL",
-      "stat": "points",
-      "line": 1,
-      "line_label": "1+ points",
-      "game": "Vegas Golden Knights @ Minnesota Wild",
-      "team": null,
-      "team_verified": false,
-      "ticker": "KXNHLPTS-26DEC28VGKMIN-MINMSHABANOV49-1",
-      "kalshi_yes_ask_cents": 86,
-      "kalshi_no_ask_cents": 66,
-      "ladder": [
-        {
-          "line": 1,
-          "cents": 86,
-          "ticker": "KXNHLPTS-26DEC28VGKMIN-MINMSHABANOV49-1"
-        },
-        {
-          "line": 2,
-          "cents": 80,
-          "ticker": "KXNHLPTS-26DEC28VGKMIN-MINMSHABANOV49-2"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Derrick White",
-      "league": "NBA",
-      "stat": "points",
-      "line": 10,
-      "line_label": "10+ points",
-      "game": "Cleveland Cavaliers @ Boston Celtics",
-      "team": "Boston Celtics",
-      "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC28CLEBOS-BOSDWHITE9-10",
-      "kalshi_yes_ask_cents": 80,
-      "kalshi_no_ask_cents": 21,
-      "ladder": [
-        {
-          "line": 10,
-          "cents": 80,
-          "ticker": "KXNBAPTS-26DEC28CLEBOS-BOSDWHITE9-10"
-        },
-        {
-          "line": 15,
-          "cents": 51,
-          "ticker": "KXNBAPTS-26DEC28CLEBOS-BOSDWHITE9-15"
-        },
-        {
-          "line": 20,
-          "cents": 23,
-          "ticker": "KXNBAPTS-26DEC28CLEBOS-BOSDWHITE9-20"
-        },
-        {
-          "line": 25,
-          "cents": 8,
-          "ticker": "KXNBAPTS-26DEC28CLEBOS-BOSDWHITE9-25"
         }
       ],
       "price_source": "yes_ask",
@@ -913,6 +710,229 @@
     },
     {
       "kind": "player",
+      "player": "James Harden",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "Cleveland Cavaliers @ Boston Celtics",
+      "team": "Cleveland Cavaliers",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-26DEC28CLEBOS-CLEJHARDEN1-10",
+      "kalshi_yes_ask_cents": 88,
+      "kalshi_no_ask_cents": 13,
+      "ladder": [
+        {
+          "line": 10,
+          "cents": 88,
+          "ticker": "KXNBAPTS-26DEC28CLEBOS-CLEJHARDEN1-10"
+        },
+        {
+          "line": 15,
+          "cents": 66,
+          "ticker": "KXNBAPTS-26DEC28CLEBOS-CLEJHARDEN1-15"
+        },
+        {
+          "line": 20,
+          "cents": 38,
+          "ticker": "KXNBAPTS-26DEC28CLEBOS-CLEJHARDEN1-20"
+        },
+        {
+          "line": 25,
+          "cents": 16,
+          "ticker": "KXNBAPTS-26DEC28CLEBOS-CLEJHARDEN1-25"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Leon Draisaitl",
+      "league": "NHL",
+      "stat": "points",
+      "line": 1,
+      "line_label": "1+ points",
+      "game": "Edmonton Oilers @ Washington Capitals",
+      "team": "Edmonton Oilers",
+      "team_verified": true,
+      "ticker": "KXNHLPTS-26DEC28EDMWSH-EDMLDRAISAITL29-1",
+      "kalshi_yes_ask_cents": 72,
+      "kalshi_no_ask_cents": 29,
+      "ladder": [
+        {
+          "line": 1,
+          "cents": 72,
+          "ticker": "KXNHLPTS-26DEC28EDMWSH-EDMLDRAISAITL29-1"
+        },
+        {
+          "line": 2,
+          "cents": 41,
+          "ticker": "KXNHLPTS-26DEC28EDMWSH-EDMLDRAISAITL29-2"
+        },
+        {
+          "line": 3,
+          "cents": 16,
+          "ticker": "KXNHLPTS-26DEC28EDMWSH-EDMLDRAISAITL29-3"
+        },
+        {
+          "line": 4,
+          "cents": 5,
+          "ticker": "KXNHLPTS-26DEC28EDMWSH-EDMLDRAISAITL29-4"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Evan Mobley",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "Cleveland Cavaliers @ Boston Celtics",
+      "team": "Cleveland Cavaliers",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-26DEC28CLEBOS-CLEEMOBLEY4-10",
+      "kalshi_yes_ask_cents": 83,
+      "kalshi_no_ask_cents": 18,
+      "ladder": [
+        {
+          "line": 10,
+          "cents": 83,
+          "ticker": "KXNBAPTS-26DEC28CLEBOS-CLEEMOBLEY4-10"
+        },
+        {
+          "line": 15,
+          "cents": 54,
+          "ticker": "KXNBAPTS-26DEC28CLEBOS-CLEEMOBLEY4-15"
+        },
+        {
+          "line": 20,
+          "cents": 27,
+          "ticker": "KXNBAPTS-26DEC28CLEBOS-CLEEMOBLEY4-20"
+        },
+        {
+          "line": 25,
+          "cents": 9,
+          "ticker": "KXNBAPTS-26DEC28CLEBOS-CLEEMOBLEY4-25"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Tage Thompson",
+      "league": "NHL",
+      "stat": "points",
+      "line": 1,
+      "line_label": "1+ points",
+      "game": "Detroit Red Wings @ Buffalo Sabres",
+      "team": "Buffalo Sabres",
+      "team_verified": true,
+      "ticker": "KXNHLPTS-26DEC28DETBUF-BUFTTHOMPSON72-1",
+      "kalshi_yes_ask_cents": 69,
+      "kalshi_no_ask_cents": 32,
+      "ladder": [
+        {
+          "line": 1,
+          "cents": 69,
+          "ticker": "KXNHLPTS-26DEC28DETBUF-BUFTTHOMPSON72-1"
+        },
+        {
+          "line": 2,
+          "cents": 34,
+          "ticker": "KXNHLPTS-26DEC28DETBUF-BUFTTHOMPSON72-2"
+        },
+        {
+          "line": 3,
+          "cents": 12,
+          "ticker": "KXNHLPTS-26DEC28DETBUF-BUFTTHOMPSON72-3"
+        },
+        {
+          "line": 4,
+          "cents": 6,
+          "ticker": "KXNHLPTS-26DEC28DETBUF-BUFTTHOMPSON72-4"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Derrick White",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "Cleveland Cavaliers @ Boston Celtics",
+      "team": "Boston Celtics",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-26DEC28CLEBOS-BOSDWHITE9-10",
+      "kalshi_yes_ask_cents": 80,
+      "kalshi_no_ask_cents": 21,
+      "ladder": [
+        {
+          "line": 10,
+          "cents": 80,
+          "ticker": "KXNBAPTS-26DEC28CLEBOS-BOSDWHITE9-10"
+        },
+        {
+          "line": 15,
+          "cents": 51,
+          "ticker": "KXNBAPTS-26DEC28CLEBOS-BOSDWHITE9-15"
+        },
+        {
+          "line": 20,
+          "cents": 23,
+          "ticker": "KXNBAPTS-26DEC28CLEBOS-BOSDWHITE9-20"
+        },
+        {
+          "line": 25,
+          "cents": 8,
+          "ticker": "KXNBAPTS-26DEC28CLEBOS-BOSDWHITE9-25"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Matthew Tkachuk",
+      "league": "NHL",
+      "stat": "points",
+      "line": 1,
+      "line_label": "1+ points",
+      "game": "Nashville Predators @ Florida Panthers",
+      "team": "Florida Panthers",
+      "team_verified": true,
+      "ticker": "KXNHLPTS-26DEC28NSHFLA-FLAMTKACHUK19-1",
+      "kalshi_yes_ask_cents": 66,
+      "kalshi_no_ask_cents": 35,
+      "ladder": [
+        {
+          "line": 1,
+          "cents": 66,
+          "ticker": "KXNHLPTS-26DEC28NSHFLA-FLAMTKACHUK19-1"
+        },
+        {
+          "line": 2,
+          "cents": 30,
+          "ticker": "KXNHLPTS-26DEC28NSHFLA-FLAMTKACHUK19-2"
+        },
+        {
+          "line": 3,
+          "cents": 9,
+          "ticker": "KXNHLPTS-26DEC28NSHFLA-FLAMTKACHUK19-3"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
       "player": "Payton Pritchard",
       "league": "NBA",
       "stat": "points",
@@ -951,37 +971,32 @@
     },
     {
       "kind": "player",
-      "player": "Kirill Kaprizov",
+      "player": "Aleksander Barkov",
       "league": "NHL",
       "stat": "points",
       "line": 1,
       "line_label": "1+ points",
-      "game": "Vegas Golden Knights @ Minnesota Wild",
-      "team": "Minnesota Wild",
+      "game": "Nashville Predators @ Florida Panthers",
+      "team": "Florida Panthers",
       "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC28VGKMIN-MINKKAPRIZOV97-1",
-      "kalshi_yes_ask_cents": 73,
-      "kalshi_no_ask_cents": 39,
+      "ticker": "KXNHLPTS-26DEC28NSHFLA-FLAABARKOV16-1",
+      "kalshi_yes_ask_cents": 65,
+      "kalshi_no_ask_cents": 36,
       "ladder": [
         {
           "line": 1,
-          "cents": 73,
-          "ticker": "KXNHLPTS-26DEC28VGKMIN-MINKKAPRIZOV97-1"
+          "cents": 65,
+          "ticker": "KXNHLPTS-26DEC28NSHFLA-FLAABARKOV16-1"
         },
         {
           "line": 2,
-          "cents": 36,
-          "ticker": "KXNHLPTS-26DEC28VGKMIN-MINKKAPRIZOV97-2"
+          "cents": 26,
+          "ticker": "KXNHLPTS-26DEC28NSHFLA-FLAABARKOV16-2"
         },
         {
           "line": 3,
-          "cents": 15,
-          "ticker": "KXNHLPTS-26DEC28VGKMIN-MINKKAPRIZOV97-3"
-        },
-        {
-          "line": 4,
-          "cents": 7,
-          "ticker": "KXNHLPTS-26DEC28VGKMIN-MINKKAPRIZOV97-4"
+          "cents": 8,
+          "ticker": "KXNHLPTS-26DEC28NSHFLA-FLAABARKOV16-3"
         }
       ],
       "price_source": "yes_ask",
