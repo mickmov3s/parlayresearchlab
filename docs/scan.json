@@ -1,10 +1,10 @@
 {
-  "generated_at_utc": "2026-12-28T20:46:38.027395+00:00",
+  "generated_at_utc": "2026-12-28T21:27:35.171114+00:00",
   "live_available": true,
   "kalshi": {
     "live_available": true,
-    "last_tried_utc": "2026-12-28T20:46:38.027395+00:00",
-    "open_markets_returned": 1162,
+    "last_tried_utc": "2026-12-28T21:27:35.171114+00:00",
+    "open_markets_returned": 1175,
     "series_fetched": [
       "KXNBAPTS",
       "KXNHLPTS",
@@ -32,10 +32,10 @@
     ],
     "series_stats": {
       "KXNBAPTS": {
-        "markets_fetched": 187,
-        "for_todays_games": 89,
-        "priced_in_formula_range": 60,
-        "distinct_players": 24,
+        "markets_fetched": 200,
+        "for_todays_games": 102,
+        "priced_in_formula_range": 71,
+        "distinct_players": 28,
         "error": null
       },
       "KXNHLPTS": {
@@ -196,7 +196,7 @@
     "note": "Kalshi responded. Prices are real yes-ask (or last-price fallback) values from the public markets endpoint, filtered to the formula series."
   },
   "player_team_check": {
-    "verified": 176,
+    "verified": 187,
     "unverified_kept": 1,
     "dropped_wrong_game": 0
   },
@@ -241,7 +241,7 @@
       "league": "NHL",
       "home": "Minnesota Wild",
       "away": "Vegas Golden Knights",
-      "status": "STATUS_END_PERIOD"
+      "status": "STATUS_IN_PROGRESS"
     },
     {
       "date": "2026-12-29T00:00Z",
@@ -308,7 +308,7 @@
         },
         {
           "line": 15,
-          "cents": 70,
+          "cents": 71,
           "ticker": "KXNBAPTS-26DEC28MINDEN-MINADOSUNMU13-15"
         },
         {
@@ -318,7 +318,7 @@
         },
         {
           "line": 25,
-          "cents": 21,
+          "cents": 20,
           "ticker": "KXNBAPTS-26DEC28MINDEN-MINADOSUNMU13-25"
         }
       ],
@@ -341,7 +341,7 @@
       "ladder": [
         {
           "line": 2,
-          "cents": 18,
+          "cents": 11,
           "ticker": "KXNHLPTS-26DEC28VGKMIN-MINDYUROV22-2"
         }
       ],
@@ -374,7 +374,7 @@
         },
         {
           "line": 24,
-          "cents": 18,
+          "cents": 19,
           "ticker": "KXNFLPASSCOMP-26DEC28NYGDET-NYGJMCCARTHY9-24"
         }
       ],
@@ -435,7 +435,7 @@
         },
         {
           "line": 2,
-          "cents": 67,
+          "cents": 66,
           "ticker": "KXNFLPASSTDS-26DEC28NYGDET-DETJGOFF16-2"
         },
         {
@@ -478,12 +478,12 @@
         },
         {
           "line": 15,
-          "cents": 70,
+          "cents": 72,
           "ticker": "KXNBAPTS-26DEC28MINDEN-MINJMCDANIELS3-15"
         },
         {
           "line": 20,
-          "cents": 45,
+          "cents": 46,
           "ticker": "KXNBAPTS-26DEC28MINDEN-MINJMCDANIELS3-20"
         },
         {
@@ -511,12 +511,12 @@
       "ladder": [
         {
           "line": 2,
-          "cents": 31,
+          "cents": 90,
           "ticker": "KXNHLPTS-26DEC28VGKMIN-VGKJEICHEL9-2"
         },
         {
           "line": 3,
-          "cents": 7,
+          "cents": 79,
           "ticker": "KXNHLPTS-26DEC28VGKMIN-VGKJEICHEL9-3"
         }
       ],
@@ -535,7 +535,7 @@
       "team_verified": true,
       "ticker": "KXNFLPASSCOMP-26DEC28NYGDET-DETJGOFF16-18",
       "kalshi_yes_ask_cents": 81,
-      "kalshi_no_ask_cents": 20,
+      "kalshi_no_ask_cents": 21,
       "ladder": [
         {
           "line": 18,
@@ -544,7 +544,7 @@
         },
         {
           "line": 23,
-          "cents": 46,
+          "cents": 47,
           "ticker": "KXNFLPASSCOMP-26DEC28NYGDET-DETJGOFF16-23"
         },
         {
@@ -601,7 +601,7 @@
       "team_verified": true,
       "ticker": "KXNFLPASSTDS-26DEC28NYGDET-NYGJMCCARTHY9-1",
       "kalshi_yes_ask_cents": 76,
-      "kalshi_no_ask_cents": 25,
+      "kalshi_no_ask_cents": 26,
       "ladder": [
         {
           "line": 1,
@@ -686,17 +686,17 @@
       "ladder": [
         {
           "line": 2,
-          "cents": 44,
+          "cents": 27,
           "ticker": "KXNHLPTS-26DEC28VGKMIN-MINKKAPRIZOV97-2"
         },
         {
           "line": 3,
-          "cents": 11,
+          "cents": 6,
           "ticker": "KXNHLPTS-26DEC28VGKMIN-MINKKAPRIZOV97-3"
         },
         {
           "line": 4,
-          "cents": 5,
+          "cents": 4,
           "ticker": "KXNHLPTS-26DEC28VGKMIN-MINKKAPRIZOV97-4"
         }
       ],
@@ -724,7 +724,7 @@
         },
         {
           "line": 15,
-          "cents": 67,
+          "cents": 66,
           "ticker": "KXNBAPTS-26DEC28CLEBOS-CLEJHARDEN1-15"
         },
         {
@@ -756,13 +756,8 @@
       "kalshi_no_ask_cents": 1,
       "ladder": [
         {
-          "line": 2,
-          "cents": 26,
-          "ticker": "KXNHLPTS-26DEC28VGKMIN-VGKMSTONE61-2"
-        },
-        {
           "line": 3,
-          "cents": 6,
+          "cents": 87,
           "ticker": "KXNHLPTS-26DEC28VGKMIN-VGKMSTONE61-3"
         }
       ],
@@ -780,12 +775,12 @@
       "team": "Cleveland Cavaliers",
       "team_verified": true,
       "ticker": "KXNBAPTS-26DEC28CLEBOS-CLEEMOBLEY4-10",
-      "kalshi_yes_ask_cents": 83,
+      "kalshi_yes_ask_cents": 84,
       "kalshi_no_ask_cents": 18,
       "ladder": [
         {
           "line": 10,
-          "cents": 83,
+          "cents": 84,
           "ticker": "KXNBAPTS-26DEC28CLEBOS-CLEEMOBLEY4-10"
         },
         {
@@ -795,7 +790,7 @@
         },
         {
           "line": 20,
-          "cents": 27,
+          "cents": 26,
           "ticker": "KXNBAPTS-26DEC28CLEBOS-CLEEMOBLEY4-20"
         },
         {
@@ -823,12 +818,12 @@
       "ladder": [
         {
           "line": 2,
-          "cents": 42,
+          "cents": 32,
           "ticker": "KXNHLPTS-26DEC28VGKMIN-MINMBOLDY12-2"
         },
         {
           "line": 3,
-          "cents": 10,
+          "cents": 7,
           "ticker": "KXNHLPTS-26DEC28VGKMIN-MINMBOLDY12-3"
         }
       ],
@@ -846,22 +841,22 @@
       "team": "Boston Celtics",
       "team_verified": true,
       "ticker": "KXNBAPTS-26DEC28CLEBOS-BOSDWHITE9-10",
-      "kalshi_yes_ask_cents": 80,
+      "kalshi_yes_ask_cents": 79,
       "kalshi_no_ask_cents": 22,
       "ladder": [
         {
           "line": 10,
-          "cents": 80,
+          "cents": 79,
           "ticker": "KXNBAPTS-26DEC28CLEBOS-BOSDWHITE9-10"
         },
         {
           "line": 15,
-          "cents": 51,
+          "cents": 50,
           "ticker": "KXNBAPTS-26DEC28CLEBOS-BOSDWHITE9-15"
         },
         {
           "line": 20,
-          "cents": 23,
+          "cents": 22,
           "ticker": "KXNBAPTS-26DEC28CLEBOS-BOSDWHITE9-20"
         },
         {
@@ -889,7 +884,7 @@
       "ladder": [
         {
           "line": 2,
-          "cents": 90,
+          "cents": 91,
           "ticker": "KXNHLPTS-26DEC28VGKMIN-MINMSHABANOV49-2"
         }
       ],
@@ -950,12 +945,12 @@
       "ladder": [
         {
           "line": 2,
-          "cents": 35,
+          "cents": 32,
           "ticker": "KXNHLPTS-26DEC28VGKMIN-VGKMMARNER93-2"
         },
         {
           "line": 3,
-          "cents": 7,
+          "cents": 84,
           "ticker": "KXNHLPTS-26DEC28VGKMIN-VGKMMARNER93-3"
         }
       ],
