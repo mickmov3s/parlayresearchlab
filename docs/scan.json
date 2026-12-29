@@ -1,10 +1,10 @@
 {
-  "generated_at_utc": "2026-12-29T19:30:29.331553+00:00",
+  "generated_at_utc": "2026-12-29T20:23:20.947821+00:00",
   "live_available": true,
   "kalshi": {
     "live_available": true,
-    "last_tried_utc": "2026-12-29T19:30:29.331553+00:00",
-    "open_markets_returned": 1662,
+    "last_tried_utc": "2026-12-29T20:23:20.947821+00:00",
+    "open_markets_returned": 1727,
     "series_fetched": [
       "KXNBAPTS",
       "KXNHLPTS",
@@ -32,17 +32,17 @@
     ],
     "series_stats": {
       "KXNBAPTS": {
-        "markets_fetched": 415,
-        "for_todays_games": 366,
-        "priced_in_formula_range": 260,
-        "distinct_players": 98,
+        "markets_fetched": 429,
+        "for_todays_games": 380,
+        "priced_in_formula_range": 272,
+        "distinct_players": 102,
         "error": null
       },
       "KXNHLPTS": {
-        "markets_fetched": 467,
-        "for_todays_games": 351,
-        "priced_in_formula_range": 144,
-        "distinct_players": 144,
+        "markets_fetched": 485,
+        "for_todays_games": 369,
+        "priced_in_formula_range": 154,
+        "distinct_players": 154,
         "error": null
       },
       "KXNFLPASSCOMP": {
@@ -89,22 +89,22 @@
       },
       "KXEPLGOAL": {
         "markets_fetched": 108,
-        "for_todays_games": 30,
-        "priced_in_formula_range": 20,
-        "distinct_players": 20,
+        "for_todays_games": 0,
+        "priced_in_formula_range": 0,
+        "distinct_players": 0,
         "error": null
       },
       "KXEPLTOTAL": {
-        "markets_fetched": 120,
-        "for_todays_games": 6,
-        "priced_in_formula_range": 1,
+        "markets_fetched": 147,
+        "for_todays_games": 0,
+        "priced_in_formula_range": 0,
         "distinct_players": null,
         "error": null
       },
       "KXEPLGAME": {
         "markets_fetched": 90,
-        "for_todays_games": 3,
-        "priced_in_formula_range": 2,
+        "for_todays_games": 0,
+        "priced_in_formula_range": 0,
         "distinct_players": null,
         "error": null
       },
@@ -112,7 +112,7 @@
         "markets_fetched": 0,
         "for_todays_games": 0,
         "priced_in_formula_range": 0,
-        "distinct_players": 20,
+        "distinct_players": 0,
         "error": null
       },
       "KXLALIGATOTAL": {
@@ -133,11 +133,11 @@
         "markets_fetched": 0,
         "for_todays_games": 0,
         "priced_in_formula_range": 0,
-        "distinct_players": 20,
+        "distinct_players": 0,
         "error": null
       },
       "KXSERIEATOTAL": {
-        "markets_fetched": 72,
+        "markets_fetched": 78,
         "for_todays_games": 0,
         "priced_in_formula_range": 0,
         "distinct_players": null,
@@ -154,7 +154,7 @@
         "markets_fetched": 0,
         "for_todays_games": 0,
         "priced_in_formula_range": 0,
-        "distinct_players": 20,
+        "distinct_players": 0,
         "error": null
       },
       "KXBUNDESLIGATOTAL": {
@@ -175,7 +175,7 @@
         "markets_fetched": 0,
         "for_todays_games": 0,
         "priced_in_formula_range": 0,
-        "distinct_players": 20,
+        "distinct_players": 0,
         "error": null
       },
       "KXLIGUE1TOTAL": {
@@ -196,7 +196,7 @@
     "note": "Kalshi responded. Prices are real yes-ask (or last-price fallback) values from the public markets endpoint, filtered to the formula series."
   },
   "player_team_check": {
-    "verified": 402,
+    "verified": 424,
     "unverified_kept": 2,
     "dropped_wrong_game": 0
   },
@@ -346,21 +346,21 @@
       "league": "Premier League",
       "home": "Hull City",
       "away": "Leeds United",
-      "status": "STATUS_SCHEDULED"
+      "status": "STATUS_HALFTIME"
     },
     {
       "date": "2026-12-29T19:30Z",
       "league": "Premier League",
       "home": "Tottenham Hotspur",
       "away": "Brighton & Hove Albion",
-      "status": "STATUS_SCHEDULED"
+      "status": "STATUS_HALFTIME"
     },
     {
       "date": "2026-12-29T20:15Z",
       "league": "Premier League",
       "home": "Everton",
       "away": "Manchester City",
-      "status": "STATUS_SCHEDULED"
+      "status": "STATUS_FIRST_HALF"
     }
   ],
   "top_legs": [
@@ -385,22 +385,22 @@
         },
         {
           "line": 15,
-          "cents": 76,
+          "cents": 77,
           "ticker": "KXNBAPTS-26DEC29ORLCHA-ORLDBANE3-15"
         },
         {
           "line": 20,
-          "cents": 51,
+          "cents": 50,
           "ticker": "KXNBAPTS-26DEC29ORLCHA-ORLDBANE3-20"
         },
         {
           "line": 25,
-          "cents": 24,
+          "cents": 25,
           "ticker": "KXNBAPTS-26DEC29ORLCHA-ORLDBANE3-25"
         },
         {
           "line": 30,
-          "cents": 10,
+          "cents": 9,
           "ticker": "KXNBAPTS-26DEC29ORLCHA-ORLDBANE3-30"
         }
       ],
@@ -440,39 +440,6 @@
           "line": 4,
           "cents": 5,
           "ticker": "KXNHLPTS-26DEC29STLCOL-COLNMACKINNON29-4"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Dominic Calvert-Lewin",
-      "league": "Premier League",
-      "stat": "goals",
-      "line": 1,
-      "line_label": "1+ goals",
-      "game": "Leeds United @ Hull City",
-      "team": null,
-      "team_verified": false,
-      "ticker": "KXEPLGOAL-26DEC29HULLEE-LEEDCALVE9-1",
-      "kalshi_yes_ask_cents": 45,
-      "kalshi_no_ask_cents": 57,
-      "ladder": [
-        {
-          "line": 1,
-          "cents": 45,
-          "ticker": "KXEPLGOAL-26DEC29HULLEE-LEEDCALVE9-1"
-        },
-        {
-          "line": 2,
-          "cents": 14,
-          "ticker": "KXEPLGOAL-26DEC29HULLEE-LEEDCALVE9-2"
-        },
-        {
-          "line": 3,
-          "cents": 4,
-          "ticker": "KXEPLGOAL-26DEC29HULLEE-LEEDCALVE9-3"
         }
       ],
       "price_source": "yes_ask",
@@ -561,39 +528,6 @@
     },
     {
       "kind": "player",
-      "player": "Noah Okafor",
-      "league": "Premier League",
-      "stat": "goals",
-      "line": 1,
-      "line_label": "1+ goals",
-      "game": "Leeds United @ Hull City",
-      "team": null,
-      "team_verified": false,
-      "ticker": "KXEPLGOAL-26DEC29HULLEE-LEENOKAFO19-1",
-      "kalshi_yes_ask_cents": 33,
-      "kalshi_no_ask_cents": 69,
-      "ladder": [
-        {
-          "line": 1,
-          "cents": 33,
-          "ticker": "KXEPLGOAL-26DEC29HULLEE-LEENOKAFO19-1"
-        },
-        {
-          "line": 2,
-          "cents": 6,
-          "ticker": "KXEPLGOAL-26DEC29HULLEE-LEENOKAFO19-2"
-        },
-        {
-          "line": 3,
-          "cents": 11,
-          "ticker": "KXEPLGOAL-26DEC29HULLEE-LEENOKAFO19-3"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
       "player": "Bam Adebayo",
       "league": "NBA",
       "stat": "points",
@@ -618,7 +552,7 @@
         },
         {
           "line": 20,
-          "cents": 46,
+          "cents": 45,
           "ticker": "KXNBAPTS-26DEC29MIADAL-MIABADEBAYO13-20"
         },
         {
@@ -646,17 +580,17 @@
       "team": "Vegas Golden Knights",
       "team_verified": true,
       "ticker": "KXNHLPTS-26DEC29VGKCHI-VGKMMARNER93-1",
-      "kalshi_yes_ask_cents": 70,
-      "kalshi_no_ask_cents": 33,
+      "kalshi_yes_ask_cents": 71,
+      "kalshi_no_ask_cents": 32,
       "ladder": [
         {
           "line": 1,
-          "cents": 70,
+          "cents": 71,
           "ticker": "KXNHLPTS-26DEC29VGKCHI-VGKMMARNER93-1"
         },
         {
           "line": 2,
-          "cents": 37,
+          "cents": 36,
           "ticker": "KXNHLPTS-26DEC29VGKCHI-VGKMMARNER93-2"
         },
         {
@@ -675,34 +609,6 @@
     },
     {
       "kind": "player",
-      "player": "Joe Gelhardt",
-      "league": "Premier League",
-      "stat": "goals",
-      "line": 1,
-      "line_label": "1+ goals",
-      "game": "Leeds United @ Hull City",
-      "team": null,
-      "team_verified": false,
-      "ticker": "KXEPLGOAL-26DEC29HULLEE-HULJGELHA11-1",
-      "kalshi_yes_ask_cents": 18,
-      "kalshi_no_ask_cents": 88,
-      "ladder": [
-        {
-          "line": 1,
-          "cents": 18,
-          "ticker": "KXEPLGOAL-26DEC29HULLEE-HULJGELHA11-1"
-        },
-        {
-          "line": 2,
-          "cents": 21,
-          "ticker": "KXEPLGOAL-26DEC29HULLEE-HULJGELHA11-2"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
       "player": "Brandon Ingram",
       "league": "NBA",
       "stat": "points",
@@ -713,7 +619,7 @@
       "team_verified": true,
       "ticker": "KXNBAPTS-26DEC29LACIND-LACBINGRAM7-10",
       "kalshi_yes_ask_cents": 91,
-      "kalshi_no_ask_cents": 10,
+      "kalshi_no_ask_cents": 11,
       "ladder": [
         {
           "line": 10,
@@ -732,7 +638,7 @@
         },
         {
           "line": 25,
-          "cents": 26,
+          "cents": 25,
           "ticker": "KXNBAPTS-26DEC29LACIND-LACBINGRAM7-25"
         },
         {
@@ -779,34 +685,6 @@
     },
     {
       "kind": "player",
-      "player": "Ao Tanaka",
-      "league": "Premier League",
-      "stat": "goals",
-      "line": 1,
-      "line_label": "1+ goals",
-      "game": "Leeds United @ Hull City",
-      "team": null,
-      "team_verified": false,
-      "ticker": "KXEPLGOAL-26DEC29HULLEE-LEEATANAK22-1",
-      "kalshi_yes_ask_cents": 17,
-      "kalshi_no_ask_cents": 98,
-      "ladder": [
-        {
-          "line": 1,
-          "cents": 17,
-          "ticker": "KXEPLGOAL-26DEC29HULLEE-LEEATANAK22-1"
-        },
-        {
-          "line": 2,
-          "cents": 19,
-          "ticker": "KXEPLGOAL-26DEC29HULLEE-LEEATANAK22-2"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
       "player": "Darius Garland",
       "league": "NBA",
       "stat": "points",
@@ -826,17 +704,17 @@
         },
         {
           "line": 15,
-          "cents": 70,
+          "cents": 71,
           "ticker": "KXNBAPTS-26DEC29LACIND-LACDGARLAND10-15"
         },
         {
           "line": 20,
-          "cents": 44,
+          "cents": 46,
           "ticker": "KXNBAPTS-26DEC29LACIND-LACDGARLAND10-20"
         },
         {
           "line": 25,
-          "cents": 24,
+          "cents": 32,
           "ticker": "KXNBAPTS-26DEC29LACIND-LACDGARLAND10-25"
         }
       ],
@@ -871,34 +749,6 @@
           "line": 3,
           "cents": 10,
           "ticker": "KXNHLPTS-26DEC29CBJMTL-MTLNSUZUKI14-3"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Sean Longstaff",
-      "league": "Premier League",
-      "stat": "goals",
-      "line": 1,
-      "line_label": "1+ goals",
-      "game": "Leeds United @ Hull City",
-      "team": null,
-      "team_verified": false,
-      "ticker": "KXEPLGOAL-26DEC29HULLEE-LEESLONGS8-1",
-      "kalshi_yes_ask_cents": 17,
-      "kalshi_no_ask_cents": 87,
-      "ladder": [
-        {
-          "line": 1,
-          "cents": 17,
-          "ticker": "KXEPLGOAL-26DEC29HULLEE-LEESLONGS8-1"
-        },
-        {
-          "line": 2,
-          "cents": 6,
-          "ticker": "KXEPLGOAL-26DEC29HULLEE-LEESLONGS8-2"
         }
       ],
       "price_source": "yes_ask",
@@ -963,7 +813,7 @@
         },
         {
           "line": 2,
-          "cents": 29,
+          "cents": 30,
           "ticker": "KXNHLPTS-26DEC29STLCOL-COLCMAKAR8-2"
         },
         {
@@ -977,65 +827,37 @@
     },
     {
       "kind": "player",
-      "player": "Mohamed Belloumi",
-      "league": "Premier League",
-      "stat": "goals",
-      "line": 1,
-      "line_label": "1+ goals",
-      "game": "Leeds United @ Hull City",
-      "team": null,
-      "team_verified": false,
-      "ticker": "KXEPLGOAL-26DEC29HULLEE-HULMBELLO10-1",
-      "kalshi_yes_ask_cents": 15,
-      "kalshi_no_ask_cents": 90,
-      "ladder": [
-        {
-          "line": 1,
-          "cents": 15,
-          "ticker": "KXEPLGOAL-26DEC29HULLEE-HULMBELLO10-1"
-        },
-        {
-          "line": 2,
-          "cents": 13,
-          "ticker": "KXEPLGOAL-26DEC29HULLEE-HULMBELLO10-2"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Ja Morant",
+      "player": "LeBron James",
       "league": "NBA",
       "stat": "points",
       "line": 10,
       "line_label": "10+ points",
-      "game": "Brooklyn Nets @ Portland Trail Blazers",
-      "team": "Portland Trail Blazers",
+      "game": "Philadelphia 76ers @ Sacramento Kings",
+      "team": "Philadelphia 76ers",
       "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC29BKNPOR-PORJMORANT1-10",
+      "ticker": "KXNBAPTS-26DEC29PHISAC-PHILJAMES23-10",
       "kalshi_yes_ask_cents": 89,
       "kalshi_no_ask_cents": 12,
       "ladder": [
         {
           "line": 10,
           "cents": 89,
-          "ticker": "KXNBAPTS-26DEC29BKNPOR-PORJMORANT1-10"
+          "ticker": "KXNBAPTS-26DEC29PHISAC-PHILJAMES23-10"
         },
         {
           "line": 15,
           "cents": 67,
-          "ticker": "KXNBAPTS-26DEC29BKNPOR-PORJMORANT1-15"
+          "ticker": "KXNBAPTS-26DEC29PHISAC-PHILJAMES23-15"
         },
         {
           "line": 20,
-          "cents": 38,
-          "ticker": "KXNBAPTS-26DEC29BKNPOR-PORJMORANT1-20"
+          "cents": 40,
+          "ticker": "KXNBAPTS-26DEC29PHISAC-PHILJAMES23-20"
         },
         {
           "line": 25,
-          "cents": 15,
-          "ticker": "KXNBAPTS-26DEC29BKNPOR-PORJMORANT1-25"
+          "cents": 17,
+          "ticker": "KXNBAPTS-26DEC29PHISAC-PHILJAMES23-25"
         }
       ],
       "price_source": "yes_ask",
@@ -1053,7 +875,7 @@
       "team_verified": true,
       "ticker": "KXNHLPTS-26DEC29TORANA-ANACGAUTHIER61-1",
       "kalshi_yes_ask_cents": 67,
-      "kalshi_no_ask_cents": 36,
+      "kalshi_no_ask_cents": 34,
       "ladder": [
         {
           "line": 1,
@@ -1078,8 +900,226 @@
       ],
       "price_source": "yes_ask",
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Naz Reid",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "Orlando Magic @ Charlotte Hornets",
+      "team": "Charlotte Hornets",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-26DEC29ORLCHA-CHANREID0-10",
+      "kalshi_yes_ask_cents": 89,
+      "kalshi_no_ask_cents": 12,
+      "ladder": [
+        {
+          "line": 10,
+          "cents": 89,
+          "ticker": "KXNBAPTS-26DEC29ORLCHA-CHANREID0-10"
+        },
+        {
+          "line": 15,
+          "cents": 66,
+          "ticker": "KXNBAPTS-26DEC29ORLCHA-CHANREID0-15"
+        },
+        {
+          "line": 20,
+          "cents": 37,
+          "ticker": "KXNBAPTS-26DEC29ORLCHA-CHANREID0-20"
+        },
+        {
+          "line": 25,
+          "cents": 17,
+          "ticker": "KXNBAPTS-26DEC29ORLCHA-CHANREID0-25"
+        },
+        {
+          "line": 30,
+          "cents": 6,
+          "ticker": "KXNBAPTS-26DEC29ORLCHA-CHANREID0-30"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Sebastian Aho",
+      "league": "NHL",
+      "stat": "points",
+      "line": 1,
+      "line_label": "1+ points",
+      "game": "Carolina Hurricanes @ Pittsburgh Penguins",
+      "team": "Carolina Hurricanes",
+      "team_verified": true,
+      "ticker": "KXNHLPTS-26DEC29CARPIT-CARSAHO20-1",
+      "kalshi_yes_ask_cents": 67,
+      "kalshi_no_ask_cents": 34,
+      "ladder": [
+        {
+          "line": 1,
+          "cents": 67,
+          "ticker": "KXNHLPTS-26DEC29CARPIT-CARSAHO20-1"
+        },
+        {
+          "line": 2,
+          "cents": 31,
+          "ticker": "KXNHLPTS-26DEC29CARPIT-CARSAHO20-2"
+        },
+        {
+          "line": 3,
+          "cents": 12,
+          "ticker": "KXNHLPTS-26DEC29CARPIT-CARSAHO20-3"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Zach LaVine",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "Philadelphia 76ers @ Sacramento Kings",
+      "team": "Sacramento Kings",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-26DEC29PHISAC-SACZLAVINE8-10",
+      "kalshi_yes_ask_cents": 89,
+      "kalshi_no_ask_cents": 12,
+      "ladder": [
+        {
+          "line": 10,
+          "cents": 89,
+          "ticker": "KXNBAPTS-26DEC29PHISAC-SACZLAVINE8-10"
+        },
+        {
+          "line": 15,
+          "cents": 69,
+          "ticker": "KXNBAPTS-26DEC29PHISAC-SACZLAVINE8-15"
+        },
+        {
+          "line": 20,
+          "cents": 41,
+          "ticker": "KXNBAPTS-26DEC29PHISAC-SACZLAVINE8-20"
+        },
+        {
+          "line": 25,
+          "cents": 18,
+          "ticker": "KXNBAPTS-26DEC29PHISAC-SACZLAVINE8-25"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Lane Hutson",
+      "league": "NHL",
+      "stat": "points",
+      "line": 1,
+      "line_label": "1+ points",
+      "game": "Columbus Blue Jackets @ Montreal Canadiens",
+      "team": "Montreal Canadiens",
+      "team_verified": true,
+      "ticker": "KXNHLPTS-26DEC29CBJMTL-MTLLHUTSON48-1",
+      "kalshi_yes_ask_cents": 65,
+      "kalshi_no_ask_cents": 36,
+      "ladder": [
+        {
+          "line": 1,
+          "cents": 65,
+          "ticker": "KXNHLPTS-26DEC29CBJMTL-MTLLHUTSON48-1"
+        },
+        {
+          "line": 2,
+          "cents": 25,
+          "ticker": "KXNHLPTS-26DEC29CBJMTL-MTLLHUTSON48-2"
+        },
+        {
+          "line": 3,
+          "cents": 7,
+          "ticker": "KXNHLPTS-26DEC29CBJMTL-MTLLHUTSON48-3"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Ja Morant",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "Brooklyn Nets @ Portland Trail Blazers",
+      "team": "Portland Trail Blazers",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-26DEC29BKNPOR-PORJMORANT1-10",
+      "kalshi_yes_ask_cents": 88,
+      "kalshi_no_ask_cents": 13,
+      "ladder": [
+        {
+          "line": 10,
+          "cents": 88,
+          "ticker": "KXNBAPTS-26DEC29BKNPOR-PORJMORANT1-10"
+        },
+        {
+          "line": 15,
+          "cents": 65,
+          "ticker": "KXNBAPTS-26DEC29BKNPOR-PORJMORANT1-15"
+        },
+        {
+          "line": 20,
+          "cents": 37,
+          "ticker": "KXNBAPTS-26DEC29BKNPOR-PORJMORANT1-20"
+        },
+        {
+          "line": 25,
+          "cents": 16,
+          "ticker": "KXNBAPTS-26DEC29BKNPOR-PORJMORANT1-25"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Leo Carlsson",
+      "league": "NHL",
+      "stat": "points",
+      "line": 1,
+      "line_label": "1+ points",
+      "game": "Toronto Maple Leafs @ Anaheim Ducks",
+      "team": "Anaheim Ducks",
+      "team_verified": true,
+      "ticker": "KXNHLPTS-26DEC29TORANA-ANALCARLSSON91-1",
+      "kalshi_yes_ask_cents": 65,
+      "kalshi_no_ask_cents": 37,
+      "ladder": [
+        {
+          "line": 1,
+          "cents": 65,
+          "ticker": "KXNHLPTS-26DEC29TORANA-ANALCARLSSON91-1"
+        },
+        {
+          "line": 2,
+          "cents": 27,
+          "ticker": "KXNHLPTS-26DEC29TORANA-ANALCARLSSON91-2"
+        },
+        {
+          "line": 3,
+          "cents": 9,
+          "ticker": "KXNHLPTS-26DEC29TORANA-ANALCARLSSON91-3"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     }
   ],
-  "top_legs_note": "Top 20 priced legs for today's games, including 6 soccer. Ranked lowest line first within each sport, then highest Kalshi yes-ask; sports interleaved round-robin (NBA, NHL, NFL, Soccer; soccer capped at 8 unless only soccer is priced). NBA points 10-20 only, NHL 1+ point only, NFL passing completions 12-24 only, soccer anytime goalscorer 1+ goals, then match total Over 2.5 goals, then match winner; no assists/rebounds. No soccer team-total series exists on Kalshi, so team totals are not offered. Prices are Kalshi yes-ask in cents.",
+  "top_legs_note": "Top 20 priced legs for today's games. Ranked lowest line first within each sport, then highest Kalshi yes-ask; sports interleaved round-robin (NBA, NHL, NFL, Soccer; soccer capped at 8 unless only soccer is priced). NBA points 10-20 only, NHL 1+ point only, NFL passing completions 12-24 only, soccer anytime goalscorer 1+ goals, then match total Over 2.5 goals, then match winner; no assists/rebounds. No soccer team-total series exists on Kalshi, so team totals are not offered. Prices are Kalshi yes-ask in cents.",
   "note": "Public scan feed for Parlay Research Lab. Games come from ESPN scoreboards. Kalshi prices are only included when the public endpoint actually returns them; otherwise live_available is false and no price is shown. Each leg's game is checked against the player's team on ESPN rosters (team_verified=true); a leg whose verified team is not playing today is dropped, never published under the wrong game."
 }
