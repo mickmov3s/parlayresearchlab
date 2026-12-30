@@ -1,10 +1,10 @@
 {
-  "generated_at_utc": "2026-12-30T22:05:46.175942+00:00",
+  "generated_at_utc": "2026-12-30T22:45:02.644731+00:00",
   "live_available": true,
   "kalshi": {
     "live_available": true,
-    "last_tried_utc": "2026-12-30T22:05:46.175942+00:00",
-    "open_markets_returned": 1392,
+    "last_tried_utc": "2026-12-30T22:45:02.644731+00:00",
+    "open_markets_returned": 1322,
     "series_fetched": [
       "KXNBAPTS",
       "KXNHLPTS",
@@ -32,7 +32,7 @@
     ],
     "series_stats": {
       "KXNBAPTS": {
-        "markets_fetched": 312,
+        "markets_fetched": 308,
         "for_todays_games": 110,
         "priced_in_formula_range": 74,
         "distinct_players": 30,
@@ -88,21 +88,21 @@
         "error": null
       },
       "KXEPLGOAL": {
-        "markets_fetched": 44,
+        "markets_fetched": 0,
         "for_todays_games": 0,
         "priced_in_formula_range": 0,
         "distinct_players": 0,
         "error": null
       },
       "KXEPLTOTAL": {
-        "markets_fetched": 130,
+        "markets_fetched": 114,
         "for_todays_games": 0,
         "priced_in_formula_range": 0,
         "distinct_players": null,
         "error": null
       },
       "KXEPLGAME": {
-        "markets_fetched": 66,
+        "markets_fetched": 60,
         "for_todays_games": 0,
         "priced_in_formula_range": 0,
         "distinct_players": null,
@@ -248,7 +248,7 @@
       "league": "NHL",
       "home": "New York Islanders",
       "away": "Washington Capitals",
-      "status": "STATUS_IN_PROGRESS"
+      "status": "STATUS_END_PERIOD"
     },
     {
       "date": "2026-12-31T00:00Z",
@@ -318,14 +318,14 @@
       "league": "Premier League",
       "home": "Aston Villa",
       "away": "Liverpool",
-      "status": "STATUS_SECOND_HALF"
+      "status": "STATUS_FULL_TIME"
     },
     {
       "date": "2026-12-30T20:15Z",
       "league": "Premier League",
       "home": "Ipswich Town",
       "away": "Chelsea",
-      "status": "STATUS_SECOND_HALF"
+      "status": "STATUS_FULL_TIME"
     }
   ],
   "top_legs": [
@@ -374,27 +374,22 @@
     },
     {
       "kind": "player",
-      "player": "Anthony Beauvillier",
+      "player": "Brayden Schenn",
       "league": "NHL",
       "stat": "points",
       "line": 1,
       "line_label": "1+ points",
       "game": "Washington Capitals @ New York Islanders",
-      "team": "Washington Capitals",
+      "team": "New York Islanders",
       "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC30WSHNYI-WSHABEAUVILLIER72-1",
-      "kalshi_yes_ask_cents": 91,
-      "kalshi_no_ask_cents": 85,
+      "ticker": "KXNHLPTS-26DEC30WSHNYI-NYIBSCHENN10-1",
+      "kalshi_yes_ask_cents": 100,
+      "kalshi_no_ask_cents": 2,
       "ladder": [
         {
-          "line": 1,
-          "cents": 91,
-          "ticker": "KXNHLPTS-26DEC30WSHNYI-WSHABEAUVILLIER72-1"
-        },
-        {
           "line": 2,
-          "cents": 86,
-          "ticker": "KXNHLPTS-26DEC30WSHNYI-WSHABEAUVILLIER72-2"
+          "cents": 22,
+          "ticker": "KXNHLPTS-26DEC30WSHNYI-NYIBSCHENN10-2"
         }
       ],
       "price_source": "yes_ask",
@@ -426,7 +421,7 @@
         },
         {
           "line": 20,
-          "cents": 45,
+          "cents": 46,
           "ticker": "KXNBAPTS-26DEC30BOSCHI-CHINPOWELL24-20"
         },
         {
@@ -445,32 +440,22 @@
     },
     {
       "kind": "player",
-      "player": "Cole Hutson",
+      "player": "Emil Heineman",
       "league": "NHL",
       "stat": "points",
       "line": 1,
       "line_label": "1+ points",
       "game": "Washington Capitals @ New York Islanders",
-      "team": "Washington Capitals",
+      "team": "New York Islanders",
       "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC30WSHNYI-WSHCHUTSON44-1",
-      "kalshi_yes_ask_cents": 91,
-      "kalshi_no_ask_cents": 59,
+      "ticker": "KXNHLPTS-26DEC30WSHNYI-NYIEHEINEMAN51-1",
+      "kalshi_yes_ask_cents": 100,
+      "kalshi_no_ask_cents": 1,
       "ladder": [
         {
-          "line": 1,
-          "cents": 91,
-          "ticker": "KXNHLPTS-26DEC30WSHNYI-WSHCHUTSON44-1"
-        },
-        {
           "line": 2,
-          "cents": 89,
-          "ticker": "KXNHLPTS-26DEC30WSHNYI-WSHCHUTSON44-2"
-        },
-        {
-          "line": 3,
-          "cents": 5,
-          "ticker": "KXNHLPTS-26DEC30WSHNYI-WSHCHUTSON44-3"
+          "cents": 19,
+          "ticker": "KXNHLPTS-26DEC30WSHNYI-NYIEHEINEMAN51-2"
         }
       ],
       "price_source": "yes_ask",
@@ -487,12 +472,12 @@
       "team": "Boston Celtics",
       "team_verified": true,
       "ticker": "KXNBAPTS-26DEC30BOSCHI-BOSPGEORGE13-10",
-      "kalshi_yes_ask_cents": 90,
+      "kalshi_yes_ask_cents": 91,
       "kalshi_no_ask_cents": 11,
       "ladder": [
         {
           "line": 10,
-          "cents": 90,
+          "cents": 91,
           "ticker": "KXNBAPTS-26DEC30BOSCHI-BOSPGEORGE13-10"
         },
         {
@@ -516,27 +501,27 @@
     },
     {
       "kind": "player",
-      "player": "Dylan Strome",
+      "player": "Matthew Schaefer",
       "league": "NHL",
       "stat": "points",
       "line": 1,
       "line_label": "1+ points",
       "game": "Washington Capitals @ New York Islanders",
-      "team": "Washington Capitals",
+      "team": "New York Islanders",
       "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC30WSHNYI-WSHDSTROME17-1",
-      "kalshi_yes_ask_cents": 91,
-      "kalshi_no_ask_cents": 68,
+      "ticker": "KXNHLPTS-26DEC30WSHNYI-NYIMSCHAEFER48-1",
+      "kalshi_yes_ask_cents": 100,
+      "kalshi_no_ask_cents": 1,
       "ladder": [
         {
-          "line": 1,
-          "cents": 91,
-          "ticker": "KXNHLPTS-26DEC30WSHNYI-WSHDSTROME17-1"
+          "line": 2,
+          "cents": 35,
+          "ticker": "KXNHLPTS-26DEC30WSHNYI-NYIMSCHAEFER48-2"
         },
         {
-          "line": 2,
-          "cents": 86,
-          "ticker": "KXNHLPTS-26DEC30WSHNYI-WSHDSTROME17-2"
+          "line": 3,
+          "cents": 7,
+          "ticker": "KXNHLPTS-26DEC30WSHNYI-NYIMSCHAEFER48-3"
         }
       ],
       "price_source": "yes_ask",
@@ -582,7 +567,7 @@
     },
     {
       "kind": "player",
-      "player": "Ilya Protas",
+      "player": "Pierre-Luc Dubois",
       "league": "NHL",
       "stat": "points",
       "line": 1,
@@ -590,19 +575,14 @@
       "game": "Washington Capitals @ New York Islanders",
       "team": "Washington Capitals",
       "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC30WSHNYI-WSHIPROTAS62-1",
-      "kalshi_yes_ask_cents": 91,
-      "kalshi_no_ask_cents": 75,
+      "ticker": "KXNHLPTS-26DEC30WSHNYI-WSHPDUBOIS80-1",
+      "kalshi_yes_ask_cents": 100,
+      "kalshi_no_ask_cents": 1,
       "ladder": [
         {
-          "line": 1,
-          "cents": 91,
-          "ticker": "KXNHLPTS-26DEC30WSHNYI-WSHIPROTAS62-1"
-        },
-        {
           "line": 2,
-          "cents": 84,
-          "ticker": "KXNHLPTS-26DEC30WSHNYI-WSHIPROTAS62-2"
+          "cents": 23,
+          "ticker": "KXNHLPTS-26DEC30WSHNYI-WSHPDUBOIS80-2"
         }
       ],
       "price_source": "yes_ask",
@@ -634,12 +614,12 @@
         },
         {
           "line": 20,
-          "cents": 30,
+          "cents": 29,
           "ticker": "KXNBAPTS-26DEC30PHIPHX-PHIVEDGECOMBE77-20"
         },
         {
           "line": 25,
-          "cents": 12,
+          "cents": 11,
           "ticker": "KXNBAPTS-26DEC30PHIPHX-PHIVEDGECOMBE77-25"
         }
       ],
@@ -648,27 +628,22 @@
     },
     {
       "kind": "player",
-      "player": "Jakob Chychrun",
+      "player": "Jean-Gabriel Pageau",
       "league": "NHL",
       "stat": "points",
       "line": 1,
       "line_label": "1+ points",
       "game": "Washington Capitals @ New York Islanders",
-      "team": "Washington Capitals",
+      "team": "New York Islanders",
       "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC30WSHNYI-WSHJCHYCHRUN6-1",
-      "kalshi_yes_ask_cents": 91,
-      "kalshi_no_ask_cents": 71,
+      "ticker": "KXNHLPTS-26DEC30WSHNYI-NYIJPAGEAU44-1",
+      "kalshi_yes_ask_cents": 99,
+      "kalshi_no_ask_cents": 7,
       "ladder": [
         {
-          "line": 1,
-          "cents": 91,
-          "ticker": "KXNHLPTS-26DEC30WSHNYI-WSHJCHYCHRUN6-1"
-        },
-        {
           "line": 2,
-          "cents": 88,
-          "ticker": "KXNHLPTS-26DEC30WSHNYI-WSHJCHYCHRUN6-2"
+          "cents": 76,
+          "ticker": "KXNHLPTS-26DEC30WSHNYI-NYIJPAGEAU44-2"
         }
       ],
       "price_source": "yes_ask",
@@ -695,17 +670,17 @@
         },
         {
           "line": 15,
-          "cents": 57,
+          "cents": 56,
           "ticker": "KXNBAPTS-26DEC30BOSCHI-BOSPPRITCHARD11-15"
         },
         {
           "line": 20,
-          "cents": 29,
+          "cents": 28,
           "ticker": "KXNBAPTS-26DEC30BOSCHI-BOSPPRITCHARD11-20"
         },
         {
           "line": 25,
-          "cents": 11,
+          "cents": 10,
           "ticker": "KXNBAPTS-26DEC30BOSCHI-BOSPPRITCHARD11-25"
         }
       ],
@@ -714,7 +689,7 @@
     },
     {
       "kind": "player",
-      "player": "Jordan Kyrou",
+      "player": "Aliaksei Protas",
       "league": "NHL",
       "stat": "points",
       "line": 1,
@@ -722,19 +697,19 @@
       "game": "Washington Capitals @ New York Islanders",
       "team": "Washington Capitals",
       "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC30WSHNYI-WSHJKYROU25-1",
-      "kalshi_yes_ask_cents": 91,
-      "kalshi_no_ask_cents": 78,
+      "ticker": "KXNHLPTS-26DEC30WSHNYI-WSHAPROTAS21-1",
+      "kalshi_yes_ask_cents": 96,
+      "kalshi_no_ask_cents": 8,
       "ladder": [
         {
           "line": 1,
-          "cents": 91,
-          "ticker": "KXNHLPTS-26DEC30WSHNYI-WSHJKYROU25-1"
+          "cents": 96,
+          "ticker": "KXNHLPTS-26DEC30WSHNYI-WSHAPROTAS21-1"
         },
         {
           "line": 2,
-          "cents": 91,
-          "ticker": "KXNHLPTS-26DEC30WSHNYI-WSHJKYROU25-2"
+          "cents": 22,
+          "ticker": "KXNHLPTS-26DEC30WSHNYI-WSHAPROTAS21-2"
         }
       ],
       "price_source": "yes_ask",
@@ -780,7 +755,7 @@
     },
     {
       "kind": "player",
-      "player": "Pierre-Luc Dubois",
+      "player": "Tom Wilson",
       "league": "NHL",
       "stat": "points",
       "line": 1,
@@ -788,19 +763,19 @@
       "game": "Washington Capitals @ New York Islanders",
       "team": "Washington Capitals",
       "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC30WSHNYI-WSHPDUBOIS80-1",
-      "kalshi_yes_ask_cents": 91,
-      "kalshi_no_ask_cents": 65,
+      "ticker": "KXNHLPTS-26DEC30WSHNYI-WSHTWILSON43-1",
+      "kalshi_yes_ask_cents": 93,
+      "kalshi_no_ask_cents": 84,
       "ladder": [
         {
           "line": 1,
-          "cents": 91,
-          "ticker": "KXNHLPTS-26DEC30WSHNYI-WSHPDUBOIS80-1"
+          "cents": 93,
+          "ticker": "KXNHLPTS-26DEC30WSHNYI-WSHTWILSON43-1"
         },
         {
           "line": 2,
-          "cents": 88,
-          "ticker": "KXNHLPTS-26DEC30WSHNYI-WSHPDUBOIS80-2"
+          "cents": 85,
+          "ticker": "KXNHLPTS-26DEC30WSHNYI-WSHTWILSON43-2"
         }
       ],
       "price_source": "yes_ask",
@@ -846,27 +821,37 @@
     },
     {
       "kind": "player",
-      "player": "Ryan Leonard",
+      "player": "Connor McDavid",
       "league": "NHL",
       "stat": "points",
       "line": 1,
       "line_label": "1+ points",
-      "game": "Washington Capitals @ New York Islanders",
-      "team": "Washington Capitals",
+      "game": "Edmonton Oilers @ Boston Bruins",
+      "team": "Edmonton Oilers",
       "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC30WSHNYI-WSHRLEONARD9-1",
-      "kalshi_yes_ask_cents": 91,
-      "kalshi_no_ask_cents": 68,
+      "ticker": "KXNHLPTS-26DEC30EDMBOS-EDMCMCDAVID97-1",
+      "kalshi_yes_ask_cents": 84,
+      "kalshi_no_ask_cents": 18,
       "ladder": [
         {
           "line": 1,
-          "cents": 91,
-          "ticker": "KXNHLPTS-26DEC30WSHNYI-WSHRLEONARD9-1"
+          "cents": 84,
+          "ticker": "KXNHLPTS-26DEC30EDMBOS-EDMCMCDAVID97-1"
         },
         {
           "line": 2,
-          "cents": 74,
-          "ticker": "KXNHLPTS-26DEC30WSHNYI-WSHRLEONARD9-2"
+          "cents": 54,
+          "ticker": "KXNHLPTS-26DEC30EDMBOS-EDMCMCDAVID97-2"
+        },
+        {
+          "line": 3,
+          "cents": 26,
+          "ticker": "KXNHLPTS-26DEC30EDMBOS-EDMCMCDAVID97-3"
+        },
+        {
+          "line": 4,
+          "cents": 9,
+          "ticker": "KXNHLPTS-26DEC30EDMBOS-EDMCMCDAVID97-4"
         }
       ],
       "price_source": "yes_ask",
@@ -884,7 +869,7 @@
       "team_verified": true,
       "ticker": "KXNBAPTS-26DEC30BOSCHI-CHIMBUZELIS14-10",
       "kalshi_yes_ask_cents": 75,
-      "kalshi_no_ask_cents": 27,
+      "kalshi_no_ask_cents": 26,
       "ladder": [
         {
           "line": 10,
@@ -912,27 +897,37 @@
     },
     {
       "kind": "player",
-      "player": "Tom Wilson",
+      "player": "Leon Draisaitl",
       "league": "NHL",
       "stat": "points",
       "line": 1,
       "line_label": "1+ points",
-      "game": "Washington Capitals @ New York Islanders",
-      "team": "Washington Capitals",
+      "game": "Edmonton Oilers @ Boston Bruins",
+      "team": "Edmonton Oilers",
       "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC30WSHNYI-WSHTWILSON43-1",
-      "kalshi_yes_ask_cents": 91,
-      "kalshi_no_ask_cents": 71,
+      "ticker": "KXNHLPTS-26DEC30EDMBOS-EDMLDRAISAITL29-1",
+      "kalshi_yes_ask_cents": 80,
+      "kalshi_no_ask_cents": 21,
       "ladder": [
         {
           "line": 1,
-          "cents": 91,
-          "ticker": "KXNHLPTS-26DEC30WSHNYI-WSHTWILSON43-1"
+          "cents": 80,
+          "ticker": "KXNHLPTS-26DEC30EDMBOS-EDMLDRAISAITL29-1"
         },
         {
           "line": 2,
-          "cents": 91,
-          "ticker": "KXNHLPTS-26DEC30WSHNYI-WSHTWILSON43-2"
+          "cents": 49,
+          "ticker": "KXNHLPTS-26DEC30EDMBOS-EDMLDRAISAITL29-2"
+        },
+        {
+          "line": 3,
+          "cents": 19,
+          "ticker": "KXNHLPTS-26DEC30EDMBOS-EDMLDRAISAITL29-3"
+        },
+        {
+          "line": 4,
+          "cents": 7,
+          "ticker": "KXNHLPTS-26DEC30EDMBOS-EDMLDRAISAITL29-4"
         }
       ],
       "price_source": "yes_ask",
@@ -973,32 +968,37 @@
     },
     {
       "kind": "player",
-      "player": "Alex Tuch",
+      "player": "David Pastrnak",
       "league": "NHL",
       "stat": "points",
       "line": 1,
       "line_label": "1+ points",
-      "game": "Washington Capitals @ New York Islanders",
-      "team": "Washington Capitals",
+      "game": "Edmonton Oilers @ Boston Bruins",
+      "team": "Boston Bruins",
       "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC30WSHNYI-WSHATUCH89-1",
-      "kalshi_yes_ask_cents": 90,
-      "kalshi_no_ask_cents": 50,
+      "ticker": "KXNHLPTS-26DEC30EDMBOS-BOSDPASTRNAK88-1",
+      "kalshi_yes_ask_cents": 68,
+      "kalshi_no_ask_cents": 33,
       "ladder": [
         {
           "line": 1,
-          "cents": 90,
-          "ticker": "KXNHLPTS-26DEC30WSHNYI-WSHATUCH89-1"
+          "cents": 68,
+          "ticker": "KXNHLPTS-26DEC30EDMBOS-BOSDPASTRNAK88-1"
         },
         {
           "line": 2,
-          "cents": 90,
-          "ticker": "KXNHLPTS-26DEC30WSHNYI-WSHATUCH89-2"
+          "cents": 31,
+          "ticker": "KXNHLPTS-26DEC30EDMBOS-BOSDPASTRNAK88-2"
         },
         {
           "line": 3,
-          "cents": 91,
-          "ticker": "KXNHLPTS-26DEC30WSHNYI-WSHATUCH89-3"
+          "cents": 11,
+          "ticker": "KXNHLPTS-26DEC30EDMBOS-BOSDPASTRNAK88-3"
+        },
+        {
+          "line": 4,
+          "cents": 5,
+          "ticker": "KXNHLPTS-26DEC30EDMBOS-BOSDPASTRNAK88-4"
         }
       ],
       "price_source": "yes_ask",
