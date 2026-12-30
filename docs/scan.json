@@ -1,10 +1,10 @@
 {
-  "generated_at_utc": "2026-12-30T20:09:29.888517+00:00",
+  "generated_at_utc": "2026-12-30T20:48:28.830730+00:00",
   "live_available": true,
   "kalshi": {
     "live_available": true,
-    "last_tried_utc": "2026-12-30T20:09:29.888517+00:00",
-    "open_markets_returned": 1575,
+    "last_tried_utc": "2026-12-30T20:48:28.830730+00:00",
+    "open_markets_returned": 1581,
     "series_fetched": [
       "KXNBAPTS",
       "KXNHLPTS",
@@ -32,15 +32,15 @@
     ],
     "series_stats": {
       "KXNBAPTS": {
-        "markets_fetched": 300,
+        "markets_fetched": 301,
         "for_todays_games": 97,
         "priced_in_formula_range": 65,
         "distinct_players": 26,
         "error": null
       },
       "KXNHLPTS": {
-        "markets_fetched": 246,
-        "for_todays_games": 198,
+        "markets_fetched": 247,
+        "for_todays_games": 199,
         "priced_in_formula_range": 92,
         "distinct_players": 92,
         "error": null
@@ -95,7 +95,7 @@
         "error": null
       },
       "KXEPLTOTAL": {
-        "markets_fetched": 155,
+        "markets_fetched": 159,
         "for_todays_games": 0,
         "priced_in_formula_range": 0,
         "distinct_players": null,
@@ -283,49 +283,49 @@
       "league": "Premier League",
       "home": "Coventry City",
       "away": "Brentford",
-      "status": "STATUS_FIRST_HALF"
+      "status": "STATUS_SECOND_HALF"
     },
     {
       "date": "2026-12-30T19:30Z",
       "league": "Premier League",
       "home": "Crystal Palace",
       "away": "AFC Bournemouth",
-      "status": "STATUS_IN_PROGRESS"
+      "status": "STATUS_SECOND_HALF"
     },
     {
       "date": "2026-12-30T19:30Z",
       "league": "Premier League",
       "home": "Fulham",
       "away": "Arsenal",
-      "status": "STATUS_FIRST_HALF"
+      "status": "STATUS_SECOND_HALF"
     },
     {
       "date": "2026-12-30T19:30Z",
       "league": "Premier League",
       "home": "Manchester United",
       "away": "Sunderland",
-      "status": "STATUS_FIRST_HALF"
+      "status": "STATUS_SECOND_HALF"
     },
     {
       "date": "2026-12-30T19:30Z",
       "league": "Premier League",
       "home": "Newcastle United",
       "away": "Nottingham Forest",
-      "status": "STATUS_FIRST_HALF"
+      "status": "STATUS_SECOND_HALF"
     },
     {
       "date": "2026-12-30T20:15Z",
       "league": "Premier League",
       "home": "Aston Villa",
       "away": "Liverpool",
-      "status": "STATUS_SCHEDULED"
+      "status": "STATUS_FIRST_HALF"
     },
     {
       "date": "2026-12-30T20:15Z",
       "league": "Premier League",
       "home": "Ipswich Town",
       "away": "Chelsea",
-      "status": "STATUS_SCHEDULED"
+      "status": "STATUS_IN_PROGRESS"
     }
   ],
   "top_legs": [
@@ -341,7 +341,7 @@
       "team_verified": true,
       "ticker": "KXNBAPTS-26DEC30PHIPHX-PHIJBROWN7-10",
       "kalshi_yes_ask_cents": 97,
-      "kalshi_no_ask_cents": 6,
+      "kalshi_no_ask_cents": 4,
       "ladder": [
         {
           "line": 10,
@@ -350,12 +350,12 @@
         },
         {
           "line": 15,
-          "cents": 81,
+          "cents": 87,
           "ticker": "KXNBAPTS-26DEC30PHIPHX-PHIJBROWN7-15"
         },
         {
           "line": 20,
-          "cents": 66,
+          "cents": 70,
           "ticker": "KXNBAPTS-26DEC30PHIPHX-PHIJBROWN7-20"
         },
         {
@@ -365,7 +365,7 @@
         },
         {
           "line": 30,
-          "cents": 22,
+          "cents": 21,
           "ticker": "KXNBAPTS-26DEC30PHIPHX-PHIJBROWN7-30"
         }
       ],
@@ -436,7 +436,7 @@
         },
         {
           "line": 20,
-          "cents": 45,
+          "cents": 46,
           "ticker": "KXNBAPTS-26DEC30BOSCHI-CHINPOWELL24-20"
         },
         {
@@ -474,7 +474,7 @@
         },
         {
           "line": 2,
-          "cents": 49,
+          "cents": 48,
           "ticker": "KXNHLPTS-26DEC30EDMBOS-EDMLDRAISAITL29-2"
         },
         {
@@ -555,7 +555,7 @@
         },
         {
           "line": 3,
-          "cents": 9,
+          "cents": 10,
           "ticker": "KXNHLPTS-26DEC30EDMBOS-EDMEBOUCHARD2-3"
         }
       ],
@@ -583,7 +583,7 @@
         },
         {
           "line": 15,
-          "cents": 64,
+          "cents": 65,
           "ticker": "KXNBAPTS-26DEC30PHIPHX-PHXMBRIDGES22-15"
         },
         {
@@ -621,18 +621,89 @@
         },
         {
           "line": 2,
-          "cents": 32,
+          "cents": 31,
           "ticker": "KXNHLPTS-26DEC30EDMBOS-BOSDPASTRNAK88-2"
         },
         {
           "line": 3,
-          "cents": 10,
+          "cents": 11,
           "ticker": "KXNHLPTS-26DEC30EDMBOS-BOSDPASTRNAK88-3"
         },
         {
           "line": 4,
           "cents": 5,
           "ticker": "KXNHLPTS-26DEC30EDMBOS-BOSDPASTRNAK88-4"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "VJ Edgecombe",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "Philadelphia 76ers @ Phoenix Suns",
+      "team": "Philadelphia 76ers",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-26DEC30PHIPHX-PHIVEDGECOMBE77-10",
+      "kalshi_yes_ask_cents": 84,
+      "kalshi_no_ask_cents": 18,
+      "ladder": [
+        {
+          "line": 10,
+          "cents": 84,
+          "ticker": "KXNBAPTS-26DEC30PHIPHX-PHIVEDGECOMBE77-10"
+        },
+        {
+          "line": 15,
+          "cents": 57,
+          "ticker": "KXNBAPTS-26DEC30PHIPHX-PHIVEDGECOMBE77-15"
+        },
+        {
+          "line": 20,
+          "cents": 30,
+          "ticker": "KXNBAPTS-26DEC30PHIPHX-PHIVEDGECOMBE77-20"
+        },
+        {
+          "line": 25,
+          "cents": 11,
+          "ticker": "KXNBAPTS-26DEC30PHIPHX-PHIVEDGECOMBE77-25"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Matthew Tkachuk",
+      "league": "NHL",
+      "stat": "points",
+      "line": 1,
+      "line_label": "1+ points",
+      "game": "Buffalo Sabres @ Florida Panthers",
+      "team": "Florida Panthers",
+      "team_verified": true,
+      "ticker": "KXNHLPTS-26DEC30BUFFLA-FLAMTKACHUK19-1",
+      "kalshi_yes_ask_cents": 68,
+      "kalshi_no_ask_cents": 35,
+      "ladder": [
+        {
+          "line": 1,
+          "cents": 68,
+          "ticker": "KXNHLPTS-26DEC30BUFFLA-FLAMTKACHUK19-1"
+        },
+        {
+          "line": 2,
+          "cents": 32,
+          "ticker": "KXNHLPTS-26DEC30BUFFLA-FLAMTKACHUK19-2"
+        },
+        {
+          "line": 3,
+          "cents": 10,
+          "ticker": "KXNHLPTS-26DEC30BUFFLA-FLAMTKACHUK19-3"
         }
       ],
       "price_source": "yes_ask",
@@ -671,77 +742,6 @@
           "line": 25,
           "cents": 11,
           "ticker": "KXNBAPTS-26DEC30BOSCHI-BOSPPRITCHARD11-25"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Matthew Tkachuk",
-      "league": "NHL",
-      "stat": "points",
-      "line": 1,
-      "line_label": "1+ points",
-      "game": "Buffalo Sabres @ Florida Panthers",
-      "team": "Florida Panthers",
-      "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC30BUFFLA-FLAMTKACHUK19-1",
-      "kalshi_yes_ask_cents": 68,
-      "kalshi_no_ask_cents": 34,
-      "ladder": [
-        {
-          "line": 1,
-          "cents": 68,
-          "ticker": "KXNHLPTS-26DEC30BUFFLA-FLAMTKACHUK19-1"
-        },
-        {
-          "line": 2,
-          "cents": 32,
-          "ticker": "KXNHLPTS-26DEC30BUFFLA-FLAMTKACHUK19-2"
-        },
-        {
-          "line": 3,
-          "cents": 10,
-          "ticker": "KXNHLPTS-26DEC30BUFFLA-FLAMTKACHUK19-3"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "VJ Edgecombe",
-      "league": "NBA",
-      "stat": "points",
-      "line": 10,
-      "line_label": "10+ points",
-      "game": "Philadelphia 76ers @ Phoenix Suns",
-      "team": "Philadelphia 76ers",
-      "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC30PHIPHX-PHIVEDGECOMBE77-10",
-      "kalshi_yes_ask_cents": 81,
-      "kalshi_no_ask_cents": 21,
-      "ladder": [
-        {
-          "line": 10,
-          "cents": 81,
-          "ticker": "KXNBAPTS-26DEC30PHIPHX-PHIVEDGECOMBE77-10"
-        },
-        {
-          "line": 15,
-          "cents": 53,
-          "ticker": "KXNBAPTS-26DEC30PHIPHX-PHIVEDGECOMBE77-15"
-        },
-        {
-          "line": 20,
-          "cents": 26,
-          "ticker": "KXNBAPTS-26DEC30PHIPHX-PHIVEDGECOMBE77-20"
-        },
-        {
-          "line": 25,
-          "cents": 10,
-          "ticker": "KXNBAPTS-26DEC30PHIPHX-PHIVEDGECOMBE77-25"
         }
       ],
       "price_source": "yes_ask",
@@ -806,7 +806,7 @@
         },
         {
           "line": 20,
-          "cents": 21,
+          "cents": 20,
           "ticker": "KXNBAPTS-26DEC30PHIPHX-PHXDMURRAY5-20"
         },
         {
@@ -882,7 +882,7 @@
         },
         {
           "line": 25,
-          "cents": 7,
+          "cents": 6,
           "ticker": "KXNBAPTS-26DEC30BOSCHI-BOSDWHITE9-25"
         }
       ],
@@ -953,7 +953,7 @@
         },
         {
           "line": 25,
-          "cents": 7,
+          "cents": 6,
           "ticker": "KXNBAPTS-26DEC30BOSCHI-CHIMBUZELIS14-25"
         }
       ],
@@ -981,7 +981,7 @@
         },
         {
           "line": 2,
-          "cents": 31,
+          "cents": 30,
           "ticker": "KXNHLPTS-26DEC30BUFFLA-BUFTTHOMPSON72-2"
         },
         {
@@ -1014,7 +1014,7 @@
         },
         {
           "line": 15,
-          "cents": 32,
+          "cents": 31,
           "ticker": "KXNBAPTS-26DEC30BOSCHI-BOSNQUETA88-15"
         },
         {
@@ -1047,7 +1047,7 @@
         },
         {
           "line": 2,
-          "cents": 25,
+          "cents": 26,
           "ticker": "KXNHLPTS-26DEC30BUFFLA-FLABTKACHUK8-2"
         },
         {
