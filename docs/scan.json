@@ -1,10 +1,10 @@
 {
-  "generated_at_utc": "2026-12-31T19:13:11.774331+00:00",
+  "generated_at_utc": "2026-12-31T19:50:15.932403+00:00",
   "live_available": true,
   "kalshi": {
     "live_available": true,
-    "last_tried_utc": "2026-12-31T19:13:11.774331+00:00",
-    "open_markets_returned": 1676,
+    "last_tried_utc": "2026-12-31T19:50:15.932403+00:00",
+    "open_markets_returned": 1684,
     "series_fetched": [
       "KXNBAPTS",
       "KXNHLPTS",
@@ -32,17 +32,17 @@
     ],
     "series_stats": {
       "KXNBAPTS": {
-        "markets_fetched": 432,
-        "for_todays_games": 281,
-        "priced_in_formula_range": 205,
-        "distinct_players": 77,
+        "markets_fetched": 435,
+        "for_todays_games": 284,
+        "priced_in_formula_range": 207,
+        "distinct_players": 78,
         "error": null
       },
       "KXNHLPTS": {
-        "markets_fetched": 355,
-        "for_todays_games": 321,
-        "priced_in_formula_range": 133,
-        "distinct_players": 133,
+        "markets_fetched": 360,
+        "for_todays_games": 326,
+        "priced_in_formula_range": 136,
+        "distinct_players": 136,
         "error": null
       },
       "KXNFLPASSCOMP": {
@@ -196,7 +196,7 @@
     "note": "Kalshi responded. Prices are real yes-ask (or last-price fallback) values from the public markets endpoint, filtered to the formula series."
   },
   "player_team_check": {
-    "verified": 346,
+    "verified": 351,
     "unverified_kept": 1,
     "dropped_wrong_game": 0
   },
@@ -206,7 +206,7 @@
       "league": "NBA",
       "home": "Charlotte Hornets",
       "away": "San Antonio Spurs",
-      "status": "STATUS_HALFTIME"
+      "status": "STATUS_IN_PROGRESS"
     },
     {
       "date": "2026-12-31T20:00Z",
@@ -276,7 +276,7 @@
       "league": "NHL",
       "home": "Ottawa Senators",
       "away": "Pittsburgh Penguins",
-      "status": "STATUS_IN_PROGRESS"
+      "status": "STATUS_END_PERIOD"
     },
     {
       "date": "2026-12-31T19:00Z",
@@ -290,14 +290,14 @@
       "league": "NHL",
       "home": "Tampa Bay Lightning",
       "away": "Montreal Canadiens",
-      "status": "STATUS_IN_PROGRESS"
+      "status": "STATUS_END_PERIOD"
     },
     {
       "date": "2026-12-31T19:00Z",
       "league": "NHL",
       "home": "Columbus Blue Jackets",
       "away": "Washington Capitals",
-      "status": "STATUS_IN_PROGRESS"
+      "status": "STATUS_END_PERIOD"
     },
     {
       "date": "2026-12-31T20:00Z",
@@ -360,7 +360,7 @@
         },
         {
           "line": 25,
-          "cents": 25,
+          "cents": 24,
           "ticker": "KXNBAPTS-26DEC31DENMIN-MINJMCDANIELS3-25"
         },
         {
@@ -374,7 +374,7 @@
     },
     {
       "kind": "player",
-      "player": "Aliaksei Protas",
+      "player": "Alex Tuch",
       "league": "NHL",
       "stat": "points",
       "line": 1,
@@ -382,14 +382,19 @@
       "game": "Washington Capitals @ Columbus Blue Jackets",
       "team": "Washington Capitals",
       "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC31WSHCBJ-WSHAPROTAS21-1",
+      "ticker": "KXNHLPTS-26DEC31WSHCBJ-WSHATUCH89-1",
       "kalshi_yes_ask_cents": 100,
       "kalshi_no_ask_cents": 1,
       "ladder": [
         {
           "line": 2,
-          "cents": 49,
-          "ticker": "KXNHLPTS-26DEC31WSHCBJ-WSHAPROTAS21-2"
+          "cents": 47,
+          "ticker": "KXNHLPTS-26DEC31WSHCBJ-WSHATUCH89-2"
+        },
+        {
+          "line": 3,
+          "cents": 14,
+          "ticker": "KXNHLPTS-26DEC31WSHCBJ-WSHATUCH89-3"
         }
       ],
       "price_source": "yes_ask",
@@ -406,17 +411,17 @@
       "team": "Baltimore Ravens",
       "team_verified": true,
       "ticker": "KXNFLPASSCOMP-26DEC31BALCIN-BALJBRISSETT7-16",
-      "kalshi_yes_ask_cents": 84,
+      "kalshi_yes_ask_cents": 83,
       "kalshi_no_ask_cents": 19,
       "ladder": [
         {
           "line": 16,
-          "cents": 84,
+          "cents": 83,
           "ticker": "KXNFLPASSCOMP-26DEC31BALCIN-BALJBRISSETT7-16"
         },
         {
           "line": 21,
-          "cents": 53,
+          "cents": 54,
           "ticker": "KXNFLPASSCOMP-26DEC31BALCIN-BALJBRISSETT7-21"
         },
         {
@@ -454,7 +459,7 @@
         },
         {
           "line": 3,
-          "cents": 6,
+          "cents": 7,
           "ticker": "KXNFLPASSINT-26DEC31BALCIN-BALJBRISSETT7-3"
         }
       ],
@@ -487,7 +492,7 @@
         },
         {
           "line": 3,
-          "cents": 51,
+          "cents": 52,
           "ticker": "KXNFLPASSTDS-26DEC31BALCIN-CINJBURROW9-3"
         },
         {
@@ -530,22 +535,22 @@
         },
         {
           "line": 15,
-          "cents": 78,
+          "cents": 75,
           "ticker": "KXNBAPTS-26DEC31LACCLE-CLEJHARDEN1-15"
         },
         {
           "line": 20,
-          "cents": 52,
+          "cents": 50,
           "ticker": "KXNBAPTS-26DEC31LACCLE-CLEJHARDEN1-20"
         },
         {
           "line": 25,
-          "cents": 26,
+          "cents": 23,
           "ticker": "KXNBAPTS-26DEC31LACCLE-CLEJHARDEN1-25"
         },
         {
           "line": 30,
-          "cents": 10,
+          "cents": 9,
           "ticker": "KXNBAPTS-26DEC31LACCLE-CLEJHARDEN1-30"
         }
       ],
@@ -554,7 +559,7 @@
     },
     {
       "kind": "player",
-      "player": "Pierre-Luc Dubois",
+      "player": "Aliaksei Protas",
       "league": "NHL",
       "stat": "points",
       "line": 1,
@@ -562,14 +567,14 @@
       "game": "Washington Capitals @ Columbus Blue Jackets",
       "team": "Washington Capitals",
       "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC31WSHCBJ-WSHPDUBOIS80-1",
+      "ticker": "KXNHLPTS-26DEC31WSHCBJ-WSHAPROTAS21-1",
       "kalshi_yes_ask_cents": 100,
       "kalshi_no_ask_cents": 1,
       "ladder": [
         {
           "line": 2,
-          "cents": 90,
-          "ticker": "KXNHLPTS-26DEC31WSHCBJ-WSHPDUBOIS80-2"
+          "cents": 36,
+          "ticker": "KXNHLPTS-26DEC31WSHCBJ-WSHAPROTAS21-2"
         }
       ],
       "price_source": "yes_ask",
@@ -681,6 +686,72 @@
     },
     {
       "kind": "player",
+      "player": "Desmond Bane",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "Orlando Magic @ Indiana Pacers",
+      "team": "Orlando Magic",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-26DEC31ORLIND-ORLDBANE3-10",
+      "kalshi_yes_ask_cents": 92,
+      "kalshi_no_ask_cents": 10,
+      "ladder": [
+        {
+          "line": 10,
+          "cents": 92,
+          "ticker": "KXNBAPTS-26DEC31ORLIND-ORLDBANE3-10"
+        },
+        {
+          "line": 15,
+          "cents": 76,
+          "ticker": "KXNBAPTS-26DEC31ORLIND-ORLDBANE3-15"
+        },
+        {
+          "line": 20,
+          "cents": 52,
+          "ticker": "KXNBAPTS-26DEC31ORLIND-ORLDBANE3-20"
+        },
+        {
+          "line": 25,
+          "cents": 25,
+          "ticker": "KXNBAPTS-26DEC31ORLIND-ORLDBANE3-25"
+        },
+        {
+          "line": 30,
+          "cents": 11,
+          "ticker": "KXNBAPTS-26DEC31ORLIND-ORLDBANE3-30"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Charlie Coyle",
+      "league": "NHL",
+      "stat": "points",
+      "line": 1,
+      "line_label": "1+ points",
+      "game": "Washington Capitals @ Columbus Blue Jackets",
+      "team": "Columbus Blue Jackets",
+      "team_verified": true,
+      "ticker": "KXNHLPTS-26DEC31WSHCBJ-CBJCCOYLE3-1",
+      "kalshi_yes_ask_cents": 100,
+      "kalshi_no_ask_cents": 1,
+      "ladder": [
+        {
+          "line": 3,
+          "cents": 43,
+          "ticker": "KXNHLPTS-26DEC31WSHCBJ-CBJCCOYLE3-3"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
       "player": "Bam Adebayo",
       "league": "NBA",
       "stat": "points",
@@ -710,7 +781,7 @@
         },
         {
           "line": 25,
-          "cents": 22,
+          "cents": 23,
           "ticker": "KXNBAPTS-26DEC31MIAOKC-MIABADEBAYO13-25"
         },
         {
@@ -724,7 +795,68 @@
     },
     {
       "kind": "player",
-      "player": "Tom Wilson",
+      "player": "Claude Giroux",
+      "league": "NHL",
+      "stat": "points",
+      "line": 1,
+      "line_label": "1+ points",
+      "game": "Pittsburgh Penguins @ Ottawa Senators",
+      "team": "Ottawa Senators",
+      "team_verified": true,
+      "ticker": "KXNHLPTS-26DEC31PITOTT-OTTCGIROUX28-1",
+      "kalshi_yes_ask_cents": 100,
+      "kalshi_no_ask_cents": 1,
+      "ladder": [
+        {
+          "line": 2,
+          "cents": 98,
+          "ticker": "KXNHLPTS-26DEC31PITOTT-OTTCGIROUX28-2"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Evan Mobley",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "LA Clippers @ Cleveland Cavaliers",
+      "team": "Cleveland Cavaliers",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-26DEC31LACCLE-CLEEMOBLEY4-10",
+      "kalshi_yes_ask_cents": 91,
+      "kalshi_no_ask_cents": 11,
+      "ladder": [
+        {
+          "line": 10,
+          "cents": 91,
+          "ticker": "KXNBAPTS-26DEC31LACCLE-CLEEMOBLEY4-10"
+        },
+        {
+          "line": 15,
+          "cents": 66,
+          "ticker": "KXNBAPTS-26DEC31LACCLE-CLEEMOBLEY4-15"
+        },
+        {
+          "line": 20,
+          "cents": 36,
+          "ticker": "KXNBAPTS-26DEC31LACCLE-CLEEMOBLEY4-20"
+        },
+        {
+          "line": 25,
+          "cents": 14,
+          "ticker": "KXNBAPTS-26DEC31LACCLE-CLEEMOBLEY4-25"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Cole Hutson",
       "league": "NHL",
       "stat": "points",
       "line": 1,
@@ -732,85 +864,19 @@
       "game": "Washington Capitals @ Columbus Blue Jackets",
       "team": "Washington Capitals",
       "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC31WSHCBJ-WSHTWILSON43-1",
+      "ticker": "KXNHLPTS-26DEC31WSHCBJ-WSHCHUTSON44-1",
       "kalshi_yes_ask_cents": 100,
       "kalshi_no_ask_cents": 1,
       "ladder": [
         {
           "line": 2,
-          "cents": 59,
-          "ticker": "KXNHLPTS-26DEC31WSHCBJ-WSHTWILSON43-2"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Desmond Bane",
-      "league": "NBA",
-      "stat": "points",
-      "line": 10,
-      "line_label": "10+ points",
-      "game": "Orlando Magic @ Indiana Pacers",
-      "team": "Orlando Magic",
-      "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC31ORLIND-ORLDBANE3-10",
-      "kalshi_yes_ask_cents": 91,
-      "kalshi_no_ask_cents": 10,
-      "ladder": [
-        {
-          "line": 10,
-          "cents": 91,
-          "ticker": "KXNBAPTS-26DEC31ORLIND-ORLDBANE3-10"
+          "cents": 49,
+          "ticker": "KXNHLPTS-26DEC31WSHCBJ-WSHCHUTSON44-2"
         },
         {
-          "line": 15,
-          "cents": 76,
-          "ticker": "KXNBAPTS-26DEC31ORLIND-ORLDBANE3-15"
-        },
-        {
-          "line": 20,
-          "cents": 52,
-          "ticker": "KXNBAPTS-26DEC31ORLIND-ORLDBANE3-20"
-        },
-        {
-          "line": 25,
-          "cents": 25,
-          "ticker": "KXNBAPTS-26DEC31ORLIND-ORLDBANE3-25"
-        },
-        {
-          "line": 30,
-          "cents": 11,
-          "ticker": "KXNBAPTS-26DEC31ORLIND-ORLDBANE3-30"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Adam Fantilli",
-      "league": "NHL",
-      "stat": "points",
-      "line": 1,
-      "line_label": "1+ points",
-      "game": "Washington Capitals @ Columbus Blue Jackets",
-      "team": "Columbus Blue Jackets",
-      "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC31WSHCBJ-CBJAFANTILLI19-1",
-      "kalshi_yes_ask_cents": 91,
-      "kalshi_no_ask_cents": 65,
-      "ladder": [
-        {
-          "line": 1,
-          "cents": 91,
-          "ticker": "KXNHLPTS-26DEC31WSHCBJ-CBJAFANTILLI19-1"
-        },
-        {
-          "line": 2,
-          "cents": 88,
-          "ticker": "KXNHLPTS-26DEC31WSHCBJ-CBJAFANTILLI19-2"
+          "line": 3,
+          "cents": 16,
+          "ticker": "KXNHLPTS-26DEC31WSHCBJ-WSHCHUTSON44-3"
         }
       ],
       "price_source": "yes_ask",
@@ -856,27 +922,22 @@
     },
     {
       "kind": "player",
-      "player": "Conor Garland",
+      "player": "Drake Batherson",
       "league": "NHL",
       "stat": "points",
       "line": 1,
       "line_label": "1+ points",
-      "game": "Washington Capitals @ Columbus Blue Jackets",
-      "team": "Columbus Blue Jackets",
+      "game": "Pittsburgh Penguins @ Ottawa Senators",
+      "team": "Ottawa Senators",
       "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC31WSHCBJ-CBJCGARLAND83-1",
-      "kalshi_yes_ask_cents": 91,
-      "kalshi_no_ask_cents": 75,
+      "ticker": "KXNHLPTS-26DEC31PITOTT-OTTDBATHERSON19-1",
+      "kalshi_yes_ask_cents": 100,
+      "kalshi_no_ask_cents": 1,
       "ladder": [
         {
-          "line": 1,
-          "cents": 91,
-          "ticker": "KXNHLPTS-26DEC31WSHCBJ-CBJCGARLAND83-1"
-        },
-        {
-          "line": 2,
-          "cents": 90,
-          "ticker": "KXNHLPTS-26DEC31WSHCBJ-CBJCGARLAND83-2"
+          "line": 3,
+          "cents": 45,
+          "ticker": "KXNHLPTS-26DEC31PITOTT-OTTDBATHERSON19-3"
         }
       ],
       "price_source": "yes_ask",
@@ -903,7 +964,7 @@
         },
         {
           "line": 15,
-          "cents": 71,
+          "cents": 70,
           "ticker": "KXNBAPTS-26DEC31LACCLE-LACBINGRAM7-15"
         },
         {
@@ -913,7 +974,7 @@
         },
         {
           "line": 25,
-          "cents": 23,
+          "cents": 22,
           "ticker": "KXNBAPTS-26DEC31LACCLE-LACBINGRAM7-25"
         },
         {
@@ -927,93 +988,22 @@
     },
     {
       "kind": "player",
-      "player": "Thomas Novak",
+      "player": "Jaccob Slavin",
       "league": "NHL",
       "stat": "points",
       "line": 1,
       "line_label": "1+ points",
-      "game": "Pittsburgh Penguins @ Ottawa Senators",
-      "team": null,
-      "team_verified": false,
-      "ticker": "KXNHLPTS-26DEC31PITOTT-PITTNOVAK18-1",
-      "kalshi_yes_ask_cents": 90,
-      "kalshi_no_ask_cents": 70,
+      "game": "Carolina Hurricanes @ Detroit Red Wings",
+      "team": "Carolina Hurricanes",
+      "team_verified": true,
+      "ticker": "KXNHLPTS-26DEC31CARDET-CARJSLAVIN74-1",
+      "kalshi_yes_ask_cents": 100,
+      "kalshi_no_ask_cents": 1,
       "ladder": [
-        {
-          "line": 1,
-          "cents": 90,
-          "ticker": "KXNHLPTS-26DEC31PITOTT-PITTNOVAK18-1"
-        },
         {
           "line": 2,
           "cents": 90,
-          "ticker": "KXNHLPTS-26DEC31PITOTT-PITTNOVAK18-2"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Evan Mobley",
-      "league": "NBA",
-      "stat": "points",
-      "line": 10,
-      "line_label": "10+ points",
-      "game": "LA Clippers @ Cleveland Cavaliers",
-      "team": "Cleveland Cavaliers",
-      "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC31LACCLE-CLEEMOBLEY4-10",
-      "kalshi_yes_ask_cents": 89,
-      "kalshi_no_ask_cents": 12,
-      "ladder": [
-        {
-          "line": 10,
-          "cents": 89,
-          "ticker": "KXNBAPTS-26DEC31LACCLE-CLEEMOBLEY4-10"
-        },
-        {
-          "line": 15,
-          "cents": 66,
-          "ticker": "KXNBAPTS-26DEC31LACCLE-CLEEMOBLEY4-15"
-        },
-        {
-          "line": 20,
-          "cents": 36,
-          "ticker": "KXNBAPTS-26DEC31LACCLE-CLEEMOBLEY4-20"
-        },
-        {
-          "line": 25,
-          "cents": 14,
-          "ticker": "KXNBAPTS-26DEC31LACCLE-CLEEMOBLEY4-25"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Ivan Provorov",
-      "league": "NHL",
-      "stat": "points",
-      "line": 1,
-      "line_label": "1+ points",
-      "game": "Washington Capitals @ Columbus Blue Jackets",
-      "team": "Columbus Blue Jackets",
-      "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC31WSHCBJ-CBJIPROVOROV9-1",
-      "kalshi_yes_ask_cents": 89,
-      "kalshi_no_ask_cents": 75,
-      "ladder": [
-        {
-          "line": 1,
-          "cents": 89,
-          "ticker": "KXNHLPTS-26DEC31WSHCBJ-CBJIPROVOROV9-1"
-        },
-        {
-          "line": 2,
-          "cents": 91,
-          "ticker": "KXNHLPTS-26DEC31WSHCBJ-CBJIPROVOROV9-2"
+          "ticker": "KXNHLPTS-26DEC31CARDET-CARJSLAVIN74-2"
         }
       ],
       "price_source": "yes_ask",
