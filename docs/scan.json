@@ -1,9 +1,9 @@
 {
-  "generated_at_utc": "2026-12-30T23:55:27.334221+00:00",
+  "generated_at_utc": "2026-12-31T00:26:44.096142+00:00",
   "live_available": true,
   "kalshi": {
     "live_available": true,
-    "last_tried_utc": "2026-12-30T23:55:27.334221+00:00",
+    "last_tried_utc": "2026-12-31T00:26:44.096142+00:00",
     "open_markets_returned": 1289,
     "series_fetched": [
       "KXNBAPTS",
@@ -33,37 +33,37 @@
     "series_stats": {
       "KXNBAPTS": {
         "markets_fetched": 320,
-        "for_todays_games": 113,
-        "priced_in_formula_range": 76,
-        "distinct_players": 31,
+        "for_todays_games": 0,
+        "priced_in_formula_range": 0,
+        "distinct_players": 0,
         "error": null
       },
       "KXNHLPTS": {
         "markets_fetched": 200,
-        "for_todays_games": 152,
-        "priced_in_formula_range": 71,
-        "distinct_players": 71,
+        "for_todays_games": 0,
+        "priced_in_formula_range": 0,
+        "distinct_players": 0,
         "error": null
       },
       "KXNFLPASSCOMP": {
         "markets_fetched": 12,
-        "for_todays_games": 0,
-        "priced_in_formula_range": 0,
-        "distinct_players": 0,
+        "for_todays_games": 6,
+        "priced_in_formula_range": 3,
+        "distinct_players": 2,
         "error": null
       },
       "KXNFLPASSINT": {
         "markets_fetched": 12,
-        "for_todays_games": 0,
-        "priced_in_formula_range": 0,
-        "distinct_players": 0,
+        "for_todays_games": 6,
+        "priced_in_formula_range": 2,
+        "distinct_players": 2,
         "error": null
       },
       "KXNFLPASSTDS": {
         "markets_fetched": 121,
-        "for_todays_games": 0,
-        "priced_in_formula_range": 0,
-        "distinct_players": 0,
+        "for_todays_games": 10,
+        "priced_in_formula_range": 4,
+        "distinct_players": 2,
         "error": null
       },
       "KXUCLGOAL": {
@@ -196,215 +196,167 @@
     "note": "Kalshi responded. Prices are real yes-ask (or last-price fallback) values from the public markets endpoint, filtered to the formula series."
   },
   "player_team_check": {
-    "verified": 147,
+    "verified": 9,
     "unverified_kept": 0,
     "dropped_wrong_game": 0
   },
   "games": [
     {
-      "date": "2026-12-31T00:00Z",
+      "date": "2026-12-31T18:00Z",
       "league": "NBA",
-      "home": "Detroit Pistons",
-      "away": "New Orleans Pelicans",
+      "home": "Charlotte Hornets",
+      "away": "San Antonio Spurs",
       "status": "STATUS_SCHEDULED"
     },
     {
-      "date": "2026-12-31T00:30Z",
+      "date": "2026-12-31T20:00Z",
       "league": "NBA",
-      "home": "Toronto Raptors",
-      "away": "Washington Wizards",
+      "home": "Atlanta Hawks",
+      "away": "Milwaukee Bucks",
       "status": "STATUS_SCHEDULED"
     },
     {
-      "date": "2026-12-31T01:00Z",
+      "date": "2026-12-31T20:00Z",
       "league": "NBA",
-      "home": "Chicago Bulls",
-      "away": "Boston Celtics",
+      "home": "Cleveland Cavaliers",
+      "away": "LA Clippers",
       "status": "STATUS_SCHEDULED"
     },
     {
-      "date": "2026-12-31T02:00Z",
+      "date": "2026-12-31T20:00Z",
+      "league": "NBA",
+      "home": "Indiana Pacers",
+      "away": "Orlando Magic",
+      "status": "STATUS_SCHEDULED"
+    },
+    {
+      "date": "2026-12-31T21:00Z",
+      "league": "NBA",
+      "home": "Minnesota Timberwolves",
+      "away": "Denver Nuggets",
+      "status": "STATUS_SCHEDULED"
+    },
+    {
+      "date": "2026-12-31T23:00Z",
+      "league": "NBA",
+      "home": "Sacramento Kings",
+      "away": "Brooklyn Nets",
+      "status": "STATUS_SCHEDULED"
+    },
+    {
+      "date": "2027-01-01T01:00Z",
+      "league": "NBA",
+      "home": "New Orleans Pelicans",
+      "away": "Los Angeles Lakers",
+      "status": "STATUS_SCHEDULED"
+    },
+    {
+      "date": "2027-01-01T01:00Z",
+      "league": "NBA",
+      "home": "Oklahoma City Thunder",
+      "away": "Miami Heat",
+      "status": "STATUS_SCHEDULED"
+    },
+    {
+      "date": "2027-01-01T02:00Z",
       "league": "NBA",
       "home": "Phoenix Suns",
-      "away": "Philadelphia 76ers",
-      "status": "STATUS_SCHEDULED"
-    },
-    {
-      "date": "2026-12-31T02:00Z",
-      "league": "NBA",
-      "home": "Utah Jazz",
       "away": "New York Knicks",
       "status": "STATUS_SCHEDULED"
     },
     {
-      "date": "2026-12-31T03:00Z",
-      "league": "NBA",
-      "home": "Golden State Warriors",
-      "away": "Houston Rockets",
+      "date": "2027-01-01T01:15Z",
+      "league": "NFL",
+      "home": "Cincinnati Bengals",
+      "away": "Baltimore Ravens",
       "status": "STATUS_SCHEDULED"
     },
     {
-      "date": "2026-12-30T21:00Z",
+      "date": "2026-12-31T19:00Z",
       "league": "NHL",
-      "home": "New York Islanders",
+      "home": "Ottawa Senators",
+      "away": "Pittsburgh Penguins",
+      "status": "STATUS_SCHEDULED"
+    },
+    {
+      "date": "2026-12-31T19:00Z",
+      "league": "NHL",
+      "home": "Detroit Red Wings",
+      "away": "Carolina Hurricanes",
+      "status": "STATUS_SCHEDULED"
+    },
+    {
+      "date": "2026-12-31T19:00Z",
+      "league": "NHL",
+      "home": "Tampa Bay Lightning",
+      "away": "Montreal Canadiens",
+      "status": "STATUS_SCHEDULED"
+    },
+    {
+      "date": "2026-12-31T19:00Z",
+      "league": "NHL",
+      "home": "Columbus Blue Jackets",
       "away": "Washington Capitals",
-      "status": "STATUS_FINAL"
-    },
-    {
-      "date": "2026-12-31T00:00Z",
-      "league": "NHL",
-      "home": "Florida Panthers",
-      "away": "Buffalo Sabres",
       "status": "STATUS_SCHEDULED"
     },
     {
-      "date": "2026-12-31T00:30Z",
+      "date": "2026-12-31T20:00Z",
       "league": "NHL",
-      "home": "Boston Bruins",
-      "away": "Edmonton Oilers",
+      "home": "Vegas Golden Knights",
+      "away": "St. Louis Blues",
       "status": "STATUS_SCHEDULED"
     },
     {
-      "date": "2026-12-31T02:30Z",
+      "date": "2026-12-31T23:00Z",
       "league": "NHL",
-      "home": "Vancouver Canucks",
-      "away": "Seattle Kraken",
+      "home": "Utah Mammoth",
+      "away": "Colorado Avalanche",
       "status": "STATUS_SCHEDULED"
     },
     {
-      "date": "2026-12-31T03:00Z",
+      "date": "2027-01-01T01:00Z",
       "league": "NHL",
-      "home": "Los Angeles Kings",
-      "away": "Toronto Maple Leafs",
+      "home": "Calgary Flames",
+      "away": "Winnipeg Jets",
       "status": "STATUS_SCHEDULED"
     },
     {
-      "date": "2026-12-30T19:30Z",
-      "league": "Premier League",
-      "home": "Coventry City",
-      "away": "Brentford",
-      "status": "STATUS_FULL_TIME"
-    },
-    {
-      "date": "2026-12-30T19:30Z",
-      "league": "Premier League",
-      "home": "Crystal Palace",
-      "away": "AFC Bournemouth",
-      "status": "STATUS_FULL_TIME"
-    },
-    {
-      "date": "2026-12-30T19:30Z",
-      "league": "Premier League",
-      "home": "Fulham",
-      "away": "Arsenal",
-      "status": "STATUS_FULL_TIME"
-    },
-    {
-      "date": "2026-12-30T19:30Z",
-      "league": "Premier League",
-      "home": "Manchester United",
-      "away": "Sunderland",
-      "status": "STATUS_FULL_TIME"
-    },
-    {
-      "date": "2026-12-30T19:30Z",
-      "league": "Premier League",
-      "home": "Newcastle United",
-      "away": "Nottingham Forest",
-      "status": "STATUS_FULL_TIME"
-    },
-    {
-      "date": "2026-12-30T20:15Z",
-      "league": "Premier League",
-      "home": "Aston Villa",
-      "away": "Liverpool",
-      "status": "STATUS_FULL_TIME"
-    },
-    {
-      "date": "2026-12-30T20:15Z",
-      "league": "Premier League",
-      "home": "Ipswich Town",
-      "away": "Chelsea",
-      "status": "STATUS_FULL_TIME"
+      "date": "2027-01-01T02:00Z",
+      "league": "NHL",
+      "home": "Dallas Stars",
+      "away": "New York Rangers",
+      "status": "STATUS_SCHEDULED"
     }
   ],
   "top_legs": [
     {
       "kind": "player",
-      "player": "Jaylen Brown",
-      "league": "NBA",
-      "stat": "points",
-      "line": 10,
-      "line_label": "10+ points",
-      "game": "Philadelphia 76ers @ Phoenix Suns",
-      "team": "Philadelphia 76ers",
+      "player": "Jacoby Brissett",
+      "league": "NFL",
+      "stat": "passing completions",
+      "line": 16,
+      "line_label": "16+ passing completions",
+      "game": "Baltimore Ravens @ Cincinnati Bengals",
+      "team": "Baltimore Ravens",
       "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC30PHIPHX-PHIJBROWN7-10",
-      "kalshi_yes_ask_cents": 97,
-      "kalshi_no_ask_cents": 4,
-      "ladder": [
-        {
-          "line": 10,
-          "cents": 97,
-          "ticker": "KXNBAPTS-26DEC30PHIPHX-PHIJBROWN7-10"
-        },
-        {
-          "line": 15,
-          "cents": 87,
-          "ticker": "KXNBAPTS-26DEC30PHIPHX-PHIJBROWN7-15"
-        },
-        {
-          "line": 20,
-          "cents": 67,
-          "ticker": "KXNBAPTS-26DEC30PHIPHX-PHIJBROWN7-20"
-        },
-        {
-          "line": 25,
-          "cents": 42,
-          "ticker": "KXNBAPTS-26DEC30PHIPHX-PHIJBROWN7-25"
-        },
-        {
-          "line": 30,
-          "cents": 21,
-          "ticker": "KXNBAPTS-26DEC30PHIPHX-PHIJBROWN7-30"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Connor McDavid",
-      "league": "NHL",
-      "stat": "points",
-      "line": 1,
-      "line_label": "1+ points",
-      "game": "Edmonton Oilers @ Boston Bruins",
-      "team": "Edmonton Oilers",
-      "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC30EDMBOS-EDMCMCDAVID97-1",
+      "ticker": "KXNFLPASSCOMP-26DEC31BALCIN-BALJBRISSETT7-16",
       "kalshi_yes_ask_cents": 84,
-      "kalshi_no_ask_cents": 18,
+      "kalshi_no_ask_cents": 21,
       "ladder": [
         {
-          "line": 1,
+          "line": 16,
           "cents": 84,
-          "ticker": "KXNHLPTS-26DEC30EDMBOS-EDMCMCDAVID97-1"
+          "ticker": "KXNFLPASSCOMP-26DEC31BALCIN-BALJBRISSETT7-16"
         },
         {
-          "line": 2,
-          "cents": 55,
-          "ticker": "KXNHLPTS-26DEC30EDMBOS-EDMCMCDAVID97-2"
+          "line": 21,
+          "cents": 51,
+          "ticker": "KXNFLPASSCOMP-26DEC31BALCIN-BALJBRISSETT7-21"
         },
         {
-          "line": 3,
-          "cents": 26,
-          "ticker": "KXNHLPTS-26DEC30EDMBOS-EDMCMCDAVID97-3"
-        },
-        {
-          "line": 4,
-          "cents": 11,
-          "ticker": "KXNHLPTS-26DEC30EDMBOS-EDMCMCDAVID97-4"
+          "line": 26,
+          "cents": 18,
+          "ticker": "KXNFLPASSCOMP-26DEC31BALCIN-BALJBRISSETT7-26"
         }
       ],
       "price_source": "yes_ask",
@@ -412,80 +364,32 @@
     },
     {
       "kind": "player",
-      "player": "Norman Powell",
-      "league": "NBA",
-      "stat": "points",
-      "line": 10,
-      "line_label": "10+ points",
-      "game": "Boston Celtics @ Chicago Bulls",
-      "team": "Chicago Bulls",
-      "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC30BOSCHI-CHINPOWELL24-10",
-      "kalshi_yes_ask_cents": 91,
-      "kalshi_no_ask_cents": 10,
-      "ladder": [
-        {
-          "line": 10,
-          "cents": 91,
-          "ticker": "KXNBAPTS-26DEC30BOSCHI-CHINPOWELL24-10"
-        },
-        {
-          "line": 15,
-          "cents": 73,
-          "ticker": "KXNBAPTS-26DEC30BOSCHI-CHINPOWELL24-15"
-        },
-        {
-          "line": 20,
-          "cents": 47,
-          "ticker": "KXNBAPTS-26DEC30BOSCHI-CHINPOWELL24-20"
-        },
-        {
-          "line": 25,
-          "cents": 24,
-          "ticker": "KXNBAPTS-26DEC30BOSCHI-CHINPOWELL24-25"
-        },
-        {
-          "line": 30,
-          "cents": 10,
-          "ticker": "KXNBAPTS-26DEC30BOSCHI-CHINPOWELL24-30"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Leon Draisaitl",
-      "league": "NHL",
-      "stat": "points",
+      "player": "Jacoby Brissett",
+      "league": "NFL",
+      "stat": "interceptions thrown",
       "line": 1,
-      "line_label": "1+ points",
-      "game": "Edmonton Oilers @ Boston Bruins",
-      "team": "Edmonton Oilers",
+      "line_label": "1+ interceptions thrown",
+      "game": "Baltimore Ravens @ Cincinnati Bengals",
+      "team": "Baltimore Ravens",
       "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC30EDMBOS-EDMLDRAISAITL29-1",
-      "kalshi_yes_ask_cents": 81,
-      "kalshi_no_ask_cents": 20,
+      "ticker": "KXNFLPASSINT-26DEC31BALCIN-BALJBRISSETT7-1",
+      "kalshi_yes_ask_cents": 54,
+      "kalshi_no_ask_cents": 49,
       "ladder": [
         {
           "line": 1,
-          "cents": 81,
-          "ticker": "KXNHLPTS-26DEC30EDMBOS-EDMLDRAISAITL29-1"
+          "cents": 54,
+          "ticker": "KXNFLPASSINT-26DEC31BALCIN-BALJBRISSETT7-1"
         },
         {
           "line": 2,
-          "cents": 49,
-          "ticker": "KXNHLPTS-26DEC30EDMBOS-EDMLDRAISAITL29-2"
+          "cents": 20,
+          "ticker": "KXNFLPASSINT-26DEC31BALCIN-BALJBRISSETT7-2"
         },
         {
           "line": 3,
-          "cents": 20,
-          "ticker": "KXNHLPTS-26DEC30EDMBOS-EDMLDRAISAITL29-3"
-        },
-        {
-          "line": 4,
           "cents": 8,
-          "ticker": "KXNHLPTS-26DEC30EDMBOS-EDMLDRAISAITL29-4"
+          "ticker": "KXNFLPASSINT-26DEC31BALCIN-BALJBRISSETT7-3"
         }
       ],
       "price_source": "yes_ask",
@@ -493,468 +397,47 @@
     },
     {
       "kind": "player",
-      "player": "Paul George",
-      "league": "NBA",
-      "stat": "points",
-      "line": 10,
-      "line_label": "10+ points",
-      "game": "Boston Celtics @ Chicago Bulls",
-      "team": "Boston Celtics",
-      "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC30BOSCHI-BOSPGEORGE13-10",
-      "kalshi_yes_ask_cents": 90,
-      "kalshi_no_ask_cents": 11,
-      "ladder": [
-        {
-          "line": 10,
-          "cents": 90,
-          "ticker": "KXNBAPTS-26DEC30BOSCHI-BOSPGEORGE13-10"
-        },
-        {
-          "line": 15,
-          "cents": 70,
-          "ticker": "KXNBAPTS-26DEC30BOSCHI-BOSPGEORGE13-15"
-        },
-        {
-          "line": 20,
-          "cents": 43,
-          "ticker": "KXNBAPTS-26DEC30BOSCHI-BOSPGEORGE13-20"
-        },
-        {
-          "line": 25,
-          "cents": 20,
-          "ticker": "KXNBAPTS-26DEC30BOSCHI-BOSPGEORGE13-25"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Evan Bouchard",
-      "league": "NHL",
-      "stat": "points",
+      "player": "Joe Burrow",
+      "league": "NFL",
+      "stat": "passing touchdowns",
       "line": 1,
-      "line_label": "1+ points",
-      "game": "Edmonton Oilers @ Boston Bruins",
-      "team": "Edmonton Oilers",
+      "line_label": "1+ passing touchdowns",
+      "game": "Baltimore Ravens @ Cincinnati Bengals",
+      "team": "Cincinnati Bengals",
       "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC30EDMBOS-EDMEBOUCHARD2-1",
-      "kalshi_yes_ask_cents": 69,
-      "kalshi_no_ask_cents": 32,
+      "ticker": "KXNFLPASSTDS-26DEC31BALCIN-CINJBURROW9-1",
+      "kalshi_yes_ask_cents": 95,
+      "kalshi_no_ask_cents": 8,
       "ladder": [
         {
           "line": 1,
-          "cents": 69,
-          "ticker": "KXNHLPTS-26DEC30EDMBOS-EDMEBOUCHARD2-1"
+          "cents": 95,
+          "ticker": "KXNFLPASSTDS-26DEC31BALCIN-CINJBURROW9-1"
         },
         {
           "line": 2,
-          "cents": 31,
-          "ticker": "KXNHLPTS-26DEC30EDMBOS-EDMEBOUCHARD2-2"
+          "cents": 80,
+          "ticker": "KXNFLPASSTDS-26DEC31BALCIN-CINJBURROW9-2"
         },
         {
           "line": 3,
-          "cents": 11,
-          "ticker": "KXNHLPTS-26DEC30EDMBOS-EDMEBOUCHARD2-3"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Miles Bridges",
-      "league": "NBA",
-      "stat": "points",
-      "line": 10,
-      "line_label": "10+ points",
-      "game": "Philadelphia 76ers @ Phoenix Suns",
-      "team": "Phoenix Suns",
-      "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC30PHIPHX-PHXMBRIDGES22-10",
-      "kalshi_yes_ask_cents": 89,
-      "kalshi_no_ask_cents": 12,
-      "ladder": [
-        {
-          "line": 10,
-          "cents": 89,
-          "ticker": "KXNBAPTS-26DEC30PHIPHX-PHXMBRIDGES22-10"
-        },
-        {
-          "line": 15,
-          "cents": 65,
-          "ticker": "KXNBAPTS-26DEC30PHIPHX-PHXMBRIDGES22-15"
-        },
-        {
-          "line": 20,
-          "cents": 36,
-          "ticker": "KXNBAPTS-26DEC30PHIPHX-PHXMBRIDGES22-20"
-        },
-        {
-          "line": 25,
-          "cents": 14,
-          "ticker": "KXNBAPTS-26DEC30PHIPHX-PHXMBRIDGES22-25"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Matthew Tkachuk",
-      "league": "NHL",
-      "stat": "points",
-      "line": 1,
-      "line_label": "1+ points",
-      "game": "Buffalo Sabres @ Florida Panthers",
-      "team": "Florida Panthers",
-      "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC30BUFFLA-FLAMTKACHUK19-1",
-      "kalshi_yes_ask_cents": 69,
-      "kalshi_no_ask_cents": 32,
-      "ladder": [
-        {
-          "line": 1,
-          "cents": 69,
-          "ticker": "KXNHLPTS-26DEC30BUFFLA-FLAMTKACHUK19-1"
-        },
-        {
-          "line": 2,
-          "cents": 32,
-          "ticker": "KXNHLPTS-26DEC30BUFFLA-FLAMTKACHUK19-2"
-        },
-        {
-          "line": 3,
-          "cents": 11,
-          "ticker": "KXNHLPTS-26DEC30BUFFLA-FLAMTKACHUK19-3"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "VJ Edgecombe",
-      "league": "NBA",
-      "stat": "points",
-      "line": 10,
-      "line_label": "10+ points",
-      "game": "Philadelphia 76ers @ Phoenix Suns",
-      "team": "Philadelphia 76ers",
-      "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC30PHIPHX-PHIVEDGECOMBE77-10",
-      "kalshi_yes_ask_cents": 83,
-      "kalshi_no_ask_cents": 19,
-      "ladder": [
-        {
-          "line": 10,
-          "cents": 83,
-          "ticker": "KXNBAPTS-26DEC30PHIPHX-PHIVEDGECOMBE77-10"
-        },
-        {
-          "line": 15,
-          "cents": 57,
-          "ticker": "KXNBAPTS-26DEC30PHIPHX-PHIVEDGECOMBE77-15"
-        },
-        {
-          "line": 20,
-          "cents": 29,
-          "ticker": "KXNBAPTS-26DEC30PHIPHX-PHIVEDGECOMBE77-20"
-        },
-        {
-          "line": 25,
-          "cents": 11,
-          "ticker": "KXNBAPTS-26DEC30PHIPHX-PHIVEDGECOMBE77-25"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "David Pastrnak",
-      "league": "NHL",
-      "stat": "points",
-      "line": 1,
-      "line_label": "1+ points",
-      "game": "Edmonton Oilers @ Boston Bruins",
-      "team": "Boston Bruins",
-      "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC30EDMBOS-BOSDPASTRNAK88-1",
-      "kalshi_yes_ask_cents": 68,
-      "kalshi_no_ask_cents": 33,
-      "ladder": [
-        {
-          "line": 1,
-          "cents": 68,
-          "ticker": "KXNHLPTS-26DEC30EDMBOS-BOSDPASTRNAK88-1"
-        },
-        {
-          "line": 2,
-          "cents": 33,
-          "ticker": "KXNHLPTS-26DEC30EDMBOS-BOSDPASTRNAK88-2"
-        },
-        {
-          "line": 3,
-          "cents": 11,
-          "ticker": "KXNHLPTS-26DEC30EDMBOS-BOSDPASTRNAK88-3"
+          "cents": 51,
+          "ticker": "KXNFLPASSTDS-26DEC31BALCIN-CINJBURROW9-3"
         },
         {
           "line": 4,
-          "cents": 5,
-          "ticker": "KXNHLPTS-26DEC30EDMBOS-BOSDPASTRNAK88-4"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Payton Pritchard",
-      "league": "NBA",
-      "stat": "points",
-      "line": 10,
-      "line_label": "10+ points",
-      "game": "Boston Celtics @ Chicago Bulls",
-      "team": "Boston Celtics",
-      "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC30BOSCHI-BOSPPRITCHARD11-10",
-      "kalshi_yes_ask_cents": 82,
-      "kalshi_no_ask_cents": 19,
-      "ladder": [
-        {
-          "line": 10,
-          "cents": 82,
-          "ticker": "KXNBAPTS-26DEC30BOSCHI-BOSPPRITCHARD11-10"
+          "cents": 26,
+          "ticker": "KXNFLPASSTDS-26DEC31BALCIN-CINJBURROW9-4"
         },
         {
-          "line": 15,
-          "cents": 56,
-          "ticker": "KXNBAPTS-26DEC30BOSCHI-BOSPPRITCHARD11-15"
-        },
-        {
-          "line": 20,
-          "cents": 29,
-          "ticker": "KXNBAPTS-26DEC30BOSCHI-BOSPPRITCHARD11-20"
-        },
-        {
-          "line": 25,
-          "cents": 12,
-          "ticker": "KXNBAPTS-26DEC30BOSCHI-BOSPPRITCHARD11-25"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Sam Reinhart",
-      "league": "NHL",
-      "stat": "points",
-      "line": 1,
-      "line_label": "1+ points",
-      "game": "Buffalo Sabres @ Florida Panthers",
-      "team": "Florida Panthers",
-      "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC30BUFFLA-FLASREINHART13-1",
-      "kalshi_yes_ask_cents": 67,
-      "kalshi_no_ask_cents": 35,
-      "ladder": [
-        {
-          "line": 1,
-          "cents": 67,
-          "ticker": "KXNHLPTS-26DEC30BUFFLA-FLASREINHART13-1"
-        },
-        {
-          "line": 2,
-          "cents": 28,
-          "ticker": "KXNHLPTS-26DEC30BUFFLA-FLASREINHART13-2"
-        },
-        {
-          "line": 3,
-          "cents": 9,
-          "ticker": "KXNHLPTS-26DEC30BUFFLA-FLASREINHART13-3"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Dejounte Murray",
-      "league": "NBA",
-      "stat": "points",
-      "line": 10,
-      "line_label": "10+ points",
-      "game": "Philadelphia 76ers @ Phoenix Suns",
-      "team": "Phoenix Suns",
-      "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC30PHIPHX-PHXDMURRAY5-10",
-      "kalshi_yes_ask_cents": 78,
-      "kalshi_no_ask_cents": 23,
-      "ladder": [
-        {
-          "line": 10,
-          "cents": 78,
-          "ticker": "KXNBAPTS-26DEC30PHIPHX-PHXDMURRAY5-10"
-        },
-        {
-          "line": 15,
-          "cents": 47,
-          "ticker": "KXNBAPTS-26DEC30PHIPHX-PHXDMURRAY5-15"
-        },
-        {
-          "line": 20,
-          "cents": 21,
-          "ticker": "KXNBAPTS-26DEC30PHIPHX-PHXDMURRAY5-20"
-        },
-        {
-          "line": 25,
-          "cents": 7,
-          "ticker": "KXNBAPTS-26DEC30PHIPHX-PHXDMURRAY5-25"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Tage Thompson",
-      "league": "NHL",
-      "stat": "points",
-      "line": 1,
-      "line_label": "1+ points",
-      "game": "Buffalo Sabres @ Florida Panthers",
-      "team": "Buffalo Sabres",
-      "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC30BUFFLA-BUFTTHOMPSON72-1",
-      "kalshi_yes_ask_cents": 66,
-      "kalshi_no_ask_cents": 37,
-      "ladder": [
-        {
-          "line": 1,
-          "cents": 66,
-          "ticker": "KXNHLPTS-26DEC30BUFFLA-BUFTTHOMPSON72-1"
-        },
-        {
-          "line": 2,
-          "cents": 30,
-          "ticker": "KXNHLPTS-26DEC30BUFFLA-BUFTTHOMPSON72-2"
-        },
-        {
-          "line": 3,
+          "line": 5,
           "cents": 10,
-          "ticker": "KXNHLPTS-26DEC30BUFFLA-BUFTTHOMPSON72-3"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Derrick White",
-      "league": "NBA",
-      "stat": "points",
-      "line": 10,
-      "line_label": "10+ points",
-      "game": "Boston Celtics @ Chicago Bulls",
-      "team": "Boston Celtics",
-      "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC30BOSCHI-BOSDWHITE9-10",
-      "kalshi_yes_ask_cents": 78,
-      "kalshi_no_ask_cents": 23,
-      "ladder": [
-        {
-          "line": 10,
-          "cents": 78,
-          "ticker": "KXNBAPTS-26DEC30BOSCHI-BOSDWHITE9-10"
+          "ticker": "KXNFLPASSTDS-26DEC31BALCIN-CINJBURROW9-5"
         },
         {
-          "line": 15,
-          "cents": 47,
-          "ticker": "KXNBAPTS-26DEC30BOSCHI-BOSDWHITE9-15"
-        },
-        {
-          "line": 20,
-          "cents": 20,
-          "ticker": "KXNBAPTS-26DEC30BOSCHI-BOSDWHITE9-20"
-        },
-        {
-          "line": 25,
-          "cents": 7,
-          "ticker": "KXNBAPTS-26DEC30BOSCHI-BOSDWHITE9-25"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Aleksander Barkov",
-      "league": "NHL",
-      "stat": "points",
-      "line": 1,
-      "line_label": "1+ points",
-      "game": "Buffalo Sabres @ Florida Panthers",
-      "team": "Florida Panthers",
-      "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC30BUFFLA-FLAABARKOV16-1",
-      "kalshi_yes_ask_cents": 65,
-      "kalshi_no_ask_cents": 36,
-      "ladder": [
-        {
-          "line": 1,
-          "cents": 65,
-          "ticker": "KXNHLPTS-26DEC30BUFFLA-FLAABARKOV16-1"
-        },
-        {
-          "line": 2,
-          "cents": 28,
-          "ticker": "KXNHLPTS-26DEC30BUFFLA-FLAABARKOV16-2"
-        },
-        {
-          "line": 3,
-          "cents": 9,
-          "ticker": "KXNHLPTS-26DEC30BUFFLA-FLAABARKOV16-3"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Matas Buzelis",
-      "league": "NBA",
-      "stat": "points",
-      "line": 10,
-      "line_label": "10+ points",
-      "game": "Boston Celtics @ Chicago Bulls",
-      "team": "Chicago Bulls",
-      "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC30BOSCHI-CHIMBUZELIS14-10",
-      "kalshi_yes_ask_cents": 75,
-      "kalshi_no_ask_cents": 26,
-      "ladder": [
-        {
-          "line": 10,
-          "cents": 75,
-          "ticker": "KXNBAPTS-26DEC30BOSCHI-CHIMBUZELIS14-10"
-        },
-        {
-          "line": 15,
-          "cents": 44,
-          "ticker": "KXNBAPTS-26DEC30BOSCHI-CHIMBUZELIS14-15"
-        },
-        {
-          "line": 20,
-          "cents": 19,
-          "ticker": "KXNBAPTS-26DEC30BOSCHI-CHIMBUZELIS14-20"
-        },
-        {
-          "line": 25,
+          "line": 6,
           "cents": 6,
-          "ticker": "KXNBAPTS-26DEC30BOSCHI-CHIMBUZELIS14-25"
+          "ticker": "KXNFLPASSTDS-26DEC31BALCIN-CINJBURROW9-6"
         }
       ],
       "price_source": "yes_ask",
@@ -962,32 +445,65 @@
     },
     {
       "kind": "player",
-      "player": "Brock Boeser",
-      "league": "NHL",
-      "stat": "points",
-      "line": 1,
-      "line_label": "1+ points",
-      "game": "Seattle Kraken @ Vancouver Canucks",
-      "team": "Vancouver Canucks",
+      "player": "Joe Burrow",
+      "league": "NFL",
+      "stat": "passing completions",
+      "line": 21,
+      "line_label": "21+ passing completions",
+      "game": "Baltimore Ravens @ Cincinnati Bengals",
+      "team": "Cincinnati Bengals",
       "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC30SEAVAN-VANBBOESER6-1",
-      "kalshi_yes_ask_cents": 65,
-      "kalshi_no_ask_cents": 36,
+      "ticker": "KXNFLPASSCOMP-26DEC31BALCIN-CINJBURROW9-21",
+      "kalshi_yes_ask_cents": 84,
+      "kalshi_no_ask_cents": 22,
+      "ladder": [
+        {
+          "line": 21,
+          "cents": 84,
+          "ticker": "KXNFLPASSCOMP-26DEC31BALCIN-CINJBURROW9-21"
+        },
+        {
+          "line": 26,
+          "cents": 46,
+          "ticker": "KXNFLPASSCOMP-26DEC31BALCIN-CINJBURROW9-26"
+        },
+        {
+          "line": 31,
+          "cents": 18,
+          "ticker": "KXNFLPASSCOMP-26DEC31BALCIN-CINJBURROW9-31"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Joe Burrow",
+      "league": "NFL",
+      "stat": "interceptions thrown",
+      "line": 1,
+      "line_label": "1+ interceptions thrown",
+      "game": "Baltimore Ravens @ Cincinnati Bengals",
+      "team": "Cincinnati Bengals",
+      "team_verified": true,
+      "ticker": "KXNFLPASSINT-26DEC31BALCIN-CINJBURROW9-1",
+      "kalshi_yes_ask_cents": 41,
+      "kalshi_no_ask_cents": 61,
       "ladder": [
         {
           "line": 1,
-          "cents": 65,
-          "ticker": "KXNHLPTS-26DEC30SEAVAN-VANBBOESER6-1"
+          "cents": 41,
+          "ticker": "KXNFLPASSINT-26DEC31BALCIN-CINJBURROW9-1"
         },
         {
           "line": 2,
-          "cents": 28,
-          "ticker": "KXNHLPTS-26DEC30SEAVAN-VANBBOESER6-2"
+          "cents": 12,
+          "ticker": "KXNFLPASSINT-26DEC31BALCIN-CINJBURROW9-2"
         },
         {
           "line": 3,
-          "cents": 9,
-          "ticker": "KXNHLPTS-26DEC30SEAVAN-VANBBOESER6-3"
+          "cents": 6,
+          "ticker": "KXNFLPASSINT-26DEC31BALCIN-CINJBURROW9-3"
         }
       ],
       "price_source": "yes_ask",
@@ -995,71 +511,43 @@
     },
     {
       "kind": "player",
-      "player": "Neemias Queta",
-      "league": "NBA",
-      "stat": "points",
-      "line": 10,
-      "line_label": "10+ points",
-      "game": "Boston Celtics @ Chicago Bulls",
-      "team": "Boston Celtics",
-      "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC30BOSCHI-BOSNQUETA88-10",
-      "kalshi_yes_ask_cents": 66,
-      "kalshi_no_ask_cents": 35,
-      "ladder": [
-        {
-          "line": 10,
-          "cents": 66,
-          "ticker": "KXNBAPTS-26DEC30BOSCHI-BOSNQUETA88-10"
-        },
-        {
-          "line": 15,
-          "cents": 31,
-          "ticker": "KXNBAPTS-26DEC30BOSCHI-BOSNQUETA88-15"
-        },
-        {
-          "line": 20,
-          "cents": 9,
-          "ticker": "KXNBAPTS-26DEC30BOSCHI-BOSNQUETA88-20"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Brady Tkachuk",
-      "league": "NHL",
-      "stat": "points",
+      "player": "Jacoby Brissett",
+      "league": "NFL",
+      "stat": "passing touchdowns",
       "line": 1,
-      "line_label": "1+ points",
-      "game": "Buffalo Sabres @ Florida Panthers",
-      "team": "Florida Panthers",
+      "line_label": "1+ passing touchdowns",
+      "game": "Baltimore Ravens @ Cincinnati Bengals",
+      "team": "Baltimore Ravens",
       "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC30BUFFLA-FLABTKACHUK8-1",
-      "kalshi_yes_ask_cents": 63,
-      "kalshi_no_ask_cents": 38,
+      "ticker": "KXNFLPASSTDS-26DEC31BALCIN-BALJBRISSETT7-1",
+      "kalshi_yes_ask_cents": 77,
+      "kalshi_no_ask_cents": 27,
       "ladder": [
         {
           "line": 1,
-          "cents": 63,
-          "ticker": "KXNHLPTS-26DEC30BUFFLA-FLABTKACHUK8-1"
+          "cents": 77,
+          "ticker": "KXNFLPASSTDS-26DEC31BALCIN-BALJBRISSETT7-1"
         },
         {
           "line": 2,
-          "cents": 26,
-          "ticker": "KXNHLPTS-26DEC30BUFFLA-FLABTKACHUK8-2"
+          "cents": 41,
+          "ticker": "KXNFLPASSTDS-26DEC31BALCIN-BALJBRISSETT7-2"
         },
         {
           "line": 3,
-          "cents": 8,
-          "ticker": "KXNHLPTS-26DEC30BUFFLA-FLABTKACHUK8-3"
+          "cents": 16,
+          "ticker": "KXNFLPASSTDS-26DEC31BALCIN-BALJBRISSETT7-3"
+        },
+        {
+          "line": 4,
+          "cents": 6,
+          "ticker": "KXNFLPASSTDS-26DEC31BALCIN-BALJBRISSETT7-4"
         }
       ],
       "price_source": "yes_ask",
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     }
   ],
-  "top_legs_note": "Top 20 priced legs for today's games. Ranked lowest line first within each sport, then highest Kalshi yes-ask; sports interleaved round-robin (NBA, NHL, NFL, Soccer; soccer capped at 8 unless only soccer is priced). NBA points 10-20 only, NHL 1+ point only, NFL passing completions 12-24 only, soccer anytime goalscorer 1+ goals, then match total Over 2.5 goals, then match winner; no assists/rebounds. No soccer team-total series exists on Kalshi, so team totals are not offered. Prices are Kalshi yes-ask in cents.",
+  "top_legs_note": "Top 6 priced legs for today's games. Ranked lowest line first within each sport, then highest Kalshi yes-ask; sports interleaved round-robin (NBA, NHL, NFL, Soccer; soccer capped at 8 unless only soccer is priced). NBA points 10-20 only, NHL 1+ point only, NFL passing completions 12-24 only, soccer anytime goalscorer 1+ goals, then match total Over 2.5 goals, then match winner; no assists/rebounds. No soccer team-total series exists on Kalshi, so team totals are not offered. Prices are Kalshi yes-ask in cents.",
   "note": "Public scan feed for Parlay Research Lab. Games come from ESPN scoreboards. Kalshi prices are only included when the public endpoint actually returns them; otherwise live_available is false and no price is shown. Each leg's game is checked against the player's team on ESPN rosters (team_verified=true); a leg whose verified team is not playing today is dropped, never published under the wrong game."
 }
