@@ -1,10 +1,10 @@
 {
-  "generated_at_utc": "2026-12-31T14:39:57.507425+00:00",
+  "generated_at_utc": "2026-12-31T15:26:46.282525+00:00",
   "live_available": true,
   "kalshi": {
     "live_available": true,
-    "last_tried_utc": "2026-12-31T14:39:57.507425+00:00",
-    "open_markets_returned": 1506,
+    "last_tried_utc": "2026-12-31T15:26:46.282525+00:00",
+    "open_markets_returned": 1512,
     "series_fetched": [
       "KXNBAPTS",
       "KXNHLPTS",
@@ -39,10 +39,10 @@
         "error": null
       },
       "KXNHLPTS": {
-        "markets_fetched": 310,
-        "for_todays_games": 285,
-        "priced_in_formula_range": 118,
-        "distinct_players": 118,
+        "markets_fetched": 316,
+        "for_todays_games": 290,
+        "priced_in_formula_range": 120,
+        "distinct_players": 120,
         "error": null
       },
       "KXNFLPASSCOMP": {
@@ -196,7 +196,7 @@
     "note": "Kalshi responded. Prices are real yes-ask (or last-price fallback) values from the public markets endpoint, filtered to the formula series."
   },
   "player_team_check": {
-    "verified": 325,
+    "verified": 327,
     "unverified_kept": 1,
     "dropped_wrong_game": 0
   },
@@ -331,42 +331,42 @@
   "top_legs": [
     {
       "kind": "player",
-      "player": "Jaden McDaniels",
+      "player": "James Harden",
       "league": "NBA",
       "stat": "points",
       "line": 10,
       "line_label": "10+ points",
-      "game": "Denver Nuggets @ Minnesota Timberwolves",
-      "team": "Minnesota Timberwolves",
+      "game": "LA Clippers @ Cleveland Cavaliers",
+      "team": "Cleveland Cavaliers",
       "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC31DENMIN-MINJMCDANIELS3-10",
-      "kalshi_yes_ask_cents": 93,
-      "kalshi_no_ask_cents": 8,
+      "ticker": "KXNBAPTS-26DEC31LACCLE-CLEJHARDEN1-10",
+      "kalshi_yes_ask_cents": 94,
+      "kalshi_no_ask_cents": 7,
       "ladder": [
         {
           "line": 10,
-          "cents": 93,
-          "ticker": "KXNBAPTS-26DEC31DENMIN-MINJMCDANIELS3-10"
+          "cents": 94,
+          "ticker": "KXNBAPTS-26DEC31LACCLE-CLEJHARDEN1-10"
         },
         {
           "line": 15,
-          "cents": 76,
-          "ticker": "KXNBAPTS-26DEC31DENMIN-MINJMCDANIELS3-15"
+          "cents": 78,
+          "ticker": "KXNBAPTS-26DEC31LACCLE-CLEJHARDEN1-15"
         },
         {
           "line": 20,
-          "cents": 50,
-          "ticker": "KXNBAPTS-26DEC31DENMIN-MINJMCDANIELS3-20"
+          "cents": 52,
+          "ticker": "KXNBAPTS-26DEC31LACCLE-CLEJHARDEN1-20"
         },
         {
           "line": 25,
-          "cents": 24,
-          "ticker": "KXNBAPTS-26DEC31DENMIN-MINJMCDANIELS3-25"
+          "cents": 26,
+          "ticker": "KXNBAPTS-26DEC31LACCLE-CLEJHARDEN1-25"
         },
         {
           "line": 30,
-          "cents": 9,
-          "ticker": "KXNBAPTS-26DEC31DENMIN-MINJMCDANIELS3-30"
+          "cents": 10,
+          "ticker": "KXNBAPTS-26DEC31LACCLE-CLEJHARDEN1-30"
         }
       ],
       "price_source": "yes_ask",
@@ -374,37 +374,32 @@
     },
     {
       "kind": "player",
-      "player": "Jack Eichel",
+      "player": "Nathan MacKinnon",
       "league": "NHL",
       "stat": "points",
       "line": 1,
       "line_label": "1+ points",
-      "game": "St. Louis Blues @ Vegas Golden Knights",
-      "team": "Vegas Golden Knights",
+      "game": "Colorado Avalanche @ Utah Mammoth",
+      "team": "Colorado Avalanche",
       "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC31STLVGK-VGKJEICHEL9-1",
+      "ticker": "KXNHLPTS-26DEC31COLUTA-COLNMACKINNON29-1",
       "kalshi_yes_ask_cents": 73,
-      "kalshi_no_ask_cents": 31,
+      "kalshi_no_ask_cents": 33,
       "ladder": [
         {
           "line": 1,
           "cents": 73,
-          "ticker": "KXNHLPTS-26DEC31STLVGK-VGKJEICHEL9-1"
+          "ticker": "KXNHLPTS-26DEC31COLUTA-COLNMACKINNON29-1"
         },
         {
           "line": 2,
           "cents": 37,
-          "ticker": "KXNHLPTS-26DEC31STLVGK-VGKJEICHEL9-2"
+          "ticker": "KXNHLPTS-26DEC31COLUTA-COLNMACKINNON29-2"
         },
         {
           "line": 3,
           "cents": 12,
-          "ticker": "KXNHLPTS-26DEC31STLVGK-VGKJEICHEL9-3"
-        },
-        {
-          "line": 4,
-          "cents": 6,
-          "ticker": "KXNHLPTS-26DEC31STLVGK-VGKJEICHEL9-4"
+          "ticker": "KXNHLPTS-26DEC31COLUTA-COLNMACKINNON29-3"
         }
       ],
       "price_source": "yes_ask",
@@ -421,12 +416,12 @@
       "team": "Baltimore Ravens",
       "team_verified": true,
       "ticker": "KXNFLPASSCOMP-26DEC31BALCIN-BALJBRISSETT7-16",
-      "kalshi_yes_ask_cents": 83,
+      "kalshi_yes_ask_cents": 82,
       "kalshi_no_ask_cents": 21,
       "ladder": [
         {
           "line": 16,
-          "cents": 83,
+          "cents": 82,
           "ticker": "KXNFLPASSCOMP-26DEC31BALCIN-BALJBRISSETT7-16"
         },
         {
@@ -526,42 +521,42 @@
     },
     {
       "kind": "player",
-      "player": "James Harden",
+      "player": "Jaden McDaniels",
       "league": "NBA",
       "stat": "points",
       "line": 10,
       "line_label": "10+ points",
-      "game": "LA Clippers @ Cleveland Cavaliers",
-      "team": "Cleveland Cavaliers",
+      "game": "Denver Nuggets @ Minnesota Timberwolves",
+      "team": "Minnesota Timberwolves",
       "team_verified": true,
-      "ticker": "KXNBAPTS-26DEC31LACCLE-CLEJHARDEN1-10",
+      "ticker": "KXNBAPTS-26DEC31DENMIN-MINJMCDANIELS3-10",
       "kalshi_yes_ask_cents": 93,
       "kalshi_no_ask_cents": 8,
       "ladder": [
         {
           "line": 10,
           "cents": 93,
-          "ticker": "KXNBAPTS-26DEC31LACCLE-CLEJHARDEN1-10"
+          "ticker": "KXNBAPTS-26DEC31DENMIN-MINJMCDANIELS3-10"
         },
         {
           "line": 15,
-          "cents": 77,
-          "ticker": "KXNBAPTS-26DEC31LACCLE-CLEJHARDEN1-15"
+          "cents": 75,
+          "ticker": "KXNBAPTS-26DEC31DENMIN-MINJMCDANIELS3-15"
         },
         {
           "line": 20,
-          "cents": 52,
-          "ticker": "KXNBAPTS-26DEC31LACCLE-CLEJHARDEN1-20"
+          "cents": 50,
+          "ticker": "KXNBAPTS-26DEC31DENMIN-MINJMCDANIELS3-20"
         },
         {
           "line": 25,
-          "cents": 25,
-          "ticker": "KXNBAPTS-26DEC31LACCLE-CLEJHARDEN1-25"
+          "cents": 24,
+          "ticker": "KXNBAPTS-26DEC31DENMIN-MINJMCDANIELS3-25"
         },
         {
           "line": 30,
-          "cents": 10,
-          "ticker": "KXNBAPTS-26DEC31LACCLE-CLEJHARDEN1-30"
+          "cents": 9,
+          "ticker": "KXNBAPTS-26DEC31DENMIN-MINJMCDANIELS3-30"
         }
       ],
       "price_source": "yes_ask",
@@ -569,32 +564,37 @@
     },
     {
       "kind": "player",
-      "player": "Kyle Connor",
+      "player": "Wyatt Johnston",
       "league": "NHL",
       "stat": "points",
       "line": 1,
       "line_label": "1+ points",
-      "game": "Winnipeg Jets @ Calgary Flames",
-      "team": "Winnipeg Jets",
+      "game": "New York Rangers @ Dallas Stars",
+      "team": "Dallas Stars",
       "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC31WPGCGY-WPGKCONNOR81-1",
-      "kalshi_yes_ask_cents": 72,
-      "kalshi_no_ask_cents": 34,
+      "ticker": "KXNHLPTS-26DEC31NYRDAL-DALWJOHNSTON53-1",
+      "kalshi_yes_ask_cents": 73,
+      "kalshi_no_ask_cents": 32,
       "ladder": [
         {
           "line": 1,
-          "cents": 72,
-          "ticker": "KXNHLPTS-26DEC31WPGCGY-WPGKCONNOR81-1"
+          "cents": 73,
+          "ticker": "KXNHLPTS-26DEC31NYRDAL-DALWJOHNSTON53-1"
         },
         {
           "line": 2,
           "cents": 35,
-          "ticker": "KXNHLPTS-26DEC31WPGCGY-WPGKCONNOR81-2"
+          "ticker": "KXNHLPTS-26DEC31NYRDAL-DALWJOHNSTON53-2"
         },
         {
           "line": 3,
-          "cents": 15,
-          "ticker": "KXNHLPTS-26DEC31WPGCGY-WPGKCONNOR81-3"
+          "cents": 13,
+          "ticker": "KXNHLPTS-26DEC31NYRDAL-DALWJOHNSTON53-3"
+        },
+        {
+          "line": 4,
+          "cents": 6,
+          "ticker": "KXNHLPTS-26DEC31NYRDAL-DALWJOHNSTON53-4"
         }
       ],
       "price_source": "yes_ask",
@@ -611,12 +611,12 @@
       "team": "Cincinnati Bengals",
       "team_verified": true,
       "ticker": "KXNFLPASSCOMP-26DEC31BALCIN-CINJBURROW9-21",
-      "kalshi_yes_ask_cents": 79,
+      "kalshi_yes_ask_cents": 80,
       "kalshi_no_ask_cents": 23,
       "ladder": [
         {
           "line": 21,
-          "cents": 79,
+          "cents": 80,
           "ticker": "KXNFLPASSCOMP-26DEC31BALCIN-CINJBURROW9-21"
         },
         {
@@ -678,7 +678,7 @@
       "team_verified": true,
       "ticker": "KXNFLPASSTDS-26DEC31BALCIN-BALJBRISSETT7-1",
       "kalshi_yes_ask_cents": 76,
-      "kalshi_no_ask_cents": 27,
+      "kalshi_no_ask_cents": 26,
       "ladder": [
         {
           "line": 1,
@@ -687,7 +687,7 @@
         },
         {
           "line": 2,
-          "cents": 41,
+          "cents": 42,
           "ticker": "KXNFLPASSTDS-26DEC31BALCIN-BALJBRISSETT7-2"
         },
         {
@@ -730,7 +730,7 @@
         },
         {
           "line": 20,
-          "cents": 50,
+          "cents": 51,
           "ticker": "KXNBAPTS-26DEC31ORLIND-ORLDBANE3-20"
         },
         {
@@ -749,7 +749,7 @@
     },
     {
       "kind": "player",
-      "player": "Mitch Marner",
+      "player": "Jack Eichel",
       "league": "NHL",
       "stat": "points",
       "line": 1,
@@ -757,24 +757,29 @@
       "game": "St. Louis Blues @ Vegas Golden Knights",
       "team": "Vegas Golden Knights",
       "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC31STLVGK-VGKMMARNER93-1",
+      "ticker": "KXNHLPTS-26DEC31STLVGK-VGKJEICHEL9-1",
       "kalshi_yes_ask_cents": 72,
-      "kalshi_no_ask_cents": 33,
+      "kalshi_no_ask_cents": 30,
       "ladder": [
         {
           "line": 1,
           "cents": 72,
-          "ticker": "KXNHLPTS-26DEC31STLVGK-VGKMMARNER93-1"
+          "ticker": "KXNHLPTS-26DEC31STLVGK-VGKJEICHEL9-1"
         },
         {
           "line": 2,
           "cents": 35,
-          "ticker": "KXNHLPTS-26DEC31STLVGK-VGKMMARNER93-2"
+          "ticker": "KXNHLPTS-26DEC31STLVGK-VGKJEICHEL9-2"
         },
         {
           "line": 3,
-          "cents": 14,
-          "ticker": "KXNHLPTS-26DEC31STLVGK-VGKMMARNER93-3"
+          "cents": 12,
+          "ticker": "KXNHLPTS-26DEC31STLVGK-VGKJEICHEL9-3"
+        },
+        {
+          "line": 4,
+          "cents": 5,
+          "ticker": "KXNHLPTS-26DEC31STLVGK-VGKJEICHEL9-4"
         }
       ],
       "price_source": "yes_ask",
@@ -801,12 +806,12 @@
         },
         {
           "line": 15,
-          "cents": 72,
+          "cents": 73,
           "ticker": "KXNBAPTS-26DEC31MIAOKC-MIABADEBAYO13-15"
         },
         {
           "line": 20,
-          "cents": 45,
+          "cents": 46,
           "ticker": "KXNBAPTS-26DEC31MIAOKC-MIABADEBAYO13-20"
         },
         {
@@ -825,32 +830,32 @@
     },
     {
       "kind": "player",
-      "player": "Nathan MacKinnon",
+      "player": "Kyle Connor",
       "league": "NHL",
       "stat": "points",
       "line": 1,
       "line_label": "1+ points",
-      "game": "Colorado Avalanche @ Utah Mammoth",
-      "team": "Colorado Avalanche",
+      "game": "Winnipeg Jets @ Calgary Flames",
+      "team": "Winnipeg Jets",
       "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC31COLUTA-COLNMACKINNON29-1",
+      "ticker": "KXNHLPTS-26DEC31WPGCGY-WPGKCONNOR81-1",
       "kalshi_yes_ask_cents": 72,
-      "kalshi_no_ask_cents": 34,
+      "kalshi_no_ask_cents": 30,
       "ladder": [
         {
           "line": 1,
           "cents": 72,
-          "ticker": "KXNHLPTS-26DEC31COLUTA-COLNMACKINNON29-1"
+          "ticker": "KXNHLPTS-26DEC31WPGCGY-WPGKCONNOR81-1"
         },
         {
           "line": 2,
-          "cents": 39,
-          "ticker": "KXNHLPTS-26DEC31COLUTA-COLNMACKINNON29-2"
+          "cents": 35,
+          "ticker": "KXNHLPTS-26DEC31WPGCGY-WPGKCONNOR81-2"
         },
         {
           "line": 3,
-          "cents": 15,
-          "ticker": "KXNHLPTS-26DEC31COLUTA-COLNMACKINNON29-3"
+          "cents": 13,
+          "ticker": "KXNHLPTS-26DEC31WPGCGY-WPGKCONNOR81-3"
         }
       ],
       "price_source": "yes_ask",
@@ -882,7 +887,7 @@
         },
         {
           "line": 20,
-          "cents": 42,
+          "cents": 44,
           "ticker": "KXNBAPTS-26DEC31DENMIN-MINADOSUNMU13-20"
         },
         {
@@ -896,37 +901,32 @@
     },
     {
       "kind": "player",
-      "player": "Wyatt Johnston",
+      "player": "Mitch Marner",
       "league": "NHL",
       "stat": "points",
       "line": 1,
       "line_label": "1+ points",
-      "game": "New York Rangers @ Dallas Stars",
-      "team": "Dallas Stars",
+      "game": "St. Louis Blues @ Vegas Golden Knights",
+      "team": "Vegas Golden Knights",
       "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC31NYRDAL-DALWJOHNSTON53-1",
-      "kalshi_yes_ask_cents": 72,
-      "kalshi_no_ask_cents": 38,
+      "ticker": "KXNHLPTS-26DEC31STLVGK-VGKMMARNER93-1",
+      "kalshi_yes_ask_cents": 71,
+      "kalshi_no_ask_cents": 33,
       "ladder": [
         {
           "line": 1,
-          "cents": 72,
-          "ticker": "KXNHLPTS-26DEC31NYRDAL-DALWJOHNSTON53-1"
+          "cents": 71,
+          "ticker": "KXNHLPTS-26DEC31STLVGK-VGKMMARNER93-1"
         },
         {
           "line": 2,
-          "cents": 37,
-          "ticker": "KXNHLPTS-26DEC31NYRDAL-DALWJOHNSTON53-2"
+          "cents": 34,
+          "ticker": "KXNHLPTS-26DEC31STLVGK-VGKMMARNER93-2"
         },
         {
           "line": 3,
-          "cents": 15,
-          "ticker": "KXNHLPTS-26DEC31NYRDAL-DALWJOHNSTON53-3"
-        },
-        {
-          "line": 4,
-          "cents": 6,
-          "ticker": "KXNHLPTS-26DEC31NYRDAL-DALWJOHNSTON53-4"
+          "cents": 13,
+          "ticker": "KXNHLPTS-26DEC31STLVGK-VGKMMARNER93-3"
         }
       ],
       "price_source": "yes_ask",
@@ -963,7 +963,7 @@
         },
         {
           "line": 25,
-          "cents": 19,
+          "cents": 20,
           "ticker": "KXNBAPTS-26DEC31BKNSAC-BKNMBROWN0-25"
         }
       ],
@@ -972,32 +972,37 @@
     },
     {
       "kind": "player",
-      "player": "Mark Scheifele",
+      "player": "Tim Stutzle",
       "league": "NHL",
       "stat": "points",
       "line": 1,
       "line_label": "1+ points",
-      "game": "Winnipeg Jets @ Calgary Flames",
-      "team": "Winnipeg Jets",
+      "game": "Pittsburgh Penguins @ Ottawa Senators",
+      "team": "Ottawa Senators",
       "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC31WPGCGY-WPGMSCHEIFELE55-1",
-      "kalshi_yes_ask_cents": 70,
-      "kalshi_no_ask_cents": 35,
+      "ticker": "KXNHLPTS-26DEC31PITOTT-OTTTSTUTZLE18-1",
+      "kalshi_yes_ask_cents": 71,
+      "kalshi_no_ask_cents": 33,
       "ladder": [
         {
           "line": 1,
-          "cents": 70,
-          "ticker": "KXNHLPTS-26DEC31WPGCGY-WPGMSCHEIFELE55-1"
+          "cents": 71,
+          "ticker": "KXNHLPTS-26DEC31PITOTT-OTTTSTUTZLE18-1"
         },
         {
           "line": 2,
           "cents": 35,
-          "ticker": "KXNHLPTS-26DEC31WPGCGY-WPGMSCHEIFELE55-2"
+          "ticker": "KXNHLPTS-26DEC31PITOTT-OTTTSTUTZLE18-2"
         },
         {
           "line": 3,
-          "cents": 13,
-          "ticker": "KXNHLPTS-26DEC31WPGCGY-WPGMSCHEIFELE55-3"
+          "cents": 11,
+          "ticker": "KXNHLPTS-26DEC31PITOTT-OTTTSTUTZLE18-3"
+        },
+        {
+          "line": 4,
+          "cents": 5,
+          "ticker": "KXNHLPTS-26DEC31PITOTT-OTTTSTUTZLE18-4"
         }
       ],
       "price_source": "yes_ask",
@@ -1034,7 +1039,7 @@
         },
         {
           "line": 25,
-          "cents": 22,
+          "cents": 23,
           "ticker": "KXNBAPTS-26DEC31LACCLE-LACBINGRAM7-25"
         },
         {
@@ -1048,32 +1053,32 @@
     },
     {
       "kind": "player",
-      "player": "Tim Stutzle",
+      "player": "Mark Scheifele",
       "league": "NHL",
       "stat": "points",
       "line": 1,
       "line_label": "1+ points",
-      "game": "Pittsburgh Penguins @ Ottawa Senators",
-      "team": "Ottawa Senators",
+      "game": "Winnipeg Jets @ Calgary Flames",
+      "team": "Winnipeg Jets",
       "team_verified": true,
-      "ticker": "KXNHLPTS-26DEC31PITOTT-OTTTSTUTZLE18-1",
+      "ticker": "KXNHLPTS-26DEC31WPGCGY-WPGMSCHEIFELE55-1",
       "kalshi_yes_ask_cents": 70,
-      "kalshi_no_ask_cents": 33,
+      "kalshi_no_ask_cents": 32,
       "ladder": [
         {
           "line": 1,
           "cents": 70,
-          "ticker": "KXNHLPTS-26DEC31PITOTT-OTTTSTUTZLE18-1"
+          "ticker": "KXNHLPTS-26DEC31WPGCGY-WPGMSCHEIFELE55-1"
         },
         {
           "line": 2,
-          "cents": 35,
-          "ticker": "KXNHLPTS-26DEC31PITOTT-OTTTSTUTZLE18-2"
+          "cents": 34,
+          "ticker": "KXNHLPTS-26DEC31WPGCGY-WPGMSCHEIFELE55-2"
         },
         {
           "line": 3,
-          "cents": 11,
-          "ticker": "KXNHLPTS-26DEC31PITOTT-OTTTSTUTZLE18-3"
+          "cents": 13,
+          "ticker": "KXNHLPTS-26DEC31WPGCGY-WPGMSCHEIFELE55-3"
         }
       ],
       "price_source": "yes_ask",
