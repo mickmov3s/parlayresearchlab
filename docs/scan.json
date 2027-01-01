@@ -1,10 +1,10 @@
 {
-  "generated_at_utc": "2027-01-01T17:27:37.359895+00:00",
+  "generated_at_utc": "2027-01-01T17:57:37.859239+00:00",
   "live_available": true,
   "kalshi": {
     "live_available": true,
-    "last_tried_utc": "2027-01-01T17:27:37.359895+00:00",
-    "open_markets_returned": 1394,
+    "last_tried_utc": "2027-01-01T17:57:37.859239+00:00",
+    "open_markets_returned": 1398,
     "series_fetched": [
       "KXNBAPTS",
       "KXNHLPTS",
@@ -32,14 +32,14 @@
     ],
     "series_stats": {
       "KXNBAPTS": {
-        "markets_fetched": 233,
-        "for_todays_games": 147,
-        "priced_in_formula_range": 116,
-        "distinct_players": 41,
+        "markets_fetched": 231,
+        "for_todays_games": 154,
+        "priced_in_formula_range": 121,
+        "distinct_players": 43,
         "error": null
       },
       "KXNHLPTS": {
-        "markets_fetched": 225,
+        "markets_fetched": 231,
         "for_todays_games": 139,
         "priced_in_formula_range": 56,
         "distinct_players": 56,
@@ -196,7 +196,7 @@
     "note": "Kalshi responded. Prices are real yes-ask (or last-price fallback) values from the public markets endpoint, filtered to the formula series."
   },
   "player_team_check": {
-    "verified": 170,
+    "verified": 175,
     "unverified_kept": 2,
     "dropped_wrong_game": 0
   },
@@ -351,7 +351,7 @@
         },
         {
           "line": 2,
-          "cents": 40,
+          "cents": 41,
           "ticker": "KXNHLPTS-27JAN01MINPIT-MINKKAPRIZOV97-2"
         },
         {
@@ -379,8 +379,8 @@
       "team": null,
       "team_verified": false,
       "ticker": "KXEPLTOTAL-27JAN01LEEEVE-3",
-      "kalshi_yes_ask_cents": 46,
-      "kalshi_no_ask_cents": 55,
+      "kalshi_yes_ask_cents": 43,
+      "kalshi_no_ask_cents": 58,
       "ladder": [],
       "price_source": "yes_ask",
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
@@ -396,12 +396,12 @@
       "team": "Orlando Magic",
       "team_verified": true,
       "ticker": "KXNBAPTS-27JAN01ORLDET-ORLDBANE3-10",
-      "kalshi_yes_ask_cents": 91,
+      "kalshi_yes_ask_cents": 90,
       "kalshi_no_ask_cents": 11,
       "ladder": [
         {
           "line": 10,
-          "cents": 91,
+          "cents": 90,
           "ticker": "KXNBAPTS-27JAN01ORLDET-ORLDBANE3-10"
         },
         {
@@ -421,7 +421,7 @@
         },
         {
           "line": 30,
-          "cents": 9,
+          "cents": 8,
           "ticker": "KXNBAPTS-27JAN01ORLDET-ORLDBANE3-30"
         }
       ],
@@ -449,7 +449,7 @@
         },
         {
           "line": 2,
-          "cents": 36,
+          "cents": 37,
           "ticker": "KXNHLPTS-27JAN01BOSCHI-BOSDPASTRNAK88-2"
         },
         {
@@ -479,6 +479,94 @@
       "ticker": "KXEPLGAME-27JAN01LEEEVE-LEE",
       "kalshi_yes_ask_cents": 54,
       "kalshi_no_ask_cents": 47,
+      "ladder": [],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Darius Garland",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "LA Clippers @ Toronto Raptors",
+      "team": "LA Clippers",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-27JAN01LACTOR-LACDGARLAND10-10",
+      "kalshi_yes_ask_cents": 88,
+      "kalshi_no_ask_cents": 14,
+      "ladder": [
+        {
+          "line": 10,
+          "cents": 88,
+          "ticker": "KXNBAPTS-27JAN01LACTOR-LACDGARLAND10-10"
+        },
+        {
+          "line": 15,
+          "cents": 61,
+          "ticker": "KXNBAPTS-27JAN01LACTOR-LACDGARLAND10-15"
+        },
+        {
+          "line": 20,
+          "cents": 37,
+          "ticker": "KXNBAPTS-27JAN01LACTOR-LACDGARLAND10-20"
+        },
+        {
+          "line": 25,
+          "cents": 15,
+          "ticker": "KXNBAPTS-27JAN01LACTOR-LACDGARLAND10-25"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Matt Boldy",
+      "league": "NHL",
+      "stat": "points",
+      "line": 1,
+      "line_label": "1+ points",
+      "game": "Minnesota Wild @ Pittsburgh Penguins",
+      "team": "Minnesota Wild",
+      "team_verified": true,
+      "ticker": "KXNHLPTS-27JAN01MINPIT-MINMBOLDY12-1",
+      "kalshi_yes_ask_cents": 71,
+      "kalshi_no_ask_cents": 30,
+      "ladder": [
+        {
+          "line": 1,
+          "cents": 71,
+          "ticker": "KXNHLPTS-27JAN01MINPIT-MINMBOLDY12-1"
+        },
+        {
+          "line": 2,
+          "cents": 36,
+          "ticker": "KXNHLPTS-27JAN01MINPIT-MINMBOLDY12-2"
+        },
+        {
+          "line": 3,
+          "cents": 12,
+          "ticker": "KXNHLPTS-27JAN01MINPIT-MINMBOLDY12-3"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "game_winner",
+      "player": "Everton",
+      "league": "Premier League",
+      "stat": "match winner",
+      "line": 1,
+      "line_label": "to win",
+      "game": "Everton @ Leeds United",
+      "team": null,
+      "team_verified": false,
+      "ticker": "KXEPLGAME-27JAN01LEEEVE-EVE",
+      "kalshi_yes_ask_cents": 21,
+      "kalshi_no_ask_cents": 80,
       "ladder": [],
       "price_source": "yes_ask",
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
@@ -516,94 +604,6 @@
           "line": 25,
           "cents": 12,
           "ticker": "KXNBAPTS-27JAN01PHIMIL-PHILJAMES23-25"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Matt Boldy",
-      "league": "NHL",
-      "stat": "points",
-      "line": 1,
-      "line_label": "1+ points",
-      "game": "Minnesota Wild @ Pittsburgh Penguins",
-      "team": "Minnesota Wild",
-      "team_verified": true,
-      "ticker": "KXNHLPTS-27JAN01MINPIT-MINMBOLDY12-1",
-      "kalshi_yes_ask_cents": 71,
-      "kalshi_no_ask_cents": 30,
-      "ladder": [
-        {
-          "line": 1,
-          "cents": 71,
-          "ticker": "KXNHLPTS-27JAN01MINPIT-MINMBOLDY12-1"
-        },
-        {
-          "line": 2,
-          "cents": 37,
-          "ticker": "KXNHLPTS-27JAN01MINPIT-MINMBOLDY12-2"
-        },
-        {
-          "line": 3,
-          "cents": 12,
-          "ticker": "KXNHLPTS-27JAN01MINPIT-MINMBOLDY12-3"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "game_winner",
-      "player": "Everton",
-      "league": "Premier League",
-      "stat": "match winner",
-      "line": 1,
-      "line_label": "to win",
-      "game": "Everton @ Leeds United",
-      "team": null,
-      "team_verified": false,
-      "ticker": "KXEPLGAME-27JAN01LEEEVE-EVE",
-      "kalshi_yes_ask_cents": 21,
-      "kalshi_no_ask_cents": 80,
-      "ladder": [],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Amen Thompson",
-      "league": "NBA",
-      "stat": "points",
-      "line": 10,
-      "line_label": "10+ points",
-      "game": "Dallas Mavericks @ Houston Rockets",
-      "team": "Houston Rockets",
-      "team_verified": true,
-      "ticker": "KXNBAPTS-27JAN01DALHOU-HOUATHOMPSON1-10",
-      "kalshi_yes_ask_cents": 85,
-      "kalshi_no_ask_cents": 16,
-      "ladder": [
-        {
-          "line": 10,
-          "cents": 85,
-          "ticker": "KXNBAPTS-27JAN01DALHOU-HOUATHOMPSON1-10"
-        },
-        {
-          "line": 15,
-          "cents": 56,
-          "ticker": "KXNBAPTS-27JAN01DALHOU-HOUATHOMPSON1-15"
-        },
-        {
-          "line": 20,
-          "cents": 26,
-          "ticker": "KXNBAPTS-27JAN01DALHOU-HOUATHOMPSON1-20"
-        },
-        {
-          "line": 25,
-          "cents": 9,
-          "ticker": "KXNBAPTS-27JAN01DALHOU-HOUATHOMPSON1-25"
         }
       ],
       "price_source": "yes_ask",
@@ -654,7 +654,7 @@
       "team_verified": true,
       "ticker": "KXNBAPTS-27JAN01LACTOR-LACBINGRAM7-10",
       "kalshi_yes_ask_cents": 85,
-      "kalshi_no_ask_cents": 16,
+      "kalshi_no_ask_cents": 18,
       "ladder": [
         {
           "line": 10,
@@ -663,17 +663,17 @@
         },
         {
           "line": 15,
-          "cents": 59,
+          "cents": 66,
           "ticker": "KXNBAPTS-27JAN01LACTOR-LACBINGRAM7-15"
         },
         {
           "line": 20,
-          "cents": 32,
+          "cents": 38,
           "ticker": "KXNBAPTS-27JAN01LACTOR-LACBINGRAM7-20"
         },
         {
           "line": 25,
-          "cents": 13,
+          "cents": 15,
           "ticker": "KXNBAPTS-27JAN01LACTOR-LACBINGRAM7-25"
         }
       ],
@@ -691,12 +691,12 @@
       "team": "Nashville Predators",
       "team_verified": true,
       "ticker": "KXNHLPTS-27JAN01FLANSH-NSHFFORSBERG9-1",
-      "kalshi_yes_ask_cents": 66,
+      "kalshi_yes_ask_cents": 67,
       "kalshi_no_ask_cents": 35,
       "ladder": [
         {
           "line": 1,
-          "cents": 66,
+          "cents": 67,
           "ticker": "KXNHLPTS-27JAN01FLANSH-NSHFFORSBERG9-1"
         },
         {
@@ -715,37 +715,37 @@
     },
     {
       "kind": "player",
-      "player": "Darius Garland",
+      "player": "Amen Thompson",
       "league": "NBA",
       "stat": "points",
       "line": 10,
       "line_label": "10+ points",
-      "game": "LA Clippers @ Toronto Raptors",
-      "team": "LA Clippers",
+      "game": "Dallas Mavericks @ Houston Rockets",
+      "team": "Houston Rockets",
       "team_verified": true,
-      "ticker": "KXNBAPTS-27JAN01LACTOR-LACDGARLAND10-10",
-      "kalshi_yes_ask_cents": 85,
-      "kalshi_no_ask_cents": 16,
+      "ticker": "KXNBAPTS-27JAN01DALHOU-HOUATHOMPSON1-10",
+      "kalshi_yes_ask_cents": 84,
+      "kalshi_no_ask_cents": 17,
       "ladder": [
         {
           "line": 10,
-          "cents": 85,
-          "ticker": "KXNBAPTS-27JAN01LACTOR-LACDGARLAND10-10"
+          "cents": 84,
+          "ticker": "KXNBAPTS-27JAN01DALHOU-HOUATHOMPSON1-10"
         },
         {
           "line": 15,
-          "cents": 60,
-          "ticker": "KXNBAPTS-27JAN01LACTOR-LACDGARLAND10-15"
+          "cents": 56,
+          "ticker": "KXNBAPTS-27JAN01DALHOU-HOUATHOMPSON1-15"
         },
         {
           "line": 20,
-          "cents": 33,
-          "ticker": "KXNBAPTS-27JAN01LACTOR-LACDGARLAND10-20"
+          "cents": 26,
+          "ticker": "KXNBAPTS-27JAN01DALHOU-HOUATHOMPSON1-20"
         },
         {
           "line": 25,
-          "cents": 14,
-          "ticker": "KXNBAPTS-27JAN01LACTOR-LACDGARLAND10-25"
+          "cents": 9,
+          "ticker": "KXNBAPTS-27JAN01DALHOU-HOUATHOMPSON1-25"
         }
       ],
       "price_source": "yes_ask",
@@ -772,7 +772,7 @@
         },
         {
           "line": 2,
-          "cents": 25,
+          "cents": 26,
           "ticker": "KXNHLPTS-27JAN01FLANSH-FLAMTKACHUK19-2"
         },
         {
@@ -796,7 +796,7 @@
       "team_verified": true,
       "ticker": "KXNBAPTS-27JAN01LACTOR-TORCMURRAYBOYLES30-10",
       "kalshi_yes_ask_cents": 84,
-      "kalshi_no_ask_cents": 18,
+      "kalshi_no_ask_cents": 19,
       "ladder": [
         {
           "line": 10,
@@ -810,7 +810,7 @@
         },
         {
           "line": 20,
-          "cents": 27,
+          "cents": 26,
           "ticker": "KXNBAPTS-27JAN01LACTOR-TORCMURRAYBOYLES30-20"
         },
         {
@@ -937,12 +937,12 @@
       "team": "Dallas Mavericks",
       "team_verified": true,
       "ticker": "KXNBAPTS-27JAN01DALHOU-DALNMARSHALL3-10",
-      "kalshi_yes_ask_cents": 83,
-      "kalshi_no_ask_cents": 18,
+      "kalshi_yes_ask_cents": 82,
+      "kalshi_no_ask_cents": 19,
       "ladder": [
         {
           "line": 10,
-          "cents": 83,
+          "cents": 82,
           "ticker": "KXNBAPTS-27JAN01DALHOU-DALNMARSHALL3-10"
         },
         {
