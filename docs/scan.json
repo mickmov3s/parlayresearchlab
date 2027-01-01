@@ -1,10 +1,10 @@
 {
-  "generated_at_utc": "2027-01-01T21:16:39.527574+00:00",
+  "generated_at_utc": "2027-01-01T21:56:20.931827+00:00",
   "live_available": true,
   "kalshi": {
     "live_available": true,
-    "last_tried_utc": "2027-01-01T21:16:39.527574+00:00",
-    "open_markets_returned": 1472,
+    "last_tried_utc": "2027-01-01T21:56:20.931827+00:00",
+    "open_markets_returned": 1448,
     "series_fetched": [
       "KXNBAPTS",
       "KXNHLPTS",
@@ -32,17 +32,17 @@
     ],
     "series_stats": {
       "KXNBAPTS": {
-        "markets_fetched": 249,
-        "for_todays_games": 159,
-        "priced_in_formula_range": 124,
-        "distinct_players": 44,
+        "markets_fetched": 261,
+        "for_todays_games": 162,
+        "priced_in_formula_range": 126,
+        "distinct_players": 45,
         "error": null
       },
       "KXNHLPTS": {
-        "markets_fetched": 244,
-        "for_todays_games": 135,
-        "priced_in_formula_range": 54,
-        "distinct_players": 54,
+        "markets_fetched": 248,
+        "for_todays_games": 139,
+        "priced_in_formula_range": 56,
+        "distinct_players": 56,
         "error": null
       },
       "KXNFLPASSCOMP": {
@@ -88,21 +88,21 @@
         "error": null
       },
       "KXEPLGOAL": {
-        "markets_fetched": 30,
+        "markets_fetched": 0,
         "for_todays_games": 0,
         "priced_in_formula_range": 0,
         "distinct_players": 0,
         "error": null
       },
       "KXEPLTOTAL": {
-        "markets_fetched": 121,
+        "markets_fetched": 114,
         "for_todays_games": 0,
         "priced_in_formula_range": 0,
         "distinct_players": null,
         "error": null
       },
       "KXEPLGAME": {
-        "markets_fetched": 60,
+        "markets_fetched": 57,
         "for_todays_games": 0,
         "priced_in_formula_range": 0,
         "distinct_players": null,
@@ -196,7 +196,7 @@
     "note": "Kalshi responded. Prices are real yes-ask (or last-price fallback) values from the public markets endpoint, filtered to the formula series."
   },
   "player_team_check": {
-    "verified": 176,
+    "verified": 180,
     "unverified_kept": 2,
     "dropped_wrong_game": 0
   },
@@ -255,21 +255,21 @@
       "league": "NHL",
       "home": "Chicago Blackhawks",
       "away": "Boston Bruins",
-      "status": "STATUS_IN_PROGRESS"
+      "status": "STATUS_END_PERIOD"
     },
     {
       "date": "2027-01-01T21:00Z",
       "league": "NHL",
       "home": "Anaheim Ducks",
       "away": "New Jersey Devils",
-      "status": "STATUS_IN_PROGRESS"
+      "status": "STATUS_END_PERIOD"
     },
     {
       "date": "2027-01-01T21:00Z",
       "league": "NHL",
       "home": "San Jose Sharks",
       "away": "Philadelphia Flyers",
-      "status": "STATUS_IN_PROGRESS"
+      "status": "STATUS_END_PERIOD"
     },
     {
       "date": "2027-01-01T23:00Z",
@@ -283,7 +283,7 @@
       "league": "Premier League",
       "home": "Leeds United",
       "away": "Everton",
-      "status": "STATUS_SECOND_HALF"
+      "status": "STATUS_FULL_TIME"
     }
   ],
   "top_legs": [
@@ -346,7 +346,7 @@
       "ladder": [
         {
           "line": 2,
-          "cents": 89,
+          "cents": 90,
           "ticker": "KXNHLPTS-27JAN01FLANSH-NSHAKERFOOT14-2"
         }
       ],
@@ -384,7 +384,7 @@
         },
         {
           "line": 25,
-          "cents": 22,
+          "cents": 21,
           "ticker": "KXNBAPTS-27JAN01ORLDET-ORLDBANE3-25"
         },
         {
@@ -412,7 +412,7 @@
       "ladder": [
         {
           "line": 2,
-          "cents": 90,
+          "cents": 59,
           "ticker": "KXNHLPTS-27JAN01FLANSH-FLAALUNDELL15-2"
         }
       ],
@@ -430,17 +430,17 @@
       "team": "LA Clippers",
       "team_verified": true,
       "ticker": "KXNBAPTS-27JAN01LACTOR-LACBINGRAM7-10",
-      "kalshi_yes_ask_cents": 89,
-      "kalshi_no_ask_cents": 12,
+      "kalshi_yes_ask_cents": 88,
+      "kalshi_no_ask_cents": 13,
       "ladder": [
         {
           "line": 10,
-          "cents": 89,
+          "cents": 88,
           "ticker": "KXNBAPTS-27JAN01LACTOR-LACBINGRAM7-10"
         },
         {
           "line": 15,
-          "cents": 69,
+          "cents": 68,
           "ticker": "KXNBAPTS-27JAN01LACTOR-LACBINGRAM7-15"
         },
         {
@@ -473,7 +473,7 @@
       "ladder": [
         {
           "line": 2,
-          "cents": 16,
+          "cents": 89,
           "ticker": "KXNHLPTS-27JAN01FLANSH-FLABMARCHAND63-2"
         }
       ],
@@ -534,7 +534,7 @@
       "ladder": [
         {
           "line": 3,
-          "cents": 30,
+          "cents": 74,
           "ticker": "KXNHLPTS-27JAN01FLANSH-FLACVERHAEGHE23-3"
         }
       ],
@@ -562,7 +562,7 @@
         },
         {
           "line": 15,
-          "cents": 61,
+          "cents": 62,
           "ticker": "KXNBAPTS-27JAN01PHIMIL-MILBBURRIES0-15"
         },
         {
@@ -572,7 +572,7 @@
         },
         {
           "line": 25,
-          "cents": 15,
+          "cents": 16,
           "ticker": "KXNBAPTS-27JAN01PHIMIL-MILBBURRIES0-25"
         }
       ],
@@ -595,12 +595,12 @@
       "ladder": [
         {
           "line": 2,
-          "cents": 34,
+          "cents": 78,
           "ticker": "KXNHLPTS-27JAN01FLANSH-NSHFFORSBERG9-2"
         },
         {
           "line": 3,
-          "cents": 7,
+          "cents": 5,
           "ticker": "KXNHLPTS-27JAN01FLANSH-NSHFFORSBERG9-3"
         }
       ],
@@ -638,7 +638,7 @@
         },
         {
           "line": 25,
-          "cents": 8,
+          "cents": 9,
           "ticker": "KXNBAPTS-27JAN01DALHOU-HOUATHOMPSON1-25"
         }
       ],
@@ -647,22 +647,22 @@
     },
     {
       "kind": "player",
-      "player": "Marat Khusnutdinov",
+      "player": "Frank Nazar",
       "league": "NHL",
       "stat": "points",
       "line": 1,
       "line_label": "1+ points",
       "game": "Boston Bruins @ Chicago Blackhawks",
-      "team": "Boston Bruins",
+      "team": "Chicago Blackhawks",
       "team_verified": true,
-      "ticker": "KXNHLPTS-27JAN01BOSCHI-BOSMKHUSNUTDINOV92-1",
+      "ticker": "KXNHLPTS-27JAN01BOSCHI-CHIFNAZAR91-1",
       "kalshi_yes_ask_cents": 100,
       "kalshi_no_ask_cents": 1,
       "ladder": [
         {
-          "line": 2,
-          "cents": 33,
-          "ticker": "KXNHLPTS-27JAN01BOSCHI-BOSMKHUSNUTDINOV92-2"
+          "line": 3,
+          "cents": 30,
+          "ticker": "KXNHLPTS-27JAN01BOSCHI-CHIFNAZAR91-3"
         }
       ],
       "price_source": "yes_ask",
@@ -708,22 +708,22 @@
     },
     {
       "kind": "player",
-      "player": "Matthew Tkachuk",
+      "player": "Marat Khusnutdinov",
       "league": "NHL",
       "stat": "points",
       "line": 1,
       "line_label": "1+ points",
-      "game": "Florida Panthers @ Nashville Predators",
-      "team": "Florida Panthers",
+      "game": "Boston Bruins @ Chicago Blackhawks",
+      "team": "Boston Bruins",
       "team_verified": true,
-      "ticker": "KXNHLPTS-27JAN01FLANSH-FLAMTKACHUK19-1",
+      "ticker": "KXNHLPTS-27JAN01BOSCHI-BOSMKHUSNUTDINOV92-1",
       "kalshi_yes_ask_cents": 100,
       "kalshi_no_ask_cents": 1,
       "ladder": [
         {
-          "line": 3,
-          "cents": 41,
-          "ticker": "KXNHLPTS-27JAN01FLANSH-FLAMTKACHUK19-3"
+          "line": 2,
+          "cents": 13,
+          "ticker": "KXNHLPTS-27JAN01BOSCHI-BOSMKHUSNUTDINOV92-2"
         }
       ],
       "price_source": "yes_ask",
@@ -760,7 +760,7 @@
         },
         {
           "line": 25,
-          "cents": 9,
+          "cents": 8,
           "ticker": "KXNBAPTS-27JAN01LACTOR-TORCMURRAYBOYLES30-25"
         }
       ],
@@ -769,22 +769,22 @@
     },
     {
       "kind": "player",
-      "player": "Nils Hoglander",
+      "player": "Matthew Tkachuk",
       "league": "NHL",
       "stat": "points",
       "line": 1,
       "line_label": "1+ points",
       "game": "Florida Panthers @ Nashville Predators",
-      "team": "Nashville Predators",
+      "team": "Florida Panthers",
       "team_verified": true,
-      "ticker": "KXNHLPTS-27JAN01FLANSH-NSHNHOGLANDER21-1",
+      "ticker": "KXNHLPTS-27JAN01FLANSH-FLAMTKACHUK19-1",
       "kalshi_yes_ask_cents": 100,
       "kalshi_no_ask_cents": 1,
       "ladder": [
         {
-          "line": 2,
-          "cents": 13,
-          "ticker": "KXNHLPTS-27JAN01FLANSH-NSHNHOGLANDER21-2"
+          "line": 3,
+          "cents": 78,
+          "ticker": "KXNHLPTS-27JAN01FLANSH-FLAMTKACHUK19-3"
         }
       ],
       "price_source": "yes_ask",
@@ -816,12 +816,12 @@
         },
         {
           "line": 20,
-          "cents": 29,
+          "cents": 28,
           "ticker": "KXNBAPTS-27JAN01DALHOU-DALNMARSHALL3-20"
         },
         {
           "line": 25,
-          "cents": 12,
+          "cents": 11,
           "ticker": "KXNBAPTS-27JAN01DALHOU-DALNMARSHALL3-25"
         }
       ],
@@ -830,27 +830,22 @@
     },
     {
       "kind": "player",
-      "player": "Patrick Kane",
+      "player": "Nils Hoglander",
       "league": "NHL",
       "stat": "points",
       "line": 1,
       "line_label": "1+ points",
-      "game": "Boston Bruins @ Chicago Blackhawks",
-      "team": "Chicago Blackhawks",
+      "game": "Florida Panthers @ Nashville Predators",
+      "team": "Nashville Predators",
       "team_verified": true,
-      "ticker": "KXNHLPTS-27JAN01BOSCHI-CHIPKANE88-1",
+      "ticker": "KXNHLPTS-27JAN01FLANSH-NSHNHOGLANDER21-1",
       "kalshi_yes_ask_cents": 100,
       "kalshi_no_ask_cents": 1,
       "ladder": [
         {
           "line": 2,
-          "cents": 60,
-          "ticker": "KXNHLPTS-27JAN01BOSCHI-CHIPKANE88-2"
-        },
-        {
-          "line": 3,
-          "cents": 20,
-          "ticker": "KXNHLPTS-27JAN01BOSCHI-CHIPKANE88-3"
+          "cents": 85,
+          "ticker": "KXNHLPTS-27JAN01FLANSH-NSHNHOGLANDER21-2"
         }
       ],
       "price_source": "yes_ask",
@@ -896,27 +891,22 @@
     },
     {
       "kind": "player",
-      "player": "Roman Josi",
+      "player": "Oliver Moore",
       "league": "NHL",
       "stat": "points",
       "line": 1,
       "line_label": "1+ points",
-      "game": "Florida Panthers @ Nashville Predators",
-      "team": "Nashville Predators",
+      "game": "Boston Bruins @ Chicago Blackhawks",
+      "team": "Chicago Blackhawks",
       "team_verified": true,
-      "ticker": "KXNHLPTS-27JAN01FLANSH-NSHRJOSI59-1",
+      "ticker": "KXNHLPTS-27JAN01BOSCHI-CHIOMOORE11-1",
       "kalshi_yes_ask_cents": 100,
       "kalshi_no_ask_cents": 1,
       "ladder": [
         {
-          "line": 2,
-          "cents": 37,
-          "ticker": "KXNHLPTS-27JAN01FLANSH-NSHRJOSI59-2"
-        },
-        {
           "line": 3,
-          "cents": 6,
-          "ticker": "KXNHLPTS-27JAN01FLANSH-NSHRJOSI59-3"
+          "cents": 19,
+          "ticker": "KXNHLPTS-27JAN01BOSCHI-CHIOMOORE11-3"
         }
       ],
       "price_source": "yes_ask",
