@@ -1,10 +1,10 @@
 {
-  "generated_at_utc": "2027-01-01T06:30:57.539797+00:00",
+  "generated_at_utc": "2027-01-01T14:39:05.491793+00:00",
   "live_available": true,
   "kalshi": {
     "live_available": true,
-    "last_tried_utc": "2027-01-01T06:30:57.539797+00:00",
-    "open_markets_returned": 1017,
+    "last_tried_utc": "2027-01-01T14:39:05.491793+00:00",
+    "open_markets_returned": 1373,
     "series_fetched": [
       "KXNBAPTS",
       "KXNHLPTS",
@@ -32,17 +32,17 @@
     ],
     "series_stats": {
       "KXNBAPTS": {
-        "markets_fetched": 81,
-        "for_todays_games": 35,
-        "priced_in_formula_range": 28,
-        "distinct_players": 10,
+        "markets_fetched": 232,
+        "for_todays_games": 146,
+        "priced_in_formula_range": 115,
+        "distinct_players": 41,
         "error": null
       },
       "KXNHLPTS": {
-        "markets_fetched": 0,
-        "for_todays_games": 0,
-        "priced_in_formula_range": 0,
-        "distinct_players": 0,
+        "markets_fetched": 205,
+        "for_todays_games": 121,
+        "priced_in_formula_range": 49,
+        "distinct_players": 49,
         "error": null
       },
       "KXNFLPASSCOMP": {
@@ -196,8 +196,8 @@
     "note": "Kalshi responded. Prices are real yes-ask (or last-price fallback) values from the public markets endpoint, filtered to the formula series."
   },
   "player_team_check": {
-    "verified": 28,
-    "unverified_kept": 0,
+    "verified": 162,
+    "unverified_kept": 2,
     "dropped_wrong_game": 0
   },
   "games": [
@@ -289,37 +289,80 @@
   "top_legs": [
     {
       "kind": "player",
-      "player": "Amen Thompson",
+      "player": "Tyler Herro",
       "league": "NBA",
       "stat": "points",
       "line": 10,
       "line_label": "10+ points",
-      "game": "Dallas Mavericks @ Houston Rockets",
-      "team": "Houston Rockets",
+      "game": "Philadelphia 76ers @ Milwaukee Bucks",
+      "team": "Milwaukee Bucks",
       "team_verified": true,
-      "ticker": "KXNBAPTS-27JAN01DALHOU-HOUATHOMPSON1-10",
-      "kalshi_yes_ask_cents": 86,
-      "kalshi_no_ask_cents": 16,
+      "ticker": "KXNBAPTS-27JAN01PHIMIL-MILTHERRO11-10",
+      "kalshi_yes_ask_cents": 93,
+      "kalshi_no_ask_cents": 9,
       "ladder": [
         {
           "line": 10,
-          "cents": 86,
-          "ticker": "KXNBAPTS-27JAN01DALHOU-HOUATHOMPSON1-10"
+          "cents": 93,
+          "ticker": "KXNBAPTS-27JAN01PHIMIL-MILTHERRO11-10"
         },
         {
           "line": 15,
-          "cents": 57,
-          "ticker": "KXNBAPTS-27JAN01DALHOU-HOUATHOMPSON1-15"
+          "cents": 77,
+          "ticker": "KXNBAPTS-27JAN01PHIMIL-MILTHERRO11-15"
         },
         {
           "line": 20,
-          "cents": 27,
-          "ticker": "KXNBAPTS-27JAN01DALHOU-HOUATHOMPSON1-20"
+          "cents": 53,
+          "ticker": "KXNBAPTS-27JAN01PHIMIL-MILTHERRO11-20"
         },
         {
           "line": 25,
-          "cents": 9,
-          "ticker": "KXNBAPTS-27JAN01DALHOU-HOUATHOMPSON1-25"
+          "cents": 30,
+          "ticker": "KXNBAPTS-27JAN01PHIMIL-MILTHERRO11-25"
+        },
+        {
+          "line": 30,
+          "cents": 13,
+          "ticker": "KXNBAPTS-27JAN01PHIMIL-MILTHERRO11-30"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Kirill Kaprizov",
+      "league": "NHL",
+      "stat": "points",
+      "line": 1,
+      "line_label": "1+ points",
+      "game": "Minnesota Wild @ Pittsburgh Penguins",
+      "team": "Minnesota Wild",
+      "team_verified": true,
+      "ticker": "KXNHLPTS-27JAN01MINPIT-MINKKAPRIZOV97-1",
+      "kalshi_yes_ask_cents": 75,
+      "kalshi_no_ask_cents": 30,
+      "ladder": [
+        {
+          "line": 1,
+          "cents": 75,
+          "ticker": "KXNHLPTS-27JAN01MINPIT-MINKKAPRIZOV97-1"
+        },
+        {
+          "line": 2,
+          "cents": 39,
+          "ticker": "KXNHLPTS-27JAN01MINPIT-MINKKAPRIZOV97-2"
+        },
+        {
+          "line": 3,
+          "cents": 18,
+          "ticker": "KXNHLPTS-27JAN01MINPIT-MINKKAPRIZOV97-3"
+        },
+        {
+          "line": 4,
+          "cents": 6,
+          "ticker": "KXNHLPTS-27JAN01MINPIT-MINKKAPRIZOV97-4"
         }
       ],
       "price_source": "yes_ask",
@@ -336,45 +379,83 @@
       "team": null,
       "team_verified": false,
       "ticker": "KXEPLTOTAL-27JAN01LEEEVE-3",
-      "kalshi_yes_ask_cents": 45,
-      "kalshi_no_ask_cents": 56,
+      "kalshi_yes_ask_cents": 46,
+      "kalshi_no_ask_cents": 55,
       "ladder": [],
       "price_source": "yes_ask",
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     },
     {
       "kind": "player",
-      "player": "Naji Marshall",
+      "player": "Desmond Bane",
       "league": "NBA",
       "stat": "points",
       "line": 10,
       "line_label": "10+ points",
-      "game": "Dallas Mavericks @ Houston Rockets",
-      "team": "Dallas Mavericks",
+      "game": "Orlando Magic @ Detroit Pistons",
+      "team": "Orlando Magic",
       "team_verified": true,
-      "ticker": "KXNBAPTS-27JAN01DALHOU-DALNMARSHALL3-10",
-      "kalshi_yes_ask_cents": 85,
-      "kalshi_no_ask_cents": 18,
+      "ticker": "KXNBAPTS-27JAN01ORLDET-ORLDBANE3-10",
+      "kalshi_yes_ask_cents": 90,
+      "kalshi_no_ask_cents": 11,
       "ladder": [
         {
           "line": 10,
-          "cents": 85,
-          "ticker": "KXNBAPTS-27JAN01DALHOU-DALNMARSHALL3-10"
+          "cents": 90,
+          "ticker": "KXNBAPTS-27JAN01ORLDET-ORLDBANE3-10"
         },
         {
           "line": 15,
-          "cents": 58,
-          "ticker": "KXNBAPTS-27JAN01DALHOU-DALNMARSHALL3-15"
+          "cents": 72,
+          "ticker": "KXNBAPTS-27JAN01ORLDET-ORLDBANE3-15"
         },
         {
           "line": 20,
-          "cents": 31,
-          "ticker": "KXNBAPTS-27JAN01DALHOU-DALNMARSHALL3-20"
+          "cents": 45,
+          "ticker": "KXNBAPTS-27JAN01ORLDET-ORLDBANE3-20"
         },
         {
           "line": 25,
-          "cents": 13,
-          "ticker": "KXNBAPTS-27JAN01DALHOU-DALNMARSHALL3-25"
+          "cents": 24,
+          "ticker": "KXNBAPTS-27JAN01ORLDET-ORLDBANE3-25"
+        },
+        {
+          "line": 30,
+          "cents": 8,
+          "ticker": "KXNBAPTS-27JAN01ORLDET-ORLDBANE3-30"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "David Pastrnak",
+      "league": "NHL",
+      "stat": "points",
+      "line": 1,
+      "line_label": "1+ points",
+      "game": "Boston Bruins @ Chicago Blackhawks",
+      "team": "Boston Bruins",
+      "team_verified": true,
+      "ticker": "KXNHLPTS-27JAN01BOSCHI-BOSDPASTRNAK88-1",
+      "kalshi_yes_ask_cents": 72,
+      "kalshi_no_ask_cents": 29,
+      "ladder": [
+        {
+          "line": 1,
+          "cents": 72,
+          "ticker": "KXNHLPTS-27JAN01BOSCHI-BOSDPASTRNAK88-1"
+        },
+        {
+          "line": 2,
+          "cents": 37,
+          "ticker": "KXNHLPTS-27JAN01BOSCHI-BOSDPASTRNAK88-2"
+        },
+        {
+          "line": 3,
+          "cents": 14,
+          "ticker": "KXNHLPTS-27JAN01BOSCHI-BOSDPASTRNAK88-3"
         }
       ],
       "price_source": "yes_ask",
@@ -391,45 +472,78 @@
       "team": null,
       "team_verified": false,
       "ticker": "KXEPLGAME-27JAN01LEEEVE-LEE",
-      "kalshi_yes_ask_cents": 54,
-      "kalshi_no_ask_cents": 47,
+      "kalshi_yes_ask_cents": 53,
+      "kalshi_no_ask_cents": 48,
       "ladder": [],
       "price_source": "yes_ask",
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     },
     {
       "kind": "player",
-      "player": "Santi Aldama",
+      "player": "LeBron James",
       "league": "NBA",
       "stat": "points",
       "line": 10,
       "line_label": "10+ points",
-      "game": "Dallas Mavericks @ Houston Rockets",
-      "team": "Dallas Mavericks",
+      "game": "Philadelphia 76ers @ Milwaukee Bucks",
+      "team": "Philadelphia 76ers",
       "team_verified": true,
-      "ticker": "KXNBAPTS-27JAN01DALHOU-DALSALDAMA34-10",
-      "kalshi_yes_ask_cents": 81,
-      "kalshi_no_ask_cents": 22,
+      "ticker": "KXNBAPTS-27JAN01PHIMIL-PHILJAMES23-10",
+      "kalshi_yes_ask_cents": 89,
+      "kalshi_no_ask_cents": 12,
       "ladder": [
         {
           "line": 10,
-          "cents": 81,
-          "ticker": "KXNBAPTS-27JAN01DALHOU-DALSALDAMA34-10"
+          "cents": 89,
+          "ticker": "KXNBAPTS-27JAN01PHIMIL-PHILJAMES23-10"
         },
         {
           "line": 15,
-          "cents": 53,
-          "ticker": "KXNBAPTS-27JAN01DALHOU-DALSALDAMA34-15"
+          "cents": 61,
+          "ticker": "KXNBAPTS-27JAN01PHIMIL-PHILJAMES23-15"
         },
         {
           "line": 20,
-          "cents": 26,
-          "ticker": "KXNBAPTS-27JAN01DALHOU-DALSALDAMA34-20"
+          "cents": 32,
+          "ticker": "KXNBAPTS-27JAN01PHIMIL-PHILJAMES23-20"
         },
         {
           "line": 25,
-          "cents": 10,
-          "ticker": "KXNBAPTS-27JAN01DALHOU-DALSALDAMA34-25"
+          "cents": 11,
+          "ticker": "KXNBAPTS-27JAN01PHIMIL-PHILJAMES23-25"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Matt Boldy",
+      "league": "NHL",
+      "stat": "points",
+      "line": 1,
+      "line_label": "1+ points",
+      "game": "Minnesota Wild @ Pittsburgh Penguins",
+      "team": "Minnesota Wild",
+      "team_verified": true,
+      "ticker": "KXNHLPTS-27JAN01MINPIT-MINMBOLDY12-1",
+      "kalshi_yes_ask_cents": 71,
+      "kalshi_no_ask_cents": 33,
+      "ladder": [
+        {
+          "line": 1,
+          "cents": 71,
+          "ticker": "KXNHLPTS-27JAN01MINPIT-MINMBOLDY12-1"
+        },
+        {
+          "line": 2,
+          "cents": 36,
+          "ticker": "KXNHLPTS-27JAN01MINPIT-MINMBOLDY12-2"
+        },
+        {
+          "line": 3,
+          "cents": 15,
+          "ticker": "KXNHLPTS-27JAN01MINPIT-MINMBOLDY12-3"
         }
       ],
       "price_source": "yes_ask",
@@ -446,15 +560,15 @@
       "team": null,
       "team_verified": false,
       "ticker": "KXEPLGAME-27JAN01LEEEVE-EVE",
-      "kalshi_yes_ask_cents": 20,
-      "kalshi_no_ask_cents": 81,
+      "kalshi_yes_ask_cents": 21,
+      "kalshi_no_ask_cents": 80,
       "ladder": [],
       "price_source": "yes_ask",
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     },
     {
       "kind": "player",
-      "player": "Jabari Smith Jr.",
+      "player": "Amen Thompson",
       "league": "NBA",
       "stat": "points",
       "line": 10,
@@ -462,24 +576,29 @@
       "game": "Dallas Mavericks @ Houston Rockets",
       "team": "Houston Rockets",
       "team_verified": true,
-      "ticker": "KXNBAPTS-27JAN01DALHOU-HOUJSMITH10-10",
-      "kalshi_yes_ask_cents": 76,
-      "kalshi_no_ask_cents": 25,
+      "ticker": "KXNBAPTS-27JAN01DALHOU-HOUATHOMPSON1-10",
+      "kalshi_yes_ask_cents": 85,
+      "kalshi_no_ask_cents": 16,
       "ladder": [
         {
           "line": 10,
-          "cents": 76,
-          "ticker": "KXNBAPTS-27JAN01DALHOU-HOUJSMITH10-10"
+          "cents": 85,
+          "ticker": "KXNBAPTS-27JAN01DALHOU-HOUATHOMPSON1-10"
         },
         {
           "line": 15,
-          "cents": 45,
-          "ticker": "KXNBAPTS-27JAN01DALHOU-HOUJSMITH10-15"
+          "cents": 57,
+          "ticker": "KXNBAPTS-27JAN01DALHOU-HOUATHOMPSON1-15"
         },
         {
           "line": 20,
-          "cents": 19,
-          "ticker": "KXNBAPTS-27JAN01DALHOU-HOUJSMITH10-20"
+          "cents": 26,
+          "ticker": "KXNBAPTS-27JAN01DALHOU-HOUATHOMPSON1-20"
+        },
+        {
+          "line": 25,
+          "cents": 9,
+          "ticker": "KXNBAPTS-27JAN01DALHOU-HOUATHOMPSON1-25"
         }
       ],
       "price_source": "yes_ask",
@@ -487,32 +606,32 @@
     },
     {
       "kind": "player",
-      "player": "Zaccharie Risacher",
-      "league": "NBA",
+      "player": "Quinn Hughes",
+      "league": "NHL",
       "stat": "points",
-      "line": 10,
-      "line_label": "10+ points",
-      "game": "Dallas Mavericks @ Houston Rockets",
-      "team": "Dallas Mavericks",
+      "line": 1,
+      "line_label": "1+ points",
+      "game": "Minnesota Wild @ Pittsburgh Penguins",
+      "team": "Minnesota Wild",
       "team_verified": true,
-      "ticker": "KXNBAPTS-27JAN01DALHOU-DALZRISACHER10-10",
-      "kalshi_yes_ask_cents": 74,
-      "kalshi_no_ask_cents": 29,
+      "ticker": "KXNHLPTS-27JAN01MINPIT-MINQHUGHES43-1",
+      "kalshi_yes_ask_cents": 68,
+      "kalshi_no_ask_cents": 35,
       "ladder": [
         {
-          "line": 10,
-          "cents": 74,
-          "ticker": "KXNBAPTS-27JAN01DALHOU-DALZRISACHER10-10"
+          "line": 1,
+          "cents": 68,
+          "ticker": "KXNHLPTS-27JAN01MINPIT-MINQHUGHES43-1"
         },
         {
-          "line": 15,
-          "cents": 42,
-          "ticker": "KXNBAPTS-27JAN01DALHOU-DALZRISACHER10-15"
+          "line": 2,
+          "cents": 33,
+          "ticker": "KXNHLPTS-27JAN01MINPIT-MINQHUGHES43-2"
         },
         {
-          "line": 20,
-          "cents": 18,
-          "ticker": "KXNBAPTS-27JAN01DALHOU-DALZRISACHER10-20"
+          "line": 3,
+          "cents": 11,
+          "ticker": "KXNHLPTS-27JAN01MINPIT-MINQHUGHES43-3"
         }
       ],
       "price_source": "yes_ask",
@@ -520,32 +639,37 @@
     },
     {
       "kind": "player",
-      "player": "Morez Johnson Jr.",
+      "player": "Brandon Ingram",
       "league": "NBA",
       "stat": "points",
       "line": 10,
       "line_label": "10+ points",
-      "game": "Dallas Mavericks @ Houston Rockets",
-      "team": "Dallas Mavericks",
+      "game": "LA Clippers @ Toronto Raptors",
+      "team": "LA Clippers",
       "team_verified": true,
-      "ticker": "KXNBAPTS-27JAN01DALHOU-DALMJOHNSON14-10",
-      "kalshi_yes_ask_cents": 72,
-      "kalshi_no_ask_cents": 31,
+      "ticker": "KXNBAPTS-27JAN01LACTOR-LACBINGRAM7-10",
+      "kalshi_yes_ask_cents": 85,
+      "kalshi_no_ask_cents": 16,
       "ladder": [
         {
           "line": 10,
-          "cents": 72,
-          "ticker": "KXNBAPTS-27JAN01DALHOU-DALMJOHNSON14-10"
+          "cents": 85,
+          "ticker": "KXNBAPTS-27JAN01LACTOR-LACBINGRAM7-10"
         },
         {
           "line": 15,
-          "cents": 37,
-          "ticker": "KXNBAPTS-27JAN01DALHOU-DALMJOHNSON14-15"
+          "cents": 61,
+          "ticker": "KXNBAPTS-27JAN01LACTOR-LACBINGRAM7-15"
         },
         {
           "line": 20,
+          "cents": 33,
+          "ticker": "KXNBAPTS-27JAN01LACTOR-LACBINGRAM7-20"
+        },
+        {
+          "line": 25,
           "cents": 14,
-          "ticker": "KXNBAPTS-27JAN01DALHOU-DALMJOHNSON14-20"
+          "ticker": "KXNBAPTS-27JAN01LACTOR-LACBINGRAM7-25"
         }
       ],
       "price_source": "yes_ask",
@@ -553,32 +677,245 @@
     },
     {
       "kind": "player",
-      "player": "Max Christie",
+      "player": "Filip Forsberg",
+      "league": "NHL",
+      "stat": "points",
+      "line": 1,
+      "line_label": "1+ points",
+      "game": "Florida Panthers @ Nashville Predators",
+      "team": "Nashville Predators",
+      "team_verified": true,
+      "ticker": "KXNHLPTS-27JAN01FLANSH-NSHFFORSBERG9-1",
+      "kalshi_yes_ask_cents": 65,
+      "kalshi_no_ask_cents": 36,
+      "ladder": [
+        {
+          "line": 1,
+          "cents": 65,
+          "ticker": "KXNHLPTS-27JAN01FLANSH-NSHFFORSBERG9-1"
+        },
+        {
+          "line": 2,
+          "cents": 29,
+          "ticker": "KXNHLPTS-27JAN01FLANSH-NSHFFORSBERG9-2"
+        },
+        {
+          "line": 3,
+          "cents": 9,
+          "ticker": "KXNHLPTS-27JAN01FLANSH-NSHFFORSBERG9-3"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Darius Garland",
       "league": "NBA",
       "stat": "points",
       "line": 10,
       "line_label": "10+ points",
-      "game": "Dallas Mavericks @ Houston Rockets",
-      "team": "Dallas Mavericks",
+      "game": "LA Clippers @ Toronto Raptors",
+      "team": "LA Clippers",
       "team_verified": true,
-      "ticker": "KXNBAPTS-27JAN01DALHOU-DALMCHRISTIE0-10",
-      "kalshi_yes_ask_cents": 63,
+      "ticker": "KXNBAPTS-27JAN01LACTOR-LACDGARLAND10-10",
+      "kalshi_yes_ask_cents": 85,
+      "kalshi_no_ask_cents": 16,
+      "ladder": [
+        {
+          "line": 10,
+          "cents": 85,
+          "ticker": "KXNBAPTS-27JAN01LACTOR-LACDGARLAND10-10"
+        },
+        {
+          "line": 15,
+          "cents": 61,
+          "ticker": "KXNBAPTS-27JAN01LACTOR-LACDGARLAND10-15"
+        },
+        {
+          "line": 20,
+          "cents": 34,
+          "ticker": "KXNBAPTS-27JAN01LACTOR-LACDGARLAND10-20"
+        },
+        {
+          "line": 25,
+          "cents": 15,
+          "ticker": "KXNBAPTS-27JAN01LACTOR-LACDGARLAND10-25"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Matthew Tkachuk",
+      "league": "NHL",
+      "stat": "points",
+      "line": 1,
+      "line_label": "1+ points",
+      "game": "Florida Panthers @ Nashville Predators",
+      "team": "Florida Panthers",
+      "team_verified": true,
+      "ticker": "KXNHLPTS-27JAN01FLANSH-FLAMTKACHUK19-1",
+      "kalshi_yes_ask_cents": 64,
+      "kalshi_no_ask_cents": 38,
+      "ladder": [
+        {
+          "line": 1,
+          "cents": 64,
+          "ticker": "KXNHLPTS-27JAN01FLANSH-FLAMTKACHUK19-1"
+        },
+        {
+          "line": 2,
+          "cents": 28,
+          "ticker": "KXNHLPTS-27JAN01FLANSH-FLAMTKACHUK19-2"
+        },
+        {
+          "line": 3,
+          "cents": 9,
+          "ticker": "KXNHLPTS-27JAN01FLANSH-FLAMTKACHUK19-3"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Collin Murray-Boyles",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "LA Clippers @ Toronto Raptors",
+      "team": "Toronto Raptors",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-27JAN01LACTOR-TORCMURRAYBOYLES30-10",
+      "kalshi_yes_ask_cents": 84,
+      "kalshi_no_ask_cents": 17,
+      "ladder": [
+        {
+          "line": 10,
+          "cents": 84,
+          "ticker": "KXNBAPTS-27JAN01LACTOR-TORCMURRAYBOYLES30-10"
+        },
+        {
+          "line": 15,
+          "cents": 57,
+          "ticker": "KXNBAPTS-27JAN01LACTOR-TORCMURRAYBOYLES30-15"
+        },
+        {
+          "line": 20,
+          "cents": 27,
+          "ticker": "KXNBAPTS-27JAN01LACTOR-TORCMURRAYBOYLES30-20"
+        },
+        {
+          "line": 25,
+          "cents": 10,
+          "ticker": "KXNBAPTS-27JAN01LACTOR-TORCMURRAYBOYLES30-25"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Joel Eriksson Ek",
+      "league": "NHL",
+      "stat": "points",
+      "line": 1,
+      "line_label": "1+ points",
+      "game": "Minnesota Wild @ Pittsburgh Penguins",
+      "team": "Minnesota Wild",
+      "team_verified": true,
+      "ticker": "KXNHLPTS-27JAN01MINPIT-MINJERIKSSONEK14-1",
+      "kalshi_yes_ask_cents": 62,
+      "kalshi_no_ask_cents": 41,
+      "ladder": [
+        {
+          "line": 1,
+          "cents": 62,
+          "ticker": "KXNHLPTS-27JAN01MINPIT-MINJERIKSSONEK14-1"
+        },
+        {
+          "line": 2,
+          "cents": 28,
+          "ticker": "KXNHLPTS-27JAN01MINPIT-MINJERIKSSONEK14-2"
+        },
+        {
+          "line": 3,
+          "cents": 11,
+          "ticker": "KXNHLPTS-27JAN01MINPIT-MINJERIKSSONEK14-3"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Kel'el Ware",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "Philadelphia 76ers @ Milwaukee Bucks",
+      "team": "Milwaukee Bucks",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-27JAN01PHIMIL-MILKWARE9-10",
+      "kalshi_yes_ask_cents": 84,
+      "kalshi_no_ask_cents": 17,
+      "ladder": [
+        {
+          "line": 10,
+          "cents": 84,
+          "ticker": "KXNBAPTS-27JAN01PHIMIL-MILKWARE9-10"
+        },
+        {
+          "line": 15,
+          "cents": 59,
+          "ticker": "KXNBAPTS-27JAN01PHIMIL-MILKWARE9-15"
+        },
+        {
+          "line": 20,
+          "cents": 31,
+          "ticker": "KXNBAPTS-27JAN01PHIMIL-MILKWARE9-20"
+        },
+        {
+          "line": 25,
+          "cents": 12,
+          "ticker": "KXNBAPTS-27JAN01PHIMIL-MILKWARE9-25"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Aleksander Barkov",
+      "league": "NHL",
+      "stat": "points",
+      "line": 1,
+      "line_label": "1+ points",
+      "game": "Florida Panthers @ Nashville Predators",
+      "team": "Florida Panthers",
+      "team_verified": true,
+      "ticker": "KXNHLPTS-27JAN01FLANSH-FLAABARKOV16-1",
+      "kalshi_yes_ask_cents": 61,
       "kalshi_no_ask_cents": 40,
       "ladder": [
         {
-          "line": 10,
-          "cents": 63,
-          "ticker": "KXNBAPTS-27JAN01DALHOU-DALMCHRISTIE0-10"
+          "line": 1,
+          "cents": 61,
+          "ticker": "KXNHLPTS-27JAN01FLANSH-FLAABARKOV16-1"
         },
         {
-          "line": 15,
-          "cents": 30,
-          "ticker": "KXNBAPTS-27JAN01DALHOU-DALMCHRISTIE0-15"
+          "line": 2,
+          "cents": 22,
+          "ticker": "KXNHLPTS-27JAN01FLANSH-FLAABARKOV16-2"
         },
         {
-          "line": 20,
-          "cents": 11,
-          "ticker": "KXNBAPTS-27JAN01DALHOU-DALMCHRISTIE0-20"
+          "line": 3,
+          "cents": 6,
+          "ticker": "KXNHLPTS-27JAN01FLANSH-FLAABARKOV16-3"
         }
       ],
       "price_source": "yes_ask",
@@ -586,114 +923,43 @@
     },
     {
       "kind": "player",
-      "player": "Fred VanVleet",
+      "player": "Naji Marshall",
       "league": "NBA",
       "stat": "points",
       "line": 10,
       "line_label": "10+ points",
       "game": "Dallas Mavericks @ Houston Rockets",
-      "team": "Houston Rockets",
+      "team": "Dallas Mavericks",
       "team_verified": true,
-      "ticker": "KXNBAPTS-27JAN01DALHOU-HOUFVANVLEET5-10",
-      "kalshi_yes_ask_cents": 59,
-      "kalshi_no_ask_cents": 43,
+      "ticker": "KXNBAPTS-27JAN01DALHOU-DALNMARSHALL3-10",
+      "kalshi_yes_ask_cents": 83,
+      "kalshi_no_ask_cents": 19,
       "ladder": [
         {
           "line": 10,
-          "cents": 59,
-          "ticker": "KXNBAPTS-27JAN01DALHOU-HOUFVANVLEET5-10"
-        },
-        {
-          "line": 15,
-          "cents": 26,
-          "ticker": "KXNBAPTS-27JAN01DALHOU-HOUFVANVLEET5-15"
-        },
-        {
-          "line": 20,
-          "cents": 9,
-          "ticker": "KXNBAPTS-27JAN01DALHOU-HOUFVANVLEET5-20"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Alperen Sengun",
-      "league": "NBA",
-      "stat": "points",
-      "line": 15,
-      "line_label": "15+ points",
-      "game": "Dallas Mavericks @ Houston Rockets",
-      "team": "Houston Rockets",
-      "team_verified": true,
-      "ticker": "KXNBAPTS-27JAN01DALHOU-HOUASENGUN28-15",
-      "kalshi_yes_ask_cents": 87,
-      "kalshi_no_ask_cents": 15,
-      "ladder": [
-        {
-          "line": 15,
-          "cents": 87,
-          "ticker": "KXNBAPTS-27JAN01DALHOU-HOUASENGUN28-15"
-        },
-        {
-          "line": 20,
-          "cents": 65,
-          "ticker": "KXNBAPTS-27JAN01DALHOU-HOUASENGUN28-20"
-        },
-        {
-          "line": 25,
-          "cents": 40,
-          "ticker": "KXNBAPTS-27JAN01DALHOU-HOUASENGUN28-25"
-        },
-        {
-          "line": 30,
-          "cents": 17,
-          "ticker": "KXNBAPTS-27JAN01DALHOU-HOUASENGUN28-30"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Kevin Durant",
-      "league": "NBA",
-      "stat": "points",
-      "line": 15,
-      "line_label": "15+ points",
-      "game": "Dallas Mavericks @ Houston Rockets",
-      "team": "Houston Rockets",
-      "team_verified": true,
-      "ticker": "KXNBAPTS-27JAN01DALHOU-HOUKDURANT7-15",
-      "kalshi_yes_ask_cents": 83,
-      "kalshi_no_ask_cents": 18,
-      "ladder": [
-        {
-          "line": 15,
           "cents": 83,
-          "ticker": "KXNBAPTS-27JAN01DALHOU-HOUKDURANT7-15"
+          "ticker": "KXNBAPTS-27JAN01DALHOU-DALNMARSHALL3-10"
+        },
+        {
+          "line": 15,
+          "cents": 57,
+          "ticker": "KXNBAPTS-27JAN01DALHOU-DALNMARSHALL3-15"
         },
         {
           "line": 20,
-          "cents": 59,
-          "ticker": "KXNBAPTS-27JAN01DALHOU-HOUKDURANT7-20"
+          "cents": 29,
+          "ticker": "KXNBAPTS-27JAN01DALHOU-DALNMARSHALL3-20"
         },
         {
           "line": 25,
-          "cents": 32,
-          "ticker": "KXNBAPTS-27JAN01DALHOU-HOUKDURANT7-25"
-        },
-        {
-          "line": 30,
           "cents": 13,
-          "ticker": "KXNBAPTS-27JAN01DALHOU-HOUKDURANT7-30"
+          "ticker": "KXNBAPTS-27JAN01DALHOU-DALNMARSHALL3-25"
         }
       ],
       "price_source": "yes_ask",
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     }
   ],
-  "top_legs_note": "Top 13 priced legs for today's games, including 3 soccer. Ranked lowest line first within each sport, then highest Kalshi yes-ask; sports interleaved round-robin (NBA, NHL, NFL, Soccer; soccer capped at 8 unless only soccer is priced). NBA points 10-20 only, NHL 1+ point only, NFL passing completions 12-24 only, soccer anytime goalscorer 1+ goals, then match total Over 2.5 goals, then match winner; no assists/rebounds. No soccer team-total series exists on Kalshi, so team totals are not offered. Prices are Kalshi yes-ask in cents.",
+  "top_legs_note": "Top 20 priced legs for today's games, including 3 soccer. Ranked lowest line first within each sport, then highest Kalshi yes-ask; sports interleaved round-robin (NBA, NHL, NFL, Soccer; soccer capped at 8 unless only soccer is priced). NBA points 10-20 only, NHL 1+ point only, NFL passing completions 12-24 only, soccer anytime goalscorer 1+ goals, then match total Over 2.5 goals, then match winner; no assists/rebounds. No soccer team-total series exists on Kalshi, so team totals are not offered. Prices are Kalshi yes-ask in cents.",
   "note": "Public scan feed for Parlay Research Lab. Games come from ESPN scoreboards. Kalshi prices are only included when the public endpoint actually returns them; otherwise live_available is false and no price is shown. Each leg's game is checked against the player's team on ESPN rosters (team_verified=true); a leg whose verified team is not playing today is dropped, never published under the wrong game."
 }
