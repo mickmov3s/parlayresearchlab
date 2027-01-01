@@ -1,10 +1,10 @@
 {
-  "generated_at_utc": "2027-01-01T23:23:05.408835+00:00",
+  "generated_at_utc": "2027-01-01T23:55:18.400817+00:00",
   "live_available": true,
   "kalshi": {
     "live_available": true,
-    "last_tried_utc": "2027-01-01T23:23:05.408835+00:00",
-    "open_markets_returned": 1357,
+    "last_tried_utc": "2027-01-01T23:55:18.400817+00:00",
+    "open_markets_returned": 1271,
     "series_fetched": [
       "KXNBAPTS",
       "KXNHLPTS",
@@ -32,14 +32,14 @@
     ],
     "series_stats": {
       "KXNBAPTS": {
-        "markets_fetched": 263,
-        "for_todays_games": 163,
-        "priced_in_formula_range": 126,
-        "distinct_players": 45,
+        "markets_fetched": 286,
+        "for_todays_games": 189,
+        "priced_in_formula_range": 144,
+        "distinct_players": 52,
         "error": null
       },
       "KXNHLPTS": {
-        "markets_fetched": 155,
+        "markets_fetched": 46,
         "for_todays_games": 46,
         "priced_in_formula_range": 19,
         "distinct_players": 19,
@@ -196,7 +196,7 @@
     "note": "Kalshi responded. Prices are real yes-ask (or last-price fallback) values from the public markets endpoint, filtered to the formula series."
   },
   "player_team_check": {
-    "verified": 143,
+    "verified": 161,
     "unverified_kept": 2,
     "dropped_wrong_game": 0
   },
@@ -262,21 +262,21 @@
       "league": "NHL",
       "home": "Anaheim Ducks",
       "away": "New Jersey Devils",
-      "status": "STATUS_IN_PROGRESS"
+      "status": "STATUS_FINAL"
     },
     {
       "date": "2027-01-01T21:00Z",
       "league": "NHL",
       "home": "San Jose Sharks",
       "away": "Philadelphia Flyers",
-      "status": "STATUS_IN_PROGRESS"
+      "status": "STATUS_FINAL"
     },
     {
       "date": "2027-01-01T23:00Z",
       "league": "NHL",
       "home": "Pittsburgh Penguins",
       "away": "Minnesota Wild",
-      "status": "STATUS_IN_PROGRESS"
+      "status": "STATUS_END_PERIOD"
     },
     {
       "date": "2027-01-01T20:00Z",
@@ -308,22 +308,22 @@
         },
         {
           "line": 15,
-          "cents": 79,
+          "cents": 81,
           "ticker": "KXNBAPTS-27JAN01PHIMIL-MILTHERRO11-15"
         },
         {
           "line": 20,
-          "cents": 56,
+          "cents": 58,
           "ticker": "KXNBAPTS-27JAN01PHIMIL-MILTHERRO11-20"
         },
         {
           "line": 25,
-          "cents": 32,
+          "cents": 33,
           "ticker": "KXNBAPTS-27JAN01PHIMIL-MILTHERRO11-25"
         },
         {
           "line": 30,
-          "cents": 15,
+          "cents": 16,
           "ticker": "KXNBAPTS-27JAN01PHIMIL-MILTHERRO11-30"
         }
       ],
@@ -332,27 +332,27 @@
     },
     {
       "kind": "player",
-      "player": "Rutger McGroarty",
+      "player": "Joel Eriksson Ek",
       "league": "NHL",
       "stat": "points",
       "line": 1,
       "line_label": "1+ points",
       "game": "Minnesota Wild @ Pittsburgh Penguins",
-      "team": "Pittsburgh Penguins",
+      "team": "Minnesota Wild",
       "team_verified": true,
-      "ticker": "KXNHLPTS-27JAN01MINPIT-PITRMCGROARTY2-1",
-      "kalshi_yes_ask_cents": 90,
-      "kalshi_no_ask_cents": 79,
+      "ticker": "KXNHLPTS-27JAN01MINPIT-MINJERIKSSONEK14-1",
+      "kalshi_yes_ask_cents": 100,
+      "kalshi_no_ask_cents": 20,
       "ladder": [
         {
-          "line": 1,
-          "cents": 90,
-          "ticker": "KXNHLPTS-27JAN01MINPIT-PITRMCGROARTY2-1"
+          "line": 2,
+          "cents": 51,
+          "ticker": "KXNHLPTS-27JAN01MINPIT-MINJERIKSSONEK14-2"
         },
         {
-          "line": 2,
-          "cents": 89,
-          "ticker": "KXNHLPTS-27JAN01MINPIT-PITRMCGROARTY2-2"
+          "line": 3,
+          "cents": 18,
+          "ticker": "KXNHLPTS-27JAN01MINPIT-MINJERIKSSONEK14-3"
         }
       ],
       "price_source": "yes_ask",
@@ -379,7 +379,7 @@
         },
         {
           "line": 15,
-          "cents": 72,
+          "cents": 73,
           "ticker": "KXNBAPTS-27JAN01ORLDET-ORLDBANE3-15"
         },
         {
@@ -403,7 +403,78 @@
     },
     {
       "kind": "player",
-      "player": "Thomas Novak",
+      "player": "Kirill Kaprizov",
+      "league": "NHL",
+      "stat": "points",
+      "line": 1,
+      "line_label": "1+ points",
+      "game": "Minnesota Wild @ Pittsburgh Penguins",
+      "team": "Minnesota Wild",
+      "team_verified": true,
+      "ticker": "KXNHLPTS-27JAN01MINPIT-MINKKAPRIZOV97-1",
+      "kalshi_yes_ask_cents": 100,
+      "kalshi_no_ask_cents": 1,
+      "ladder": [
+        {
+          "line": 2,
+          "cents": 63,
+          "ticker": "KXNHLPTS-27JAN01MINPIT-MINKKAPRIZOV97-2"
+        },
+        {
+          "line": 3,
+          "cents": 28,
+          "ticker": "KXNHLPTS-27JAN01MINPIT-MINKKAPRIZOV97-3"
+        },
+        {
+          "line": 4,
+          "cents": 10,
+          "ticker": "KXNHLPTS-27JAN01MINPIT-MINKKAPRIZOV97-4"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Immanuel Quickley",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "LA Clippers @ Toronto Raptors",
+      "team": "Toronto Raptors",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-27JAN01LACTOR-TORIQUICKLEY5-10",
+      "kalshi_yes_ask_cents": 90,
+      "kalshi_no_ask_cents": 14,
+      "ladder": [
+        {
+          "line": 10,
+          "cents": 90,
+          "ticker": "KXNBAPTS-27JAN01LACTOR-TORIQUICKLEY5-10"
+        },
+        {
+          "line": 15,
+          "cents": 70,
+          "ticker": "KXNBAPTS-27JAN01LACTOR-TORIQUICKLEY5-15"
+        },
+        {
+          "line": 20,
+          "cents": 43,
+          "ticker": "KXNBAPTS-27JAN01LACTOR-TORIQUICKLEY5-20"
+        },
+        {
+          "line": 25,
+          "cents": 20,
+          "ticker": "KXNBAPTS-27JAN01LACTOR-TORIQUICKLEY5-25"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Max Shabanov",
       "league": "NHL",
       "stat": "points",
       "line": 1,
@@ -411,19 +482,19 @@
       "game": "Minnesota Wild @ Pittsburgh Penguins",
       "team": null,
       "team_verified": false,
-      "ticker": "KXNHLPTS-27JAN01MINPIT-PITTNOVAK18-1",
-      "kalshi_yes_ask_cents": 90,
-      "kalshi_no_ask_cents": 65,
+      "ticker": "KXNHLPTS-27JAN01MINPIT-MINMSHABANOV49-1",
+      "kalshi_yes_ask_cents": 84,
+      "kalshi_no_ask_cents": 62,
       "ladder": [
         {
           "line": 1,
-          "cents": 90,
-          "ticker": "KXNHLPTS-27JAN01MINPIT-PITTNOVAK18-1"
+          "cents": 84,
+          "ticker": "KXNHLPTS-27JAN01MINPIT-MINMSHABANOV49-1"
         },
         {
           "line": 2,
-          "cents": 71,
-          "ticker": "KXNHLPTS-27JAN01MINPIT-PITTNOVAK18-2"
+          "cents": 39,
+          "ticker": "KXNHLPTS-27JAN01MINPIT-MINMSHABANOV49-2"
         }
       ],
       "price_source": "yes_ask",
@@ -455,12 +526,12 @@
         },
         {
           "line": 20,
-          "cents": 41,
+          "cents": 42,
           "ticker": "KXNBAPTS-27JAN01LACTOR-LACBINGRAM7-20"
         },
         {
           "line": 25,
-          "cents": 18,
+          "cents": 19,
           "ticker": "KXNBAPTS-27JAN01LACTOR-LACBINGRAM7-25"
         }
       ],
@@ -469,27 +540,37 @@
     },
     {
       "kind": "player",
-      "player": "Kris Letang",
+      "player": "Matt Boldy",
       "league": "NHL",
       "stat": "points",
       "line": 1,
       "line_label": "1+ points",
       "game": "Minnesota Wild @ Pittsburgh Penguins",
-      "team": "Pittsburgh Penguins",
+      "team": "Minnesota Wild",
       "team_verified": true,
-      "ticker": "KXNHLPTS-27JAN01MINPIT-PITKLETANG58-1",
-      "kalshi_yes_ask_cents": 89,
-      "kalshi_no_ask_cents": 78,
+      "ticker": "KXNHLPTS-27JAN01MINPIT-MINMBOLDY12-1",
+      "kalshi_yes_ask_cents": 61,
+      "kalshi_no_ask_cents": 43,
       "ladder": [
         {
           "line": 1,
-          "cents": 89,
-          "ticker": "KXNHLPTS-27JAN01MINPIT-PITKLETANG58-1"
+          "cents": 61,
+          "ticker": "KXNHLPTS-27JAN01MINPIT-MINMBOLDY12-1"
         },
         {
           "line": 2,
-          "cents": 10,
-          "ticker": "KXNHLPTS-27JAN01MINPIT-PITKLETANG58-2"
+          "cents": 25,
+          "ticker": "KXNHLPTS-27JAN01MINPIT-MINMBOLDY12-2"
+        },
+        {
+          "line": 3,
+          "cents": 7,
+          "ticker": "KXNHLPTS-27JAN01MINPIT-MINMBOLDY12-3"
+        },
+        {
+          "line": 4,
+          "cents": 3,
+          "ticker": "KXNHLPTS-27JAN01MINPIT-MINMBOLDY12-4"
         }
       ],
       "price_source": "yes_ask",
@@ -506,22 +587,22 @@
       "team": "Philadelphia 76ers",
       "team_verified": true,
       "ticker": "KXNBAPTS-27JAN01PHIMIL-PHILJAMES23-10",
-      "kalshi_yes_ask_cents": 88,
-      "kalshi_no_ask_cents": 13,
+      "kalshi_yes_ask_cents": 89,
+      "kalshi_no_ask_cents": 12,
       "ladder": [
         {
           "line": 10,
-          "cents": 88,
+          "cents": 89,
           "ticker": "KXNBAPTS-27JAN01PHIMIL-PHILJAMES23-10"
         },
         {
           "line": 15,
-          "cents": 63,
+          "cents": 65,
           "ticker": "KXNBAPTS-27JAN01PHIMIL-PHILJAMES23-15"
         },
         {
           "line": 20,
-          "cents": 33,
+          "cents": 35,
           "ticker": "KXNBAPTS-27JAN01PHIMIL-PHILJAMES23-20"
         },
         {
@@ -535,32 +616,32 @@
     },
     {
       "kind": "player",
-      "player": "Sidney Crosby",
+      "player": "Quinn Hughes",
       "league": "NHL",
       "stat": "points",
       "line": 1,
       "line_label": "1+ points",
       "game": "Minnesota Wild @ Pittsburgh Penguins",
-      "team": "Pittsburgh Penguins",
+      "team": "Minnesota Wild",
       "team_verified": true,
-      "ticker": "KXNHLPTS-27JAN01MINPIT-PITSCROSBY87-1",
-      "kalshi_yes_ask_cents": 89,
-      "kalshi_no_ask_cents": 60,
+      "ticker": "KXNHLPTS-27JAN01MINPIT-MINQHUGHES43-1",
+      "kalshi_yes_ask_cents": 60,
+      "kalshi_no_ask_cents": 44,
       "ladder": [
         {
           "line": 1,
-          "cents": 89,
-          "ticker": "KXNHLPTS-27JAN01MINPIT-PITSCROSBY87-1"
+          "cents": 60,
+          "ticker": "KXNHLPTS-27JAN01MINPIT-MINQHUGHES43-1"
         },
         {
           "line": 2,
-          "cents": 28,
-          "ticker": "KXNHLPTS-27JAN01MINPIT-PITSCROSBY87-2"
+          "cents": 23,
+          "ticker": "KXNHLPTS-27JAN01MINPIT-MINQHUGHES43-2"
         },
         {
           "line": 3,
-          "cents": 23,
-          "ticker": "KXNHLPTS-27JAN01MINPIT-PITSCROSBY87-3"
+          "cents": 8,
+          "ticker": "KXNHLPTS-27JAN01MINPIT-MINQHUGHES43-3"
         }
       ],
       "price_source": "yes_ask",
@@ -577,12 +658,12 @@
       "team": "Milwaukee Bucks",
       "team_verified": true,
       "ticker": "KXNBAPTS-27JAN01PHIMIL-MILBBURRIES0-10",
-      "kalshi_yes_ask_cents": 87,
-      "kalshi_no_ask_cents": 15,
+      "kalshi_yes_ask_cents": 88,
+      "kalshi_no_ask_cents": 13,
       "ladder": [
         {
           "line": 10,
-          "cents": 87,
+          "cents": 88,
           "ticker": "KXNBAPTS-27JAN01PHIMIL-MILBBURRIES0-10"
         },
         {
@@ -592,12 +673,12 @@
         },
         {
           "line": 20,
-          "cents": 39,
+          "cents": 40,
           "ticker": "KXNBAPTS-27JAN01PHIMIL-MILBBURRIES0-20"
         },
         {
           "line": 25,
-          "cents": 16,
+          "cents": 17,
           "ticker": "KXNBAPTS-27JAN01PHIMIL-MILBBURRIES0-25"
         }
       ],
@@ -606,7 +687,7 @@
     },
     {
       "kind": "player",
-      "player": "Max Shabanov",
+      "player": "Thomas Novak",
       "league": "NHL",
       "stat": "points",
       "line": 1,
@@ -614,19 +695,19 @@
       "game": "Minnesota Wild @ Pittsburgh Penguins",
       "team": null,
       "team_verified": false,
-      "ticker": "KXNHLPTS-27JAN01MINPIT-MINMSHABANOV49-1",
-      "kalshi_yes_ask_cents": 88,
-      "kalshi_no_ask_cents": 62,
+      "ticker": "KXNHLPTS-27JAN01MINPIT-PITTNOVAK18-1",
+      "kalshi_yes_ask_cents": 55,
+      "kalshi_no_ask_cents": 68,
       "ladder": [
         {
           "line": 1,
-          "cents": 88,
-          "ticker": "KXNHLPTS-27JAN01MINPIT-MINMSHABANOV49-1"
+          "cents": 55,
+          "ticker": "KXNHLPTS-27JAN01MINPIT-PITTNOVAK18-1"
         },
         {
           "line": 2,
-          "cents": 90,
-          "ticker": "KXNHLPTS-27JAN01MINPIT-MINMSHABANOV49-2"
+          "cents": 27,
+          "ticker": "KXNHLPTS-27JAN01MINPIT-PITTNOVAK18-2"
         }
       ],
       "price_source": "yes_ask",
@@ -653,12 +734,12 @@
         },
         {
           "line": 15,
-          "cents": 62,
+          "cents": 61,
           "ticker": "KXNBAPTS-27JAN01LACTOR-TORCMURRAYBOYLES30-15"
         },
         {
           "line": 20,
-          "cents": 32,
+          "cents": 31,
           "ticker": "KXNBAPTS-27JAN01LACTOR-TORCMURRAYBOYLES30-20"
         },
         {
@@ -672,7 +753,7 @@
     },
     {
       "kind": "player",
-      "player": "Ben Kindel",
+      "player": "Sidney Crosby",
       "league": "NHL",
       "stat": "points",
       "line": 1,
@@ -680,19 +761,24 @@
       "game": "Minnesota Wild @ Pittsburgh Penguins",
       "team": "Pittsburgh Penguins",
       "team_verified": true,
-      "ticker": "KXNHLPTS-27JAN01MINPIT-PITBKINDEL81-1",
-      "kalshi_yes_ask_cents": 84,
-      "kalshi_no_ask_cents": 68,
+      "ticker": "KXNHLPTS-27JAN01MINPIT-PITSCROSBY87-1",
+      "kalshi_yes_ask_cents": 44,
+      "kalshi_no_ask_cents": 61,
       "ladder": [
         {
           "line": 1,
-          "cents": 84,
-          "ticker": "KXNHLPTS-27JAN01MINPIT-PITBKINDEL81-1"
+          "cents": 44,
+          "ticker": "KXNHLPTS-27JAN01MINPIT-PITSCROSBY87-1"
         },
         {
           "line": 2,
-          "cents": 15,
-          "ticker": "KXNHLPTS-27JAN01MINPIT-PITBKINDEL81-2"
+          "cents": 11,
+          "ticker": "KXNHLPTS-27JAN01MINPIT-PITSCROSBY87-2"
+        },
+        {
+          "line": 3,
+          "cents": 4,
+          "ticker": "KXNHLPTS-27JAN01MINPIT-PITSCROSBY87-3"
         }
       ],
       "price_source": "yes_ask",
@@ -729,7 +815,7 @@
         },
         {
           "line": 25,
-          "cents": 9,
+          "cents": 8,
           "ticker": "KXNBAPTS-27JAN01DALHOU-HOUATHOMPSON1-25"
         }
       ],
@@ -738,37 +824,32 @@
     },
     {
       "kind": "player",
-      "player": "Kirill Kaprizov",
+      "player": "Erik Karlsson",
       "league": "NHL",
       "stat": "points",
       "line": 1,
       "line_label": "1+ points",
       "game": "Minnesota Wild @ Pittsburgh Penguins",
-      "team": "Minnesota Wild",
+      "team": "Pittsburgh Penguins",
       "team_verified": true,
-      "ticker": "KXNHLPTS-27JAN01MINPIT-MINKKAPRIZOV97-1",
-      "kalshi_yes_ask_cents": 74,
-      "kalshi_no_ask_cents": 28,
+      "ticker": "KXNHLPTS-27JAN01MINPIT-PITEKARLSSON65-1",
+      "kalshi_yes_ask_cents": 41,
+      "kalshi_no_ask_cents": 62,
       "ladder": [
         {
           "line": 1,
-          "cents": 74,
-          "ticker": "KXNHLPTS-27JAN01MINPIT-MINKKAPRIZOV97-1"
+          "cents": 41,
+          "ticker": "KXNHLPTS-27JAN01MINPIT-PITEKARLSSON65-1"
         },
         {
           "line": 2,
-          "cents": 39,
-          "ticker": "KXNHLPTS-27JAN01MINPIT-MINKKAPRIZOV97-2"
+          "cents": 10,
+          "ticker": "KXNHLPTS-27JAN01MINPIT-PITEKARLSSON65-2"
         },
         {
           "line": 3,
-          "cents": 14,
-          "ticker": "KXNHLPTS-27JAN01MINPIT-MINKKAPRIZOV97-3"
-        },
-        {
-          "line": 4,
-          "cents": 5,
-          "ticker": "KXNHLPTS-27JAN01MINPIT-MINKKAPRIZOV97-4"
+          "cents": 4,
+          "ticker": "KXNHLPTS-27JAN01MINPIT-PITEKARLSSON65-3"
         }
       ],
       "price_source": "yes_ask",
@@ -800,160 +881,13 @@
         },
         {
           "line": 20,
-          "cents": 33,
+          "cents": 34,
           "ticker": "KXNBAPTS-27JAN01PHIMIL-MILKWARE9-20"
         },
         {
           "line": 25,
           "cents": 13,
           "ticker": "KXNBAPTS-27JAN01PHIMIL-MILKWARE9-25"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Matt Boldy",
-      "league": "NHL",
-      "stat": "points",
-      "line": 1,
-      "line_label": "1+ points",
-      "game": "Minnesota Wild @ Pittsburgh Penguins",
-      "team": "Minnesota Wild",
-      "team_verified": true,
-      "ticker": "KXNHLPTS-27JAN01MINPIT-MINMBOLDY12-1",
-      "kalshi_yes_ask_cents": 72,
-      "kalshi_no_ask_cents": 29,
-      "ladder": [
-        {
-          "line": 1,
-          "cents": 72,
-          "ticker": "KXNHLPTS-27JAN01MINPIT-MINMBOLDY12-1"
-        },
-        {
-          "line": 2,
-          "cents": 36,
-          "ticker": "KXNHLPTS-27JAN01MINPIT-MINMBOLDY12-2"
-        },
-        {
-          "line": 3,
-          "cents": 12,
-          "ticker": "KXNHLPTS-27JAN01MINPIT-MINMBOLDY12-3"
-        },
-        {
-          "line": 4,
-          "cents": 4,
-          "ticker": "KXNHLPTS-27JAN01MINPIT-MINMBOLDY12-4"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Naji Marshall",
-      "league": "NBA",
-      "stat": "points",
-      "line": 10,
-      "line_label": "10+ points",
-      "game": "Dallas Mavericks @ Houston Rockets",
-      "team": "Dallas Mavericks",
-      "team_verified": true,
-      "ticker": "KXNBAPTS-27JAN01DALHOU-DALNMARSHALL3-10",
-      "kalshi_yes_ask_cents": 82,
-      "kalshi_no_ask_cents": 19,
-      "ladder": [
-        {
-          "line": 10,
-          "cents": 82,
-          "ticker": "KXNBAPTS-27JAN01DALHOU-DALNMARSHALL3-10"
-        },
-        {
-          "line": 15,
-          "cents": 56,
-          "ticker": "KXNBAPTS-27JAN01DALHOU-DALNMARSHALL3-15"
-        },
-        {
-          "line": 20,
-          "cents": 29,
-          "ticker": "KXNBAPTS-27JAN01DALHOU-DALNMARSHALL3-20"
-        },
-        {
-          "line": 25,
-          "cents": 11,
-          "ticker": "KXNBAPTS-27JAN01DALHOU-DALNMARSHALL3-25"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Quinn Hughes",
-      "league": "NHL",
-      "stat": "points",
-      "line": 1,
-      "line_label": "1+ points",
-      "game": "Minnesota Wild @ Pittsburgh Penguins",
-      "team": "Minnesota Wild",
-      "team_verified": true,
-      "ticker": "KXNHLPTS-27JAN01MINPIT-MINQHUGHES43-1",
-      "kalshi_yes_ask_cents": 67,
-      "kalshi_no_ask_cents": 38,
-      "ladder": [
-        {
-          "line": 1,
-          "cents": 67,
-          "ticker": "KXNHLPTS-27JAN01MINPIT-MINQHUGHES43-1"
-        },
-        {
-          "line": 2,
-          "cents": 32,
-          "ticker": "KXNHLPTS-27JAN01MINPIT-MINQHUGHES43-2"
-        },
-        {
-          "line": 3,
-          "cents": 10,
-          "ticker": "KXNHLPTS-27JAN01MINPIT-MINQHUGHES43-3"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Isaiah Joe",
-      "league": "NBA",
-      "stat": "points",
-      "line": 10,
-      "line_label": "10+ points",
-      "game": "Orlando Magic @ Detroit Pistons",
-      "team": "Detroit Pistons",
-      "team_verified": true,
-      "ticker": "KXNBAPTS-27JAN01ORLDET-DETIJOESF-10",
-      "kalshi_yes_ask_cents": 81,
-      "kalshi_no_ask_cents": 20,
-      "ladder": [
-        {
-          "line": 10,
-          "cents": 81,
-          "ticker": "KXNBAPTS-27JAN01ORLDET-DETIJOESF-10"
-        },
-        {
-          "line": 15,
-          "cents": 54,
-          "ticker": "KXNBAPTS-27JAN01ORLDET-DETIJOESF-15"
-        },
-        {
-          "line": 20,
-          "cents": 27,
-          "ticker": "KXNBAPTS-27JAN01ORLDET-DETIJOESF-20"
-        },
-        {
-          "line": 25,
-          "cents": 10,
-          "ticker": "KXNBAPTS-27JAN01ORLDET-DETIJOESF-25"
         }
       ],
       "price_source": "yes_ask",
@@ -970,23 +904,89 @@
       "team": "Pittsburgh Penguins",
       "team_verified": true,
       "ticker": "KXNHLPTS-27JAN01MINPIT-PITBRUST17-1",
-      "kalshi_yes_ask_cents": 62,
-      "kalshi_no_ask_cents": 65,
+      "kalshi_yes_ask_cents": 40,
+      "kalshi_no_ask_cents": 61,
       "ladder": [
         {
           "line": 1,
-          "cents": 62,
+          "cents": 40,
           "ticker": "KXNHLPTS-27JAN01MINPIT-PITBRUST17-1"
         },
         {
           "line": 2,
-          "cents": 80,
+          "cents": 9,
           "ticker": "KXNHLPTS-27JAN01MINPIT-PITBRUST17-2"
         },
         {
           "line": 3,
-          "cents": 22,
+          "cents": 4,
           "ticker": "KXNHLPTS-27JAN01MINPIT-PITBRUST17-3"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Isaiah Joe",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "Orlando Magic @ Detroit Pistons",
+      "team": "Detroit Pistons",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-27JAN01ORLDET-DETIJOESF-10",
+      "kalshi_yes_ask_cents": 82,
+      "kalshi_no_ask_cents": 19,
+      "ladder": [
+        {
+          "line": 10,
+          "cents": 82,
+          "ticker": "KXNBAPTS-27JAN01ORLDET-DETIJOESF-10"
+        },
+        {
+          "line": 15,
+          "cents": 55,
+          "ticker": "KXNBAPTS-27JAN01ORLDET-DETIJOESF-15"
+        },
+        {
+          "line": 20,
+          "cents": 27,
+          "ticker": "KXNBAPTS-27JAN01ORLDET-DETIJOESF-20"
+        },
+        {
+          "line": 25,
+          "cents": 9,
+          "ticker": "KXNBAPTS-27JAN01ORLDET-DETIJOESF-25"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Ben Kindel",
+      "league": "NHL",
+      "stat": "points",
+      "line": 1,
+      "line_label": "1+ points",
+      "game": "Minnesota Wild @ Pittsburgh Penguins",
+      "team": "Pittsburgh Penguins",
+      "team_verified": true,
+      "ticker": "KXNHLPTS-27JAN01MINPIT-PITBKINDEL81-1",
+      "kalshi_yes_ask_cents": 38,
+      "kalshi_no_ask_cents": 67,
+      "ladder": [
+        {
+          "line": 1,
+          "cents": 38,
+          "ticker": "KXNHLPTS-27JAN01MINPIT-PITBKINDEL81-1"
+        },
+        {
+          "line": 2,
+          "cents": 8,
+          "ticker": "KXNHLPTS-27JAN01MINPIT-PITBKINDEL81-2"
         }
       ],
       "price_source": "yes_ask",
