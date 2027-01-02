@@ -1,10 +1,10 @@
 {
-  "generated_at_utc": "2027-01-02T14:24:02.929428+00:00",
+  "generated_at_utc": "2027-01-02T14:57:20.767160+00:00",
   "live_available": true,
   "kalshi": {
     "live_available": true,
-    "last_tried_utc": "2027-01-02T14:24:02.929428+00:00",
-    "open_markets_returned": 2128,
+    "last_tried_utc": "2027-01-02T14:57:20.767160+00:00",
+    "open_markets_returned": 2081,
     "series_fetched": [
       "KXNBAPTS",
       "KXNHLPTS",
@@ -32,15 +32,15 @@
     ],
     "series_stats": {
       "KXNBAPTS": {
-        "markets_fetched": 419,
-        "for_todays_games": 251,
-        "priced_in_formula_range": 180,
+        "markets_fetched": 420,
+        "for_todays_games": 252,
+        "priced_in_formula_range": 181,
         "distinct_players": 69,
         "error": null
       },
       "KXNHLPTS": {
-        "markets_fetched": 404,
-        "for_todays_games": 294,
+        "markets_fetched": 405,
+        "for_todays_games": 295,
         "priced_in_formula_range": 120,
         "distinct_players": 120,
         "error": null
@@ -95,49 +95,49 @@
         "error": null
       },
       "KXEPLTOTAL": {
-        "markets_fetched": 117,
+        "markets_fetched": 108,
         "for_todays_games": 30,
         "priced_in_formula_range": 5,
         "distinct_players": null,
         "error": null
       },
       "KXEPLGAME": {
-        "markets_fetched": 78,
+        "markets_fetched": 75,
         "for_todays_games": 15,
         "priced_in_formula_range": 10,
         "distinct_players": null,
         "error": null
       },
       "KXLALIGAGOAL": {
-        "markets_fetched": 59,
+        "markets_fetched": 31,
         "for_todays_games": 0,
         "priced_in_formula_range": 0,
         "distinct_players": 77,
         "error": null
       },
       "KXLALIGATOTAL": {
-        "markets_fetched": 73,
+        "markets_fetched": 67,
         "for_todays_games": 13,
         "priced_in_formula_range": 2,
         "distinct_players": null,
         "error": null
       },
       "KXLALIGAGAME": {
-        "markets_fetched": 75,
+        "markets_fetched": 72,
         "for_todays_games": 6,
         "priced_in_formula_range": 4,
         "distinct_players": null,
         "error": null
       },
       "KXSERIEAGOAL": {
-        "markets_fetched": 64,
+        "markets_fetched": 63,
         "for_todays_games": 0,
         "priced_in_formula_range": 0,
         "distinct_players": 77,
         "error": null
       },
       "KXSERIEATOTAL": {
-        "markets_fetched": 124,
+        "markets_fetched": 125,
         "for_todays_games": 7,
         "priced_in_formula_range": 1,
         "distinct_players": null,
@@ -196,7 +196,7 @@
     "note": "Kalshi responded. Prices are real yes-ask (or last-price fallback) values from the public markets endpoint, filtered to the formula series."
   },
   "player_team_check": {
-    "verified": 298,
+    "verified": 299,
     "unverified_kept": 2,
     "dropped_wrong_game": 0
   },
@@ -388,7 +388,7 @@
       "league": "Premier League",
       "home": "Brighton & Hove Albion",
       "away": "Manchester United",
-      "status": "STATUS_SECOND_HALF"
+      "status": "STATUS_FULL_TIME"
     },
     {
       "date": "2027-01-02T15:00Z",
@@ -437,7 +437,7 @@
       "league": "La Liga",
       "home": "Rayo Vallecano",
       "away": "Atl\u00e9tico Madrid",
-      "status": "STATUS_SECOND_HALF"
+      "status": "STATUS_FULL_TIME"
     },
     {
       "date": "2027-01-02T15:15Z",
@@ -472,14 +472,14 @@
       "league": "Serie A",
       "home": "Fiorentina",
       "away": "Lazio",
-      "status": "STATUS_FIRST_HALF"
+      "status": "STATUS_HALFTIME"
     },
     {
       "date": "2027-01-02T14:00Z",
       "league": "Serie A",
       "home": "Torino",
       "away": "Venezia",
-      "status": "STATUS_FIRST_HALF"
+      "status": "STATUS_HALFTIME"
     },
     {
       "date": "2027-01-02T17:00Z",
@@ -553,12 +553,12 @@
         },
         {
           "line": 15,
-          "cents": 74,
+          "cents": 71,
           "ticker": "KXNBAPTS-27JAN02MININD-MINJMCDANIELS3-15"
         },
         {
           "line": 20,
-          "cents": 45,
+          "cents": 42,
           "ticker": "KXNBAPTS-27JAN02MININD-MINJMCDANIELS3-20"
         },
         {
@@ -581,17 +581,17 @@
       "team": "Edmonton Oilers",
       "team_verified": true,
       "ticker": "KXNHLPTS-27JAN02EDMDET-EDMCMCDAVID97-1",
-      "kalshi_yes_ask_cents": 83,
+      "kalshi_yes_ask_cents": 84,
       "kalshi_no_ask_cents": 20,
       "ladder": [
         {
           "line": 1,
-          "cents": 83,
+          "cents": 84,
           "ticker": "KXNHLPTS-27JAN02EDMDET-EDMCMCDAVID97-1"
         },
         {
           "line": 2,
-          "cents": 53,
+          "cents": 54,
           "ticker": "KXNHLPTS-27JAN02EDMDET-EDMCMCDAVID97-2"
         },
         {
@@ -619,12 +619,12 @@
       "team": null,
       "team_verified": false,
       "ticker": "KXEPLGOAL-27JAN02ARSIPS-ARSVGYOKE14-1",
-      "kalshi_yes_ask_cents": 47,
+      "kalshi_yes_ask_cents": 46,
       "kalshi_no_ask_cents": 55,
       "ladder": [
         {
           "line": 1,
-          "cents": 47,
+          "cents": 46,
           "ticker": "KXEPLGOAL-27JAN02ARSIPS-ARSVGYOKE14-1"
         },
         {
@@ -690,12 +690,12 @@
       "team": "Edmonton Oilers",
       "team_verified": true,
       "ticker": "KXNHLPTS-27JAN02EDMDET-EDMLDRAISAITL29-1",
-      "kalshi_yes_ask_cents": 79,
-      "kalshi_no_ask_cents": 24,
+      "kalshi_yes_ask_cents": 80,
+      "kalshi_no_ask_cents": 23,
       "ladder": [
         {
           "line": 1,
-          "cents": 79,
+          "cents": 80,
           "ticker": "KXNHLPTS-27JAN02EDMDET-EDMLDRAISAITL29-1"
         },
         {
@@ -781,7 +781,7 @@
         },
         {
           "line": 25,
-          "cents": 17,
+          "cents": 18,
           "ticker": "KXNBAPTS-27JAN02SACPHX-PHXMBRIDGES22-25"
         }
       ],
@@ -800,7 +800,7 @@
       "team_verified": true,
       "ticker": "KXNHLPTS-27JAN02CHIDAL-DALWJOHNSTON53-1",
       "kalshi_yes_ask_cents": 75,
-      "kalshi_no_ask_cents": 27,
+      "kalshi_no_ask_cents": 26,
       "ladder": [
         {
           "line": 1,
@@ -837,17 +837,17 @@
       "team": null,
       "team_verified": false,
       "ticker": "KXEPLGOAL-27JAN02NFOFUL-NFOLDELAP19-1",
-      "kalshi_yes_ask_cents": 29,
+      "kalshi_yes_ask_cents": 30,
       "kalshi_no_ask_cents": 72,
       "ladder": [
         {
           "line": 1,
-          "cents": 29,
+          "cents": 30,
           "ticker": "KXEPLGOAL-27JAN02NFOFUL-NFOLDELAP19-1"
         },
         {
           "line": 2,
-          "cents": 7,
+          "cents": 5,
           "ticker": "KXEPLGOAL-27JAN02NFOFUL-NFOLDELAP19-2"
         }
       ],
@@ -885,7 +885,7 @@
         },
         {
           "line": 25,
-          "cents": 20,
+          "cents": 21,
           "ticker": "KXNBAPTS-27JAN02CLECHA-CHANREID0-25"
         }
       ],
@@ -932,32 +932,27 @@
     },
     {
       "kind": "player",
-      "player": "Wilson Isidor",
+      "player": "Martin Odegaard",
       "league": "Premier League",
       "stat": "goals",
       "line": 1,
       "line_label": "1+ goals",
-      "game": "Hull City @ Sunderland",
+      "game": "Ipswich Town @ Arsenal",
       "team": null,
       "team_verified": false,
-      "ticker": "KXEPLGOAL-27JAN02SUNHUL-SUNWISIDO18-1",
-      "kalshi_yes_ask_cents": 29,
-      "kalshi_no_ask_cents": 72,
+      "ticker": "KXEPLGOAL-27JAN02ARSIPS-ARSMODEGA8-1",
+      "kalshi_yes_ask_cents": 30,
+      "kalshi_no_ask_cents": 71,
       "ladder": [
         {
           "line": 1,
-          "cents": 29,
-          "ticker": "KXEPLGOAL-27JAN02SUNHUL-SUNWISIDO18-1"
+          "cents": 30,
+          "ticker": "KXEPLGOAL-27JAN02ARSIPS-ARSMODEGA8-1"
         },
         {
           "line": 2,
-          "cents": 6,
-          "ticker": "KXEPLGOAL-27JAN02SUNHUL-SUNWISIDO18-2"
-        },
-        {
-          "line": 3,
-          "cents": 2,
-          "ticker": "KXEPLGOAL-27JAN02SUNHUL-SUNWISIDO18-3"
+          "cents": 4,
+          "ticker": "KXEPLGOAL-27JAN02ARSIPS-ARSMODEGA8-2"
         }
       ],
       "price_source": "yes_ask",
@@ -975,7 +970,7 @@
       "team_verified": true,
       "ticker": "KXNBAPTS-27JAN02SACPHX-SACZLAVINE8-10",
       "kalshi_yes_ask_cents": 89,
-      "kalshi_no_ask_cents": 14,
+      "kalshi_no_ask_cents": 15,
       "ladder": [
         {
           "line": 10,
@@ -1041,32 +1036,32 @@
     },
     {
       "kind": "player",
-      "player": "Eberechi Eze",
+      "player": "Wilson Isidor",
       "league": "Premier League",
       "stat": "goals",
       "line": 1,
       "line_label": "1+ goals",
-      "game": "Ipswich Town @ Arsenal",
+      "game": "Hull City @ Sunderland",
       "team": null,
       "team_verified": false,
-      "ticker": "KXEPLGOAL-27JAN02ARSIPS-ARSEEZE10-1",
-      "kalshi_yes_ask_cents": 27,
-      "kalshi_no_ask_cents": 75,
+      "ticker": "KXEPLGOAL-27JAN02SUNHUL-SUNWISIDO18-1",
+      "kalshi_yes_ask_cents": 30,
+      "kalshi_no_ask_cents": 71,
       "ladder": [
         {
           "line": 1,
-          "cents": 27,
-          "ticker": "KXEPLGOAL-27JAN02ARSIPS-ARSEEZE10-1"
+          "cents": 30,
+          "ticker": "KXEPLGOAL-27JAN02SUNHUL-SUNWISIDO18-1"
         },
         {
           "line": 2,
           "cents": 5,
-          "ticker": "KXEPLGOAL-27JAN02ARSIPS-ARSEEZE10-2"
+          "ticker": "KXEPLGOAL-27JAN02SUNHUL-SUNWISIDO18-2"
         },
         {
           "line": 3,
-          "cents": 1,
-          "ticker": "KXEPLGOAL-27JAN02ARSIPS-ARSEEZE10-3"
+          "cents": 2,
+          "ticker": "KXEPLGOAL-27JAN02SUNHUL-SUNWISIDO18-3"
         }
       ],
       "price_source": "yes_ask",
@@ -1103,7 +1098,7 @@
         },
         {
           "line": 25,
-          "cents": 15,
+          "cents": 16,
           "ticker": "KXNBAPTS-27JAN02MININD-MINADOSUNMU13-25"
         }
       ],
@@ -1150,27 +1145,32 @@
     },
     {
       "kind": "player",
-      "player": "Morgan Gibbs-White",
+      "player": "Eberechi Eze",
       "league": "Premier League",
       "stat": "goals",
       "line": 1,
       "line_label": "1+ goals",
-      "game": "Fulham @ Nottingham Forest",
+      "game": "Ipswich Town @ Arsenal",
       "team": null,
       "team_verified": false,
-      "ticker": "KXEPLGOAL-27JAN02NFOFUL-NFOMGIBBS10-1",
+      "ticker": "KXEPLGOAL-27JAN02ARSIPS-ARSEEZE10-1",
       "kalshi_yes_ask_cents": 27,
       "kalshi_no_ask_cents": 74,
       "ladder": [
         {
           "line": 1,
           "cents": 27,
-          "ticker": "KXEPLGOAL-27JAN02NFOFUL-NFOMGIBBS10-1"
+          "ticker": "KXEPLGOAL-27JAN02ARSIPS-ARSEEZE10-1"
         },
         {
           "line": 2,
           "cents": 5,
-          "ticker": "KXEPLGOAL-27JAN02NFOFUL-NFOMGIBBS10-2"
+          "ticker": "KXEPLGOAL-27JAN02ARSIPS-ARSEEZE10-2"
+        },
+        {
+          "line": 3,
+          "cents": 1,
+          "ticker": "KXEPLGOAL-27JAN02ARSIPS-ARSEEZE10-3"
         }
       ],
       "price_source": "yes_ask",
@@ -1235,7 +1235,7 @@
         },
         {
           "line": 2,
-          "cents": 37,
+          "cents": 36,
           "ticker": "KXNHLPTS-27JAN02NSHCAR-CARSAHO20-2"
         },
         {
