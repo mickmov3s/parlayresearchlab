@@ -1,10 +1,10 @@
 {
-  "generated_at_utc": "2027-01-01T23:55:18.400817+00:00",
+  "generated_at_utc": "2027-01-02T00:25:50.514904+00:00",
   "live_available": true,
   "kalshi": {
     "live_available": true,
-    "last_tried_utc": "2027-01-01T23:55:18.400817+00:00",
-    "open_markets_returned": 1271,
+    "last_tried_utc": "2027-01-02T00:25:50.514904+00:00",
+    "open_markets_returned": 1252,
     "series_fetched": [
       "KXNBAPTS",
       "KXNHLPTS",
@@ -32,17 +32,17 @@
     ],
     "series_stats": {
       "KXNBAPTS": {
-        "markets_fetched": 286,
-        "for_todays_games": 189,
-        "priced_in_formula_range": 144,
-        "distinct_players": 52,
+        "markets_fetched": 267,
+        "for_todays_games": 0,
+        "priced_in_formula_range": 0,
+        "distinct_players": 0,
         "error": null
       },
       "KXNHLPTS": {
         "markets_fetched": 46,
-        "for_todays_games": 46,
-        "priced_in_formula_range": 19,
-        "distinct_players": 19,
+        "for_todays_games": 0,
+        "priced_in_formula_range": 0,
+        "distinct_players": 0,
         "error": null
       },
       "KXNFLPASSCOMP": {
@@ -96,15 +96,15 @@
       },
       "KXEPLTOTAL": {
         "markets_fetched": 114,
-        "for_todays_games": 0,
-        "priced_in_formula_range": 0,
+        "for_todays_games": 30,
+        "priced_in_formula_range": 5,
         "distinct_players": null,
         "error": null
       },
       "KXEPLGAME": {
         "markets_fetched": 57,
-        "for_todays_games": 0,
-        "priced_in_formula_range": 0,
+        "for_todays_games": 15,
+        "priced_in_formula_range": 10,
         "distinct_players": null,
         "error": null
       },
@@ -117,15 +117,15 @@
       },
       "KXLALIGATOTAL": {
         "markets_fetched": 67,
-        "for_todays_games": 0,
-        "priced_in_formula_range": 0,
+        "for_todays_games": 13,
+        "priced_in_formula_range": 2,
         "distinct_players": null,
         "error": null
       },
       "KXLALIGAGAME": {
         "markets_fetched": 63,
-        "for_todays_games": 0,
-        "priced_in_formula_range": 0,
+        "for_todays_games": 6,
+        "priced_in_formula_range": 4,
         "distinct_players": null,
         "error": null
       },
@@ -138,15 +138,15 @@
       },
       "KXSERIEATOTAL": {
         "markets_fetched": 120,
-        "for_todays_games": 0,
-        "priced_in_formula_range": 0,
+        "for_todays_games": 24,
+        "priced_in_formula_range": 4,
         "distinct_players": null,
         "error": null
       },
       "KXSERIEAGAME": {
         "markets_fetched": 96,
-        "for_todays_games": 0,
-        "priced_in_formula_range": 0,
+        "for_todays_games": 12,
+        "priced_in_formula_range": 8,
         "distinct_players": null,
         "error": null
       },
@@ -196,803 +196,683 @@
     "note": "Kalshi responded. Prices are real yes-ask (or last-price fallback) values from the public markets endpoint, filtered to the formula series."
   },
   "player_team_check": {
-    "verified": 161,
-    "unverified_kept": 2,
+    "verified": 0,
+    "unverified_kept": 0,
     "dropped_wrong_game": 0
   },
   "games": [
     {
-      "date": "2027-01-01T22:00Z",
+      "date": "2027-01-02T18:00Z",
       "league": "NBA",
-      "home": "Washington Wizards",
-      "away": "San Antonio Spurs",
-      "status": "STATUS_IN_PROGRESS"
-    },
-    {
-      "date": "2027-01-02T00:30Z",
-      "league": "NBA",
-      "home": "Detroit Pistons",
-      "away": "Orlando Magic",
+      "home": "Charlotte Hornets",
+      "away": "Cleveland Cavaliers",
       "status": "STATUS_SCHEDULED"
     },
     {
-      "date": "2027-01-02T00:30Z",
+      "date": "2027-01-02T22:00Z",
       "league": "NBA",
-      "home": "Toronto Raptors",
-      "away": "LA Clippers",
+      "home": "Denver Nuggets",
+      "away": "New York Knicks",
       "status": "STATUS_SCHEDULED"
     },
     {
-      "date": "2027-01-02T01:00Z",
+      "date": "2027-01-03T00:00Z",
       "league": "NBA",
-      "home": "Milwaukee Bucks",
-      "away": "Philadelphia 76ers",
+      "home": "Indiana Pacers",
+      "away": "Minnesota Timberwolves",
       "status": "STATUS_SCHEDULED"
     },
     {
-      "date": "2027-01-02T01:30Z",
+      "date": "2027-01-03T00:00Z",
       "league": "NBA",
-      "home": "Houston Rockets",
+      "home": "New Orleans Pelicans",
+      "away": "Miami Heat",
+      "status": "STATUS_SCHEDULED"
+    },
+    {
+      "date": "2027-01-03T00:30Z",
+      "league": "NBA",
+      "home": "Atlanta Hawks",
       "away": "Dallas Mavericks",
       "status": "STATUS_SCHEDULED"
     },
     {
-      "date": "2027-01-02T02:30Z",
+      "date": "2027-01-03T01:00Z",
       "league": "NBA",
-      "home": "Utah Jazz",
+      "home": "Chicago Bulls",
+      "away": "Los Angeles Lakers",
+      "status": "STATUS_SCHEDULED"
+    },
+    {
+      "date": "2027-01-03T01:00Z",
+      "league": "NBA",
+      "home": "Oklahoma City Thunder",
+      "away": "Utah Jazz",
+      "status": "STATUS_SCHEDULED"
+    },
+    {
+      "date": "2027-01-03T01:30Z",
+      "league": "NBA",
+      "home": "Golden State Warriors",
+      "away": "Brooklyn Nets",
+      "status": "STATUS_SCHEDULED"
+    },
+    {
+      "date": "2027-01-03T02:00Z",
+      "league": "NBA",
+      "home": "Phoenix Suns",
+      "away": "Sacramento Kings",
+      "status": "STATUS_SCHEDULED"
+    },
+    {
+      "date": "2027-01-03T03:00Z",
+      "league": "NBA",
+      "home": "Portland Trail Blazers",
       "away": "Boston Celtics",
       "status": "STATUS_SCHEDULED"
     },
     {
-      "date": "2027-01-01T19:00Z",
-      "league": "NHL",
-      "home": "Nashville Predators",
-      "away": "Florida Panthers",
-      "status": "STATUS_FINAL"
+      "date": "2027-01-02T21:30Z",
+      "league": "NFL",
+      "home": "Jacksonville Jaguars",
+      "away": "Washington Commanders",
+      "status": "STATUS_SCHEDULED"
     },
     {
-      "date": "2027-01-01T20:00Z",
+      "date": "2027-01-03T01:00Z",
+      "league": "NFL",
+      "home": "Los Angeles Chargers",
+      "away": "Kansas City Chiefs",
+      "status": "STATUS_SCHEDULED"
+    },
+    {
+      "date": "2027-01-02T18:00Z",
       "league": "NHL",
-      "home": "Chicago Blackhawks",
+      "home": "Florida Panthers",
+      "away": "Montreal Canadiens",
+      "status": "STATUS_SCHEDULED"
+    },
+    {
+      "date": "2027-01-02T20:30Z",
+      "league": "NHL",
+      "home": "Detroit Red Wings",
+      "away": "Edmonton Oilers",
+      "status": "STATUS_SCHEDULED"
+    },
+    {
+      "date": "2027-01-03T00:00Z",
+      "league": "NHL",
+      "home": "Tampa Bay Lightning",
+      "away": "Buffalo Sabres",
+      "status": "STATUS_SCHEDULED"
+    },
+    {
+      "date": "2027-01-03T00:00Z",
+      "league": "NHL",
+      "home": "Washington Capitals",
+      "away": "Ottawa Senators",
+      "status": "STATUS_SCHEDULED"
+    },
+    {
+      "date": "2027-01-03T00:00Z",
+      "league": "NHL",
+      "home": "Carolina Hurricanes",
+      "away": "Nashville Predators",
+      "status": "STATUS_SCHEDULED"
+    },
+    {
+      "date": "2027-01-03T00:00Z",
+      "league": "NHL",
+      "home": "Columbus Blue Jackets",
       "away": "Boston Bruins",
-      "status": "STATUS_FINAL"
+      "status": "STATUS_SCHEDULED"
     },
     {
-      "date": "2027-01-01T21:00Z",
+      "date": "2027-01-03T00:00Z",
       "league": "NHL",
-      "home": "Anaheim Ducks",
-      "away": "New Jersey Devils",
-      "status": "STATUS_FINAL"
+      "home": "Minnesota Wild",
+      "away": "St. Louis Blues",
+      "status": "STATUS_SCHEDULED"
     },
     {
-      "date": "2027-01-01T21:00Z",
+      "date": "2027-01-03T00:00Z",
+      "league": "NHL",
+      "home": "Winnipeg Jets",
+      "away": "Calgary Flames",
+      "status": "STATUS_SCHEDULED"
+    },
+    {
+      "date": "2027-01-03T00:00Z",
       "league": "NHL",
       "home": "San Jose Sharks",
-      "away": "Philadelphia Flyers",
-      "status": "STATUS_FINAL"
+      "away": "Toronto Maple Leafs",
+      "status": "STATUS_SCHEDULED"
     },
     {
-      "date": "2027-01-01T23:00Z",
+      "date": "2027-01-03T01:00Z",
       "league": "NHL",
-      "home": "Pittsburgh Penguins",
-      "away": "Minnesota Wild",
-      "status": "STATUS_END_PERIOD"
+      "home": "Dallas Stars",
+      "away": "Chicago Blackhawks",
+      "status": "STATUS_SCHEDULED"
     },
     {
-      "date": "2027-01-01T20:00Z",
+      "date": "2027-01-03T02:00Z",
+      "league": "NHL",
+      "home": "Los Angeles Kings",
+      "away": "New Jersey Devils",
+      "status": "STATUS_SCHEDULED"
+    },
+    {
+      "date": "2027-01-03T03:00Z",
+      "league": "NHL",
+      "home": "Utah Mammoth",
+      "away": "Vancouver Canucks",
+      "status": "STATUS_SCHEDULED"
+    },
+    {
+      "date": "2027-01-03T03:00Z",
+      "league": "NHL",
+      "home": "Vegas Golden Knights",
+      "away": "Colorado Avalanche",
+      "status": "STATUS_SCHEDULED"
+    },
+    {
+      "date": "2027-01-03T03:00Z",
+      "league": "NHL",
+      "home": "Seattle Kraken",
+      "away": "New York Islanders",
+      "status": "STATUS_SCHEDULED"
+    },
+    {
+      "date": "2027-01-02T12:30Z",
       "league": "Premier League",
-      "home": "Leeds United",
-      "away": "Everton",
-      "status": "STATUS_FULL_TIME"
+      "home": "Brighton & Hove Albion",
+      "away": "Manchester United",
+      "status": "STATUS_SCHEDULED"
+    },
+    {
+      "date": "2027-01-02T15:00Z",
+      "league": "Premier League",
+      "home": "Arsenal",
+      "away": "Ipswich Town",
+      "status": "STATUS_SCHEDULED"
+    },
+    {
+      "date": "2027-01-02T15:00Z",
+      "league": "Premier League",
+      "home": "Brentford",
+      "away": "Crystal Palace",
+      "status": "STATUS_SCHEDULED"
+    },
+    {
+      "date": "2027-01-02T15:00Z",
+      "league": "Premier League",
+      "home": "Liverpool",
+      "away": "Coventry City",
+      "status": "STATUS_SCHEDULED"
+    },
+    {
+      "date": "2027-01-02T15:00Z",
+      "league": "Premier League",
+      "home": "Nottingham Forest",
+      "away": "Fulham",
+      "status": "STATUS_SCHEDULED"
+    },
+    {
+      "date": "2027-01-02T15:00Z",
+      "league": "Premier League",
+      "home": "Sunderland",
+      "away": "Hull City",
+      "status": "STATUS_SCHEDULED"
+    },
+    {
+      "date": "2027-01-02T17:30Z",
+      "league": "Premier League",
+      "home": "AFC Bournemouth",
+      "away": "Aston Villa",
+      "status": "STATUS_SCHEDULED"
+    },
+    {
+      "date": "2027-01-02T13:00Z",
+      "league": "La Liga",
+      "home": "Rayo Vallecano",
+      "away": "Atl\u00e9tico Madrid",
+      "status": "STATUS_SCHEDULED"
+    },
+    {
+      "date": "2027-01-02T15:15Z",
+      "league": "La Liga",
+      "home": "Levante",
+      "away": "Valencia",
+      "status": "STATUS_SCHEDULED"
+    },
+    {
+      "date": "2027-01-02T17:30Z",
+      "league": "La Liga",
+      "home": "Real Sociedad",
+      "away": "Osasuna",
+      "status": "STATUS_SCHEDULED"
+    },
+    {
+      "date": "2027-01-02T20:00Z",
+      "league": "La Liga",
+      "home": "Espanyol",
+      "away": "Barcelona",
+      "status": "STATUS_SCHEDULED"
+    },
+    {
+      "date": "2027-01-02T11:30Z",
+      "league": "Serie A",
+      "home": "Cagliari",
+      "away": "Genoa",
+      "status": "STATUS_SCHEDULED"
+    },
+    {
+      "date": "2027-01-02T14:00Z",
+      "league": "Serie A",
+      "home": "Fiorentina",
+      "away": "Lazio",
+      "status": "STATUS_SCHEDULED"
+    },
+    {
+      "date": "2027-01-02T14:00Z",
+      "league": "Serie A",
+      "home": "Torino",
+      "away": "Venezia",
+      "status": "STATUS_SCHEDULED"
+    },
+    {
+      "date": "2027-01-02T17:00Z",
+      "league": "Serie A",
+      "home": "AS Roma",
+      "away": "Frosinone",
+      "status": "STATUS_SCHEDULED"
+    },
+    {
+      "date": "2027-01-02T19:45Z",
+      "league": "Serie A",
+      "home": "Monza",
+      "away": "AC Milan",
+      "status": "STATUS_SCHEDULED"
+    },
+    {
+      "date": "2027-01-02T16:00Z",
+      "league": "Ligue 1",
+      "home": "Brest",
+      "away": "Marseille",
+      "status": "STATUS_SCHEDULED"
+    },
+    {
+      "date": "2027-01-02T20:00Z",
+      "league": "Ligue 1",
+      "home": "AS Monaco",
+      "away": "Nice",
+      "status": "STATUS_SCHEDULED"
+    },
+    {
+      "date": "2027-01-02T20:00Z",
+      "league": "Ligue 1",
+      "home": "Lorient",
+      "away": "AJ Auxerre",
+      "status": "STATUS_SCHEDULED"
+    },
+    {
+      "date": "2027-01-02T20:00Z",
+      "league": "Ligue 1",
+      "home": "Toulouse",
+      "away": "Angers",
+      "status": "STATUS_SCHEDULED"
+    },
+    {
+      "date": "2027-01-02T20:00Z",
+      "league": "Ligue 1",
+      "home": "Troyes",
+      "away": "Stade Rennais",
+      "status": "STATUS_SCHEDULED"
     }
   ],
   "top_legs": [
     {
-      "kind": "player",
-      "player": "Tyler Herro",
-      "league": "NBA",
-      "stat": "points",
-      "line": 10,
-      "line_label": "10+ points",
-      "game": "Philadelphia 76ers @ Milwaukee Bucks",
-      "team": "Milwaukee Bucks",
-      "team_verified": true,
-      "ticker": "KXNBAPTS-27JAN01PHIMIL-MILTHERRO11-10",
-      "kalshi_yes_ask_cents": 93,
-      "kalshi_no_ask_cents": 8,
-      "ladder": [
-        {
-          "line": 10,
-          "cents": 93,
-          "ticker": "KXNBAPTS-27JAN01PHIMIL-MILTHERRO11-10"
-        },
-        {
-          "line": 15,
-          "cents": 81,
-          "ticker": "KXNBAPTS-27JAN01PHIMIL-MILTHERRO11-15"
-        },
-        {
-          "line": 20,
-          "cents": 58,
-          "ticker": "KXNBAPTS-27JAN01PHIMIL-MILTHERRO11-20"
-        },
-        {
-          "line": 25,
-          "cents": 33,
-          "ticker": "KXNBAPTS-27JAN01PHIMIL-MILTHERRO11-25"
-        },
-        {
-          "line": 30,
-          "cents": 16,
-          "ticker": "KXNBAPTS-27JAN01PHIMIL-MILTHERRO11-30"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Joel Eriksson Ek",
-      "league": "NHL",
-      "stat": "points",
-      "line": 1,
-      "line_label": "1+ points",
-      "game": "Minnesota Wild @ Pittsburgh Penguins",
-      "team": "Minnesota Wild",
-      "team_verified": true,
-      "ticker": "KXNHLPTS-27JAN01MINPIT-MINJERIKSSONEK14-1",
-      "kalshi_yes_ask_cents": 100,
-      "kalshi_no_ask_cents": 20,
-      "ladder": [
-        {
-          "line": 2,
-          "cents": 51,
-          "ticker": "KXNHLPTS-27JAN01MINPIT-MINJERIKSSONEK14-2"
-        },
-        {
-          "line": 3,
-          "cents": 18,
-          "ticker": "KXNHLPTS-27JAN01MINPIT-MINJERIKSSONEK14-3"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Desmond Bane",
-      "league": "NBA",
-      "stat": "points",
-      "line": 10,
-      "line_label": "10+ points",
-      "game": "Orlando Magic @ Detroit Pistons",
-      "team": "Orlando Magic",
-      "team_verified": true,
-      "ticker": "KXNBAPTS-27JAN01ORLDET-ORLDBANE3-10",
-      "kalshi_yes_ask_cents": 90,
-      "kalshi_no_ask_cents": 11,
-      "ladder": [
-        {
-          "line": 10,
-          "cents": 90,
-          "ticker": "KXNBAPTS-27JAN01ORLDET-ORLDBANE3-10"
-        },
-        {
-          "line": 15,
-          "cents": 73,
-          "ticker": "KXNBAPTS-27JAN01ORLDET-ORLDBANE3-15"
-        },
-        {
-          "line": 20,
-          "cents": 45,
-          "ticker": "KXNBAPTS-27JAN01ORLDET-ORLDBANE3-20"
-        },
-        {
-          "line": 25,
-          "cents": 22,
-          "ticker": "KXNBAPTS-27JAN01ORLDET-ORLDBANE3-25"
-        },
-        {
-          "line": 30,
-          "cents": 9,
-          "ticker": "KXNBAPTS-27JAN01ORLDET-ORLDBANE3-30"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Kirill Kaprizov",
-      "league": "NHL",
-      "stat": "points",
-      "line": 1,
-      "line_label": "1+ points",
-      "game": "Minnesota Wild @ Pittsburgh Penguins",
-      "team": "Minnesota Wild",
-      "team_verified": true,
-      "ticker": "KXNHLPTS-27JAN01MINPIT-MINKKAPRIZOV97-1",
-      "kalshi_yes_ask_cents": 100,
-      "kalshi_no_ask_cents": 1,
-      "ladder": [
-        {
-          "line": 2,
-          "cents": 63,
-          "ticker": "KXNHLPTS-27JAN01MINPIT-MINKKAPRIZOV97-2"
-        },
-        {
-          "line": 3,
-          "cents": 28,
-          "ticker": "KXNHLPTS-27JAN01MINPIT-MINKKAPRIZOV97-3"
-        },
-        {
-          "line": 4,
-          "cents": 10,
-          "ticker": "KXNHLPTS-27JAN01MINPIT-MINKKAPRIZOV97-4"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Immanuel Quickley",
-      "league": "NBA",
-      "stat": "points",
-      "line": 10,
-      "line_label": "10+ points",
-      "game": "LA Clippers @ Toronto Raptors",
-      "team": "Toronto Raptors",
-      "team_verified": true,
-      "ticker": "KXNBAPTS-27JAN01LACTOR-TORIQUICKLEY5-10",
-      "kalshi_yes_ask_cents": 90,
-      "kalshi_no_ask_cents": 14,
-      "ladder": [
-        {
-          "line": 10,
-          "cents": 90,
-          "ticker": "KXNBAPTS-27JAN01LACTOR-TORIQUICKLEY5-10"
-        },
-        {
-          "line": 15,
-          "cents": 70,
-          "ticker": "KXNBAPTS-27JAN01LACTOR-TORIQUICKLEY5-15"
-        },
-        {
-          "line": 20,
-          "cents": 43,
-          "ticker": "KXNBAPTS-27JAN01LACTOR-TORIQUICKLEY5-20"
-        },
-        {
-          "line": 25,
-          "cents": 20,
-          "ticker": "KXNBAPTS-27JAN01LACTOR-TORIQUICKLEY5-25"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Max Shabanov",
-      "league": "NHL",
-      "stat": "points",
-      "line": 1,
-      "line_label": "1+ points",
-      "game": "Minnesota Wild @ Pittsburgh Penguins",
+      "kind": "game_total",
+      "player": "Match total",
+      "league": "Serie A",
+      "stat": "match total goals",
+      "line": 2.5,
+      "line_label": "Over 2.5 goals",
+      "game": "Frosinone @ AS Roma",
       "team": null,
       "team_verified": false,
-      "ticker": "KXNHLPTS-27JAN01MINPIT-MINMSHABANOV49-1",
-      "kalshi_yes_ask_cents": 84,
-      "kalshi_no_ask_cents": 62,
-      "ladder": [
-        {
-          "line": 1,
-          "cents": 84,
-          "ticker": "KXNHLPTS-27JAN01MINPIT-MINMSHABANOV49-1"
-        },
-        {
-          "line": 2,
-          "cents": 39,
-          "ticker": "KXNHLPTS-27JAN01MINPIT-MINMSHABANOV49-2"
-        }
-      ],
+      "ticker": "KXSERIEATOTAL-27JAN02ROMFRO-3",
+      "kalshi_yes_ask_cents": 83,
+      "kalshi_no_ask_cents": 18,
+      "ladder": [],
       "price_source": "yes_ask",
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     },
     {
-      "kind": "player",
-      "player": "Brandon Ingram",
-      "league": "NBA",
-      "stat": "points",
-      "line": 10,
-      "line_label": "10+ points",
-      "game": "LA Clippers @ Toronto Raptors",
-      "team": "LA Clippers",
-      "team_verified": true,
-      "ticker": "KXNBAPTS-27JAN01LACTOR-LACBINGRAM7-10",
-      "kalshi_yes_ask_cents": 89,
-      "kalshi_no_ask_cents": 13,
-      "ladder": [
-        {
-          "line": 10,
-          "cents": 89,
-          "ticker": "KXNBAPTS-27JAN01LACTOR-LACBINGRAM7-10"
-        },
-        {
-          "line": 15,
-          "cents": 69,
-          "ticker": "KXNBAPTS-27JAN01LACTOR-LACBINGRAM7-15"
-        },
-        {
-          "line": 20,
-          "cents": 42,
-          "ticker": "KXNBAPTS-27JAN01LACTOR-LACBINGRAM7-20"
-        },
-        {
-          "line": 25,
-          "cents": 19,
-          "ticker": "KXNBAPTS-27JAN01LACTOR-LACBINGRAM7-25"
-        }
-      ],
+      "kind": "game_total",
+      "player": "Match total",
+      "league": "La Liga",
+      "stat": "match total goals",
+      "line": 2.5,
+      "line_label": "Over 2.5 goals",
+      "game": "Barcelona @ Espanyol",
+      "team": null,
+      "team_verified": false,
+      "ticker": "KXLALIGATOTAL-27JAN02ESPBAR-3",
+      "kalshi_yes_ask_cents": 79,
+      "kalshi_no_ask_cents": 22,
+      "ladder": [],
       "price_source": "yes_ask",
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     },
     {
-      "kind": "player",
-      "player": "Matt Boldy",
-      "league": "NHL",
-      "stat": "points",
-      "line": 1,
-      "line_label": "1+ points",
-      "game": "Minnesota Wild @ Pittsburgh Penguins",
-      "team": "Minnesota Wild",
-      "team_verified": true,
-      "ticker": "KXNHLPTS-27JAN01MINPIT-MINMBOLDY12-1",
+      "kind": "game_total",
+      "player": "Match total",
+      "league": "Premier League",
+      "stat": "match total goals",
+      "line": 2.5,
+      "line_label": "Over 2.5 goals",
+      "game": "Ipswich Town @ Arsenal",
+      "team": null,
+      "team_verified": false,
+      "ticker": "KXEPLTOTAL-27JAN02ARSIPS-3",
+      "kalshi_yes_ask_cents": 68,
+      "kalshi_no_ask_cents": 33,
+      "ladder": [],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "game_total",
+      "player": "Match total",
+      "league": "Premier League",
+      "stat": "match total goals",
+      "line": 2.5,
+      "line_label": "Over 2.5 goals",
+      "game": "Aston Villa @ AFC Bournemouth",
+      "team": null,
+      "team_verified": false,
+      "ticker": "KXEPLTOTAL-27JAN02BOUAVL-3",
       "kalshi_yes_ask_cents": 61,
-      "kalshi_no_ask_cents": 43,
-      "ladder": [
-        {
-          "line": 1,
-          "cents": 61,
-          "ticker": "KXNHLPTS-27JAN01MINPIT-MINMBOLDY12-1"
-        },
-        {
-          "line": 2,
-          "cents": 25,
-          "ticker": "KXNHLPTS-27JAN01MINPIT-MINMBOLDY12-2"
-        },
-        {
-          "line": 3,
-          "cents": 7,
-          "ticker": "KXNHLPTS-27JAN01MINPIT-MINMBOLDY12-3"
-        },
-        {
-          "line": 4,
-          "cents": 3,
-          "ticker": "KXNHLPTS-27JAN01MINPIT-MINMBOLDY12-4"
-        }
-      ],
+      "kalshi_no_ask_cents": 40,
+      "ladder": [],
       "price_source": "yes_ask",
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     },
     {
-      "kind": "player",
-      "player": "LeBron James",
-      "league": "NBA",
-      "stat": "points",
-      "line": 10,
-      "line_label": "10+ points",
-      "game": "Philadelphia 76ers @ Milwaukee Bucks",
-      "team": "Philadelphia 76ers",
-      "team_verified": true,
-      "ticker": "KXNBAPTS-27JAN01PHIMIL-PHILJAMES23-10",
-      "kalshi_yes_ask_cents": 89,
-      "kalshi_no_ask_cents": 12,
-      "ladder": [
-        {
-          "line": 10,
-          "cents": 89,
-          "ticker": "KXNBAPTS-27JAN01PHIMIL-PHILJAMES23-10"
-        },
-        {
-          "line": 15,
-          "cents": 65,
-          "ticker": "KXNBAPTS-27JAN01PHIMIL-PHILJAMES23-15"
-        },
-        {
-          "line": 20,
-          "cents": 35,
-          "ticker": "KXNBAPTS-27JAN01PHIMIL-PHILJAMES23-20"
-        },
-        {
-          "line": 25,
-          "cents": 13,
-          "ticker": "KXNBAPTS-27JAN01PHIMIL-PHILJAMES23-25"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Quinn Hughes",
-      "league": "NHL",
-      "stat": "points",
-      "line": 1,
-      "line_label": "1+ points",
-      "game": "Minnesota Wild @ Pittsburgh Penguins",
-      "team": "Minnesota Wild",
-      "team_verified": true,
-      "ticker": "KXNHLPTS-27JAN01MINPIT-MINQHUGHES43-1",
-      "kalshi_yes_ask_cents": 60,
-      "kalshi_no_ask_cents": 44,
-      "ladder": [
-        {
-          "line": 1,
-          "cents": 60,
-          "ticker": "KXNHLPTS-27JAN01MINPIT-MINQHUGHES43-1"
-        },
-        {
-          "line": 2,
-          "cents": 23,
-          "ticker": "KXNHLPTS-27JAN01MINPIT-MINQHUGHES43-2"
-        },
-        {
-          "line": 3,
-          "cents": 8,
-          "ticker": "KXNHLPTS-27JAN01MINPIT-MINQHUGHES43-3"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Brayden Burries",
-      "league": "NBA",
-      "stat": "points",
-      "line": 10,
-      "line_label": "10+ points",
-      "game": "Philadelphia 76ers @ Milwaukee Bucks",
-      "team": "Milwaukee Bucks",
-      "team_verified": true,
-      "ticker": "KXNBAPTS-27JAN01PHIMIL-MILBBURRIES0-10",
-      "kalshi_yes_ask_cents": 88,
-      "kalshi_no_ask_cents": 13,
-      "ladder": [
-        {
-          "line": 10,
-          "cents": 88,
-          "ticker": "KXNBAPTS-27JAN01PHIMIL-MILBBURRIES0-10"
-        },
-        {
-          "line": 15,
-          "cents": 67,
-          "ticker": "KXNBAPTS-27JAN01PHIMIL-MILBBURRIES0-15"
-        },
-        {
-          "line": 20,
-          "cents": 40,
-          "ticker": "KXNBAPTS-27JAN01PHIMIL-MILBBURRIES0-20"
-        },
-        {
-          "line": 25,
-          "cents": 17,
-          "ticker": "KXNBAPTS-27JAN01PHIMIL-MILBBURRIES0-25"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Thomas Novak",
-      "league": "NHL",
-      "stat": "points",
-      "line": 1,
-      "line_label": "1+ points",
-      "game": "Minnesota Wild @ Pittsburgh Penguins",
+      "kind": "game_total",
+      "player": "Match total",
+      "league": "Premier League",
+      "stat": "match total goals",
+      "line": 2.5,
+      "line_label": "Over 2.5 goals",
+      "game": "Crystal Palace @ Brentford",
       "team": null,
       "team_verified": false,
-      "ticker": "KXNHLPTS-27JAN01MINPIT-PITTNOVAK18-1",
-      "kalshi_yes_ask_cents": 55,
-      "kalshi_no_ask_cents": 68,
-      "ladder": [
-        {
-          "line": 1,
-          "cents": 55,
-          "ticker": "KXNHLPTS-27JAN01MINPIT-PITTNOVAK18-1"
-        },
-        {
-          "line": 2,
-          "cents": 27,
-          "ticker": "KXNHLPTS-27JAN01MINPIT-PITTNOVAK18-2"
-        }
-      ],
+      "ticker": "KXEPLTOTAL-27JAN02BRECRY-3",
+      "kalshi_yes_ask_cents": 61,
+      "kalshi_no_ask_cents": 40,
+      "ladder": [],
       "price_source": "yes_ask",
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     },
     {
-      "kind": "player",
-      "player": "Collin Murray-Boyles",
-      "league": "NBA",
-      "stat": "points",
-      "line": 10,
-      "line_label": "10+ points",
-      "game": "LA Clippers @ Toronto Raptors",
-      "team": "Toronto Raptors",
-      "team_verified": true,
-      "ticker": "KXNBAPTS-27JAN01LACTOR-TORCMURRAYBOYLES30-10",
-      "kalshi_yes_ask_cents": 87,
-      "kalshi_no_ask_cents": 15,
-      "ladder": [
-        {
-          "line": 10,
-          "cents": 87,
-          "ticker": "KXNBAPTS-27JAN01LACTOR-TORCMURRAYBOYLES30-10"
-        },
-        {
-          "line": 15,
-          "cents": 61,
-          "ticker": "KXNBAPTS-27JAN01LACTOR-TORCMURRAYBOYLES30-15"
-        },
-        {
-          "line": 20,
-          "cents": 31,
-          "ticker": "KXNBAPTS-27JAN01LACTOR-TORCMURRAYBOYLES30-20"
-        },
-        {
-          "line": 25,
-          "cents": 10,
-          "ticker": "KXNBAPTS-27JAN01LACTOR-TORCMURRAYBOYLES30-25"
-        }
-      ],
+      "kind": "game_total",
+      "player": "Match total",
+      "league": "Serie A",
+      "stat": "match total goals",
+      "line": 2.5,
+      "line_label": "Over 2.5 goals",
+      "game": "Lazio @ Fiorentina",
+      "team": null,
+      "team_verified": false,
+      "ticker": "KXSERIEATOTAL-27JAN02FIOLAZ-3",
+      "kalshi_yes_ask_cents": 61,
+      "kalshi_no_ask_cents": 40,
+      "ladder": [],
       "price_source": "yes_ask",
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     },
     {
-      "kind": "player",
-      "player": "Sidney Crosby",
-      "league": "NHL",
-      "stat": "points",
+      "kind": "game_total",
+      "player": "Match total",
+      "league": "La Liga",
+      "stat": "match total goals",
+      "line": 2.5,
+      "line_label": "Over 2.5 goals",
+      "game": "Osasuna @ Real Sociedad",
+      "team": null,
+      "team_verified": false,
+      "ticker": "KXLALIGATOTAL-27JAN02RSOOSA-3",
+      "kalshi_yes_ask_cents": 61,
+      "kalshi_no_ask_cents": 40,
+      "ladder": [],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "game_total",
+      "player": "Match total",
+      "league": "Premier League",
+      "stat": "match total goals",
+      "line": 2.5,
+      "line_label": "Over 2.5 goals",
+      "game": "Fulham @ Nottingham Forest",
+      "team": null,
+      "team_verified": false,
+      "ticker": "KXEPLTOTAL-27JAN02NFOFUL-3",
+      "kalshi_yes_ask_cents": 48,
+      "kalshi_no_ask_cents": 53,
+      "ladder": [],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "game_total",
+      "player": "Match total",
+      "league": "Serie A",
+      "stat": "match total goals",
+      "line": 2.5,
+      "line_label": "Over 2.5 goals",
+      "game": "Venezia @ Torino",
+      "team": null,
+      "team_verified": false,
+      "ticker": "KXSERIEATOTAL-27JAN02TORVEN-3",
+      "kalshi_yes_ask_cents": 47,
+      "kalshi_no_ask_cents": 54,
+      "ladder": [],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "game_total",
+      "player": "Match total",
+      "league": "Serie A",
+      "stat": "match total goals",
+      "line": 2.5,
+      "line_label": "Over 2.5 goals",
+      "game": "Genoa @ Cagliari",
+      "team": null,
+      "team_verified": false,
+      "ticker": "KXSERIEATOTAL-27JAN02CAGGEN-3",
+      "kalshi_yes_ask_cents": 39,
+      "kalshi_no_ask_cents": 62,
+      "ladder": [],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "game_total",
+      "player": "Match total",
+      "league": "Premier League",
+      "stat": "match total goals",
+      "line": 2.5,
+      "line_label": "Over 2.5 goals",
+      "game": "Hull City @ Sunderland",
+      "team": null,
+      "team_verified": false,
+      "ticker": "KXEPLTOTAL-27JAN02SUNHUL-3",
+      "kalshi_yes_ask_cents": 39,
+      "kalshi_no_ask_cents": 62,
+      "ladder": [],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "game_winner",
+      "player": "Arsenal",
+      "league": "Premier League",
+      "stat": "match winner",
       "line": 1,
-      "line_label": "1+ points",
-      "game": "Minnesota Wild @ Pittsburgh Penguins",
-      "team": "Pittsburgh Penguins",
-      "team_verified": true,
-      "ticker": "KXNHLPTS-27JAN01MINPIT-PITSCROSBY87-1",
-      "kalshi_yes_ask_cents": 44,
-      "kalshi_no_ask_cents": 61,
-      "ladder": [
-        {
-          "line": 1,
-          "cents": 44,
-          "ticker": "KXNHLPTS-27JAN01MINPIT-PITSCROSBY87-1"
-        },
-        {
-          "line": 2,
-          "cents": 11,
-          "ticker": "KXNHLPTS-27JAN01MINPIT-PITSCROSBY87-2"
-        },
-        {
-          "line": 3,
-          "cents": 4,
-          "ticker": "KXNHLPTS-27JAN01MINPIT-PITSCROSBY87-3"
-        }
-      ],
+      "line_label": "to win",
+      "game": "Ipswich Town @ Arsenal",
+      "team": null,
+      "team_verified": false,
+      "ticker": "KXEPLGAME-27JAN02ARSIPS-ARS",
+      "kalshi_yes_ask_cents": 86,
+      "kalshi_no_ask_cents": 15,
+      "ladder": [],
       "price_source": "yes_ask",
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     },
     {
-      "kind": "player",
-      "player": "Amen Thompson",
-      "league": "NBA",
-      "stat": "points",
-      "line": 10,
-      "line_label": "10+ points",
-      "game": "Dallas Mavericks @ Houston Rockets",
-      "team": "Houston Rockets",
-      "team_verified": true,
-      "ticker": "KXNBAPTS-27JAN01DALHOU-HOUATHOMPSON1-10",
+      "kind": "game_winner",
+      "player": "Barcelona",
+      "league": "La Liga",
+      "stat": "match winner",
+      "line": 1,
+      "line_label": "to win",
+      "game": "Barcelona @ Espanyol",
+      "team": null,
+      "team_verified": false,
+      "ticker": "KXLALIGAGAME-27JAN02ESPBAR-BAR",
       "kalshi_yes_ask_cents": 85,
       "kalshi_no_ask_cents": 16,
-      "ladder": [
-        {
-          "line": 10,
-          "cents": 85,
-          "ticker": "KXNBAPTS-27JAN01DALHOU-HOUATHOMPSON1-10"
-        },
-        {
-          "line": 15,
-          "cents": 56,
-          "ticker": "KXNBAPTS-27JAN01DALHOU-HOUATHOMPSON1-15"
-        },
-        {
-          "line": 20,
-          "cents": 26,
-          "ticker": "KXNBAPTS-27JAN01DALHOU-HOUATHOMPSON1-20"
-        },
-        {
-          "line": 25,
-          "cents": 8,
-          "ticker": "KXNBAPTS-27JAN01DALHOU-HOUATHOMPSON1-25"
-        }
-      ],
+      "ladder": [],
       "price_source": "yes_ask",
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     },
     {
-      "kind": "player",
-      "player": "Erik Karlsson",
-      "league": "NHL",
-      "stat": "points",
+      "kind": "game_winner",
+      "player": "Roma",
+      "league": "Serie A",
+      "stat": "match winner",
       "line": 1,
-      "line_label": "1+ points",
-      "game": "Minnesota Wild @ Pittsburgh Penguins",
-      "team": "Pittsburgh Penguins",
-      "team_verified": true,
-      "ticker": "KXNHLPTS-27JAN01MINPIT-PITEKARLSSON65-1",
-      "kalshi_yes_ask_cents": 41,
-      "kalshi_no_ask_cents": 62,
-      "ladder": [
-        {
-          "line": 1,
-          "cents": 41,
-          "ticker": "KXNHLPTS-27JAN01MINPIT-PITEKARLSSON65-1"
-        },
-        {
-          "line": 2,
-          "cents": 10,
-          "ticker": "KXNHLPTS-27JAN01MINPIT-PITEKARLSSON65-2"
-        },
-        {
-          "line": 3,
-          "cents": 4,
-          "ticker": "KXNHLPTS-27JAN01MINPIT-PITEKARLSSON65-3"
-        }
-      ],
+      "line_label": "to win",
+      "game": "Frosinone @ AS Roma",
+      "team": null,
+      "team_verified": false,
+      "ticker": "KXSERIEAGAME-27JAN02ROMFRO-ROM",
+      "kalshi_yes_ask_cents": 68,
+      "kalshi_no_ask_cents": 33,
+      "ladder": [],
       "price_source": "yes_ask",
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     },
     {
-      "kind": "player",
-      "player": "Kel'el Ware",
-      "league": "NBA",
-      "stat": "points",
-      "line": 10,
-      "line_label": "10+ points",
-      "game": "Philadelphia 76ers @ Milwaukee Bucks",
-      "team": "Milwaukee Bucks",
-      "team_verified": true,
-      "ticker": "KXNBAPTS-27JAN01PHIMIL-MILKWARE9-10",
-      "kalshi_yes_ask_cents": 84,
-      "kalshi_no_ask_cents": 17,
-      "ladder": [
-        {
-          "line": 10,
-          "cents": 84,
-          "ticker": "KXNBAPTS-27JAN01PHIMIL-MILKWARE9-10"
-        },
-        {
-          "line": 15,
-          "cents": 62,
-          "ticker": "KXNBAPTS-27JAN01PHIMIL-MILKWARE9-15"
-        },
-        {
-          "line": 20,
-          "cents": 34,
-          "ticker": "KXNBAPTS-27JAN01PHIMIL-MILKWARE9-20"
-        },
-        {
-          "line": 25,
-          "cents": 13,
-          "ticker": "KXNBAPTS-27JAN01PHIMIL-MILKWARE9-25"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Bryan Rust",
-      "league": "NHL",
-      "stat": "points",
+      "kind": "game_winner",
+      "player": "Brentford",
+      "league": "Premier League",
+      "stat": "match winner",
       "line": 1,
-      "line_label": "1+ points",
-      "game": "Minnesota Wild @ Pittsburgh Penguins",
-      "team": "Pittsburgh Penguins",
-      "team_verified": true,
-      "ticker": "KXNHLPTS-27JAN01MINPIT-PITBRUST17-1",
-      "kalshi_yes_ask_cents": 40,
-      "kalshi_no_ask_cents": 61,
-      "ladder": [
-        {
-          "line": 1,
-          "cents": 40,
-          "ticker": "KXNHLPTS-27JAN01MINPIT-PITBRUST17-1"
-        },
-        {
-          "line": 2,
-          "cents": 9,
-          "ticker": "KXNHLPTS-27JAN01MINPIT-PITBRUST17-2"
-        },
-        {
-          "line": 3,
-          "cents": 4,
-          "ticker": "KXNHLPTS-27JAN01MINPIT-PITBRUST17-3"
-        }
-      ],
+      "line_label": "to win",
+      "game": "Crystal Palace @ Brentford",
+      "team": null,
+      "team_verified": false,
+      "ticker": "KXEPLGAME-27JAN02BRECRY-BRE",
+      "kalshi_yes_ask_cents": 62,
+      "kalshi_no_ask_cents": 39,
+      "ladder": [],
       "price_source": "yes_ask",
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     },
     {
-      "kind": "player",
-      "player": "Isaiah Joe",
-      "league": "NBA",
-      "stat": "points",
-      "line": 10,
-      "line_label": "10+ points",
-      "game": "Orlando Magic @ Detroit Pistons",
-      "team": "Detroit Pistons",
-      "team_verified": true,
-      "ticker": "KXNBAPTS-27JAN01ORLDET-DETIJOESF-10",
-      "kalshi_yes_ask_cents": 82,
-      "kalshi_no_ask_cents": 19,
-      "ladder": [
-        {
-          "line": 10,
-          "cents": 82,
-          "ticker": "KXNBAPTS-27JAN01ORLDET-DETIJOESF-10"
-        },
-        {
-          "line": 15,
-          "cents": 55,
-          "ticker": "KXNBAPTS-27JAN01ORLDET-DETIJOESF-15"
-        },
-        {
-          "line": 20,
-          "cents": 27,
-          "ticker": "KXNBAPTS-27JAN01ORLDET-DETIJOESF-20"
-        },
-        {
-          "line": 25,
-          "cents": 9,
-          "ticker": "KXNBAPTS-27JAN01ORLDET-DETIJOESF-25"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Ben Kindel",
-      "league": "NHL",
-      "stat": "points",
+      "kind": "game_winner",
+      "player": "Real Sociedad",
+      "league": "La Liga",
+      "stat": "match winner",
       "line": 1,
-      "line_label": "1+ points",
-      "game": "Minnesota Wild @ Pittsburgh Penguins",
-      "team": "Pittsburgh Penguins",
-      "team_verified": true,
-      "ticker": "KXNHLPTS-27JAN01MINPIT-PITBKINDEL81-1",
-      "kalshi_yes_ask_cents": 38,
-      "kalshi_no_ask_cents": 67,
-      "ladder": [
-        {
-          "line": 1,
-          "cents": 38,
-          "ticker": "KXNHLPTS-27JAN01MINPIT-PITBKINDEL81-1"
-        },
-        {
-          "line": 2,
-          "cents": 8,
-          "ticker": "KXNHLPTS-27JAN01MINPIT-PITBKINDEL81-2"
-        }
-      ],
+      "line_label": "to win",
+      "game": "Osasuna @ Real Sociedad",
+      "team": null,
+      "team_verified": false,
+      "ticker": "KXLALIGAGAME-27JAN02RSOOSA-RSO",
+      "kalshi_yes_ask_cents": 60,
+      "kalshi_no_ask_cents": 41,
+      "ladder": [],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "game_winner",
+      "player": "Nottingham Forest",
+      "league": "Premier League",
+      "stat": "match winner",
+      "line": 1,
+      "line_label": "to win",
+      "game": "Fulham @ Nottingham Forest",
+      "team": null,
+      "team_verified": false,
+      "ticker": "KXEPLGAME-27JAN02NFOFUL-NFO",
+      "kalshi_yes_ask_cents": 52,
+      "kalshi_no_ask_cents": 49,
+      "ladder": [],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "game_winner",
+      "player": "Sunderland",
+      "league": "Premier League",
+      "stat": "match winner",
+      "line": 1,
+      "line_label": "to win",
+      "game": "Hull City @ Sunderland",
+      "team": null,
+      "team_verified": false,
+      "ticker": "KXEPLGAME-27JAN02SUNHUL-SUN",
+      "kalshi_yes_ask_cents": 49,
+      "kalshi_no_ask_cents": 52,
+      "ladder": [],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "game_winner",
+      "player": "Lazio",
+      "league": "Serie A",
+      "stat": "match winner",
+      "line": 1,
+      "line_label": "to win",
+      "game": "Lazio @ Fiorentina",
+      "team": null,
+      "team_verified": false,
+      "ticker": "KXSERIEAGAME-27JAN02FIOLAZ-LAZ",
+      "kalshi_yes_ask_cents": 48,
+      "kalshi_no_ask_cents": 53,
+      "ladder": [],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "game_winner",
+      "player": "Bournemouth",
+      "league": "Premier League",
+      "stat": "match winner",
+      "line": 1,
+      "line_label": "to win",
+      "game": "Aston Villa @ AFC Bournemouth",
+      "team": null,
+      "team_verified": false,
+      "ticker": "KXEPLGAME-27JAN02BOUAVL-BOU",
+      "kalshi_yes_ask_cents": 45,
+      "kalshi_no_ask_cents": 56,
+      "ladder": [],
       "price_source": "yes_ask",
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     }
   ],
-  "top_legs_note": "Top 20 priced legs for today's games. Ranked lowest line first within each sport, then highest Kalshi yes-ask; sports interleaved round-robin (NBA, NHL, NFL, Soccer; soccer capped at 8 unless only soccer is priced). NBA points 10-20 only, NHL 1+ point only, NFL passing completions 12-24 only, soccer anytime goalscorer 1+ goals, then match total Over 2.5 goals, then match winner; no assists/rebounds. No soccer team-total series exists on Kalshi, so team totals are not offered. Prices are Kalshi yes-ask in cents.",
+  "top_legs_note": "Top 20 priced legs for today's games, including 20 soccer. Ranked lowest line first within each sport, then highest Kalshi yes-ask; sports interleaved round-robin (NBA, NHL, NFL, Soccer; soccer capped at 8 unless only soccer is priced). NBA points 10-20 only, NHL 1+ point only, NFL passing completions 12-24 only, soccer anytime goalscorer 1+ goals, then match total Over 2.5 goals, then match winner; no assists/rebounds. No soccer team-total series exists on Kalshi, so team totals are not offered. Prices are Kalshi yes-ask in cents.",
   "note": "Public scan feed for Parlay Research Lab. Games come from ESPN scoreboards. Kalshi prices are only included when the public endpoint actually returns them; otherwise live_available is false and no price is shown. Each leg's game is checked against the player's team on ESPN rosters (team_verified=true); a leg whose verified team is not playing today is dropped, never published under the wrong game."
 }
