@@ -1,10 +1,10 @@
 {
-  "generated_at_utc": "2027-01-02T20:09:55.510438+00:00",
+  "generated_at_utc": "2027-01-02T20:40:01.199800+00:00",
   "live_available": true,
   "kalshi": {
     "live_available": true,
-    "last_tried_utc": "2027-01-02T20:09:55.510438+00:00",
-    "open_markets_returned": 2211,
+    "last_tried_utc": "2027-01-02T20:40:01.199800+00:00",
+    "open_markets_returned": 2180,
     "series_fetched": [
       "KXNBAPTS",
       "KXNHLPTS",
@@ -32,15 +32,15 @@
     ],
     "series_stats": {
       "KXNBAPTS": {
-        "markets_fetched": 428,
-        "for_todays_games": 244,
-        "priced_in_formula_range": 173,
-        "distinct_players": 66,
+        "markets_fetched": 393,
+        "for_todays_games": 209,
+        "priced_in_formula_range": 151,
+        "distinct_players": 56,
         "error": null
       },
       "KXNHLPTS": {
-        "markets_fetched": 612,
-        "for_todays_games": 487,
+        "markets_fetched": 615,
+        "for_todays_games": 490,
         "priced_in_formula_range": 203,
         "distinct_players": 203,
         "error": null
@@ -116,7 +116,7 @@
         "error": null
       },
       "KXLALIGATOTAL": {
-        "markets_fetched": 68,
+        "markets_fetched": 69,
         "for_todays_games": 0,
         "priced_in_formula_range": 0,
         "distinct_players": null,
@@ -196,7 +196,7 @@
     "note": "Kalshi responded. Prices are real yes-ask (or last-price fallback) values from the public markets endpoint, filtered to the formula series."
   },
   "player_team_check": {
-    "verified": 374,
+    "verified": 352,
     "unverified_kept": 2,
     "dropped_wrong_game": 0
   },
@@ -206,7 +206,7 @@
       "league": "NBA",
       "home": "Charlotte Hornets",
       "away": "Cleveland Cavaliers",
-      "status": "STATUS_IN_PROGRESS"
+      "status": "STATUS_FINAL"
     },
     {
       "date": "2027-01-02T22:00Z",
@@ -297,7 +297,7 @@
       "league": "NHL",
       "home": "Detroit Red Wings",
       "away": "Edmonton Oilers",
-      "status": "STATUS_SCHEDULED"
+      "status": "STATUS_IN_PROGRESS"
     },
     {
       "date": "2027-01-03T00:00Z",
@@ -493,7 +493,7 @@
       "league": "Serie A",
       "home": "Monza",
       "away": "AC Milan",
-      "status": "STATUS_FIRST_HALF"
+      "status": "STATUS_HALFTIME"
     },
     {
       "date": "2027-01-02T16:00Z",
@@ -548,7 +548,7 @@
       "ladder": [
         {
           "line": 15,
-          "cents": 15,
+          "cents": 1,
           "ticker": "KXNBAPTS-27JAN02CLECHA-CLEEMOBLEY4-15"
         },
         {
@@ -581,59 +581,8 @@
       "ladder": [
         {
           "line": 4,
-          "cents": 52,
+          "cents": 31,
           "ticker": "KXNHLPTS-27JAN02MTLFLA-FLAABARKOV16-4"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Sam Merrill",
-      "league": "NBA",
-      "stat": "points",
-      "line": 10,
-      "line_label": "10+ points",
-      "game": "Cleveland Cavaliers @ Charlotte Hornets",
-      "team": "Cleveland Cavaliers",
-      "team_verified": true,
-      "ticker": "KXNBAPTS-27JAN02CLECHA-CLESMERRILL5-10",
-      "kalshi_yes_ask_cents": 100,
-      "kalshi_no_ask_cents": 1,
-      "ladder": [
-        {
-          "line": 15,
-          "cents": 22,
-          "ticker": "KXNBAPTS-27JAN02CLECHA-CLESMERRILL5-15"
-        },
-        {
-          "line": 20,
-          "cents": 3,
-          "ticker": "KXNBAPTS-27JAN02CLECHA-CLESMERRILL5-20"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Brady Tkachuk",
-      "league": "NHL",
-      "stat": "points",
-      "line": 1,
-      "line_label": "1+ points",
-      "game": "Montreal Canadiens @ Florida Panthers",
-      "team": "Florida Panthers",
-      "team_verified": true,
-      "ticker": "KXNHLPTS-27JAN02MTLFLA-FLABTKACHUK8-1",
-      "kalshi_yes_ask_cents": 100,
-      "kalshi_no_ask_cents": 1,
-      "ladder": [
-        {
-          "line": 3,
-          "cents": 27,
-          "ticker": "KXNHLPTS-27JAN02MTLFLA-FLABTKACHUK8-3"
         }
       ],
       "price_source": "yes_ask",
@@ -670,7 +619,7 @@
         },
         {
           "line": 25,
-          "cents": 30,
+          "cents": 29,
           "ticker": "KXNBAPTS-27JAN02MININD-MINLBALL1-25"
         },
         {
@@ -684,22 +633,22 @@
     },
     {
       "kind": "player",
-      "player": "Chris Kreider",
+      "player": "Brady Tkachuk",
       "league": "NHL",
       "stat": "points",
       "line": 1,
       "line_label": "1+ points",
       "game": "Montreal Canadiens @ Florida Panthers",
-      "team": "Montreal Canadiens",
+      "team": "Florida Panthers",
       "team_verified": true,
-      "ticker": "KXNHLPTS-27JAN02MTLFLA-MTLCKREIDER22-1",
+      "ticker": "KXNHLPTS-27JAN02MTLFLA-FLABTKACHUK8-1",
       "kalshi_yes_ask_cents": 100,
       "kalshi_no_ask_cents": 1,
       "ladder": [
         {
-          "line": 2,
-          "cents": 25,
-          "ticker": "KXNHLPTS-27JAN02MTLFLA-MTLCKREIDER22-2"
+          "line": 3,
+          "cents": 19,
+          "ticker": "KXNHLPTS-27JAN02MTLFLA-FLABTKACHUK8-3"
         }
       ],
       "price_source": "yes_ask",
@@ -717,7 +666,7 @@
       "team_verified": true,
       "ticker": "KXNBAPTS-27JAN02LALCHI-CHINPOWELL24-10",
       "kalshi_yes_ask_cents": 92,
-      "kalshi_no_ask_cents": 10,
+      "kalshi_no_ask_cents": 9,
       "ladder": [
         {
           "line": 10,
@@ -750,7 +699,7 @@
     },
     {
       "kind": "player",
-      "player": "Cole Caufield",
+      "player": "Chris Kreider",
       "league": "NHL",
       "stat": "points",
       "line": 1,
@@ -758,19 +707,14 @@
       "game": "Montreal Canadiens @ Florida Panthers",
       "team": "Montreal Canadiens",
       "team_verified": true,
-      "ticker": "KXNHLPTS-27JAN02MTLFLA-MTLCCAUFIELD13-1",
+      "ticker": "KXNHLPTS-27JAN02MTLFLA-MTLCKREIDER22-1",
       "kalshi_yes_ask_cents": 100,
-      "kalshi_no_ask_cents": 3,
+      "kalshi_no_ask_cents": 1,
       "ladder": [
         {
           "line": 2,
-          "cents": 39,
-          "ticker": "KXNHLPTS-27JAN02MTLFLA-MTLCCAUFIELD13-2"
-        },
-        {
-          "line": 3,
-          "cents": 7,
-          "ticker": "KXNHLPTS-27JAN02MTLFLA-MTLCCAUFIELD13-3"
+          "cents": 8,
+          "ticker": "KXNHLPTS-27JAN02MTLFLA-MTLCKREIDER22-2"
         }
       ],
       "price_source": "yes_ask",
@@ -788,7 +732,7 @@
       "team_verified": true,
       "ticker": "KXNBAPTS-27JAN02SACPHX-PHXMBRIDGES22-10",
       "kalshi_yes_ask_cents": 91,
-      "kalshi_no_ask_cents": 10,
+      "kalshi_no_ask_cents": 11,
       "ladder": [
         {
           "line": 10,
@@ -816,7 +760,7 @@
     },
     {
       "kind": "player",
-      "player": "Lane Hutson",
+      "player": "Cole Caufield",
       "league": "NHL",
       "stat": "points",
       "line": 1,
@@ -824,14 +768,14 @@
       "game": "Montreal Canadiens @ Florida Panthers",
       "team": "Montreal Canadiens",
       "team_verified": true,
-      "ticker": "KXNHLPTS-27JAN02MTLFLA-MTLLHUTSON48-1",
+      "ticker": "KXNHLPTS-27JAN02MTLFLA-MTLCCAUFIELD13-1",
       "kalshi_yes_ask_cents": 100,
       "kalshi_no_ask_cents": 1,
       "ladder": [
         {
           "line": 3,
-          "cents": 46,
-          "ticker": "KXNHLPTS-27JAN02MTLFLA-MTLLHUTSON48-3"
+          "cents": 25,
+          "ticker": "KXNHLPTS-27JAN02MTLFLA-MTLCCAUFIELD13-3"
         }
       ],
       "price_source": "yes_ask",
@@ -877,6 +821,67 @@
     },
     {
       "kind": "player",
+      "player": "Lane Hutson",
+      "league": "NHL",
+      "stat": "points",
+      "line": 1,
+      "line_label": "1+ points",
+      "game": "Montreal Canadiens @ Florida Panthers",
+      "team": "Montreal Canadiens",
+      "team_verified": true,
+      "ticker": "KXNHLPTS-27JAN02MTLFLA-MTLLHUTSON48-1",
+      "kalshi_yes_ask_cents": 100,
+      "kalshi_no_ask_cents": 1,
+      "ladder": [
+        {
+          "line": 3,
+          "cents": 30,
+          "ticker": "KXNHLPTS-27JAN02MTLFLA-MTLLHUTSON48-3"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Zach LaVine",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "Sacramento Kings @ Phoenix Suns",
+      "team": "Sacramento Kings",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-27JAN02SACPHX-SACZLAVINE8-10",
+      "kalshi_yes_ask_cents": 89,
+      "kalshi_no_ask_cents": 14,
+      "ladder": [
+        {
+          "line": 10,
+          "cents": 89,
+          "ticker": "KXNBAPTS-27JAN02SACPHX-SACZLAVINE8-10"
+        },
+        {
+          "line": 15,
+          "cents": 69,
+          "ticker": "KXNBAPTS-27JAN02SACPHX-SACZLAVINE8-15"
+        },
+        {
+          "line": 20,
+          "cents": 43,
+          "ticker": "KXNBAPTS-27JAN02SACPHX-SACZLAVINE8-20"
+        },
+        {
+          "line": 25,
+          "cents": 21,
+          "ticker": "KXNBAPTS-27JAN02SACPHX-SACZLAVINE8-25"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
       "player": "Matthew Tkachuk",
       "league": "NHL",
       "stat": "points",
@@ -891,12 +896,12 @@
       "ladder": [
         {
           "line": 2,
-          "cents": 40,
+          "cents": 27,
           "ticker": "KXNHLPTS-27JAN02MTLFLA-FLAMTKACHUK19-2"
         },
         {
           "line": 3,
-          "cents": 9,
+          "cents": 5,
           "ticker": "KXNHLPTS-27JAN02MTLFLA-FLAMTKACHUK19-3"
         }
       ],
@@ -957,7 +962,7 @@
       "ladder": [
         {
           "line": 3,
-          "cents": 44,
+          "cents": 30,
           "ticker": "KXNHLPTS-27JAN02MTLFLA-MTLNSUZUKI14-3"
         }
       ],
@@ -1017,9 +1022,65 @@
       "kalshi_no_ask_cents": 1,
       "ladder": [
         {
+          "line": 4,
+          "cents": 11,
+          "ticker": "KXNHLPTS-27JAN02MTLFLA-MTLNDOBSON53-4"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Josh Giddey",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "Los Angeles Lakers @ Chicago Bulls",
+      "team": "Chicago Bulls",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-27JAN02LALCHI-CHIJGIDDEY3-10",
+      "kalshi_yes_ask_cents": 87,
+      "kalshi_no_ask_cents": 36,
+      "ladder": [
+        {
+          "line": 10,
+          "cents": 87,
+          "ticker": "KXNBAPTS-27JAN02LALCHI-CHIJGIDDEY3-10"
+        },
+        {
+          "line": 15,
+          "cents": 43,
+          "ticker": "KXNBAPTS-27JAN02LALCHI-CHIJGIDDEY3-15"
+        },
+        {
+          "line": 20,
+          "cents": 20,
+          "ticker": "KXNBAPTS-27JAN02LALCHI-CHIJGIDDEY3-20"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Sam Reinhart",
+      "league": "NHL",
+      "stat": "points",
+      "line": 1,
+      "line_label": "1+ points",
+      "game": "Montreal Canadiens @ Florida Panthers",
+      "team": "Florida Panthers",
+      "team_verified": true,
+      "ticker": "KXNHLPTS-27JAN02MTLFLA-FLASREINHART13-1",
+      "kalshi_yes_ask_cents": 100,
+      "kalshi_no_ask_cents": 1,
+      "ladder": [
+        {
           "line": 3,
-          "cents": 26,
-          "ticker": "KXNHLPTS-27JAN02MTLFLA-MTLNDOBSON53-3"
+          "cents": 6,
+          "ticker": "KXNHLPTS-27JAN02MTLFLA-FLASREINHART13-3"
         }
       ],
       "price_source": "yes_ask",
@@ -1046,79 +1107,18 @@
         },
         {
           "line": 15,
-          "cents": 64,
+          "cents": 65,
           "ticker": "KXNBAPTS-27JAN02BOSPOR-BOSPPRITCHARD11-15"
         },
         {
           "line": 20,
-          "cents": 35,
+          "cents": 37,
           "ticker": "KXNBAPTS-27JAN02BOSPOR-BOSPPRITCHARD11-20"
         },
         {
           "line": 25,
           "cents": 14,
           "ticker": "KXNBAPTS-27JAN02BOSPOR-BOSPPRITCHARD11-25"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Sam Reinhart",
-      "league": "NHL",
-      "stat": "points",
-      "line": 1,
-      "line_label": "1+ points",
-      "game": "Montreal Canadiens @ Florida Panthers",
-      "team": "Florida Panthers",
-      "team_verified": true,
-      "ticker": "KXNHLPTS-27JAN02MTLFLA-FLASREINHART13-1",
-      "kalshi_yes_ask_cents": 100,
-      "kalshi_no_ask_cents": 1,
-      "ladder": [
-        {
-          "line": 3,
-          "cents": 42,
-          "ticker": "KXNHLPTS-27JAN02MTLFLA-FLASREINHART13-3"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Zach LaVine",
-      "league": "NBA",
-      "stat": "points",
-      "line": 10,
-      "line_label": "10+ points",
-      "game": "Sacramento Kings @ Phoenix Suns",
-      "team": "Sacramento Kings",
-      "team_verified": true,
-      "ticker": "KXNBAPTS-27JAN02SACPHX-SACZLAVINE8-10",
-      "kalshi_yes_ask_cents": 87,
-      "kalshi_no_ask_cents": 15,
-      "ladder": [
-        {
-          "line": 10,
-          "cents": 87,
-          "ticker": "KXNBAPTS-27JAN02SACPHX-SACZLAVINE8-10"
-        },
-        {
-          "line": 15,
-          "cents": 67,
-          "ticker": "KXNBAPTS-27JAN02SACPHX-SACZLAVINE8-15"
-        },
-        {
-          "line": 20,
-          "cents": 40,
-          "ticker": "KXNBAPTS-27JAN02SACPHX-SACZLAVINE8-20"
-        },
-        {
-          "line": 25,
-          "cents": 18,
-          "ticker": "KXNBAPTS-27JAN02SACPHX-SACZLAVINE8-25"
         }
       ],
       "price_source": "yes_ask",
@@ -1136,16 +1136,16 @@
       "team_verified": true,
       "ticker": "KXNHLPTS-27JAN02MTLFLA-FLASJONES3-1",
       "kalshi_yes_ask_cents": 100,
-      "kalshi_no_ask_cents": 3,
+      "kalshi_no_ask_cents": 1,
       "ladder": [
         {
           "line": 2,
-          "cents": 32,
+          "cents": 23,
           "ticker": "KXNHLPTS-27JAN02MTLFLA-FLASJONES3-2"
         },
         {
           "line": 3,
-          "cents": 7,
+          "cents": 1,
           "ticker": "KXNHLPTS-27JAN02MTLFLA-FLASJONES3-3"
         }
       ],
