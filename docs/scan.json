@@ -1,10 +1,10 @@
 {
-  "generated_at_utc": "2027-01-02T19:42:40.110410+00:00",
+  "generated_at_utc": "2027-01-02T20:09:55.510438+00:00",
   "live_available": true,
   "kalshi": {
     "live_available": true,
-    "last_tried_utc": "2027-01-02T19:42:40.110410+00:00",
-    "open_markets_returned": 2203,
+    "last_tried_utc": "2027-01-02T20:09:55.510438+00:00",
+    "open_markets_returned": 2211,
     "series_fetched": [
       "KXNBAPTS",
       "KXNHLPTS",
@@ -32,15 +32,15 @@
     ],
     "series_stats": {
       "KXNBAPTS": {
-        "markets_fetched": 436,
-        "for_todays_games": 252,
-        "priced_in_formula_range": 178,
-        "distinct_players": 68,
+        "markets_fetched": 428,
+        "for_todays_games": 244,
+        "priced_in_formula_range": 173,
+        "distinct_players": 66,
         "error": null
       },
       "KXNHLPTS": {
-        "markets_fetched": 611,
-        "for_todays_games": 486,
+        "markets_fetched": 612,
+        "for_todays_games": 487,
         "priced_in_formula_range": 203,
         "distinct_players": 203,
         "error": null
@@ -110,22 +110,22 @@
       },
       "KXLALIGAGOAL": {
         "markets_fetched": 37,
-        "for_todays_games": 37,
-        "priced_in_formula_range": 20,
-        "distinct_players": 20,
+        "for_todays_games": 0,
+        "priced_in_formula_range": 0,
+        "distinct_players": 0,
         "error": null
       },
       "KXLALIGATOTAL": {
-        "markets_fetched": 61,
-        "for_todays_games": 7,
-        "priced_in_formula_range": 1,
+        "markets_fetched": 68,
+        "for_todays_games": 0,
+        "priced_in_formula_range": 0,
         "distinct_players": null,
         "error": null
       },
       "KXLALIGAGAME": {
         "markets_fetched": 66,
-        "for_todays_games": 3,
-        "priced_in_formula_range": 2,
+        "for_todays_games": 0,
+        "priced_in_formula_range": 0,
         "distinct_players": null,
         "error": null
       },
@@ -133,11 +133,11 @@
         "markets_fetched": 32,
         "for_todays_games": 0,
         "priced_in_formula_range": 0,
-        "distinct_players": 20,
+        "distinct_players": 0,
         "error": null
       },
       "KXSERIEATOTAL": {
-        "markets_fetched": 108,
+        "markets_fetched": 114,
         "for_todays_games": 0,
         "priced_in_formula_range": 0,
         "distinct_players": null,
@@ -154,7 +154,7 @@
         "markets_fetched": 0,
         "for_todays_games": 0,
         "priced_in_formula_range": 0,
-        "distinct_players": 20,
+        "distinct_players": 0,
         "error": null
       },
       "KXBUNDESLIGATOTAL": {
@@ -175,11 +175,11 @@
         "markets_fetched": 136,
         "for_todays_games": 0,
         "priced_in_formula_range": 0,
-        "distinct_players": 20,
+        "distinct_players": 0,
         "error": null
       },
       "KXLIGUE1TOTAL": {
-        "markets_fetched": 48,
+        "markets_fetched": 50,
         "for_todays_games": 0,
         "priced_in_formula_range": 0,
         "distinct_players": null,
@@ -196,7 +196,7 @@
     "note": "Kalshi responded. Prices are real yes-ask (or last-price fallback) values from the public markets endpoint, filtered to the formula series."
   },
   "player_team_check": {
-    "verified": 379,
+    "verified": 374,
     "unverified_kept": 2,
     "dropped_wrong_game": 0
   },
@@ -458,7 +458,7 @@
       "league": "La Liga",
       "home": "Espanyol",
       "away": "Barcelona",
-      "status": "STATUS_SCHEDULED"
+      "status": "STATUS_FIRST_HALF"
     },
     {
       "date": "2027-01-02T11:30Z",
@@ -493,7 +493,7 @@
       "league": "Serie A",
       "home": "Monza",
       "away": "AC Milan",
-      "status": "STATUS_SCHEDULED"
+      "status": "STATUS_FIRST_HALF"
     },
     {
       "date": "2027-01-02T16:00Z",
@@ -507,34 +507,34 @@
       "league": "Ligue 1",
       "home": "AS Monaco",
       "away": "Nice",
-      "status": "STATUS_SCHEDULED"
+      "status": "STATUS_FIRST_HALF"
     },
     {
       "date": "2027-01-02T20:00Z",
       "league": "Ligue 1",
       "home": "Lorient",
       "away": "AJ Auxerre",
-      "status": "STATUS_SCHEDULED"
+      "status": "STATUS_FIRST_HALF"
     },
     {
       "date": "2027-01-02T20:00Z",
       "league": "Ligue 1",
       "home": "Toulouse",
       "away": "Angers",
-      "status": "STATUS_SCHEDULED"
+      "status": "STATUS_FIRST_HALF"
     },
     {
       "date": "2027-01-02T20:00Z",
       "league": "Ligue 1",
       "home": "Troyes",
       "away": "Stade Rennais",
-      "status": "STATUS_SCHEDULED"
+      "status": "STATUS_FIRST_HALF"
     }
   ],
   "top_legs": [
     {
       "kind": "player",
-      "player": "Sam Merrill",
+      "player": "Evan Mobley",
       "league": "NBA",
       "stat": "points",
       "line": 10,
@@ -542,19 +542,24 @@
       "game": "Cleveland Cavaliers @ Charlotte Hornets",
       "team": "Cleveland Cavaliers",
       "team_verified": true,
-      "ticker": "KXNBAPTS-27JAN02CLECHA-CLESMERRILL5-10",
+      "ticker": "KXNBAPTS-27JAN02CLECHA-CLEEMOBLEY4-10",
       "kalshi_yes_ask_cents": 100,
       "kalshi_no_ask_cents": 1,
       "ladder": [
         {
           "line": 15,
-          "cents": 47,
-          "ticker": "KXNBAPTS-27JAN02CLECHA-CLESMERRILL5-15"
+          "cents": 15,
+          "ticker": "KXNBAPTS-27JAN02CLECHA-CLEEMOBLEY4-15"
         },
         {
           "line": 20,
-          "cents": 8,
-          "ticker": "KXNBAPTS-27JAN02CLECHA-CLESMERRILL5-20"
+          "cents": 1,
+          "ticker": "KXNBAPTS-27JAN02CLECHA-CLEEMOBLEY4-20"
+        },
+        {
+          "line": 25,
+          "cents": 1,
+          "ticker": "KXNBAPTS-27JAN02CLECHA-CLEEMOBLEY4-25"
         }
       ],
       "price_source": "yes_ask",
@@ -575,9 +580,9 @@
       "kalshi_no_ask_cents": 1,
       "ladder": [
         {
-          "line": 3,
-          "cents": 56,
-          "ticker": "KXNHLPTS-27JAN02MTLFLA-FLAABARKOV16-3"
+          "line": 4,
+          "cents": 52,
+          "ticker": "KXNHLPTS-27JAN02MTLFLA-FLAABARKOV16-4"
         }
       ],
       "price_source": "yes_ask",
@@ -585,32 +590,50 @@
     },
     {
       "kind": "player",
-      "player": "Raphinha",
-      "league": "La Liga",
-      "stat": "goals",
-      "line": 1,
-      "line_label": "1+ goals",
-      "game": "Barcelona @ Espanyol",
-      "team": null,
-      "team_verified": false,
-      "ticker": "KXLALIGAGOAL-27JAN02ESPBAR-BARRAPH11-1",
-      "kalshi_yes_ask_cents": 64,
-      "kalshi_no_ask_cents": 38,
+      "player": "Sam Merrill",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "Cleveland Cavaliers @ Charlotte Hornets",
+      "team": "Cleveland Cavaliers",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-27JAN02CLECHA-CLESMERRILL5-10",
+      "kalshi_yes_ask_cents": 100,
+      "kalshi_no_ask_cents": 1,
       "ladder": [
         {
-          "line": 1,
-          "cents": 64,
-          "ticker": "KXLALIGAGOAL-27JAN02ESPBAR-BARRAPH11-1"
+          "line": 15,
+          "cents": 22,
+          "ticker": "KXNBAPTS-27JAN02CLECHA-CLESMERRILL5-15"
         },
         {
-          "line": 2,
-          "cents": 27,
-          "ticker": "KXLALIGAGOAL-27JAN02ESPBAR-BARRAPH11-2"
-        },
+          "line": 20,
+          "cents": 3,
+          "ticker": "KXNBAPTS-27JAN02CLECHA-CLESMERRILL5-20"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Brady Tkachuk",
+      "league": "NHL",
+      "stat": "points",
+      "line": 1,
+      "line_label": "1+ points",
+      "game": "Montreal Canadiens @ Florida Panthers",
+      "team": "Florida Panthers",
+      "team_verified": true,
+      "ticker": "KXNHLPTS-27JAN02MTLFLA-FLABTKACHUK8-1",
+      "kalshi_yes_ask_cents": 100,
+      "kalshi_no_ask_cents": 1,
+      "ladder": [
         {
           "line": 3,
-          "cents": 9,
-          "ticker": "KXLALIGAGOAL-27JAN02ESPBAR-BARRAPH11-3"
+          "cents": 27,
+          "ticker": "KXNHLPTS-27JAN02MTLFLA-FLABTKACHUK8-3"
         }
       ],
       "price_source": "yes_ask",
@@ -627,12 +650,12 @@
       "team": "Minnesota Timberwolves",
       "team_verified": true,
       "ticker": "KXNBAPTS-27JAN02MININD-MINLBALL1-10",
-      "kalshi_yes_ask_cents": 94,
+      "kalshi_yes_ask_cents": 93,
       "kalshi_no_ask_cents": 8,
       "ladder": [
         {
           "line": 10,
-          "cents": 94,
+          "cents": 93,
           "ticker": "KXNBAPTS-27JAN02MININD-MINLBALL1-10"
         },
         {
@@ -661,55 +684,22 @@
     },
     {
       "kind": "player",
-      "player": "Brady Tkachuk",
+      "player": "Chris Kreider",
       "league": "NHL",
       "stat": "points",
       "line": 1,
       "line_label": "1+ points",
       "game": "Montreal Canadiens @ Florida Panthers",
-      "team": "Florida Panthers",
+      "team": "Montreal Canadiens",
       "team_verified": true,
-      "ticker": "KXNHLPTS-27JAN02MTLFLA-FLABTKACHUK8-1",
+      "ticker": "KXNHLPTS-27JAN02MTLFLA-MTLCKREIDER22-1",
       "kalshi_yes_ask_cents": 100,
       "kalshi_no_ask_cents": 1,
       "ladder": [
         {
-          "line": 3,
-          "cents": 38,
-          "ticker": "KXNHLPTS-27JAN02MTLFLA-FLABTKACHUK8-3"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Lamine Yamal",
-      "league": "La Liga",
-      "stat": "goals",
-      "line": 1,
-      "line_label": "1+ goals",
-      "game": "Barcelona @ Espanyol",
-      "team": null,
-      "team_verified": false,
-      "ticker": "KXLALIGAGOAL-27JAN02ESPBAR-BARLYAMAL10-1",
-      "kalshi_yes_ask_cents": 47,
-      "kalshi_no_ask_cents": 54,
-      "ladder": [
-        {
-          "line": 1,
-          "cents": 47,
-          "ticker": "KXLALIGAGOAL-27JAN02ESPBAR-BARLYAMAL10-1"
-        },
-        {
           "line": 2,
-          "cents": 13,
-          "ticker": "KXLALIGAGOAL-27JAN02ESPBAR-BARLYAMAL10-2"
-        },
-        {
-          "line": 3,
-          "cents": 3,
-          "ticker": "KXLALIGAGOAL-27JAN02ESPBAR-BARLYAMAL10-3"
+          "cents": 25,
+          "ticker": "KXNHLPTS-27JAN02MTLFLA-MTLCKREIDER22-2"
         }
       ],
       "price_source": "yes_ask",
@@ -726,12 +716,12 @@
       "team": "Chicago Bulls",
       "team_verified": true,
       "ticker": "KXNBAPTS-27JAN02LALCHI-CHINPOWELL24-10",
-      "kalshi_yes_ask_cents": 93,
+      "kalshi_yes_ask_cents": 92,
       "kalshi_no_ask_cents": 10,
       "ladder": [
         {
           "line": 10,
-          "cents": 93,
+          "cents": 92,
           "ticker": "KXNBAPTS-27JAN02LALCHI-CHINPOWELL24-10"
         },
         {
@@ -760,7 +750,7 @@
     },
     {
       "kind": "player",
-      "player": "Chris Kreider",
+      "player": "Cole Caufield",
       "league": "NHL",
       "stat": "points",
       "line": 1,
@@ -768,47 +758,19 @@
       "game": "Montreal Canadiens @ Florida Panthers",
       "team": "Montreal Canadiens",
       "team_verified": true,
-      "ticker": "KXNHLPTS-27JAN02MTLFLA-MTLCKREIDER22-1",
+      "ticker": "KXNHLPTS-27JAN02MTLFLA-MTLCCAUFIELD13-1",
       "kalshi_yes_ask_cents": 100,
-      "kalshi_no_ask_cents": 1,
+      "kalshi_no_ask_cents": 3,
       "ladder": [
         {
           "line": 2,
-          "cents": 91,
-          "ticker": "KXNHLPTS-27JAN02MTLFLA-MTLCKREIDER22-2"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Fermin Lopez",
-      "league": "La Liga",
-      "stat": "goals",
-      "line": 1,
-      "line_label": "1+ goals",
-      "game": "Barcelona @ Espanyol",
-      "team": null,
-      "team_verified": false,
-      "ticker": "KXLALIGAGOAL-27JAN02ESPBAR-BARFLOPEZ7-1",
-      "kalshi_yes_ask_cents": 32,
-      "kalshi_no_ask_cents": 70,
-      "ladder": [
-        {
-          "line": 1,
-          "cents": 32,
-          "ticker": "KXLALIGAGOAL-27JAN02ESPBAR-BARFLOPEZ7-1"
-        },
-        {
-          "line": 2,
-          "cents": 6,
-          "ticker": "KXLALIGAGOAL-27JAN02ESPBAR-BARFLOPEZ7-2"
+          "cents": 39,
+          "ticker": "KXNHLPTS-27JAN02MTLFLA-MTLCCAUFIELD13-2"
         },
         {
           "line": 3,
-          "cents": 2,
-          "ticker": "KXLALIGAGOAL-27JAN02ESPBAR-BARFLOPEZ7-3"
+          "cents": 7,
+          "ticker": "KXNHLPTS-27JAN02MTLFLA-MTLCCAUFIELD13-3"
         }
       ],
       "price_source": "yes_ask",
@@ -825,12 +787,12 @@
       "team": "Phoenix Suns",
       "team_verified": true,
       "ticker": "KXNBAPTS-27JAN02SACPHX-PHXMBRIDGES22-10",
-      "kalshi_yes_ask_cents": 92,
+      "kalshi_yes_ask_cents": 91,
       "kalshi_no_ask_cents": 10,
       "ladder": [
         {
           "line": 10,
-          "cents": 92,
+          "cents": 91,
           "ticker": "KXNBAPTS-27JAN02SACPHX-PHXMBRIDGES22-10"
         },
         {
@@ -840,7 +802,7 @@
         },
         {
           "line": 20,
-          "cents": 42,
+          "cents": 41,
           "ticker": "KXNBAPTS-27JAN02SACPHX-PHXMBRIDGES22-20"
         },
         {
@@ -854,7 +816,7 @@
     },
     {
       "kind": "player",
-      "player": "Cole Caufield",
+      "player": "Lane Hutson",
       "league": "NHL",
       "stat": "points",
       "line": 1,
@@ -862,52 +824,14 @@
       "game": "Montreal Canadiens @ Florida Panthers",
       "team": "Montreal Canadiens",
       "team_verified": true,
-      "ticker": "KXNHLPTS-27JAN02MTLFLA-MTLCCAUFIELD13-1",
+      "ticker": "KXNHLPTS-27JAN02MTLFLA-MTLLHUTSON48-1",
       "kalshi_yes_ask_cents": 100,
-      "kalshi_no_ask_cents": 3,
+      "kalshi_no_ask_cents": 1,
       "ladder": [
         {
-          "line": 2,
-          "cents": 90,
-          "ticker": "KXNHLPTS-27JAN02MTLFLA-MTLCCAUFIELD13-2"
-        },
-        {
           "line": 3,
-          "cents": 85,
-          "ticker": "KXNHLPTS-27JAN02MTLFLA-MTLCCAUFIELD13-3"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Anthony Gordon",
-      "league": "La Liga",
-      "stat": "goals",
-      "line": 1,
-      "line_label": "1+ goals",
-      "game": "Barcelona @ Espanyol",
-      "team": null,
-      "team_verified": false,
-      "ticker": "KXLALIGAGOAL-27JAN02ESPBAR-BARAGORDO17-1",
-      "kalshi_yes_ask_cents": 31,
-      "kalshi_no_ask_cents": 70,
-      "ladder": [
-        {
-          "line": 1,
-          "cents": 31,
-          "ticker": "KXLALIGAGOAL-27JAN02ESPBAR-BARAGORDO17-1"
-        },
-        {
-          "line": 2,
-          "cents": 6,
-          "ticker": "KXLALIGAGOAL-27JAN02ESPBAR-BARAGORDO17-2"
-        },
-        {
-          "line": 3,
-          "cents": 2,
-          "ticker": "KXLALIGAGOAL-27JAN02ESPBAR-BARAGORDO17-3"
+          "cents": 46,
+          "ticker": "KXNHLPTS-27JAN02MTLFLA-MTLLHUTSON48-3"
         }
       ],
       "price_source": "yes_ask",
@@ -944,7 +868,7 @@
         },
         {
           "line": 25,
-          "cents": 19,
+          "cents": 18,
           "ticker": "KXNBAPTS-27JAN02MININD-MINJMCDANIELS3-25"
         }
       ],
@@ -953,55 +877,27 @@
     },
     {
       "kind": "player",
-      "player": "Lane Hutson",
+      "player": "Matthew Tkachuk",
       "league": "NHL",
       "stat": "points",
       "line": 1,
       "line_label": "1+ points",
       "game": "Montreal Canadiens @ Florida Panthers",
-      "team": "Montreal Canadiens",
+      "team": "Florida Panthers",
       "team_verified": true,
-      "ticker": "KXNHLPTS-27JAN02MTLFLA-MTLLHUTSON48-1",
+      "ticker": "KXNHLPTS-27JAN02MTLFLA-FLAMTKACHUK19-1",
       "kalshi_yes_ask_cents": 100,
       "kalshi_no_ask_cents": 1,
       "ladder": [
         {
-          "line": 3,
-          "cents": 90,
-          "ticker": "KXNHLPTS-27JAN02MTLFLA-MTLLHUTSON48-3"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Roberto Fernandez",
-      "league": "La Liga",
-      "stat": "goals",
-      "line": 1,
-      "line_label": "1+ goals",
-      "game": "Barcelona @ Espanyol",
-      "team": null,
-      "team_verified": false,
-      "ticker": "KXLALIGAGOAL-27JAN02ESPBAR-ESPRFERNA9-1",
-      "kalshi_yes_ask_cents": 24,
-      "kalshi_no_ask_cents": 78,
-      "ladder": [
-        {
-          "line": 1,
-          "cents": 24,
-          "ticker": "KXLALIGAGOAL-27JAN02ESPBAR-ESPRFERNA9-1"
-        },
-        {
           "line": 2,
-          "cents": 3,
-          "ticker": "KXLALIGAGOAL-27JAN02ESPBAR-ESPRFERNA9-2"
+          "cents": 40,
+          "ticker": "KXNHLPTS-27JAN02MTLFLA-FLAMTKACHUK19-2"
         },
         {
           "line": 3,
-          "cents": 2,
-          "ticker": "KXLALIGAGOAL-27JAN02ESPBAR-ESPRFERNA9-3"
+          "cents": 9,
+          "ticker": "KXNHLPTS-27JAN02MTLFLA-FLAMTKACHUK19-3"
         }
       ],
       "price_source": "yes_ask",
@@ -1033,112 +929,13 @@
         },
         {
           "line": 20,
-          "cents": 38,
+          "cents": 37,
           "ticker": "KXNBAPTS-27JAN02MININD-MINADOSUNMU13-20"
         },
         {
           "line": 25,
           "cents": 16,
           "ticker": "KXNBAPTS-27JAN02MININD-MINADOSUNMU13-25"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Matthew Tkachuk",
-      "league": "NHL",
-      "stat": "points",
-      "line": 1,
-      "line_label": "1+ points",
-      "game": "Montreal Canadiens @ Florida Panthers",
-      "team": "Florida Panthers",
-      "team_verified": true,
-      "ticker": "KXNHLPTS-27JAN02MTLFLA-FLAMTKACHUK19-1",
-      "kalshi_yes_ask_cents": 100,
-      "kalshi_no_ask_cents": 1,
-      "ladder": [
-        {
-          "line": 2,
-          "cents": 52,
-          "ticker": "KXNHLPTS-27JAN02MTLFLA-FLAMTKACHUK19-2"
-        },
-        {
-          "line": 3,
-          "cents": 11,
-          "ticker": "KXNHLPTS-27JAN02MTLFLA-FLAMTKACHUK19-3"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Dani Olmo",
-      "league": "La Liga",
-      "stat": "goals",
-      "line": 1,
-      "line_label": "1+ goals",
-      "game": "Barcelona @ Espanyol",
-      "team": null,
-      "team_verified": false,
-      "ticker": "KXLALIGAGOAL-27JAN02ESPBAR-BARDOLMO20-1",
-      "kalshi_yes_ask_cents": 21,
-      "kalshi_no_ask_cents": 81,
-      "ladder": [
-        {
-          "line": 1,
-          "cents": 21,
-          "ticker": "KXLALIGAGOAL-27JAN02ESPBAR-BARDOLMO20-1"
-        },
-        {
-          "line": 2,
-          "cents": 4,
-          "ticker": "KXLALIGAGOAL-27JAN02ESPBAR-BARDOLMO20-2"
-        },
-        {
-          "line": 3,
-          "cents": 2,
-          "ticker": "KXLALIGAGOAL-27JAN02ESPBAR-BARDOLMO20-3"
-        }
-      ],
-      "price_source": "yes_ask",
-      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
-    },
-    {
-      "kind": "player",
-      "player": "Zach LaVine",
-      "league": "NBA",
-      "stat": "points",
-      "line": 10,
-      "line_label": "10+ points",
-      "game": "Sacramento Kings @ Phoenix Suns",
-      "team": "Sacramento Kings",
-      "team_verified": true,
-      "ticker": "KXNBAPTS-27JAN02SACPHX-SACZLAVINE8-10",
-      "kalshi_yes_ask_cents": 88,
-      "kalshi_no_ask_cents": 16,
-      "ladder": [
-        {
-          "line": 10,
-          "cents": 88,
-          "ticker": "KXNBAPTS-27JAN02SACPHX-SACZLAVINE8-10"
-        },
-        {
-          "line": 15,
-          "cents": 67,
-          "ticker": "KXNBAPTS-27JAN02SACPHX-SACZLAVINE8-15"
-        },
-        {
-          "line": 20,
-          "cents": 40,
-          "ticker": "KXNBAPTS-27JAN02SACPHX-SACZLAVINE8-20"
-        },
-        {
-          "line": 25,
-          "cents": 17,
-          "ticker": "KXNBAPTS-27JAN02SACPHX-SACZLAVINE8-25"
         }
       ],
       "price_source": "yes_ask",
@@ -1160,14 +957,202 @@
       "ladder": [
         {
           "line": 3,
-          "cents": 86,
+          "cents": 44,
           "ticker": "KXNHLPTS-27JAN02MTLFLA-MTLNSUZUKI14-3"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Damian Lillard",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "Boston Celtics @ Portland Trail Blazers",
+      "team": "Portland Trail Blazers",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-27JAN02BOSPOR-PORDLILLARD0-10",
+      "kalshi_yes_ask_cents": 87,
+      "kalshi_no_ask_cents": 14,
+      "ladder": [
+        {
+          "line": 10,
+          "cents": 87,
+          "ticker": "KXNBAPTS-27JAN02BOSPOR-PORDLILLARD0-10"
+        },
+        {
+          "line": 15,
+          "cents": 67,
+          "ticker": "KXNBAPTS-27JAN02BOSPOR-PORDLILLARD0-15"
+        },
+        {
+          "line": 20,
+          "cents": 40,
+          "ticker": "KXNBAPTS-27JAN02BOSPOR-PORDLILLARD0-20"
+        },
+        {
+          "line": 25,
+          "cents": 18,
+          "ticker": "KXNBAPTS-27JAN02BOSPOR-PORDLILLARD0-25"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Noah Dobson",
+      "league": "NHL",
+      "stat": "points",
+      "line": 1,
+      "line_label": "1+ points",
+      "game": "Montreal Canadiens @ Florida Panthers",
+      "team": "Montreal Canadiens",
+      "team_verified": true,
+      "ticker": "KXNHLPTS-27JAN02MTLFLA-MTLNDOBSON53-1",
+      "kalshi_yes_ask_cents": 100,
+      "kalshi_no_ask_cents": 1,
+      "ladder": [
+        {
+          "line": 3,
+          "cents": 26,
+          "ticker": "KXNHLPTS-27JAN02MTLFLA-MTLNDOBSON53-3"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Payton Pritchard",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "Boston Celtics @ Portland Trail Blazers",
+      "team": "Boston Celtics",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-27JAN02BOSPOR-BOSPPRITCHARD11-10",
+      "kalshi_yes_ask_cents": 87,
+      "kalshi_no_ask_cents": 15,
+      "ladder": [
+        {
+          "line": 10,
+          "cents": 87,
+          "ticker": "KXNBAPTS-27JAN02BOSPOR-BOSPPRITCHARD11-10"
+        },
+        {
+          "line": 15,
+          "cents": 64,
+          "ticker": "KXNBAPTS-27JAN02BOSPOR-BOSPPRITCHARD11-15"
+        },
+        {
+          "line": 20,
+          "cents": 35,
+          "ticker": "KXNBAPTS-27JAN02BOSPOR-BOSPPRITCHARD11-20"
+        },
+        {
+          "line": 25,
+          "cents": 14,
+          "ticker": "KXNBAPTS-27JAN02BOSPOR-BOSPPRITCHARD11-25"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Sam Reinhart",
+      "league": "NHL",
+      "stat": "points",
+      "line": 1,
+      "line_label": "1+ points",
+      "game": "Montreal Canadiens @ Florida Panthers",
+      "team": "Florida Panthers",
+      "team_verified": true,
+      "ticker": "KXNHLPTS-27JAN02MTLFLA-FLASREINHART13-1",
+      "kalshi_yes_ask_cents": 100,
+      "kalshi_no_ask_cents": 1,
+      "ladder": [
+        {
+          "line": 3,
+          "cents": 42,
+          "ticker": "KXNHLPTS-27JAN02MTLFLA-FLASREINHART13-3"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Zach LaVine",
+      "league": "NBA",
+      "stat": "points",
+      "line": 10,
+      "line_label": "10+ points",
+      "game": "Sacramento Kings @ Phoenix Suns",
+      "team": "Sacramento Kings",
+      "team_verified": true,
+      "ticker": "KXNBAPTS-27JAN02SACPHX-SACZLAVINE8-10",
+      "kalshi_yes_ask_cents": 87,
+      "kalshi_no_ask_cents": 15,
+      "ladder": [
+        {
+          "line": 10,
+          "cents": 87,
+          "ticker": "KXNBAPTS-27JAN02SACPHX-SACZLAVINE8-10"
+        },
+        {
+          "line": 15,
+          "cents": 67,
+          "ticker": "KXNBAPTS-27JAN02SACPHX-SACZLAVINE8-15"
+        },
+        {
+          "line": 20,
+          "cents": 40,
+          "ticker": "KXNBAPTS-27JAN02SACPHX-SACZLAVINE8-20"
+        },
+        {
+          "line": 25,
+          "cents": 18,
+          "ticker": "KXNBAPTS-27JAN02SACPHX-SACZLAVINE8-25"
+        }
+      ],
+      "price_source": "yes_ask",
+      "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
+    },
+    {
+      "kind": "player",
+      "player": "Seth Jones",
+      "league": "NHL",
+      "stat": "points",
+      "line": 1,
+      "line_label": "1+ points",
+      "game": "Montreal Canadiens @ Florida Panthers",
+      "team": "Florida Panthers",
+      "team_verified": true,
+      "ticker": "KXNHLPTS-27JAN02MTLFLA-FLASJONES3-1",
+      "kalshi_yes_ask_cents": 100,
+      "kalshi_no_ask_cents": 3,
+      "ladder": [
+        {
+          "line": 2,
+          "cents": 32,
+          "ticker": "KXNHLPTS-27JAN02MTLFLA-FLASJONES3-2"
+        },
+        {
+          "line": 3,
+          "cents": 7,
+          "ticker": "KXNHLPTS-27JAN02MTLFLA-FLASJONES3-3"
         }
       ],
       "price_source": "yes_ask",
       "note": "Priced from the live Kalshi public markets endpoint; ask in cents."
     }
   ],
-  "top_legs_note": "Top 20 priced legs for today's games, including 6 soccer. Ranked lowest line first within each sport, then highest Kalshi yes-ask; sports interleaved round-robin (NBA, NHL, NFL, Soccer; soccer capped at 8 unless only soccer is priced). NBA points 10-20 only, NHL 1+ point only, NFL passing completions 12-24 only, soccer anytime goalscorer 1+ goals, then match total Over 2.5 goals, then match winner; no assists/rebounds. No soccer team-total series exists on Kalshi, so team totals are not offered. Prices are Kalshi yes-ask in cents.",
+  "top_legs_note": "Top 20 priced legs for today's games. Ranked lowest line first within each sport, then highest Kalshi yes-ask; sports interleaved round-robin (NBA, NHL, NFL, Soccer; soccer capped at 8 unless only soccer is priced). NBA points 10-20 only, NHL 1+ point only, NFL passing completions 12-24 only, soccer anytime goalscorer 1+ goals, then match total Over 2.5 goals, then match winner; no assists/rebounds. No soccer team-total series exists on Kalshi, so team totals are not offered. Prices are Kalshi yes-ask in cents.",
   "note": "Public scan feed for Parlay Research Lab. Games come from ESPN scoreboards. Kalshi prices are only included when the public endpoint actually returns them; otherwise live_available is false and no price is shown. Each leg's game is checked against the player's team on ESPN rosters (team_verified=true); a leg whose verified team is not playing today is dropped, never published under the wrong game."
 }
