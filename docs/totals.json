@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2027-01-02T15:16:03.373177+00:00",
+  "generated_at_utc": "2027-01-02T16:00:23.656376+00:00",
   "dates_covered_utc": [
     "20270101",
     "20270102",
@@ -1002,7 +1002,7 @@
         "away": {
           "games_last_4_days": 3,
           "road_streak": 1,
-          "miles_last_3_moves": 850,
+          "miles_last_3_moves": 1242,
           "tz_changes": 1,
           "rest_days": 1,
           "fatigued": true,
@@ -1121,14 +1121,8 @@
         "indoor": false,
         "elevation_ft": 164,
         "altitude": "Low altitude",
-        "forecast": {
-          "time": "2027-01-02T00:00",
-          "temp_f": 33.7,
-          "wind_mph": 6.9,
-          "precip_chance_pct": 0,
-          "description": "Clear sky"
-        },
-        "forecast_note": null
+        "forecast": null,
+        "forecast_note": "Weather not loaded."
       },
       "travel": {
         "home": {
@@ -1492,7 +1486,7 @@
         "away": {
           "games_last_4_days": 3,
           "road_streak": 2,
-          "miles_last_3_moves": 2277,
+          "miles_last_3_moves": 2825,
           "tz_changes": 2,
           "rest_days": 2,
           "fatigued": true,
@@ -1550,7 +1544,7 @@
             "team": "New Jersey Devils",
             "player": "Anthony Mantha",
             "status": "Out",
-            "date": "2027-01-02T00:01Z",
+            "date": "2027-01-02T15:36Z",
             "detail": "OUT"
           },
           {
@@ -1824,7 +1818,14 @@
         "home_back_to_back": true,
         "away_back_to_back": true
       },
-      "weather": null,
+      "weather": {
+        "city": "Washington",
+        "indoor": true,
+        "elevation_ft": 23,
+        "altitude": "Low altitude",
+        "forecast": null,
+        "forecast_note": "Indoor venue \u2014 weather does not affect play."
+      },
       "travel": {
         "home": {
           "games_last_4_days": 2,
@@ -2834,7 +2835,7 @@
       "altitude": {
         "venue_elev_ft": 600,
         "away_home_city": "Orlando",
-        "away_home_elev_ft": null,
+        "away_home_elev_ft": 98,
         "away_from_low_altitude": false,
         "away_recent_altitude": false,
         "note": "Venue 600 ft."
@@ -2881,7 +2882,7 @@
             "player": "Franz Wagner",
             "status": "Out",
             "date": "2026-12-30T22:34Z",
-            "detail": "OUT"
+            "detail": "GTD"
           },
           {
             "team": "Orlando Magic",
@@ -3616,7 +3617,7 @@
       "altitude": {
         "venue_elev_ft": 39,
         "away_home_city": "Dallas",
-        "away_home_elev_ft": null,
+        "away_home_elev_ft": 420,
         "away_from_low_altitude": false,
         "away_recent_altitude": false,
         "note": "Venue 39 ft."
@@ -4766,14 +4767,8 @@
         "indoor": false,
         "elevation_ft": 20,
         "altitude": "Low altitude",
-        "forecast": {
-          "time": "2027-01-02T11:00",
-          "temp_f": 61.5,
-          "wind_mph": 12.2,
-          "precip_chance_pct": 10,
-          "description": "Overcast"
-        },
-        "forecast_note": null
+        "forecast": null,
+        "forecast_note": "Weather not loaded."
       },
       "travel": {
         "home": {
@@ -4852,14 +4847,8 @@
         "indoor": false,
         "elevation_ft": 318,
         "altitude": "Low altitude",
-        "forecast": {
-          "time": "2027-01-02T12:00",
-          "temp_f": 37.3,
-          "wind_mph": 11.0,
-          "precip_chance_pct": 0,
-          "description": "Clear sky"
-        },
-        "forecast_note": null
+        "forecast": null,
+        "forecast_note": "Weather not loaded."
       },
       "travel": {
         "home": {
@@ -4938,14 +4927,8 @@
         "indoor": false,
         "elevation_ft": 2182,
         "altitude": "Low altitude",
-        "forecast": {
-          "time": "2027-01-02T13:00",
-          "temp_f": 53.1,
-          "wind_mph": 16.1,
-          "precip_chance_pct": 3,
-          "description": "Overcast"
-        },
-        "forecast_note": null
+        "forecast": null,
+        "forecast_note": "Weather not loaded."
       },
       "travel": {
         "home": {
@@ -4990,11 +4973,11 @@
       "sport_path": "soccer/ita.1",
       "home_abbr": "FIO",
       "away_abbr": "LAZ",
-      "home_record": "3-3-10",
-      "away_record": "13-3-0",
-      "status": "STATUS_SECOND_HALF",
-      "status_detail": "54'",
-      "clock": "54'",
+      "home_record": "4-3-10",
+      "away_record": "13-3-1",
+      "status": "STATUS_FULL_TIME",
+      "status_detail": "FT",
+      "clock": "90'+4'",
       "venue": {
         "name": "Stadio Artemio Franchi",
         "city": "Firenze",
@@ -5002,40 +4985,15 @@
         "country": "Italy",
         "indoor": null
       },
-      "home_score": 4.0,
-      "away_score": 1.0,
-      "total": 3.5,
-      "odds_details": "LAZ -105",
-      "odds_provider": "DraftKings",
-      "dk": {
-        "over": {
-          "close": {
-            "line": 3.5,
-            "odds": 125
-          },
-          "open": {
-            "line": 2.5,
-            "odds": -145
-          }
-        },
-        "under": {
-          "close": {
-            "line": 3.5,
-            "odds": -160
-          },
-          "open": {
-            "line": 2.5,
-            "odds": 105
-          }
-        },
-        "open_total": 2.5,
-        "close_total": 3.5,
-        "total_move": 1.0,
-        "steam": true
-      },
+      "home_score": 5.0,
+      "away_score": 2.0,
+      "total": null,
+      "odds_details": null,
+      "odds_provider": null,
+      "dk": {},
       "buildable": false,
       "last10": null,
-      "last10_note": "Last-10 not loaded for soccer in this feed \u2014 no lean, pass.",
+      "last10_note": "No posted total, so no lean can be calculated.",
       "h2h": null,
       "h2h_note": "No recent meeting found in the last two seasons \u2014 no rivalry read, no edge from head-to-head.",
       "rest": {
@@ -5044,7 +5002,14 @@
         "home_back_to_back": false,
         "away_back_to_back": false
       },
-      "weather": null,
+      "weather": {
+        "city": "Firenze",
+        "indoor": false,
+        "elevation_ft": 190,
+        "altitude": "Low altitude",
+        "forecast": null,
+        "forecast_note": "Weather not loaded."
+      },
       "travel": {
         "home": {
           "games_last_4_days": 1,
@@ -5088,11 +5053,11 @@
       "sport_path": "soccer/ita.1",
       "home_abbr": "TOR",
       "away_abbr": "VEN",
-      "home_record": "5-4-7",
-      "away_record": "3-2-11",
-      "status": "STATUS_SECOND_HALF",
-      "status_detail": "55'",
-      "clock": "55'",
+      "home_record": "6-4-7",
+      "away_record": "3-2-12",
+      "status": "STATUS_FULL_TIME",
+      "status_detail": "FT",
+      "clock": "90'+3'",
       "venue": {
         "name": "Stadio Olimpico Grande Torino",
         "city": "Torino",
@@ -5100,40 +5065,15 @@
         "country": "Italy",
         "indoor": null
       },
-      "home_score": 1.0,
+      "home_score": 2.0,
       "away_score": 1.0,
-      "total": 2.5,
-      "odds_details": "TOR +135",
-      "odds_provider": "DraftKings",
-      "dk": {
-        "over": {
-          "close": {
-            "line": 2.5,
-            "odds": -115
-          },
-          "open": {
-            "line": 2.5,
-            "odds": -110
-          }
-        },
-        "under": {
-          "close": {
-            "line": 2.5,
-            "odds": -110
-          },
-          "open": {
-            "line": 2.5,
-            "odds": -125
-          }
-        },
-        "open_total": 2.5,
-        "close_total": 2.5,
-        "total_move": 0.0,
-        "steam": false
-      },
+      "total": null,
+      "odds_details": null,
+      "odds_provider": null,
+      "dk": {},
       "buildable": false,
       "last10": null,
-      "last10_note": "Last-10 not loaded for soccer in this feed \u2014 no lean, pass.",
+      "last10_note": "No posted total, so no lean can be calculated.",
       "h2h": null,
       "h2h_note": "No recent meeting found in the last two seasons \u2014 no rivalry read, no edge from head-to-head.",
       "rest": {
@@ -5147,14 +5087,8 @@
         "indoor": false,
         "elevation_ft": 784,
         "altitude": "Low altitude",
-        "forecast": {
-          "time": "2027-01-02T14:00",
-          "temp_f": 44.1,
-          "wind_mph": 3.4,
-          "precip_chance_pct": 5,
-          "description": "Clear sky"
-        },
-        "forecast_note": null
+        "forecast": null,
+        "forecast_note": "Weather not loaded."
       },
       "travel": {
         "home": {
@@ -5201,9 +5135,9 @@
       "away_abbr": "IPS",
       "home_record": "12-5-1",
       "away_record": "3-4-11",
-      "status": "STATUS_FIRST_HALF",
-      "status_detail": "16'",
-      "clock": "16'",
+      "status": "STATUS_HALFTIME",
+      "status_detail": "HT",
+      "clock": "45'+2'",
       "venue": {
         "name": "Emirates Stadium",
         "city": "London",
@@ -5258,14 +5192,8 @@
         "indoor": false,
         "elevation_ft": 82,
         "altitude": "Low altitude",
-        "forecast": {
-          "time": "2027-01-02T15:00",
-          "temp_f": 39.8,
-          "wind_mph": 7.4,
-          "precip_chance_pct": 0,
-          "description": "Clear sky"
-        },
-        "forecast_note": null
+        "forecast": null,
+        "forecast_note": "Weather not loaded."
       },
       "travel": {
         "home": {
@@ -5312,9 +5240,9 @@
       "away_abbr": "CRY",
       "home_record": "7-8-3",
       "away_record": "3-4-11",
-      "status": "STATUS_FIRST_HALF",
-      "status_detail": "16'",
-      "clock": "16'",
+      "status": "STATUS_HALFTIME",
+      "status_detail": "HT",
+      "clock": "45'+3'",
       "venue": {
         "name": "Gtech Community Stadium",
         "city": "Brentford",
@@ -5322,8 +5250,8 @@
         "country": "England",
         "indoor": null
       },
-      "home_score": 0.0,
-      "away_score": 1.0,
+      "home_score": 1.0,
+      "away_score": 2.0,
       "total": 2.5,
       "odds_details": "BRE -180",
       "odds_provider": "DraftKings",
@@ -5369,14 +5297,8 @@
         "indoor": false,
         "elevation_ft": 1299,
         "altitude": "Low altitude",
-        "forecast": {
-          "time": "2027-01-02T15:00",
-          "temp_f": 33.4,
-          "wind_mph": 11.4,
-          "precip_chance_pct": 0,
-          "description": "Fog"
-        },
-        "forecast_note": null
+        "forecast": null,
+        "forecast_note": "Weather not loaded."
       },
       "travel": {
         "home": {
@@ -5423,9 +5345,9 @@
       "away_abbr": "COV",
       "home_record": "9-6-3",
       "away_record": "5-1-12",
-      "status": "STATUS_FIRST_HALF",
-      "status_detail": "16'",
-      "clock": "16'",
+      "status": "STATUS_HALFTIME",
+      "status_detail": "HT",
+      "clock": "45'+2'",
       "venue": {
         "name": "Anfield",
         "city": "Liverpool",
@@ -5434,7 +5356,7 @@
         "indoor": null
       },
       "home_score": 0.0,
-      "away_score": 0.0,
+      "away_score": 1.0,
       "total": 3.5,
       "odds_details": "LIV -475",
       "odds_provider": "DraftKings",
@@ -5480,14 +5402,8 @@
         "indoor": false,
         "elevation_ft": 98,
         "altitude": "Low altitude",
-        "forecast": {
-          "time": "2027-01-02T15:00",
-          "temp_f": 40.6,
-          "wind_mph": 8.1,
-          "precip_chance_pct": 0,
-          "description": "Clear sky"
-        },
-        "forecast_note": null
+        "forecast": null,
+        "forecast_note": "Weather not loaded."
       },
       "travel": {
         "home": {
@@ -5534,9 +5450,9 @@
       "away_abbr": "FUL",
       "home_record": "4-7-7",
       "away_record": "2-7-9",
-      "status": "STATUS_IN_PROGRESS",
-      "status_detail": "16'",
-      "clock": "16'",
+      "status": "STATUS_HALFTIME",
+      "status_detail": "HT",
+      "clock": "45'+2'",
       "venue": {
         "name": "The City Ground",
         "city": "Nottingham",
@@ -5591,14 +5507,8 @@
         "indoor": false,
         "elevation_ft": 151,
         "altitude": "Low altitude",
-        "forecast": {
-          "time": "2027-01-02T15:00",
-          "temp_f": 40.0,
-          "wind_mph": 5.8,
-          "precip_chance_pct": 2,
-          "description": "Overcast"
-        },
-        "forecast_note": null
+        "forecast": null,
+        "forecast_note": "Weather not loaded."
       },
       "travel": {
         "home": {
@@ -5645,9 +5555,9 @@
       "away_abbr": "HUL",
       "home_record": "4-5-9",
       "away_record": "6-7-5",
-      "status": "STATUS_FIRST_HALF",
-      "status_detail": "14'",
-      "clock": "14'",
+      "status": "STATUS_HALFTIME",
+      "status_detail": "HT",
+      "clock": "45'+1'",
       "venue": {
         "name": "Stadium of Light",
         "city": "Sunderland",
@@ -5702,14 +5612,8 @@
         "indoor": false,
         "elevation_ft": 118,
         "altitude": "Low altitude",
-        "forecast": {
-          "time": "2027-01-02T15:00",
-          "temp_f": 37.6,
-          "wind_mph": 9.8,
-          "precip_chance_pct": 0,
-          "description": "Clear sky"
-        },
-        "forecast_note": null
+        "forecast": null,
+        "forecast_note": "Weather not loaded."
       },
       "travel": {
         "home": {
@@ -5756,9 +5660,9 @@
       "away_abbr": "VAL",
       "home_record": "2-7-8",
       "away_record": "4-5-8",
-      "status": "STATUS_SCHEDULED",
-      "status_detail": "Sat, January 2nd at 10:15 AM EST",
-      "clock": "0'",
+      "status": "STATUS_FIRST_HALF",
+      "status_detail": "45'",
+      "clock": "45'",
       "venue": {
         "name": "Estadi Ciutat de Val\u00e8ncia",
         "city": "Manises",
@@ -5769,13 +5673,13 @@
       "home_score": 0.0,
       "away_score": 0.0,
       "total": 2.5,
-      "odds_details": "LEV -0.5",
+      "odds_details": "LEV +175",
       "odds_provider": "DraftKings",
       "dk": {
         "over": {
           "close": {
-            "line": null,
-            "odds": null
+            "line": 2.5,
+            "odds": 135
           },
           "open": {
             "line": 2.5,
@@ -5784,8 +5688,8 @@
         },
         "under": {
           "close": {
-            "line": null,
-            "odds": null
+            "line": 2.5,
+            "odds": -170
           },
           "open": {
             "line": 2.5,
@@ -5793,11 +5697,11 @@
           }
         },
         "open_total": 2.5,
-        "close_total": null,
-        "total_move": null,
+        "close_total": 2.5,
+        "total_move": 0.0,
         "steam": false
       },
-      "buildable": true,
+      "buildable": false,
       "last10": null,
       "last10_note": "Last-10 not loaded for soccer in this feed \u2014 no lean, pass.",
       "h2h": null,
@@ -5813,20 +5717,14 @@
         "indoor": false,
         "elevation_ft": 180,
         "altitude": "Low altitude",
-        "forecast": {
-          "time": "2027-01-02T15:00",
-          "temp_f": 67.8,
-          "wind_mph": 12.7,
-          "precip_chance_pct": 0,
-          "description": "Overcast"
-        },
-        "forecast_note": null
+        "forecast": null,
+        "forecast_note": "Weather not loaded."
       },
       "travel": {
         "home": {
           "games_last_4_days": 1,
           "road_streak": 0,
-          "miles_last_3_moves": 0,
+          "miles_last_3_moves": 366,
           "tz_changes": 0,
           "rest_days": 21,
           "fatigued": false,
@@ -5836,7 +5734,7 @@
         "away": {
           "games_last_4_days": 1,
           "road_streak": 2,
-          "miles_last_3_moves": 0,
+          "miles_last_3_moves": 366,
           "tz_changes": 0,
           "rest_days": 20,
           "fatigued": false,
@@ -5880,13 +5778,13 @@
       "home_score": 0.0,
       "away_score": 0.0,
       "total": 2.5,
-      "odds_details": "OLM +135",
+      "odds_details": "OLM -0.5",
       "odds_provider": "DraftKings",
       "dk": {
         "over": {
           "close": {
-            "line": 2.5,
-            "odds": -150
+            "line": null,
+            "odds": null
           },
           "open": {
             "line": 2.5,
@@ -5895,8 +5793,8 @@
         },
         "under": {
           "close": {
-            "line": 2.5,
-            "odds": 120
+            "line": null,
+            "odds": null
           },
           "open": {
             "line": 2.5,
@@ -5904,8 +5802,8 @@
           }
         },
         "open_total": 2.5,
-        "close_total": 2.5,
-        "total_move": 0.0,
+        "close_total": null,
+        "total_move": null,
         "steam": false
       },
       "buildable": true,
@@ -5984,14 +5882,14 @@
       },
       "home_score": 0.0,
       "away_score": 0.0,
-      "total": 149.5,
+      "total": 150.5,
       "odds_details": "ISU -3.5",
       "odds_provider": "DraftKings",
       "dk": {
         "over": {
           "close": {
-            "line": 149.5,
-            "odds": -105
+            "line": 150.5,
+            "odds": -109
           },
           "open": {
             "line": 149.5,
@@ -6000,8 +5898,8 @@
         },
         "under": {
           "close": {
-            "line": 149.5,
-            "odds": -116
+            "line": 150.5,
+            "odds": -111
           },
           "open": {
             "line": 149.5,
@@ -6009,9 +5907,9 @@
           }
         },
         "open_total": 149.5,
-        "close_total": 149.5,
-        "total_move": 0.0,
-        "steam": false
+        "close_total": 150.5,
+        "total_move": 1.0,
+        "steam": true
       },
       "buildable": true,
       "last10": {
@@ -6102,20 +6000,20 @@
           "away_games": 1
         },
         "home_over": 1,
-        "away_over": 9,
-        "combined_over": 10,
+        "away_over": 8,
+        "combined_over": 9,
         "combined_n10": 20,
         "home_over20": 2,
-        "away_over20": 11,
+        "away_over20": 10,
         "home_n20": 14,
         "away_n20": 14,
-        "combined_over20": 13,
+        "combined_over20": 12,
         "combined_n20": 28,
-        "combined_under": 10,
-        "combined_under20": 15,
+        "combined_under": 11,
+        "combined_under20": 16,
         "combined_last10_avg": 149.2,
         "projection": 149.2,
-        "gap": -0.3,
+        "gap": -1.3,
         "lean": "Pass",
         "lean_label": "Pass \u2014 no lean"
       },
@@ -6167,7 +6065,7 @@
           "underperforms": true,
           "overperforms": false
         },
-        "take": "Arizona Wildcats won 2 of the last 2, Iowa State Cyclones won 0. Totals went Over today's line in 1 of 2 (avg total 146.0 vs today's line 149.5). Iowa State Cyclones underperforms in this matchup \u2014 averages -10.7 points vs its last-10 scoring average. Arizona Wildcats underperforms in this matchup \u2014 averages -12.8 points vs its last-10 scoring average."
+        "take": "Arizona Wildcats won 2 of the last 2, Iowa State Cyclones won 0. Totals went Over today's line in 1 of 2 (avg total 146.0 vs today's line 150.5). Iowa State Cyclones underperforms in this matchup \u2014 averages -10.7 points vs its last-10 scoring average. Arizona Wildcats underperforms in this matchup \u2014 averages -12.8 points vs its last-10 scoring average."
       },
       "h2h_note": null,
       "rest": {
@@ -6247,14 +6145,14 @@
       },
       "home_score": 0.0,
       "away_score": 0.0,
-      "total": 139.5,
-      "odds_details": "CIN -1.5",
+      "total": 138.5,
+      "odds_details": "TTU -1.5",
       "odds_provider": "DraftKings",
       "dk": {
         "over": {
           "close": {
-            "line": 139.5,
-            "odds": -106
+            "line": 138.5,
+            "odds": -107
           },
           "open": {
             "line": 137.5,
@@ -6263,8 +6161,8 @@
         },
         "under": {
           "close": {
-            "line": 139.5,
-            "odds": -114
+            "line": 138.5,
+            "odds": -113
           },
           "open": {
             "line": 137.5,
@@ -6272,8 +6170,8 @@
           }
         },
         "open_total": 137.5,
-        "close_total": 139.5,
-        "total_move": 2.0,
+        "close_total": 138.5,
+        "total_move": 1.0,
         "steam": true
       },
       "buildable": true,
@@ -6377,9 +6275,9 @@
         "combined_under20": 16,
         "combined_last10_avg": 136.2,
         "projection": 136.2,
-        "gap": -3.3,
-        "lean": "Under",
-        "lean_label": "Under lean"
+        "gap": -2.3,
+        "lean": "Pass",
+        "lean_label": "Pass \u2014 no lean"
       },
       "last10_note": null,
       "h2h": {
@@ -6416,7 +6314,7 @@
           "underperforms": false,
           "overperforms": true
         },
-        "take": "Texas Tech Red Raiders won 1 of the last 1, Cincinnati Bearcats won 0. Totals went Over today's line in 1 of 1 (avg total 148.0 vs today's line 139.5). Cincinnati Bearcats underperforms in this matchup \u2014 averages -13.1 points vs its last-10 scoring average. Texas Tech Red Raiders scores more vs this opponent than usual (+6.0 vs its last-10 scoring average)."
+        "take": "Texas Tech Red Raiders won 1 of the last 1, Cincinnati Bearcats won 0. Totals went Over today's line in 1 of 1 (avg total 148.0 vs today's line 138.5). Cincinnati Bearcats underperforms in this matchup \u2014 averages -13.1 points vs its last-10 scoring average. Texas Tech Red Raiders scores more vs this opponent than usual (+6.0 vs its last-10 scoring average)."
       },
       "h2h_note": null,
       "rest": {
@@ -6496,14 +6394,14 @@
       },
       "home_score": 0.0,
       "away_score": 0.0,
-      "total": 37.5,
-      "odds_details": "WIS -1.5",
+      "total": 38.5,
+      "odds_details": "WIS -3",
       "odds_provider": "DraftKings",
       "dk": {
         "over": {
           "close": {
-            "line": 37.5,
-            "odds": -118
+            "line": 38.5,
+            "odds": -112
           },
           "open": {
             "line": 37.5,
@@ -6512,8 +6410,8 @@
         },
         "under": {
           "close": {
-            "line": 37.5,
-            "odds": -102
+            "line": 38.5,
+            "odds": -108
           },
           "open": {
             "line": 37.5,
@@ -6521,9 +6419,9 @@
           }
         },
         "open_total": 37.5,
-        "close_total": 37.5,
-        "total_move": 0.0,
-        "steam": false
+        "close_total": 38.5,
+        "total_move": 1.0,
+        "steam": true
       },
       "buildable": true,
       "last10": null,
@@ -6541,14 +6439,8 @@
         "indoor": false,
         "elevation_ft": 98,
         "altitude": "Low altitude",
-        "forecast": {
-          "time": "2027-01-02T17:00",
-          "temp_f": 64.3,
-          "wind_mph": 4.7,
-          "precip_chance_pct": 0,
-          "description": "Clear sky"
-        },
-        "forecast_note": null
+        "forecast": null,
+        "forecast_note": "Weather not loaded."
       },
       "travel": {
         "home": {
@@ -6658,14 +6550,8 @@
         "indoor": false,
         "elevation_ft": 1890,
         "altitude": "Low altitude",
-        "forecast": {
-          "time": "2027-01-02T17:00",
-          "temp_f": 33.0,
-          "wind_mph": 2.7,
-          "precip_chance_pct": 0,
-          "description": "Overcast"
-        },
-        "forecast_note": null
+        "forecast": null,
+        "forecast_note": "Weather not loaded."
       },
       "travel": {
         "home": {
@@ -6693,7 +6579,7 @@
       "altitude": {
         "venue_elev_ft": 1890,
         "away_home_city": "Frosinone",
-        "away_home_elev_ft": null,
+        "away_home_elev_ft": 955,
         "away_from_low_altitude": false,
         "away_recent_altitude": false,
         "note": "Venue 1,890 ft."
@@ -6769,14 +6655,8 @@
         "indoor": false,
         "elevation_ft": 253,
         "altitude": "Low altitude",
-        "forecast": {
-          "time": "2027-01-02T17:00",
-          "temp_f": 80.1,
-          "wind_mph": 8.5,
-          "precip_chance_pct": 72,
-          "description": "Light drizzle"
-        },
-        "forecast_note": null
+        "forecast": null,
+        "forecast_note": "Weather not loaded."
       },
       "travel": {
         "home": {
@@ -6792,7 +6672,7 @@
         "away": {
           "games_last_4_days": 1,
           "road_streak": 1,
-          "miles_last_3_moves": 221,
+          "miles_last_3_moves": 697,
           "tz_changes": 0,
           "rest_days": 14,
           "fatigued": false,
@@ -6880,14 +6760,8 @@
         "indoor": false,
         "elevation_ft": 62,
         "altitude": "Low altitude",
-        "forecast": {
-          "time": "2027-01-02T17:00",
-          "temp_f": 39.2,
-          "wind_mph": 6.5,
-          "precip_chance_pct": 1,
-          "description": "Partly cloudy"
-        },
-        "forecast_note": null
+        "forecast": null,
+        "forecast_note": "Weather not loaded."
       },
       "travel": {
         "home": {
@@ -7210,7 +7084,7 @@
       "home_score": 0.0,
       "away_score": 0.0,
       "total": 216.5,
-      "odds_details": "CLE -2.5",
+      "odds_details": "CLE -1.5",
       "odds_provider": "DraftKings",
       "dk": {
         "over": {
@@ -7509,6 +7383,13 @@
           },
           {
             "team": "Cleveland Cavaliers",
+            "player": "Craig Porter Jr.",
+            "status": "Day-To-Day",
+            "date": "2027-01-02T15:21Z",
+            "detail": "GTD"
+          },
+          {
+            "team": "Cleveland Cavaliers",
             "player": "Jaylon Tyson",
             "status": "Out",
             "date": "2027-01-01T21:53Z",
@@ -7573,7 +7454,7 @@
         "over": {
           "close": {
             "line": 6.5,
-            "odds": 110
+            "odds": 114
           },
           "open": {
             "line": 6.5,
@@ -7583,7 +7464,7 @@
         "under": {
           "close": {
             "line": 6.5,
-            "odds": -130
+            "odds": -135
           },
           "open": {
             "line": 6.5,
@@ -7830,7 +7711,7 @@
       "altitude": {
         "venue_elev_ft": 3,
         "away_home_city": "Montreal",
-        "away_home_elev_ft": null,
+        "away_home_elev_ft": 709,
         "away_from_low_altitude": false,
         "away_recent_altitude": false,
         "note": "Venue 3 ft."
@@ -8095,7 +7976,14 @@
         "home_back_to_back": false,
         "away_back_to_back": false
       },
-      "weather": null,
+      "weather": {
+        "city": "Lawrence",
+        "indoor": true,
+        "elevation_ft": 863,
+        "altitude": "Low altitude",
+        "forecast": null,
+        "forecast_note": "Indoor venue \u2014 weather does not affect play."
+      },
       "travel": {
         "home": {
           "games_last_4_days": 2,
@@ -8159,14 +8047,14 @@
       },
       "home_score": 0.0,
       "away_score": 0.0,
-      "total": 154.5,
-      "odds_details": "IU -7.5",
+      "total": 153.5,
+      "odds_details": "IU -6.5",
       "odds_provider": "DraftKings",
       "dk": {
         "over": {
           "close": {
-            "line": 154.5,
-            "odds": -107
+            "line": 153.5,
+            "odds": -115
           },
           "open": {
             "line": 154.5,
@@ -8175,8 +8063,8 @@
         },
         "under": {
           "close": {
-            "line": 154.5,
-            "odds": -113
+            "line": 153.5,
+            "odds": -105
           },
           "open": {
             "line": 154.5,
@@ -8184,9 +8072,9 @@
           }
         },
         "open_total": 154.5,
-        "close_total": 154.5,
-        "total_move": 0.0,
-        "steam": false
+        "close_total": 153.5,
+        "total_move": -1.0,
+        "steam": true
       },
       "buildable": true,
       "last10": {
@@ -8291,7 +8179,7 @@
         "combined_under20": 17,
         "combined_last10_avg": 148.5,
         "projection": 148.5,
-        "gap": -6.0,
+        "gap": -5.0,
         "lean": "Under",
         "lean_label": "Under \u2014 safer lean"
       },
@@ -8330,7 +8218,7 @@
           "underperforms": false,
           "overperforms": false
         },
-        "take": "USC Trojans won 1 of the last 1, Indiana Hoosiers won 0. Totals went Over today's line in 1 of 1 (avg total 156.0 vs today's line 154.5). Indiana Hoosiers underperforms in this matchup \u2014 averages -11.8 points vs its last-10 scoring average."
+        "take": "USC Trojans won 1 of the last 1, Indiana Hoosiers won 0. Totals went Over today's line in 1 of 1 (avg total 156.0 vs today's line 153.5). Indiana Hoosiers underperforms in this matchup \u2014 averages -11.8 points vs its last-10 scoring average."
       },
       "h2h_note": null,
       "rest": {
@@ -8875,7 +8763,7 @@
       "altitude": {
         "venue_elev_ft": 404,
         "away_home_city": "Berkeley",
-        "away_home_elev_ft": null,
+        "away_home_elev_ft": 171,
         "away_from_low_altitude": false,
         "away_recent_altitude": false,
         "note": "Venue 404 ft."
@@ -8957,14 +8845,8 @@
         "indoor": false,
         "elevation_ft": 531,
         "altitude": "Low altitude",
-        "forecast": {
-          "time": "2027-01-02T20:00",
-          "temp_f": 41.2,
-          "wind_mph": 7.0,
-          "precip_chance_pct": 0,
-          "description": "Overcast"
-        },
-        "forecast_note": null
+        "forecast": null,
+        "forecast_note": "Weather not loaded."
       },
       "travel": {
         "home": {
@@ -9068,14 +8950,8 @@
         "indoor": false,
         "elevation_ft": 49,
         "altitude": "Low altitude",
-        "forecast": {
-          "time": "2027-01-02T20:00",
-          "temp_f": 55.4,
-          "wind_mph": 4.3,
-          "precip_chance_pct": 5,
-          "description": "Overcast"
-        },
-        "forecast_note": null
+        "forecast": null,
+        "forecast_note": "Weather not loaded."
       },
       "travel": {
         "home": {
@@ -9179,14 +9055,8 @@
         "indoor": false,
         "elevation_ft": -32805,
         "altitude": "Low altitude",
-        "forecast": {
-          "time": "2027-01-02T20:00",
-          "temp_f": 52.6,
-          "wind_mph": 11.1,
-          "precip_chance_pct": 0,
-          "description": "Clear sky"
-        },
-        "forecast_note": null
+        "forecast": null,
+        "forecast_note": "Weather not loaded."
       },
       "travel": {
         "home": {
@@ -9290,14 +9160,8 @@
         "indoor": false,
         "elevation_ft": 33,
         "altitude": "Low altitude",
-        "forecast": {
-          "time": "2027-01-02T20:00",
-          "temp_f": 41.3,
-          "wind_mph": 7.2,
-          "precip_chance_pct": 0,
-          "description": "Light drizzle"
-        },
-        "forecast_note": null
+        "forecast": null,
+        "forecast_note": "Weather not loaded."
       },
       "travel": {
         "home": {
@@ -9325,7 +9189,7 @@
       "altitude": {
         "venue_elev_ft": 33,
         "away_home_city": "Auxerre",
-        "away_home_elev_ft": null,
+        "away_home_elev_ft": 394,
         "away_from_low_altitude": false,
         "away_recent_altitude": false,
         "note": "Venue 33 ft."
@@ -9401,14 +9265,8 @@
         "indoor": false,
         "elevation_ft": 492,
         "altitude": "Low altitude",
-        "forecast": {
-          "time": "2027-01-02T20:00",
-          "temp_f": 45.0,
-          "wind_mph": 8.7,
-          "precip_chance_pct": 48,
-          "description": "Partly cloudy"
-        },
-        "forecast_note": null
+        "forecast": null,
+        "forecast_note": "Weather not loaded."
       },
       "travel": {
         "home": {
@@ -9512,14 +9370,8 @@
         "indoor": false,
         "elevation_ft": 138,
         "altitude": "Low altitude",
-        "forecast": {
-          "time": "2027-01-02T20:00",
-          "temp_f": 39.3,
-          "wind_mph": 5.2,
-          "precip_chance_pct": 0,
-          "description": "Mainly clear"
-        },
-        "forecast_note": null
+        "forecast": null,
+        "forecast_note": "Weather not loaded."
       },
       "travel": {
         "home": {
@@ -9579,7 +9431,7 @@
       "home_score": 0.0,
       "away_score": 0.0,
       "total": 149.5,
-      "odds_details": "LSU -11.5",
+      "odds_details": "LSU -12.5",
       "odds_provider": "DraftKings",
       "dk": {
         "over": {
@@ -9770,7 +9622,14 @@
         "home_back_to_back": false,
         "away_back_to_back": false
       },
-      "weather": null,
+      "weather": {
+        "city": "Baton Rouge",
+        "indoor": true,
+        "elevation_ft": 46,
+        "altitude": "Low altitude",
+        "forecast": null,
+        "forecast_note": "Indoor venue \u2014 weather does not affect play."
+      },
       "travel": {
         "home": {
           "games_last_4_days": 2,
@@ -10179,7 +10038,7 @@
         "over": {
           "close": {
             "line": 148.5,
-            "odds": -114
+            "odds": -111
           },
           "open": {
             "line": 150.5,
@@ -10189,7 +10048,7 @@
         "under": {
           "close": {
             "line": 148.5,
-            "odds": -106
+            "odds": -109
           },
           "open": {
             "line": 150.5,
@@ -10373,10 +10232,10 @@
         "away": {
           "games_last_4_days": 2,
           "road_streak": 1,
-          "miles_last_3_moves": 1190,
-          "tz_changes": 1,
+          "miles_last_3_moves": 2472,
+          "tz_changes": 2,
           "rest_days": 3,
-          "fatigued": false,
+          "fatigued": true,
           "rested": false,
           "home_city": "East Lansing"
         }
@@ -10429,7 +10288,7 @@
         "over": {
           "close": {
             "line": 146.5,
-            "odds": -112
+            "odds": -108
           },
           "open": {
             "line": 141.5,
@@ -10439,7 +10298,7 @@
         "under": {
           "close": {
             "line": 146.5,
-            "odds": -108
+            "odds": -112
           },
           "open": {
             "line": 141.5,
@@ -10717,14 +10576,8 @@
         "indoor": false,
         "elevation_ft": 30,
         "altitude": "Low altitude",
-        "forecast": {
-          "time": "2027-01-02T21:00",
-          "temp_f": 76.1,
-          "wind_mph": 13.3,
-          "precip_chance_pct": 0,
-          "description": "Clear sky"
-        },
-        "forecast_note": null
+        "forecast": null,
+        "forecast_note": "Weather not loaded."
       },
       "travel": {
         "home": {
@@ -10834,14 +10687,8 @@
         "indoor": false,
         "elevation_ft": 420,
         "altitude": "Low altitude",
-        "forecast": {
-          "time": "2027-01-02T21:00",
-          "temp_f": 73.3,
-          "wind_mph": 15.3,
-          "precip_chance_pct": 2,
-          "description": "Overcast"
-        },
-        "forecast_note": null
+        "forecast": null,
+        "forecast_note": "Weather not loaded."
       },
       "travel": {
         "home": {
@@ -10907,13 +10754,13 @@
       "home_score": 0.0,
       "away_score": 0.0,
       "total": 43.5,
-      "odds_details": "NDSU -10",
+      "odds_details": "NDSU -8.5",
       "odds_provider": "DraftKings",
       "dk": {
         "over": {
           "close": {
             "line": 43.5,
-            "odds": -112
+            "odds": -108
           },
           "open": {
             "line": 44.5,
@@ -10923,7 +10770,7 @@
         "under": {
           "close": {
             "line": 43.5,
-            "odds": -108
+            "odds": -112
           },
           "open": {
             "line": 44.5,
@@ -10951,14 +10798,8 @@
         "indoor": false,
         "elevation_ft": 2490,
         "altitude": "Low altitude",
-        "forecast": {
-          "time": "2027-01-02T21:00",
-          "temp_f": 53.2,
-          "wind_mph": 14.8,
-          "precip_chance_pct": 30,
-          "description": "Rain"
-        },
-        "forecast_note": null
+        "forecast": null,
+        "forecast_note": "Weather not loaded."
       },
       "travel": {
         "home": {
@@ -11174,14 +11015,8 @@
         "indoor": false,
         "elevation_ft": 16,
         "altitude": "Low altitude",
-        "forecast": {
-          "time": "2027-01-02T21:00",
-          "temp_f": 62.6,
-          "wind_mph": 5.1,
-          "precip_chance_pct": 0,
-          "description": "Clear sky"
-        },
-        "forecast_note": null
+        "forecast": null,
+        "forecast_note": "Weather not loaded."
       },
       "travel": {
         "home": {
@@ -11318,7 +11153,7 @@
       "home_score": 0.0,
       "away_score": 0.0,
       "total": 226.5,
-      "odds_details": "DEN -4.5",
+      "odds_details": "DEN -3.5",
       "odds_provider": "DraftKings",
       "dk": {
         "over": {
@@ -11555,10 +11390,10 @@
       "altitude": {
         "venue_elev_ft": 5279,
         "away_home_city": "New York",
-        "away_home_elev_ft": null,
-        "away_from_low_altitude": false,
+        "away_home_elev_ft": 33,
+        "away_from_low_altitude": true,
         "away_recent_altitude": false,
-        "note": "Venue 5,279 ft."
+        "note": "Venue 5,279 ft. New York Knicks comes from New York (33 ft) \u2014 a possible altitude disadvantage, not a guaranteed edge."
       },
       "summary": {
         "injuries": [
@@ -11812,14 +11647,14 @@
       },
       "home_score": 0.0,
       "away_score": 0.0,
-      "total": 151.5,
+      "total": 152.5,
       "odds_details": "TEX -1.5",
       "odds_provider": "DraftKings",
       "dk": {
         "over": {
           "close": {
-            "line": 151.5,
-            "odds": -111
+            "line": 152.5,
+            "odds": -105
           },
           "open": {
             "line": 152.5,
@@ -11828,8 +11663,8 @@
         },
         "under": {
           "close": {
-            "line": 151.5,
-            "odds": -108
+            "line": 152.5,
+            "odds": -115
           },
           "open": {
             "line": 152.5,
@@ -11837,9 +11672,9 @@
           }
         },
         "open_total": 152.5,
-        "close_total": 151.5,
-        "total_move": -1.0,
-        "steam": true
+        "close_total": 152.5,
+        "total_move": 0.0,
+        "steam": false
       },
       "buildable": true,
       "last10": {
@@ -11943,9 +11778,9 @@
         "combined_under20": 12,
         "combined_last10_avg": 154.9,
         "projection": 154.9,
-        "gap": 3.4,
-        "lean": "Over",
-        "lean_label": "Over lean"
+        "gap": 2.4,
+        "lean": "Pass",
+        "lean_label": "Pass \u2014 no lean"
       },
       "last10_note": null,
       "h2h": {
@@ -11982,7 +11817,7 @@
           "underperforms": false,
           "overperforms": false
         },
-        "take": "Florida Gators won 1 of the last 1, Texas Longhorns won 0. Totals went Over today's line in 1 of 1 (avg total 155.0 vs today's line 151.5). Texas Longhorns underperforms in this matchup \u2014 averages -19.4 points vs its last-10 scoring average."
+        "take": "Florida Gators won 1 of the last 1, Texas Longhorns won 0. Totals went Over today's line in 1 of 1 (avg total 155.0 vs today's line 152.5). Texas Longhorns underperforms in this matchup \u2014 averages -19.4 points vs its last-10 scoring average."
       },
       "h2h_note": null,
       "rest": {
@@ -12253,7 +12088,7 @@
         "home": {
           "games_last_4_days": 2,
           "road_streak": 0,
-          "miles_last_3_moves": 604,
+          "miles_last_3_moves": 1274,
           "tz_changes": 0,
           "rest_days": 4,
           "fatigued": false,
@@ -12275,7 +12110,7 @@
       "altitude": {
         "venue_elev_ft": 466,
         "away_home_city": "Dallas",
-        "away_home_elev_ft": null,
+        "away_home_elev_ft": 420,
         "away_from_low_altitude": false,
         "away_recent_altitude": false,
         "note": "Venue 466 ft."
@@ -13135,7 +12970,7 @@
         "over": {
           "close": {
             "line": 231.5,
-            "odds": -105
+            "odds": -110
           },
           "open": {
             "line": 231.5,
@@ -13145,7 +12980,7 @@
         "under": {
           "close": {
             "line": 231.5,
-            "odds": -115
+            "odds": -110
           },
           "open": {
             "line": 231.5,
@@ -13689,7 +13524,14 @@
         "home_back_to_back": false,
         "away_back_to_back": false
       },
-      "weather": null,
+      "weather": {
+        "city": "Tampa",
+        "indoor": true,
+        "elevation_ft": 3,
+        "altitude": "Low altitude",
+        "forecast": null,
+        "forecast_note": "Indoor venue \u2014 weather does not affect play."
+      },
       "travel": {
         "home": {
           "games_last_4_days": 3,
@@ -13727,7 +13569,7 @@
             "team": "Tampa Bay Lightning",
             "player": "Brandon Hagel",
             "status": "Out",
-            "date": "2027-01-01T18:54Z",
+            "date": "2027-01-02T15:30Z",
             "detail": "OUT"
           },
           {
@@ -14050,7 +13892,14 @@
         "home_back_to_back": false,
         "away_back_to_back": false
       },
-      "weather": null,
+      "weather": {
+        "city": "Washington",
+        "indoor": true,
+        "elevation_ft": 23,
+        "altitude": "Low altitude",
+        "forecast": null,
+        "forecast_note": "Indoor venue \u2014 weather does not affect play."
+      },
       "travel": {
         "home": {
           "games_last_4_days": 3,
@@ -14143,7 +13992,7 @@
         "over": {
           "close": {
             "line": 6.5,
-            "odds": -112
+            "odds": -102
           },
           "open": {
             "line": 6.5,
@@ -14153,7 +14002,7 @@
         "under": {
           "close": {
             "line": 6.5,
-            "odds": -108
+            "odds": -118
           },
           "open": {
             "line": 6.5,
@@ -14671,7 +14520,7 @@
         "away": {
           "games_last_4_days": 3,
           "road_streak": 2,
-          "miles_last_3_moves": 1126,
+          "miles_last_3_moves": 1322,
           "tz_changes": 1,
           "rest_days": 2,
           "fatigued": true,
@@ -15080,7 +14929,7 @@
         "over": {
           "close": {
             "line": 6.5,
-            "odds": 110
+            "odds": 102
           },
           "open": {
             "line": 6.5,
@@ -15090,7 +14939,7 @@
         "under": {
           "close": {
             "line": 6.5,
-            "odds": -130
+            "odds": -122
           },
           "open": {
             "line": 6.5,
@@ -15411,7 +15260,7 @@
       "home_score": 0.0,
       "away_score": 0.0,
       "total": 6.5,
-      "odds_details": "TOR -142",
+      "odds_details": "TOR -148",
       "odds_provider": "DraftKings",
       "dk": {
         "over": {
@@ -15979,7 +15828,7 @@
       "altitude": {
         "venue_elev_ft": 1050,
         "away_home_city": "Dallas",
-        "away_home_elev_ft": null,
+        "away_home_elev_ft": 420,
         "away_from_low_altitude": false,
         "away_recent_altitude": false,
         "note": "Venue 1,050 ft."
@@ -16087,14 +15936,14 @@
       },
       "home_score": 0.0,
       "away_score": 0.0,
-      "total": 53.5,
+      "total": 54.5,
       "odds_details": "LSU -6.5",
       "odds_provider": "DraftKings",
       "dk": {
         "over": {
           "close": {
-            "line": 53.5,
-            "odds": -112
+            "line": 54.5,
+            "odds": -105
           },
           "open": {
             "line": 52.5,
@@ -16103,8 +15952,8 @@
         },
         "under": {
           "close": {
-            "line": 53.5,
-            "odds": -108
+            "line": 54.5,
+            "odds": -115
           },
           "open": {
             "line": 52.5,
@@ -16112,8 +15961,8 @@
           }
         },
         "open_total": 52.5,
-        "close_total": 53.5,
-        "total_move": 1.0,
+        "close_total": 54.5,
+        "total_move": 2.0,
         "steam": true
       },
       "buildable": true,
@@ -16132,14 +15981,8 @@
         "indoor": false,
         "elevation_ft": 256,
         "altitude": "Low altitude",
-        "forecast": {
-          "time": "2027-01-03T01:00",
-          "temp_f": 57.9,
-          "wind_mph": 7.2,
-          "precip_chance_pct": 1,
-          "description": "Overcast"
-        },
-        "forecast_note": null
+        "forecast": null,
+        "forecast_note": "Weather not loaded."
       },
       "travel": {
         "home": {
@@ -16211,7 +16054,7 @@
         "over": {
           "close": {
             "line": 166.5,
-            "odds": -113
+            "odds": -109
           },
           "open": {
             "line": 167.5,
@@ -16221,7 +16064,7 @@
         "under": {
           "close": {
             "line": 166.5,
-            "odds": -107
+            "odds": -111
           },
           "open": {
             "line": 167.5,
@@ -16429,7 +16272,7 @@
       "altitude": {
         "venue_elev_ft": 876,
         "away_home_city": "Champaign",
-        "away_home_elev_ft": null,
+        "away_home_elev_ft": 738,
         "away_from_low_altitude": false,
         "away_recent_altitude": false,
         "note": "Venue 876 ft."
@@ -17303,14 +17146,14 @@
       },
       "home_score": 0.0,
       "away_score": 0.0,
-      "total": 228.5,
+      "total": 227.5,
       "odds_details": "OKC -12.5",
       "odds_provider": "DraftKings",
       "dk": {
         "over": {
           "close": {
-            "line": 228.5,
-            "odds": -108
+            "line": 227.5,
+            "odds": -115
           },
           "open": {
             "line": 231.5,
@@ -17319,8 +17162,8 @@
         },
         "under": {
           "close": {
-            "line": 228.5,
-            "odds": -112
+            "line": 227.5,
+            "odds": -105
           },
           "open": {
             "line": 231.5,
@@ -17328,8 +17171,8 @@
           }
         },
         "open_total": 231.5,
-        "close_total": 228.5,
-        "total_move": -3.0,
+        "close_total": 227.5,
+        "total_move": -4.0,
         "steam": true
       },
       "buildable": true,
@@ -17433,20 +17276,20 @@
           "away_games": 5
         },
         "home_over": 3,
-        "away_over": 7,
-        "combined_over": 10,
+        "away_over": 8,
+        "combined_over": 11,
         "combined_n10": 20,
         "home_over20": 10,
-        "away_over20": 10,
+        "away_over20": 11,
         "home_n20": 20,
         "away_n20": 20,
-        "combined_over20": 20,
+        "combined_over20": 21,
         "combined_n20": 40,
-        "combined_under": 10,
-        "combined_under20": 20,
+        "combined_under": 9,
+        "combined_under20": 19,
         "combined_last10_avg": 231.5,
         "projection": 231.5,
-        "gap": 3.0,
+        "gap": 4.0,
         "lean": "Over",
         "lean_label": "Over lean"
       },
@@ -17524,7 +17367,7 @@
           "underperforms": false,
           "overperforms": false
         },
-        "take": "Utah Jazz won 0 of the last 4, Oklahoma City Thunder won 4. Totals went Over today's line in 4 of 4 (avg total 249.8 vs today's line 228.5). Oklahoma City Thunder scores more vs this opponent than usual (+22.9 vs its last-10 scoring average). Utah Jazz is on a back-to-back (played yesterday)."
+        "take": "Utah Jazz won 0 of the last 4, Oklahoma City Thunder won 4. Totals went Over today's line in 4 of 4 (avg total 249.8 vs today's line 227.5). Oklahoma City Thunder scores more vs this opponent than usual (+22.9 vs its last-10 scoring average). Utah Jazz is on a back-to-back (played yesterday)."
       },
       "h2h_note": null,
       "rest": {
@@ -17861,14 +17704,8 @@
         "indoor": false,
         "elevation_ft": 131,
         "altitude": "Low altitude",
-        "forecast": {
-          "time": "2027-01-03T01:00",
-          "temp_f": 49.1,
-          "wind_mph": 10.0,
-          "precip_chance_pct": 0,
-          "description": "Clear sky"
-        },
-        "forecast_note": null
+        "forecast": null,
+        "forecast_note": "Weather not loaded."
       },
       "travel": {
         "home": {
@@ -18011,7 +17848,7 @@
         "over": {
           "close": {
             "line": 5.5,
-            "odds": -125
+            "odds": -120
           },
           "open": {
             "line": 5.5,
@@ -18021,7 +17858,7 @@
         "under": {
           "close": {
             "line": 5.5,
-            "odds": 105
+            "odds": 100
           },
           "open": {
             "line": 5.5,
@@ -19089,7 +18926,14 @@
         "home_back_to_back": false,
         "away_back_to_back": false
       },
-      "weather": null,
+      "weather": {
+        "city": "San Francisco",
+        "indoor": true,
+        "elevation_ft": 52,
+        "altitude": "Low altitude",
+        "forecast": null,
+        "forecast_note": "Indoor venue \u2014 weather does not affect play."
+      },
       "travel": {
         "home": {
           "games_last_4_days": 2,
@@ -19203,7 +19047,7 @@
         "over": {
           "close": {
             "line": 225.5,
-            "odds": -108
+            "odds": -112
           },
           "open": {
             "line": 224.5,
@@ -19213,7 +19057,7 @@
         "under": {
           "close": {
             "line": 225.5,
-            "odds": -112
+            "odds": -107
           },
           "open": {
             "line": 224.5,
@@ -19799,8 +19643,8 @@
         "away": {
           "games_last_4_days": 3,
           "road_streak": 3,
-          "miles_last_3_moves": 606,
-          "tz_changes": 1,
+          "miles_last_3_moves": 2565,
+          "tz_changes": 2,
           "rest_days": 2,
           "fatigued": true,
           "rested": false,
@@ -19836,7 +19680,7 @@
             "team": "New Jersey Devils",
             "player": "Anthony Mantha",
             "status": "Out",
-            "date": "2027-01-02T00:01Z",
+            "date": "2027-01-02T15:36Z",
             "detail": "OUT"
           },
           {
@@ -22518,14 +22362,8 @@
         "indoor": false,
         "elevation_ft": 522,
         "altitude": "Low altitude",
-        "forecast": {
-          "time": "2027-01-03T11:00",
-          "temp_f": 65.2,
-          "wind_mph": 13.2,
-          "precip_chance_pct": 3,
-          "description": "Overcast"
-        },
-        "forecast_note": null
+        "forecast": null,
+        "forecast_note": "Weather not loaded."
       },
       "travel": {
         "home": {
@@ -22629,14 +22467,8 @@
         "indoor": false,
         "elevation_ft": 138,
         "altitude": "Low altitude",
-        "forecast": {
-          "time": "2027-01-03T13:00",
-          "temp_f": 58.3,
-          "wind_mph": 9.3,
-          "precip_chance_pct": 0,
-          "description": "Overcast"
-        },
-        "forecast_note": null
+        "forecast": null,
+        "forecast_note": "Weather not loaded."
       },
       "travel": {
         "home": {
@@ -22664,7 +22496,7 @@
       "altitude": {
         "venue_elev_ft": 138,
         "away_home_city": "Sevilla",
-        "away_home_elev_ft": null,
+        "away_home_elev_ft": 52,
         "away_from_low_altitude": false,
         "away_recent_altitude": false,
         "note": "Venue 138 ft."
@@ -22740,14 +22572,8 @@
         "indoor": false,
         "elevation_ft": 213,
         "altitude": "Low altitude",
-        "forecast": {
-          "time": "2027-01-03T14:00",
-          "temp_f": 42.4,
-          "wind_mph": 6.5,
-          "precip_chance_pct": 0,
-          "description": "Partly cloudy"
-        },
-        "forecast_note": null
+        "forecast": null,
+        "forecast_note": "Weather not loaded."
       },
       "travel": {
         "home": {
@@ -22851,14 +22677,8 @@
         "indoor": false,
         "elevation_ft": 82,
         "altitude": "Low altitude",
-        "forecast": {
-          "time": "2027-01-03T14:00",
-          "temp_f": 38.7,
-          "wind_mph": 6.5,
-          "precip_chance_pct": 94,
-          "description": "Drizzle"
-        },
-        "forecast_note": null
+        "forecast": null,
+        "forecast_note": "Weather not loaded."
       },
       "travel": {
         "home": {
@@ -22957,7 +22777,14 @@
         "home_back_to_back": false,
         "away_back_to_back": false
       },
-      "weather": null,
+      "weather": {
+        "city": "Como",
+        "indoor": false,
+        "elevation_ft": 3727,
+        "altitude": "Moderate altitude",
+        "forecast": null,
+        "forecast_note": "Weather not loaded."
+      },
       "travel": {
         "home": {
           "games_last_4_days": 1,
@@ -23060,14 +22887,8 @@
         "indoor": false,
         "elevation_ft": 371,
         "altitude": "Low altitude",
-        "forecast": {
-          "time": "2027-01-03T14:00",
-          "temp_f": 41.3,
-          "wind_mph": 4.9,
-          "precip_chance_pct": 0,
-          "description": "Overcast"
-        },
-        "forecast_note": null
+        "forecast": null,
+        "forecast_note": "Weather not loaded."
       },
       "travel": {
         "home": {
@@ -23171,14 +22992,8 @@
         "indoor": false,
         "elevation_ft": 2182,
         "altitude": "Low altitude",
-        "forecast": {
-          "time": "2027-01-03T15:00",
-          "temp_f": 46.4,
-          "wind_mph": 7.3,
-          "precip_chance_pct": 70,
-          "description": "Light rain"
-        },
-        "forecast_note": null
+        "forecast": null,
+        "forecast_note": "Weather not loaded."
       },
       "travel": {
         "home": {
@@ -23282,14 +23097,8 @@
         "indoor": false,
         "elevation_ft": 66,
         "altitude": "Low altitude",
-        "forecast": {
-          "time": "2027-01-03T16:00",
-          "temp_f": 40.4,
-          "wind_mph": 8.9,
-          "precip_chance_pct": 21,
-          "description": "Overcast"
-        },
-        "forecast_note": null
+        "forecast": null,
+        "forecast_note": "Weather not loaded."
       },
       "travel": {
         "home": {
@@ -23393,14 +23202,8 @@
         "indoor": false,
         "elevation_ft": 138,
         "altitude": "Low altitude",
-        "forecast": {
-          "time": "2027-01-03T16:00",
-          "temp_f": 40.6,
-          "wind_mph": 7.8,
-          "precip_chance_pct": 0,
-          "description": "Overcast"
-        },
-        "forecast_note": null
+        "forecast": null,
+        "forecast_note": "Weather not loaded."
       },
       "travel": {
         "home": {
@@ -23504,14 +23307,8 @@
         "indoor": false,
         "elevation_ft": 167,
         "altitude": "Low altitude",
-        "forecast": {
-          "time": "2027-01-03T16:00",
-          "temp_f": 34.8,
-          "wind_mph": 4.3,
-          "precip_chance_pct": 15,
-          "description": "Clear sky"
-        },
-        "forecast_note": null
+        "forecast": null,
+        "forecast_note": "Weather not loaded."
       },
       "travel": {
         "home": {
@@ -23615,14 +23412,8 @@
         "indoor": false,
         "elevation_ft": 187,
         "altitude": "Low altitude",
-        "forecast": {
-          "time": "2027-01-03T17:00",
-          "temp_f": 38.2,
-          "wind_mph": 2.5,
-          "precip_chance_pct": 3,
-          "description": "Clear sky"
-        },
-        "forecast_note": null
+        "forecast": null,
+        "forecast_note": "Weather not loaded."
       },
       "travel": {
         "home": {
@@ -23726,14 +23517,8 @@
         "indoor": false,
         "elevation_ft": 72,
         "altitude": "Low altitude",
-        "forecast": {
-          "time": "2027-01-03T17:00",
-          "temp_f": 62.9,
-          "wind_mph": 13.6,
-          "precip_chance_pct": 0,
-          "description": "Partly cloudy"
-        },
-        "forecast_note": null
+        "forecast": null,
+        "forecast_note": "Weather not loaded."
       },
       "travel": {
         "home": {
@@ -23749,7 +23534,7 @@
         "away": {
           "games_last_4_days": 1,
           "road_streak": 1,
-          "miles_last_3_moves": 478,
+          "miles_last_3_moves": 506,
           "tz_changes": 0,
           "rest_days": 36,
           "fatigued": false,
@@ -23837,20 +23622,14 @@
         "indoor": false,
         "elevation_ft": 3,
         "altitude": "Low altitude",
-        "forecast": {
-          "time": "2027-01-03T17:00",
-          "temp_f": 48.3,
-          "wind_mph": 9.9,
-          "precip_chance_pct": 100,
-          "description": "Rain"
-        },
-        "forecast_note": null
+        "forecast": null,
+        "forecast_note": "Weather not loaded."
       },
       "travel": {
         "home": {
           "games_last_4_days": 1,
           "road_streak": 0,
-          "miles_last_3_moves": 870,
+          "miles_last_3_moves": 1194,
           "tz_changes": 0,
           "rest_days": 22,
           "fatigued": false,
@@ -24375,14 +24154,8 @@
         "indoor": false,
         "elevation_ft": 653,
         "altitude": "Low altitude",
-        "forecast": {
-          "time": "2027-01-03T18:00",
-          "temp_f": 40.8,
-          "wind_mph": 6.0,
-          "precip_chance_pct": 0,
-          "description": "Clear sky"
-        },
-        "forecast_note": null
+        "forecast": null,
+        "forecast_note": "Weather not loaded."
       },
       "travel": {
         "home": {
@@ -25315,14 +25088,8 @@
         "indoor": false,
         "elevation_ft": 7,
         "altitude": "Low altitude",
-        "forecast": {
-          "time": "2027-01-03T18:00",
-          "temp_f": 73.2,
-          "wind_mph": 5.6,
-          "precip_chance_pct": 0,
-          "description": "Clear sky"
-        },
-        "forecast_note": null
+        "forecast": null,
+        "forecast_note": "Weather not loaded."
       },
       "travel": {
         "home": {
@@ -25608,14 +25375,8 @@
         "indoor": false,
         "elevation_ft": 79,
         "altitude": "Low altitude",
-        "forecast": {
-          "time": "2027-01-03T18:00",
-          "temp_f": 36.1,
-          "wind_mph": 12.3,
-          "precip_chance_pct": 0,
-          "description": "Clear sky"
-        },
-        "forecast_note": null
+        "forecast": null,
+        "forecast_note": "Weather not loaded."
       },
       "travel": {
         "home": {
@@ -25654,7 +25415,7 @@
             "team": "New York Jets",
             "player": "Geno Smith",
             "status": "Questionable",
-            "date": "2027-01-01T16:25Z",
+            "date": "2027-01-02T15:33Z",
             "detail": "QUESTIONABLE"
           },
           {
@@ -25896,7 +25657,14 @@
         "home_back_to_back": false,
         "away_back_to_back": false
       },
-      "weather": null,
+      "weather": {
+        "city": "Tampa",
+        "indoor": false,
+        "elevation_ft": 3,
+        "altitude": "Low altitude",
+        "forecast": null,
+        "forecast_note": "Weather not loaded."
+      },
       "travel": {
         "home": {
           "games_last_4_days": 1,
@@ -26182,14 +25950,8 @@
         "indoor": false,
         "elevation_ft": 751,
         "altitude": "Low altitude",
-        "forecast": {
-          "time": "2027-01-03T18:00",
-          "temp_f": 44.3,
-          "wind_mph": 7.1,
-          "precip_chance_pct": 0,
-          "description": "Mainly clear"
-        },
-        "forecast_note": null
+        "forecast": null,
+        "forecast_note": "Weather not loaded."
       },
       "travel": {
         "home": {
@@ -26217,7 +25979,7 @@
       "altitude": {
         "venue_elev_ft": 751,
         "away_home_city": "Seattle",
-        "away_home_elev_ft": null,
+        "away_home_elev_ft": 184,
         "away_from_low_altitude": false,
         "away_recent_altitude": false,
         "note": "Venue 751 ft."
@@ -26504,14 +26266,8 @@
         "indoor": false,
         "elevation_ft": 121,
         "altitude": "Low altitude",
-        "forecast": {
-          "time": "2027-01-03T20:00",
-          "temp_f": 36.8,
-          "wind_mph": 13.2,
-          "precip_chance_pct": 86,
-          "description": "Overcast"
-        },
-        "forecast_note": null
+        "forecast": null,
+        "forecast_note": "Weather not loaded."
       },
       "travel": {
         "home": {
@@ -26615,14 +26371,8 @@
         "indoor": false,
         "elevation_ft": 177,
         "altitude": "Low altitude",
-        "forecast": {
-          "time": "2027-01-03T20:00",
-          "temp_f": 39.3,
-          "wind_mph": 3.3,
-          "precip_chance_pct": 0,
-          "description": "Partly cloudy"
-        },
-        "forecast_note": null
+        "forecast": null,
+        "forecast_note": "Weather not loaded."
       },
       "travel": {
         "home": {
@@ -26726,14 +26476,8 @@
         "indoor": false,
         "elevation_ft": 282,
         "altitude": "Low altitude",
-        "forecast": {
-          "time": "2027-01-03T20:00",
-          "temp_f": 57.8,
-          "wind_mph": 12.3,
-          "precip_chance_pct": 95,
-          "description": "Light rain"
-        },
-        "forecast_note": null
+        "forecast": null,
+        "forecast_note": "Weather not loaded."
       },
       "travel": {
         "home": {
@@ -27467,14 +27211,8 @@
         "indoor": false,
         "elevation_ft": 587,
         "altitude": "Low altitude",
-        "forecast": {
-          "time": "2027-01-03T21:00",
-          "temp_f": 41.9,
-          "wind_mph": 14.0,
-          "precip_chance_pct": 0,
-          "description": "Overcast"
-        },
-        "forecast_note": null
+        "forecast": null,
+        "forecast_note": "Weather not loaded."
       },
       "travel": {
         "home": {
@@ -27760,14 +27498,8 @@
         "indoor": false,
         "elevation_ft": 433,
         "altitude": "Low altitude",
-        "forecast": {
-          "time": "2027-01-03T21:00",
-          "temp_f": 73.6,
-          "wind_mph": 8.7,
-          "precip_chance_pct": 0,
-          "description": "Clear sky"
-        },
-        "forecast_note": null
+        "forecast": null,
+        "forecast_note": "Weather not loaded."
       },
       "travel": {
         "home": {
@@ -27988,7 +27720,7 @@
         "away": {
           "games_last_4_days": 2,
           "road_streak": 3,
-          "miles_last_3_moves": 938,
+          "miles_last_3_moves": 954,
           "tz_changes": 1,
           "rest_days": 4,
           "fatigued": true,
@@ -28560,7 +28292,7 @@
             "player": "Franz Wagner",
             "status": "Out",
             "date": "2026-12-30T22:34Z",
-            "detail": "OUT"
+            "detail": "GTD"
           },
           {
             "team": "Orlando Magic",
@@ -28745,7 +28477,14 @@
         "home_back_to_back": false,
         "away_back_to_back": false
       },
-      "weather": null,
+      "weather": {
+        "city": "New York",
+        "indoor": true,
+        "elevation_ft": 33,
+        "altitude": "Low altitude",
+        "forecast": null,
+        "forecast_note": "Indoor venue \u2014 weather does not affect play."
+      },
       "travel": {
         "home": {
           "games_last_4_days": 3,
@@ -28770,12 +28509,12 @@
       },
       "travel_note": null,
       "altitude": {
-        "venue_elev_ft": null,
+        "venue_elev_ft": 33,
         "away_home_city": "Columbus",
         "away_home_elev_ft": 771,
         "away_from_low_altitude": false,
         "away_recent_altitude": false,
-        "note": "Venue elevation not loaded."
+        "note": "Venue 33 ft."
       },
       "summary": {
         "injuries": [
@@ -29105,7 +28844,14 @@
         "home_back_to_back": false,
         "away_back_to_back": false
       },
-      "weather": null,
+      "weather": {
+        "city": "Washington",
+        "indoor": true,
+        "elevation_ft": 23,
+        "altitude": "Low altitude",
+        "forecast": null,
+        "forecast_note": "Indoor venue \u2014 weather does not affect play."
+      },
       "travel": {
         "home": {
           "games_last_4_days": 3,
@@ -29356,6 +29102,13 @@
             "player": "Julian Phillips",
             "status": "Day-To-Day",
             "date": "2026-12-30T16:59Z",
+            "detail": "GTD"
+          },
+          {
+            "team": "Cleveland Cavaliers",
+            "player": "Craig Porter Jr.",
+            "status": "Day-To-Day",
+            "date": "2027-01-02T15:21Z",
             "detail": "GTD"
           },
           {
@@ -30645,14 +30398,8 @@
         "indoor": false,
         "elevation_ft": 289,
         "altitude": "Low altitude",
-        "forecast": {
-          "time": "2027-01-04T01:00",
-          "temp_f": 30.7,
-          "wind_mph": 9.3,
-          "precip_chance_pct": 0,
-          "description": "Clear sky"
-        },
-        "forecast_note": null
+        "forecast": null,
+        "forecast_note": "Weather not loaded."
       },
       "travel": {
         "home": {
@@ -30786,7 +30533,7 @@
       "altitude": null
     }
   ],
-  "with_total": 94,
+  "with_total": 92,
   "with_last10": 55,
   "league_stats": {
     "NBA": {
@@ -30831,7 +30578,7 @@
     },
     "Serie A": {
       "games": 10,
-      "with_total": 9,
+      "with_total": 7,
       "error": null
     },
     "Bundesliga": {
